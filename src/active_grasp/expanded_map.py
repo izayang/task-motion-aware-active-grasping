@@ -1,0 +1,148 @@
+"""Supplement original local collision hulls using the same observed depth frames.
+
+Both experiment arms build this map; only map_mode='extended' submits its hulls.
+No simulator, future view, object identity or full object geometry is queried.
+"""
+from pathlib import Path
+import time
+import xml.etree.ElementTree as ET
+import numpy as np
+import open3d as o3d
+import rospkg
+import trimesh
+from scipy.spatial import ConvexHull, QhullError
+from scipy.spatial.transform import Rotation
+from vgn.perception import UniformTSDFVolume
+from robot_helpers.spatial import Transform
+from .nbv import NextBestView
+from .controller import compute_convex_hull
+from .checked_executor import CheckedGraspController
+
+
+def origin(element):
+    matrix=np.eye(4)
+    if element is not None:
+        matrix[:3,3]=np.fromstring(element.get('xyz','0 0 0'),sep=' ')
+        matrix[:3,:3]=Rotation.from_euler('xyz',np.fromstring(element.get('rpy','0 0 0'),sep=' ')).as_matrix()
+    return matrix
+
+
+class RobotSelfMask:
+    """Known robot URDF and measured joints only; conservative convex self mask."""
+    def __init__(self,urdf_path,padding=.01):
+        self.padding=padding;self.joints=[];self.hulls=[]
+        urdf_path=Path(urdf_path);tree=ET.parse(urdf_path).getroot()
+        for joint in tree.findall('joint'):
+            axis=joint.find('axis')
+            self.joints.append(dict(name=joint.get('name'),kind=joint.get('type'),
+                parent=joint.find('parent').get('link'),child=joint.find('child').get('link'),
+                transform=origin(joint.find('origin')),
+                axis=np.fromstring(axis.get('xyz'),sep=' ') if axis is not None else np.array([0,0,1])))
+        for link in tree.findall('link'):
+            for collision in link.findall('collision'):
+                node=collision.find('geometry/mesh')
+                if node is None:continue
+                path=urdf_path.parent/node.get('filename').replace('package://','')
+                mesh=trimesh.load_mesh(path,process=False)
+                vertices=np.asarray(mesh.vertices)*np.fromstring(node.get('scale','1 1 1'),sep=' ')
+                hull=ConvexHull(vertices)
+                self.hulls.append((link.get('name'),origin(collision.find('origin')),
+                    vertices.min(axis=0),vertices.max(axis=0),hull.equations))
+
+    def transforms(self,q):
+        positions={f'panda_joint{i+1}':float(value) for i,value in enumerate(q[:7])}
+        # Observation phase is open-hand, unchanged original controller behavior.
+        positions.update(panda_finger_joint1=.04,panda_finger_joint2=.04)
+        result={'panda_link0':np.eye(4)};pending=list(self.joints)
+        while pending:
+            progressed=False
+            for joint in list(pending):
+                if joint['parent'] not in result:continue
+                motion=np.eye(4);value=positions.get(joint['name'],0.)
+                if joint['kind']=='revolute':motion[:3,:3]=Rotation.from_rotvec(joint['axis']*value).as_matrix()
+                elif joint['kind']=='prismatic':motion[:3,3]=joint['axis']*value
+                result[joint['child']]=result[joint['parent']]@joint['transform']@motion
+                pending.remove(joint);progressed=True
+            if not progressed:raise ValueError('Disconnected robot URDF')
+        return result
+
+    def mask(self,points,q):
+        result=np.zeros(len(points),bool);transforms=self.transforms(q)
+        for link,offset,lo,hi,equations in self.hulls:
+            transform=transforms[link]@offset
+            local=(points-transform[:3,3])@transform[:3,:3]
+            indices=np.flatnonzero((local>=lo-self.padding).all(axis=1)&
+                                  (local<=hi+self.padding).all(axis=1)&~result)
+            if len(indices):
+                inside=(local[indices]@equations[:,:3].T+equations[:,3]<=self.padding).all(axis=1)
+                result[indices[inside]]=True
+        return result
+
+
+class ExpandedMapNBV(NextBestView):
+    def __init__(self):
+        super().__init__()
+        path=Path(rospkg.RosPack().get_path('active_grasp'))/'assets/franka/panda_arm_hand.urdf'
+        self.self_mask=RobotSelfMask(path)
+
+    def activate(self,bbox,view_sphere):
+        super().activate(bbox,view_sphere)
+        self.world_origin=np.r_[bbox.center[:2]-.3,bbox.min[2]-.05]
+        self.world_tsdf=UniformTSDFVolume(.6,80)  # Same 7.5mm voxels and 30mm truncation.
+        self.depth_frames=[];self.camera_frames=[];self.joint_frames=[]
+        self.map_times=[];self.self_removed=[];self.extra_meshes=[]
+        v,u=np.indices((self.intrinsic.height,self.intrinsic.width))
+        self.rays=np.stack([(u-self.intrinsic.cx)/self.intrinsic.fx,
+            (v-self.intrinsic.cy)/self.intrinsic.fy,np.ones_like(u)],axis=-1)
+
+    def integrate(self,img,x,q):
+        super().integrate(img,x,q)  # Unmodified author local TSDF/VGN/grasp selection.
+        start=time.monotonic()
+        points=(self.rays*img[...,None]).reshape(-1,3)@x.rotation.as_matrix().T+x.translation
+        valid=((img.ravel()>0)&np.isfinite(img.ravel())&
+            (points>=self.world_origin).all(axis=1)&(points<=self.world_origin+.6).all(axis=1))
+        indices=np.flatnonzero(valid)
+        removed=self.self_mask.mask(points[indices],q)
+        valid[indices[removed]]=False
+        masked=np.where(valid.reshape(img.shape),img,0).astype(np.float32)
+        self.world_tsdf.integrate(masked,self.intrinsic,
+            x.inv()*Transform.from_translation(self.world_origin))
+        self.map_times.append(time.monotonic()-start);self.self_removed.append(int(removed.sum()))
+        self.depth_frames.append(img.copy());self.camera_frames.append(x.as_matrix());self.joint_frames.append(q.copy())
+
+    def build_extra_hulls(self):
+        start=time.monotonic()
+        cloud=self.world_tsdf.get_scene_cloud()
+        cloud=cloud.transform(Transform.from_translation(self.world_origin).as_matrix())
+        points=np.asarray(cloud.points)
+        local_min=self.T_base_task.translation;local_max=local_min+.3
+        outside=np.any((points<local_min)|(points>local_max),axis=1)
+        # Scope: add observed object surfaces above support, preserving the
+        # author's original support and all local hulls exactly.
+        mask=outside&(points[:,2]>self.bbox.min[2]+.015)
+        extra=cloud.select_by_index(np.flatnonzero(mask))
+        labels=np.asarray(extra.cluster_dbscan(eps=.02,min_points=12)) if len(extra.points) else np.array([],int)
+        meshes=[];rejected=[]
+        for label in sorted(set(labels)-{-1}):
+            segment=extra.select_by_index(np.flatnonzero(labels==label))
+            try:
+                mesh=compute_convex_hull(segment)
+                meshes.append((f'extended_{label}',mesh))
+            except (RuntimeError,QhullError) as exc:rejected.append(str(exc))
+        self.extra_meshes=meshes
+        return dict(world_origin=self.world_origin.tolist(),world_length_m=.6,voxel_size_m=.0075,
+            world_points=len(points),outside_local_points=int(mask.sum()),extra_hulls=len(meshes),
+            build_wall_s=time.monotonic()-start,integration_wall_s=sum(self.map_times),
+            self_masked_pixels=sum(self.self_removed),discarded_clusters=rejected)
+
+
+class ExpandedMapController(CheckedGraspController):
+    def __init__(self,policy):
+        super().__init__(policy);self.execution_mode='checked';self.map_mode='local'
+
+    def create_collision_scene(self):
+        super().create_collision_scene()
+        self.executor_log['expanded_map']=self.policy.build_extra_hulls()
+        self.executor_log['map_mode']=self.map_mode
+        if self.map_mode=='extended':
+            for name,mesh in self.policy.extra_meshes:self.add_collision_mesh(name,mesh)
