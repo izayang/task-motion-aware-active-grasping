@@ -29,12 +29,21 @@ def target_hull(vertices, bbox, padding):
 def allow_pairs(acm, pairs):
     result=copy.deepcopy(acm)
     names=list(result.entry_names)
+    defaults=dict(zip(result.default_entry_names,result.default_entry_values))
+    def inherited(a,b):
+        # Adding an object must materialize the original default semantics.
+        # In particular Franka's *_sc proxies have default=True for world
+        # objects; explicit False would accidentally enable proxy collisions.
+        values=[defaults[n] for n in (a,b) if n in defaults]
+        return all(values) if values else False
     for a,b in pairs:
         for name in (a,b):
             if name not in names:
+                for old,row in zip(names,result.entry_values):
+                    row.enabled=list(row.enabled)+[inherited(old,name)]
                 names.append(name)
-                for row in result.entry_values:row.enabled=list(row.enabled)+[False]
-                result.entry_values.append(AllowedCollisionEntry(enabled=[False]*len(names)))
+                result.entry_values.append(AllowedCollisionEntry(
+                    enabled=[inherited(name,other) for other in names]))
     result.entry_names=names
     for a,b in pairs:
         i,j=names.index(a),names.index(b)
