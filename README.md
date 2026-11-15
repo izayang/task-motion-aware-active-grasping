@@ -1,5 +1,15 @@
 # Closed-Loop Next-Best-View Planning for Target-Driven Grasping
 
+**Course development repository.** The independent `active_grasp_original`
+repository preserves the upstream baseline. Additive task/motion extensions,
+their literature sources, controlled experiments, and known limitations are
+described in [the implementation notes](docs/task_motion_pilot.md). The new
+`PlannedCameraController` evaluates collision-checked arm trajectories and
+continues online TSDF/VGN inference during their execution. This is an
+experimental extension; it is not a validated reproduction of ActPerMoMa.
+
+The upstream setup and usage instructions follow.
+
 This repository contains the implementation of our IROS 2022 submission, _"Closed-Loop Next-Best-View Planning for Target-Driven Grasping"_. [[Paper](http://arxiv.org/abs/2207.10543)][[Video](https://youtu.be/67W_VbSsAMQ)]
 
 ## Setup
