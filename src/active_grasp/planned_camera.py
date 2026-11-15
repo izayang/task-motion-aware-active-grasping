@@ -160,7 +160,9 @@ class PlannedCameraController(ExpandedMapController):
                     break
                 rate.sleep()
         finally:
-            if worker.is_alive() and (cancelled or rospy.is_shutdown()):
+            # Also stop if perception raises (for example a transient TF error).
+            # Never leave a motion running while the caller unwinds an error.
+            if worker.is_alive():
                 self.moveit.move_group.stop()
             worker.join(timeout=10.0)
         if worker.is_alive():
