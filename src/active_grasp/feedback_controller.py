@@ -62,6 +62,10 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         scores,chosen=rank_views(gains,costs,[x['feasible'] for x in paths],0.)
         return scores,chosen,{}
 
+    def information_for_paths(self, views, paths, gains, geometry, field):
+        """Default endpoint scoring is unchanged; extensions may score paths."""
+        return gains, {}
+
     def observe(self,phase):
         previous=len(self.policy.views)
         super().observe(phase)
@@ -163,10 +167,12 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 self.phase_callback('view_planning')
                 map_log=self.refresh_observed_scene()
                 trajectories,paths=self.plan_ranked_views(views,q,gains)
+                gains,information_log=self.information_for_paths(views,paths,gains,geometry,field)
                 scores,chosen,objective_log=self.rank_planned_views(gains,paths)
                 row=dict(decision=len(self.path_decisions),frame=len(p.views),geometry_gains=geometry.tolist(),
                     task_gains=task.tolist(),field=field,paths=paths,chosen=chosen,map=map_log,
                     view_objective=objective_log,
+                    path_information=information_log,
                     scores=[float(x) if np.isfinite(x) else None for x in scores],
                     corridor_gains=corridor.tolist(),corridor_recovery_weight=.5 if corridor.sum()>0 else 0.,
                     poses=[v.as_matrix().tolist() for v in views])
