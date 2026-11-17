@@ -70,7 +70,7 @@ class CheckedGraspController(GraspController):
         if self.execution_mode=='original':return super().add_collision_mesh(name,mesh)
         obj=create_collision_object_from_mesh(name,self.base_frame,Transform.identity(),mesh)
         self.observed_objects.append(obj)
-        is_target=name!='support' and target_hull(mesh.vertices,self.policy.bbox,
+        is_target=not (name=='support' or name.startswith('support_')) and target_hull(mesh.vertices,self.policy.bbox,
                                                 self.policy.tsdf.voxel_size)
         self.executor_log['meshes'].append(dict(name=name,vertices=len(mesh.vertices),
             classification='target' if is_target else 'protected_environment'))
@@ -136,7 +136,16 @@ class CheckedGraspController(GraspController):
         try:
             self.create_collision_scene()  # Exact author's observed point-cloud hull construction.
             scene=PlanningScene(is_diff=True)
-            scene.world.collision_objects=self.observed_objects
+            # Clustering can renumber/merge hulls after another depth frame.
+            # An ADD-only diff leaves superseded hulls in the world. In
+            # particular a previous target hull then behaves as a static
+            # obstacle even after the current target hull is attached.
+            incoming={obj.id for obj in self.observed_objects}
+            previous=set(self.moveit.scene.get_known_object_names())
+            self.executor_log['removed_stale_world_ids']=sorted(previous-incoming)
+            scene.world.collision_objects=[
+                CollisionObject(id=name,operation=CollisionObject.REMOVE)
+                for name in sorted(previous-incoming)]+self.observed_objects
             self._apply(scene)
             self.executor_log['target_names']=list(self.target_names)
             if not self.target_names:return 'target_geometry_unresolved'

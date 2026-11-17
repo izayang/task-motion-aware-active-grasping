@@ -17,6 +17,7 @@ from robot_helpers.spatial import Transform
 from .nbv import NextBestView
 from .controller import compute_convex_hull
 from .checked_executor import CheckedGraspController
+from .observed_support import observed_support,support_measurement_mask
 
 
 def origin(element):
@@ -80,6 +81,7 @@ class RobotSelfMask:
 
 
 class ExpandedMapNBV(NextBestView):
+    support_mode='observed_patch'
     def __init__(self):
         super().__init__()
         path=Path(rospkg.RosPack().get_path('active_grasp'))/'assets/franka/panda_arm_hand.urdf'
@@ -91,6 +93,7 @@ class ExpandedMapNBV(NextBestView):
         self.world_tsdf=UniformTSDFVolume(.6,80)  # Same 7.5mm voxels and 30mm truncation.
         self.depth_frames=[];self.camera_frames=[];self.joint_frames=[]
         self.map_times=[];self.self_removed=[];self.extra_meshes=[]
+        self.support_points=np.empty((0,3))
         v,u=np.indices((self.intrinsic.height,self.intrinsic.width))
         self.rays=np.stack([(u-self.intrinsic.cx)/self.intrinsic.fx,
             (v-self.intrinsic.cy)/self.intrinsic.fy,np.ones_like(u)],axis=-1)
@@ -99,6 +102,14 @@ class ExpandedMapNBV(NextBestView):
         super().integrate(img,x,q)  # Unmodified author local TSDF/VGN/grasp selection.
         start=time.monotonic()
         points=(self.rays*img[...,None]).reshape(-1,3)@x.rotation.as_matrix().T+x.translation
+        # The support must not inherit the finite auxiliary TSDF's crop: a
+        # target near one edge shifts that crop away from already visible table.
+        support_valid=support_measurement_mask(img,points,self.bbox.min[2])
+        support=points[support_valid]
+        if len(support):
+            support=support[~self.self_mask.mask(support,q)]
+            cloud=o3d.geometry.PointCloud(o3d.utility.Vector3dVector(np.r_[self.support_points,support]))
+            self.support_points=np.asarray(cloud.voxel_down_sample(.0075).points).copy()
         valid=((img.ravel()>0)&np.isfinite(img.ravel())&
             (points>=self.world_origin).all(axis=1)&(points<=self.world_origin+.6).all(axis=1))
         indices=np.flatnonzero(valid)
@@ -117,8 +128,8 @@ class ExpandedMapNBV(NextBestView):
         points=np.asarray(cloud.points)
         local_min=self.T_base_task.translation;local_max=local_min+.3
         outside=np.any((points<local_min)|(points>local_max),axis=1)
-        # Scope: add observed object surfaces above support, preserving the
-        # author's original support and all local hulls exactly.
+        # Keep the existing object-hull construction unchanged. Supplement its
+        # missing support surface separately, using the same observed cloud.
         mask=outside&(points[:,2]>self.bbox.min[2]+.015)
         extra=cloud.select_by_index(np.flatnonzero(mask))
         labels=np.asarray(extra.cluster_dbscan(eps=.02,min_points=12)) if len(extra.points) else np.array([],int)
@@ -129,11 +140,18 @@ class ExpandedMapNBV(NextBestView):
                 mesh=compute_convex_hull(segment)
                 meshes.append((f'extended_{label}',mesh))
             except (RuntimeError,QhullError) as exc:rejected.append(str(exc))
+        support_mesh,support_log=observed_support(self.support_points,self.bbox.min[2])
+        support_log['enabled']=self.support_mode=='observed_patch'
+        if self.support_mode not in ('legacy','observed_patch'):
+            raise ValueError(self.support_mode)
+        if support_mesh is not None and support_log['enabled']:
+            meshes.append(('support_extended',support_mesh))
         self.extra_meshes=meshes
         return dict(world_origin=self.world_origin.tolist(),world_length_m=.6,voxel_size_m=.0075,
             world_points=len(points),outside_local_points=int(mask.sum()),extra_hulls=len(meshes),
             build_wall_s=time.monotonic()-start,integration_wall_s=sum(self.map_times),
-            self_masked_pixels=sum(self.self_removed),discarded_clusters=rejected)
+            self_masked_pixels=sum(self.self_removed),discarded_clusters=rejected,
+            support_patch=support_log)
 
 
 class ExpandedMapController(CheckedGraspController):
