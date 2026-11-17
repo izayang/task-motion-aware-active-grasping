@@ -1,0 +1,7 @@
+{
+  "lower": [0.15, -0.40, 0.50],
+  "upper": [0.85, 0.40, 0.85],
+  "margin_m": 0.01,
+  "frame": "panda_link0",
+  "provenance": "Declared static tabletop experiment: no external geometry in this bounded overhead volume. Identical for all objects, occlusions and task directions; verify offline against scene assets and recorded physics."
+}

@@ -21,6 +21,10 @@ class GraspValidation:
     minimum_corridor_free=.90
     grasp_planning_time=.6
 
+    def corridor_evidence(self, trajectories):
+        """Default remains depth-only; experiments can declare other evidence."""
+        return corridor_evidence(self.policy, trajectories)
+
     def _scene_snapshot(self):
         return self.get_scene(PlanningSceneComponents(components=1023)).scene
 
@@ -138,7 +142,7 @@ class GraspValidation:
                     check['retreat_fraction']=self.executor_log.get('retreat_preflight_fraction')
                     if retreat is None:
                         check.update(self._diagnose_cartesian_rejection(liftgoal,closed));check['stage']='retreat';continue
-                    unknown,evidence=corridor_evidence(self.policy,[pre,approach,retreat])
+                    unknown,evidence=self.corridor_evidence([pre,approach,retreat])
                     check['corridor']=evidence
                     prepared=dict(grasp=grasp,pose=pose,pre=pre,approach=approach,retreat_preflight=retreat,
                         liftgoal=liftgoal,unknown=unknown,evidence=evidence,scene=saved,variant=variant,
