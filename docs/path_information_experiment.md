@@ -61,6 +61,10 @@
 | `test/test_path_information.py` | 检验去重、已观测信息、遮挡/视野、实际轨迹采样、基准一致性和排序变化 |
 | `scripts/prepare_path_information.py` | 生成配对试验配置与代码哈希，不复制源码 |
 | `scripts/run_path_information.py`、`.sh` | 复用现有 ROS 仿真、物理审计和观测记录器 |
+| `scripts/analyze_path_information.py` | 全量任务/接触统计、分层结果和配对时间 |
+| `scripts/diagnose_path_information.py` | 用实际存档深度，事后核对通道信息收益 |
+| `scripts/verify_path_information.py` | 共同设置、源码哈希、初始状态和记录完整性 |
+| `scripts/render_path_information.py`、`plot_path_information.py` | 真实执行对比视频和完成时间曲线 |
 
 从项目根目录运行：
 
@@ -77,3 +81,15 @@ bash active_grasp_project/scripts/run_path_information.sh \
 ## 已知限制
 
 路径仅采少量位置，可能错过一瞬间的可见信息。后表面体素和接触法向质量都是代理分数，未必对应最有价值的动作证据。完整路径的信息和时间与实际提前中断的执行前缀仍可能不同，本轮刻意保持停止规则一致；下一轮只有在这次证据支持时才单独研究前缀对齐。额外评分耗时全部计入搜索总时间。
+
+## 本轮完成后的决定
+
+48 次正式实验已完成；相关 25 项测试通过。同期基准与沿途评分的任务成功为 14/24 与 17/24，
+全程无非预期接触成功为 13/24 与 15/24。双方都干净成功的 9 对中，沿途评分平均慢 0.61 s。
+顶抓成功从 5/12 增至 9/12，侧抓任务成功从 9/12 降至 8/12，干净侧抓成功从 8/12 降至 6/12。
+
+新增评分没有达到总体“又快又好”的目标，继续保留为实验开关；仍以选定的终点评分 + 0.25 运动时间代价配置作为基准。
+历史 19/24 并没有被本轮重测复现，参数和源码已核对；需要重复运行估计随机规划/连续观测的波动。
+
+完整解释、失败分析和四组配对视频在项目根目录 `notes/path_information_20261117.md`。
+原始数据、逐对统计和视频在 `outputs/path_information_20261117/paired/`。
