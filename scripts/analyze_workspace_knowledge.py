@@ -27,8 +27,8 @@ def main():
         r['extra_scoring_s']=0.;r['path_choice_changes']=0
         r['view_planning_s']=sum(x['planning_s'] for d in r['path_decisions'] for x in d['paths'])
         last=r['validation_trace'][-1] if r['validation_trace'] else None
-        r['failure_stage']='none' if r['task_success'] else ('execution' if r['official'].get('grasp_time') else
-            (last['result'] if last else r['stop_reason']))
+        r['failure_stage']='none' if r['task_success'] else ('wrong_direction' if r['physical_success'] else
+            ('execution' if r['official'].get('grasp_time') else (last['result'] if last else r['stop_reason'])))
         evidence=[x['corridor'] for v in r['validation_trace'] for c in v['candidates'] for x in c['attempts'] if 'corridor'in x]
         r['knowledge_audit']=dict(queries=len(evidence),
             prior_only_samples_used=sum(x['prior_only_samples_used'] for x in evidence),
