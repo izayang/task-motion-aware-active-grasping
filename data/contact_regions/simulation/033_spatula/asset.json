@@ -1,0 +1,23 @@
+{
+  "object_id": "033_spatula",
+  "source_obj": "data/contact_regions/raw/033_spatula/textured.obj",
+  "source_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+  "source_center_m": [
+    -0.027177999999999994,
+    -0.097023,
+    0.0157785
+  ],
+  "dimensions_m": [
+    0.30552199999999996,
+    0.12459399999999998,
+    0.032933000000000004
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.05,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "aee25e9db6a136f10a4696b6913cf44a09b094b3eb239b91503af08c92450cb0",
+  "vhacd_hulls": 13
+}

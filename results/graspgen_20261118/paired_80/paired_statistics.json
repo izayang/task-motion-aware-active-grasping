@@ -1,0 +1,286 @@
+{
+  "methods": {
+    "gg_part_contact": {
+      "n": 16,
+      "successes": 4,
+      "pickups": 7,
+      "mean_all_s": 16.635746086016297,
+      "mean_success_s": 18.845508897677064,
+      "mean_success_frames": 15.5,
+      "mean_frames": 20.1875,
+      "non_target_contact_trials": 3,
+      "support_contact_trials": 2,
+      "candidate_attempts": 0,
+      "by_task": {
+        "杯子/仅杯柄": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 2
+        },
+        "杯子/杯身外壁＋内壁": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 4
+        },
+        "螺丝刀/仅握柄": {
+          "n": 4,
+          "successes": 1,
+          "pickups": 1
+        },
+        "螺丝刀/握柄以外的金属部分": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        }
+      }
+    },
+    "gg_part_region": {
+      "n": 16,
+      "successes": 3,
+      "pickups": 5,
+      "mean_all_s": 16.289057086512912,
+      "mean_success_s": 19.634937242760014,
+      "mean_success_frames": 17.333333333333332,
+      "mean_frames": 19.6875,
+      "non_target_contact_trials": 2,
+      "support_contact_trials": 4,
+      "candidate_attempts": 0,
+      "by_task": {
+        "杯子/仅杯柄": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 1
+        },
+        "杯子/杯身外壁＋内壁": {
+          "n": 4,
+          "successes": 1,
+          "pickups": 2
+        },
+        "螺丝刀/仅握柄": {
+          "n": 4,
+          "successes": 2,
+          "pickups": 2
+        },
+        "螺丝刀/握柄以外的金属部分": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        }
+      }
+    },
+    "gg_part_geometry": {
+      "n": 16,
+      "successes": 1,
+      "pickups": 3,
+      "mean_all_s": 14.672228245006409,
+      "mean_success_s": 19.056316638365388,
+      "mean_success_frames": 20.0,
+      "mean_frames": 19.0,
+      "non_target_contact_trials": 2,
+      "support_contact_trials": 2,
+      "candidate_attempts": 0,
+      "by_task": {
+        "杯子/仅杯柄": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        },
+        "杯子/杯身外壁＋内壁": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 2
+        },
+        "螺丝刀/仅握柄": {
+          "n": 4,
+          "successes": 1,
+          "pickups": 1
+        },
+        "螺丝刀/握柄以外的金属部分": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        }
+      }
+    },
+    "gg_diffusion_region": {
+      "n": 16,
+      "successes": 2,
+      "pickups": 5,
+      "mean_all_s": 18.024039241252467,
+      "mean_success_s": 17.669284116942436,
+      "mean_success_frames": 12.5,
+      "mean_frames": 28.8125,
+      "non_target_contact_trials": 4,
+      "support_contact_trials": 3,
+      "candidate_attempts": 0,
+      "by_task": {
+        "杯子/仅杯柄": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 1
+        },
+        "杯子/杯身外壁＋内壁": {
+          "n": 4,
+          "successes": 1,
+          "pickups": 3
+        },
+        "螺丝刀/仅握柄": {
+          "n": 4,
+          "successes": 1,
+          "pickups": 1
+        },
+        "螺丝刀/握柄以外的金属部分": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        }
+      }
+    },
+    "vgn_region": {
+      "n": 16,
+      "successes": 4,
+      "pickups": 5,
+      "mean_all_s": 24.12448633767781,
+      "mean_success_s": 18.6294889615383,
+      "mean_success_frames": 21.0,
+      "mean_frames": 56.9375,
+      "non_target_contact_trials": 2,
+      "support_contact_trials": 0,
+      "candidate_attempts": 0,
+      "by_task": {
+        "杯子/仅杯柄": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        },
+        "杯子/杯身外壁＋内壁": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 1
+        },
+        "螺丝刀/仅握柄": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4
+        },
+        "螺丝刀/握柄以外的金属部分": {
+          "n": 4,
+          "successes": 0,
+          "pickups": 0
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "left": "gg_part_contact",
+      "right": "gg_part_region",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 3,
+      "right_only": 2,
+      "mean_right_minus_left_on_joint_success_s": 3.3114259825088084,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_contact",
+      "right": "gg_part_geometry",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 3,
+      "right_only": 0,
+      "mean_right_minus_left_on_joint_success_s": -1.4927172791212797,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_contact",
+      "right": "gg_diffusion_region",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 3,
+      "right_only": 1,
+      "mean_right_minus_left_on_joint_success_s": -1.9903916856274009,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_contact",
+      "right": "vgn_region",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 3,
+      "right_only": 3,
+      "mean_right_minus_left_on_joint_success_s": -2.6805571326985955,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_region",
+      "right": "gg_part_geometry",
+      "matched": 16,
+      "both_success": 0,
+      "left_only": 3,
+      "right_only": 1,
+      "mean_right_minus_left_on_joint_success_s": null,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_region",
+      "right": "gg_diffusion_region",
+      "matched": 16,
+      "both_success": 2,
+      "left_only": 1,
+      "right_only": 0,
+      "mean_right_minus_left_on_joint_success_s": -2.1061421232298017,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_region",
+      "right": "vgn_region",
+      "matched": 16,
+      "both_success": 2,
+      "left_only": 1,
+      "right_only": 2,
+      "mean_right_minus_left_on_joint_success_s": 1.2047359514981508,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_geometry",
+      "right": "gg_diffusion_region",
+      "matched": 16,
+      "both_success": 0,
+      "left_only": 1,
+      "right_only": 2,
+      "mean_right_minus_left_on_joint_success_s": null,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_part_geometry",
+      "right": "vgn_region",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 0,
+      "right_only": 3,
+      "mean_right_minus_left_on_joint_success_s": -1.1878398535773158,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    },
+    {
+      "left": "gg_diffusion_region",
+      "right": "vgn_region",
+      "matched": 16,
+      "both_success": 1,
+      "left_only": 1,
+      "right_only": 3,
+      "mean_right_minus_left_on_joint_success_s": 0.27086708741262555,
+      "maximum_initial_joint_difference": 0.0,
+      "maximum_initial_object_pose_component_difference": 0.0
+    }
+  ]
+}

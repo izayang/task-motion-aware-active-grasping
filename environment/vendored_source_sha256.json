@@ -1,0 +1,1162 @@
+[
+  {
+    "path": "third_party/dependencies.json",
+    "sha256": "97c91da933e31681d07145faddd3e74b880ecbf448e296ec59c8a98feee9a58b"
+  },
+  {
+    "path": "third_party/README.md",
+    "sha256": "80e57512e89629bbf40febd927f38d762b78df924ce91f3b5927a102983e5491"
+  },
+  {
+    "path": "third_party/vgn/CMakeLists.txt",
+    "sha256": "39a300ba61897fee7c0accaf9a2834d66e5299880687860f62930b52a4ecda09"
+  },
+  {
+    "path": "third_party/vgn/package.xml",
+    "sha256": "b5524b0227b4349830d94edb0b92c641ad32426663a1246c3669d2acdfa62a9d"
+  },
+  {
+    "path": "third_party/vgn/README.md",
+    "sha256": "ecace4a2a265f793f1a08e44c620e1ab979611fe17640c4e21273b1e00d6f33b"
+  },
+  {
+    "path": "third_party/vgn/setup.py",
+    "sha256": "98cdfaf35ffbb9f7d664b29b7cd5b8af013301460d0aa1e8de4389f7bff26e8c"
+  },
+  {
+    "path": "third_party/vgn/.gitignore",
+    "sha256": "d96c27fe3fe8476adc935df2df8643a5ce5c8fa3b908b8d690b7de3621bfb3a3"
+  },
+  {
+    "path": "third_party/vgn/requirements.txt",
+    "sha256": "77597e4946d35cecc26101cf5cc98e3aa3ac5b77a4cdb91d4c5afb1fdb654250"
+  },
+  {
+    "path": "third_party/vgn/LICENSE",
+    "sha256": "17346b8a547fd571b2c8a00bc6faffce523048d863936e72862bd05f2108e85e"
+  },
+  {
+    "path": "third_party/robot_helpers/CMakeLists.txt",
+    "sha256": "29980415a106cb51dc206728dbde18c12cd89e2b160167dbcbe0702e36eab6c5"
+  },
+  {
+    "path": "third_party/robot_helpers/package.xml",
+    "sha256": "6a8dbd94e4672c5ac353780821c4c1a71248305fdbced407c4e27ecc760bbac7"
+  },
+  {
+    "path": "third_party/robot_helpers/README.md",
+    "sha256": "5f11844ba1166517ccda32b9f61ab1683e5453bf49c3b40459d9dbe369435b16"
+  },
+  {
+    "path": "third_party/robot_helpers/setup.py",
+    "sha256": "a4265fe1e1767771818695a435a72455d5e8b1770a489d2de7e6a9d1d3003d23"
+  },
+  {
+    "path": "third_party/robot_helpers/.gitignore",
+    "sha256": "e75be89d13176884b3283cd18ded26dcaac2b5b9568b27b673f9bf6e87e0b361"
+  },
+  {
+    "path": "third_party/robot_helpers/requirements.txt",
+    "sha256": "07b1ab301b54ab4057f1abfb3dac2157c825fc11d2a950d3fd755d7e64ffd78d"
+  },
+  {
+    "path": "third_party/franka_gripper/CMakeLists.txt",
+    "sha256": "177ba6440796e81ad563505fa7da88697defda835910927db289e1d8b5ac41d7"
+  },
+  {
+    "path": "third_party/franka_gripper/package.xml",
+    "sha256": "f833e44045782a57828a7ff29fb808b83cff108f11fe596bf3acc6b2814d46b3"
+  },
+  {
+    "path": "third_party/franka_gripper/NOTICE",
+    "sha256": "d8ded0c268405e7847c281faa15042d381fbf7d308ec91d9941fbd943a6e1053"
+  },
+  {
+    "path": "third_party/franka_gripper/mainpage.dox",
+    "sha256": "8be759bfc4bdd0ddcae997cb0968824b74b5133484d0c58e3776773df2ddc60d"
+  },
+  {
+    "path": "third_party/franka_gripper/rosdoc.yaml",
+    "sha256": "1386df0f01195708de11e288757b7484f97f90e44fd2b9a114c8e8313effe6cf"
+  },
+  {
+    "path": "third_party/franka_gripper/LICENSE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+  },
+  {
+    "path": "third_party/GraspGen/.gitattributes",
+    "sha256": "0d5bff44a34343ab12508ba00aa3c72f28a3e3fb1c417afdfd99861c62d3451d"
+  },
+  {
+    "path": "third_party/GraspGen/install_uv_pointnet.sh",
+    "sha256": "fea5c05feb4a896243e7acd17f00c662df3007378cf2516cc992823966574e74"
+  },
+  {
+    "path": "third_party/GraspGen/.gitmodules",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "third_party/GraspGen/README.md",
+    "sha256": "9b80a1366540c9e1bb064533ff6b98f2000270bccfc0b7a1166468db41a8dc15"
+  },
+  {
+    "path": "third_party/GraspGen/LICENSE_ASSETS.md",
+    "sha256": "122f116a4486d0621aa1deaef3a4b1a2d998769ca5ee1cc438dbbda38b1263b2"
+  },
+  {
+    "path": "third_party/GraspGen/setup.py",
+    "sha256": "f3bd1fdffb5c80266ff9be8394484fafcbcdae00f46e506481837376dbccc9db"
+  },
+  {
+    "path": "third_party/GraspGen/install_pointnet.sh",
+    "sha256": "8a07c9d954ab29c2b10e76ebef28b548ca44cc561ceddb1cd5848c6ab08f8545"
+  },
+  {
+    "path": "third_party/GraspGen/.gitignore",
+    "sha256": "964fc81b36332d30c1403c4a772b9ec4b3d70a292ce0a22359403a35bfd6cdd6"
+  },
+  {
+    "path": "third_party/GraspGen/requirements.txt",
+    "sha256": "883373ca3bd11be2e0409847194db275fe519d34501073632ee758cdd75bef56"
+  },
+  {
+    "path": "third_party/GraspGen/LICENSE",
+    "sha256": "331251563dc621fa19009622e9824f644019111a2d07574445c7e97705fde532"
+  },
+  {
+    "path": "third_party/GraspGen/pyproject.toml",
+    "sha256": "6cf8d54d6fef32d943ce41e8d950b65dd130b8512922f1c9cebd73c73a97774a"
+  },
+  {
+    "path": "third_party/trac_ik/README.md",
+    "sha256": "b9a3023b144e335841c94b4f1dc7e1dd313f56bc331b424f497d70b9c891da71"
+  },
+  {
+    "path": "third_party/trac_ik/.gitignore",
+    "sha256": "141f58c49690d71338fc9294372ea21ecfcc313c0492fa75753ea230cdffa92e"
+  },
+  {
+    "path": "third_party/trac_ik/LICENSE.txt",
+    "sha256": "cdc442e870f42bac6be8f775d20d7431212270ecd076011bb245c8b86d3349a7"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/CMakeLists.txt",
+    "sha256": "87e78974c340ac2bc37f1ed716410359468d183ca5877c92f90311f8e0659c08"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/package.xml",
+    "sha256": "d88374b3438bbbb0852a5c4c1a3f3e5bf4a301961ac13b8d34c31993544243c8"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/README.md",
+    "sha256": "fdac77251414e701be21906979eed3022067808161ad8053a7b5ae3b62db6b62"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/setup.py",
+    "sha256": "ae9b66f92271b02d0b7bd0c9b58e35d93a5c271ddddf4512edc30602690a4cf6"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/CHANGELOG.rst",
+    "sha256": "7274a78e97912dc556daaaf6bf966a1c3d50fb778ade77469321378e58f654bb"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/CMakeLists.txt",
+    "sha256": "79517d885b1532ec4295d4dd11e01de3b391fa50265a350a9c16e07e0e633584"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/package.xml",
+    "sha256": "6e272956fef56d0839cb939bf4ff060eab2632bb41956c51b27891d9b9d03b0a"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/README.md",
+    "sha256": "c4475d4204468f776ae139c5e519b4f8e61fd8ce73e83eae226174997da30a19"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/CHANGELOG.rst",
+    "sha256": "624d86ac505c65b0695d1ad988bd0f3f10728933ed99767df0fda95db6ef8d57"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/CMakeLists.txt",
+    "sha256": "e2c27918a8b1a221b812a94f1d5a81d2826f4d21cd13416adc4c4749bb11eab6"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/package.xml",
+    "sha256": "f59bacf00ffcb66e344073bd7ac25008a40e8ebcd328f62f59c5d59e0128b075"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/README.md",
+    "sha256": "13d776bb631c02d70d53b34b75b8da648c525511875431f1a62d88e3e24f6bf7"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/CHANGELOG.rst",
+    "sha256": "10d073789795f3980550198baaa83e14d2a004cf9eef22b1fa3674ee3241e61b"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik/CMakeLists.txt",
+    "sha256": "6a3fd2ed90572e1985ab4dff0d66f6e2f68d4adccfd686f755c94cc620dfa062"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik/package.xml",
+    "sha256": "6ee18ff987766367576cd0dc5a49d1d3a0452ab117251c0ac36355b60267dba3"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik/CHANGELOG.rst",
+    "sha256": "167cdbf44ad7854c61670b3e57f578d454fcc5507098c416bac93ed680b5c473"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/CMakeLists.txt",
+    "sha256": "7c45eeda2a432871b369b09a2740eca66be21b84ab7a856b69c764a534c83031"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/package.xml",
+    "sha256": "8ecde69d62c86403cdd483840d5abd149bcee6fa8c2add1f1d4b4945c8f03455"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/README.md",
+    "sha256": "2f2a27a616c2f3805135767f5f33c8b1d7f5e994cdb78c0298dc147c5132f703"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/trac_ik_kinematics_description.xml",
+    "sha256": "f821f00d1ef8cfbbf77f29c5c79dc45a901a7caf5c29bab57425095e389c808c"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/CHANGELOG.rst",
+    "sha256": "d6d538f52dbb66d02089c0c47f0e1dc2e216855a7f21d06c6aed15d15ef0bbd3"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/src/trac_ik_kinematics_plugin.cpp",
+    "sha256": "fe30d6c2dc6281b59dcde1bec2eb32e9f9d9b1f8fc534e56e8ddc2b10c859c4b"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_kinematics_plugin/include/trac_ik/trac_ik_kinematics_plugin.hpp",
+    "sha256": "ccd8ac32e5770ba1a0462b92e9ef137d7ac423c632a3908357458675f6868141"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/src/trac_ik.cpp",
+    "sha256": "4bfb4326aeb1a57586f7a70f12259be5b10ad24946ad825b2a2125c4d8c603dc"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/src/kdl_tl.cpp",
+    "sha256": "6fb131a2720c5387663fbf5910541ec0015cfe6e1a0ff35ca510b6701e87084e"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/src/nlopt_ik.cpp",
+    "sha256": "346ef3d5d014c5a801a2a8db21b05dc8d98f42cca3c112b99355eebe5a092ba1"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/include/trac_ik/kdl_tl.hpp",
+    "sha256": "22d60618b5120fc2421dbfb998929aee9d07d2bb82f9b3c33f8d977f3a70ddf2"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/include/trac_ik/trac_ik.hpp",
+    "sha256": "057833c0ae04fe98f2c9e43191b58b0fc9b3b5e04b2603ad8da0691fd2086b3e"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/include/trac_ik/nlopt_ik.hpp",
+    "sha256": "cefc671f504220eeaa3655c15dfb12cae842f8746f62fd993868b80ed171c216"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/include/trac_ik/dual_quaternion.h",
+    "sha256": "54fe7b0db4e751e8f6d95fadf9eaa2198c2ceec65d42a10fd6f6d0c30c834394"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_lib/include/trac_ik/math3d.h",
+    "sha256": "f842a57a90a2ced5f1cf6ce379740b6ad5e926949901b94dbfccc2c67e14a213"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/src/ik_tests.cpp",
+    "sha256": "14ed0d964f5933abea7f99d9b3f1c8e4cdea01488c4200073ff15058e5391473"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_examples/launch/pr2_arm.launch",
+    "sha256": "e9a2ad2a25402e5060afb5601a83011fbb02ec4e5df9c418745d0ea13326cf4a"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/scripts/test_wrapper.py",
+    "sha256": "9613454b4256b9f4091f5d7eedda4ced54a4d1f106f64018b1327a69820a0f35"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/scripts/test_pkg.py",
+    "sha256": "9d1eb0056d29a107e97b12daeee4e39c857468be2cda0003f7968a638fec0423"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/swig/trac_ik_wrap.i",
+    "sha256": "5668524482777a5d228af74dd652b150d5fdeffb85def72a79812447ff0c87a4"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/src/trac_ik_python/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "third_party/trac_ik/trac_ik_python/src/trac_ik_python/trac_ik.py",
+    "sha256": "39fc5ba583f7539451fd767d1d0bbb0ed7f0b605a0cc28cbb936d8b7902cba8c"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/setup.py",
+    "sha256": "de16eb540cc37ce232273b3992ee63005209635b8d15657a1fb6d4dc8c0eccf6"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/MANIFEST.in",
+    "sha256": "cdbbbfb701c38455f913a405af616d94d60f0064b89d3fc40034506901d9eed3"
+  },
+  {
+    "path": "third_party/GraspGen/tutorials/generate_model_inference_config.py",
+    "sha256": "48f3dd8d8f1bee1208256ae4f44f118362739a5ba22408430c756bbb4d298f45"
+  },
+  {
+    "path": "third_party/GraspGen/tutorials/TUTORIAL.md",
+    "sha256": "cb919f6f7131ddaa7ad076ab45488e356c4547d7f173818d7ba8d886dcf2bbdb"
+  },
+  {
+    "path": "third_party/GraspGen/tutorials/tutorial_train_gen.sh",
+    "sha256": "5b849bd9fca55a4c8d3895bab0b4ac28cbb628477d779cfc997dfd23fb479fcf"
+  },
+  {
+    "path": "third_party/GraspGen/tutorials/tutorial_train_dis.sh",
+    "sha256": "349c72cf943b152aff54f72511bd420116e672b668b2da9b1177e5c9265745e3"
+  },
+  {
+    "path": "third_party/GraspGen/tutorials/generate_dataset_suction_single_object.py",
+    "sha256": "420345ebd0fa7beed2e7a769a5d92f59cdf6f74efe7c527904a631d15eb173be"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/__init__.py",
+    "sha256": "c2a8257e9829e2960142c699c673084a2ec35fd28aa670572a46a36179200665"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/grasp_server.py",
+    "sha256": "70212c2bb2c51e5885efc86aa2b0b9bef6ed84ef1293b07472b6abafb1b9216c"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/metrics.py",
+    "sha256": "24ab693efbde84cb23e4518e3663ce6ff359b7f1f00c3b7d99a8b1b6f1e9046c"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/robot.py",
+    "sha256": "565abf2a1733615d4a8596660dc77d09f7c59d67845038b05b3db9a428e93b40"
+  },
+  {
+    "path": "third_party/GraspGen/client-server/graspgen_server.py",
+    "sha256": "e29f01aec09d165e57cbafd3b9f5fe30b90b08b42cadbc7b2c46c4fde494fcaa"
+  },
+  {
+    "path": "third_party/GraspGen/client-server/README.md",
+    "sha256": "c3d09805d8b9d183850d579745070f5ef6de83801ec746ec664005ec6e0d95a1"
+  },
+  {
+    "path": "third_party/GraspGen/client-server/graspgen_client.py",
+    "sha256": "d6c8935da2e32d441140a8d2ed672155d41f41b0e922924605bceb0ea283b307"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/demo_object_mesh.py",
+    "sha256": "a757dadb7ccc49d1fe743e81cd75fd30588edd8f3f2f418b8a8ba0d3b1e34401"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/demo_scene_pc.py",
+    "sha256": "bd31b7833bb83f68f072bf610cf57f48a97b5a78a0a41e8777d310e8e7eb7582"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/convert_obj_to_usd.py",
+    "sha256": "54b240c9d6cf07749f12e30dcca13d4456a3dea38d4b2c516e59d93df28777fa"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/config.yaml",
+    "sha256": "59e737ffeeb05a51fef67ec784734d3b1ea17138142b67b546f03acb8297a984"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/demo_object_pc.py",
+    "sha256": "f4a822eb84734dd941bcbfdadc480708b1d88922f1ff4e14ff7b7d82dc2d616f"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/save_grasps_to_usd.py",
+    "sha256": "cd345ee4762a848427216e474d1c490e2fbf5b0061c119e3b39558e0fde2ce81"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/inference_graspgen.py",
+    "sha256": "0e869e6e5c132a04a0213dc5414ac52fd020ba8433779820ada3a9f27e1c78e0"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/create_grasp_sim_usd.py",
+    "sha256": "b25ff0943c7591fdc1da5d41ccf02162b050f7a1dcf5735799cbc7249df4eebe"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/download_objects.py",
+    "sha256": "cb6201371373b9dbb20507f03f7a9c4df672d2533fe5156016115591ca34bef5"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/inference_m2t2.py",
+    "sha256": "fbbe0d7fc66bc352666a7264fbc6fc1fb9cbae3f439c814fd5233e166c63e0eb"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/run_grasp_sim_omniverse.py",
+    "sha256": "f5b914a9bd4110187468c88411a78266219dd796673bf4e3e55c7f5d642e4d05"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/demo_collision_free_grasps.py",
+    "sha256": "9ef8f2a7ad893782b0a3323021618e721f0b9e6218b2a25ed33655f68401d144"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/train_m2t2.py",
+    "sha256": "e9f4ae7676289b897d4f7d53ad39c73bbeff8062f716fef141435a8b7ea22a66"
+  },
+  {
+    "path": "third_party/GraspGen/scripts/train_graspgen.py",
+    "sha256": "c06c64f6688fc355fa86f6a36d8022afa2eb69387f7bf2c092f5b0251a073ce7"
+  },
+  {
+    "path": "third_party/GraspGen/docs/GRIPPER_DESCRIPTION.md",
+    "sha256": "41ea804d607ba185913ac426836014ae63bb05485d3e223e683e6bf850f84370"
+  },
+  {
+    "path": "third_party/GraspGen/docs/GRASP_DATASET_FORMAT.md",
+    "sha256": "9dc7b6cd54c60b8886999c1cea5c5074ca4d38d30426fc0eeebc495756d59924"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/README.md",
+    "sha256": "4482050c6986592729f4d99aefac6ca7ba3b068f894012f8cc625bd53f88b6be"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/uv.lock",
+    "sha256": "5bcafc618aa633ea37119aa23e3baeb0c4bab4f85334e572cc1db7d1c6664f56"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/.python-version",
+    "sha256": "7a41a41354ab8049091ef1a00253ca00567f5a1d3f9aef5502c0b4b5ce9ae707"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/pyproject.toml",
+    "sha256": "d3a2893f9169dd03e8b4cd8b776a5ac17de18263af9dcec033d18548c7a069ba"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_scene_loaders.py",
+    "sha256": "4b1b588ad972e3d022cc7111ee248631bb780b080f604a2c958d24d5308f9192"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_rotation_conversions.py",
+    "sha256": "4b20dc4b5202982f6a46e51f534dceedb7d9f56b5885eadb6126c74b189dcdc0"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_inference_installation.py",
+    "sha256": "b304f532cddf61e852e1a2039aa326582424d768c8b98b37a46526c30bd6bbf9"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_serving.py",
+    "sha256": "fbebd137822ffea761d92179d305b0702c5643183087c911d19fc121bee4f14a"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_usd_grasp_pipeline.py",
+    "sha256": "9bfb360c54bb228c34441601ce65b2c7f031314c89063ea0fdd6014d9d6faaae"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_math_utils.py",
+    "sha256": "5ea8bbcabc3114dc912d3109098ee95f64d4dc5c45b674186df6fe7a838619e4"
+  },
+  {
+    "path": "third_party/GraspGen/tests/conftest.py",
+    "sha256": "23d253f9b8897ad3e134d40d4f83a380bb0f0f5addc51911dcb7cf1f2e1ffe1b"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_dataset_format.py",
+    "sha256": "a6ae2877ce83b20c2d14c0ee54b5eea774629cb6bb4dd1cd561d0341bbc9fe9d"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_inference_perf.py",
+    "sha256": "e2a6134f79d85b8cb3347c4b5cca0b20fb3b82f82cb5d5f43c3b870075c4abd5"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_grasp_server.py",
+    "sha256": "259ad7abc148775672fe9984194f505a7fbbbe8f246dcb995fbba2964e2e05c7"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_robot.py",
+    "sha256": "18756751ce1dd1cb9b43f291ee1b77108efafc5b5d99d5550c80af6e08e1b06c"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_point_cloud_utils.py",
+    "sha256": "9f4f5ef76e8d96096cbee1374dbc4f562f3aed68137a3bbf3a30c1fd667ccf71"
+  },
+  {
+    "path": "third_party/GraspGen/tests/test_obb_planner.py",
+    "sha256": "d4365e3e18875dc5c37691cb8ae6794b5cef56b54e811384a8967a80a8f50dc4"
+  },
+  {
+    "path": "third_party/GraspGen/docker/serve.dockerfile",
+    "sha256": "33b066c126d38febf52f29e89fcca60397bdf0d68a462fcc8c0781f6879e7422"
+  },
+  {
+    "path": "third_party/GraspGen/docker/run_server.sh",
+    "sha256": "2c903a4aab41ed6eca6357cdd6095aadc1adad091e1e2444bca4e69c9a4f6706"
+  },
+  {
+    "path": "third_party/GraspGen/docker/build.sh",
+    "sha256": "6854d012b4d720a9d164c375d00d159cbfa128fba33b9f2c249200bbed3312cf"
+  },
+  {
+    "path": "third_party/GraspGen/docker/run.sh",
+    "sha256": "2417c1d7def49d671a8701671e67cec3551966bcdbc38c3487467cea748b1510"
+  },
+  {
+    "path": "third_party/GraspGen/docker/graspgen_cuda128.dockerfile",
+    "sha256": "04b961f2f45f393a0db1ce68d92f5068f86dea136e4e1eb3b02b8c279f19d932"
+  },
+  {
+    "path": "third_party/GraspGen/docker/compose.serve.yml",
+    "sha256": "287ed1acb07098578aa471b06a36f9aa16e6236951011a8a18eba58f9fbaa1e4"
+  },
+  {
+    "path": "third_party/GraspGen/docker/run_meshcat.sh",
+    "sha256": "cf4d654c36e429e9d362ff34fd292cc899e8a65c37abb2fd9884b8c230fcf717"
+  },
+  {
+    "path": "third_party/GraspGen/docker/graspgen_cuda121.dockerfile",
+    "sha256": "8cb8ffc01c2e6429b93d4419cbcfadd4ba416dbf21425939fcbc21924c2cf3a6"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/single_suction_cup_30mm.yaml",
+    "sha256": "c3c1a5b489d0ba9eb8489ec9cb94c1df197d78fc4bbfd95e28ebd5899dff167f"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/robotiq_2f_140.py",
+    "sha256": "7d0e60fd32e918fe55e2d2ad7b34f3fdaf26f502fd317700b1b08ff9623b7719"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/robotiq_2f_85.yaml",
+    "sha256": "6fc19a3c4abcccc00d9e63bb33acb5f6e2ad12a5d2b119f6d8d5659bf88657ce"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/franka_panda.yaml",
+    "sha256": "91321c3a7de51e0d1a1c9ed57cddf75d0749fe29c2b6c32f051581c227c480c2"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/franka_panda.py",
+    "sha256": "2b895f760bd5d7e172fe9c30dba48a3838905e0c021ad7f9affa8383dc0f637f"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/robotiq_2f_140.yaml",
+    "sha256": "3f3d72f371b785e816f40d82ba3287194149dd6a1fa8019b29b7c241786d6058"
+  },
+  {
+    "path": "third_party/GraspGen/config/grippers/single_suction_cup_30mm.py",
+    "sha256": "74004974f587f1a18d2034f7fa9a25685f9f49a0870292e6e7e6570b179e59e7"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/src/mcp_server_graspgen/__main__.py",
+    "sha256": "3549c1d37cb486d54629915711240afde83f538162fe3718df57f3daa9e16d81"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/src/mcp_server_graspgen/__init__.py",
+    "sha256": "7971f406d01e0139623753a66bce55037b1b1fad892b88dd25ca9435f4b1abd9"
+  },
+  {
+    "path": "third_party/GraspGen/mcp/src/mcp_server_graspgen/server.py",
+    "sha256": "5ff81a4265f9ee61b005829d92a924fe04adb4f92bb020c18a4b2a5826d2361b"
+  },
+  {
+    "path": "third_party/GraspGen/assets/objects/banana.obj",
+    "sha256": "701947c1f376efdd82de92758f80ca61e823301848efbfd9d645a62053055494"
+  },
+  {
+    "path": "third_party/GraspGen/assets/objects/box.obj",
+    "sha256": "e3e1d83133699cedc5981de1aa8456c7168715324624d851bf66bb3c058f9a3d"
+  },
+  {
+    "path": "third_party/GraspGen/assets/objects/example_object.pcd",
+    "sha256": "0c6a92f0dd5c888a9798fb03abee469400b2b2f98827ca16b943366ee592c6c1"
+  },
+  {
+    "path": "third_party/GraspGen/assets/robotiq/robotiq_140_collision.obj",
+    "sha256": "a507477e54e7ab97c25a0bf1cb241cf71eb5a53466cf632c4d2c4509d6b15d89"
+  },
+  {
+    "path": "third_party/GraspGen/assets/panda_gripper/hand.stl",
+    "sha256": "65983ed489e673599d05b048dda3c883a0bd59823caed149b1d561525f30f52a"
+  },
+  {
+    "path": "third_party/GraspGen/assets/panda_gripper/finger.stl",
+    "sha256": "b69c173da7c8986281307b51f6181a8d0827c8727eaf87f6a959fa3098567ee2"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/franka_panda.urdf",
+    "sha256": "e76e6f76300b524639e8a19db581a81696688822184f4854a079920a018775ac"
+  },
+  {
+    "path": "third_party/GraspGen/assets/suction/suction_cup.obj",
+    "sha256": "000596cc9baf5a5b4acf07fa57d006f290f9f8bd62168133092ddab8b9345c16"
+  },
+  {
+    "path": "third_party/GraspGen/assets/figs/suction.png",
+    "sha256": "839d9c1b0e1f0eefc5866d5408c9c60347d8805da0b26fb73764913107e8fa69"
+  },
+  {
+    "path": "third_party/GraspGen/assets/figs/franka.png",
+    "sha256": "9c08cecc79577a42c9b1f18417f2930d4902186b2d0c932363a26e841bc7dc98"
+  },
+  {
+    "path": "third_party/GraspGen/assets/figs/lego_jhh.png",
+    "sha256": "63e0d521efbfccde1917151f2b4b74e2c3e88391be0945a46e5e4cfc6e98da42"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link7.obj",
+    "sha256": "e96078e8551ea47b991fba278953233b56acc870b1db6c552eefd46cf31dda47"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link5.obj",
+    "sha256": "936f20861fe9ae5a2873e5a2536086629fab92ebdbd5e5217919d9d49a2b285c"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link4.obj",
+    "sha256": "64fbabb294012d86d3ba5d1feabb362f6c8a70ee5d45947073112eeff9e97ab2"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link2.obj",
+    "sha256": "fc279633c0a14dcee8dd74e371274699e4786a135d460007cf5d0b34476ba9c5"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/hand.obj",
+    "sha256": "9f1f3398f710e252910b39af81e5ea879f253885e57cd040118abaab7de54885"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link6.obj",
+    "sha256": "b950af03e0c8b06dae2c7f68af1e2c2f945b37174f60358d2c6b7e77a8cdb0ec"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link0.obj",
+    "sha256": "b55372e5bb72f07bd4a0b5b66cb27f2eb35016bf2322e3f23145336f282842f0"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link1.obj",
+    "sha256": "c3440a8671b70343f13fbbf586251b297e952749f9850913be4629aed847c458"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/link3.obj",
+    "sha256": "64e5deb22ef80e594cbaaae5e97e6a788643a5089319b95c6c736d791ce3745a"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/collision/finger.obj",
+    "sha256": "66e0a3a626eaefb51d870eb4278c3a3f73f04b17b5ab30df311f22bdd7f74522"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link2.dae",
+    "sha256": "2641ba86d89d980a4b0323f9c38c2c6741a7463ab6ba7d426ebfba91217d4cd0"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link6.dae",
+    "sha256": "e3832db44d0546dfb576b63243fcb9836ee07f4c4469a9486c4cdbd0d56c27b2"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link1.dae",
+    "sha256": "76b831bdbef18850067af86373484591cc1bfdeaafa15fad3d74a6c3c0d3e2d3"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link7.dae",
+    "sha256": "00cec1f7a687e918c7c631b2e75ff053ddefc928a05bfd598aa712db863094ed"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/hand.dae",
+    "sha256": "1001349e0de1fd6cde51bcb3485cb81566bc88ad1e41e732861859286fcf9ebb"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link4.dae",
+    "sha256": "b7ca4622569abc56c73fe0cefffa5df7bef4055a44f900f3bd5263ba1be94fb7"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link3.dae",
+    "sha256": "152a575b9e8e66483daf8d4630f039673f83da4401c57f4951fd4f4599906f9d"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link0.dae",
+    "sha256": "1a1742769950c81ce60b881aad0f4fb04949536f01a9e2872bf775d54e895420"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/finger.dae",
+    "sha256": "91e979cce042a1bb520723eb041087df006a4a4d76f6decbe5e32964072aac8d"
+  },
+  {
+    "path": "third_party/GraspGen/assets/franka/meshes/visual/link5.dae",
+    "sha256": "fc0e0f9db62856a0dd19217a4d4299e0ee779e7d42fe2c7d95b6a8c3185244de"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/serving/__init__.py",
+    "sha256": "01038e494616cc93763f98a9abcccc02515c9d1304de86f927013535166f0483"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/serving/zmq_client.py",
+    "sha256": "d1a950fe2c4ac7affc59d0888be3e7a9127c76aceed0f366d0e551a60b8df26a"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/serving/zmq_server.py",
+    "sha256": "a0a665d5a77615cca7bc95478be1c31ee0ddc9fea2e6f5f64ae8707053aba672"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/samplers/__init__.py",
+    "sha256": "01029ed373e506169fa991aa00b1b2ef4f73ebef7acc402f1bd6ac78e487f65a"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/samplers/graspmoe.py",
+    "sha256": "1adce566177da1c68a7658ce3d61b71ee9ad467ccefb9d40bc0db06dc973b1b5"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/samplers/planner.py",
+    "sha256": "d8ed4b4157bbc7443b59f5c5940fdc6f6f96d96675344260e40e0e3ac64ab41e"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/math_utils.py",
+    "sha256": "da37f171e7197afd00ef98bbb7dd332e6ac5f252771850d71d5ac4dc0879b99b"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/rotation_conversions.py",
+    "sha256": "990efe3af85fa697e9e2671b3b75ba22aa40f7f55fa11d1127ff62ca7f76515b"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/plot_utils.py",
+    "sha256": "0aa64011803291d4b43ef06f10e542289bc4cdc7bb2a627ca2ffa6d6b7cd855d"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/logging_config.py",
+    "sha256": "7a373a935d894cd7dd13c4c8d57fa132a97c93156c0b34e8f4eda4c24c601c12"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/meshcat_utils.py",
+    "sha256": "452751617d2953593a8d421c64a40228e54959ae6eb3487f10d93d98c5680500"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/viser_utils.py",
+    "sha256": "d76def4aaa1092d5ca96bb41792cb0a7fdf53c603faede3603358b60561a3785"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/train_utils.py",
+    "sha256": "e3c877a0da21ba035ee694d7025a1736f27e625f71d6ad00ae06fef611b27aef"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/scene_loaders.py",
+    "sha256": "8abbbd21306812851e60401e7ab554b24fe0325e03af921a24ef13b63361aef3"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/so3.py",
+    "sha256": "ce65766156e7db23ed469ef69a3f31122bd8a0a3d8848245698f4e94da5719c1"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/utils/point_cloud_utils.py",
+    "sha256": "6235c1fb81b1ae85fb4cf6369bfa30b3e6772ea31e52d6d2f4b8f198225a67a4"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/dataset.py",
+    "sha256": "0fadcf3f2471db388284215ed9ce1e35bc88be12397589b2e1e96144c40c2bbc"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/suction.py",
+    "sha256": "0f4e5c9cb987d2b52eb6ef106d3313843096e49fc6d504daad5f778c02c3623f"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/dataset_utils.py",
+    "sha256": "e68c61583868937e4e41761a94facc049d04a632122acb171603976f2df93ef2"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/webdataset_utils.py",
+    "sha256": "b84325d0c3be6ea624553b4263aa7441b61f4773036b3ccd194610ccad9e7804"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/visualize_utils.py",
+    "sha256": "353c444f38ead86e598328790dfbc6b28a4f66beae3af283752fd682e8cf6738"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/eval_utils.py",
+    "sha256": "6db6981774d87277e7926504fd7d6f29c531c1eadf5747adecfd0c441e3877d0"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/exceptions.py",
+    "sha256": "dafbe7b2ccb048785af73c60731ed363c43dcae746cc778f6a06e12652ebe73b"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/renderer.py",
+    "sha256": "e6055bcc1db951898865f0958867c7fbb179b9700cdff0b326054eb3b715f1ea"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/dataset/image_utils.py",
+    "sha256": "ae92e8fb1ed87ca7280daae5ada39e4f9baf8f42afcf8229e1e771d2d2b42e67"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/criterion.py",
+    "sha256": "2372c8635c72c4247c05359c7c43f2b1f37ead941cd0fee42b1607333de0a8bf"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/contact_decoder.py",
+    "sha256": "86d3ae00bda0efc12dafc18fc21b55e7b3ab0a47f092ee0bd159205c1e60aceb"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/m2t2.py",
+    "sha256": "ecefebc4132f79480e12aba5280eb40d61d23910e37336ce57d31dc42ad0d88f"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/model_utils.py",
+    "sha256": "7cc45fb83a0b92d2c44e595b4bc35214eb7330678df1700300d1a96e0ebfcc25"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/grasp_gen.py",
+    "sha256": "db8bea0003107cf3dca04629a5f46a29db9123b12e489c5764cc8d0f98fca78b"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/action_decoder.py",
+    "sha256": "9104fc4689230975e8bf81c4e9db423ea5c4770751b1a577c6c211be43f6cb26"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/discriminator.py",
+    "sha256": "0161ac991583a7b524cb44f6e985e58592318e5971afa104057028b7476a9bc4"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/matcher.py",
+    "sha256": "c55204e850c752ba4e8535b741b6a33fb4a45246392123ebeb241948da60acb9"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/vit.py",
+    "sha256": "498387ce2efcd8b5b8896473aea234921a0083e668b89731758771ac5fd2327a"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/generator.py",
+    "sha256": "e37a63c4cd4fdef3b8a5ac33ad07506b105c62c7d5abba6d52b0218e6d646240"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/pointnet/pointnet2.py",
+    "sha256": "47202e3360b206d823643681ddae5bed64a33ae49dfc96c0d2c0edcae97bf371"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/pointnet/pointnet2_modules.py",
+    "sha256": "7847cf68ef824d4201d316d841fac0c1d640e157e473c9cd7cc229498a9e0a3e"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/pointnet/pointnet2_utils.py",
+    "sha256": "075d825abfdaaad1fc7707b3c758c977ec300928acc0edea8445d0c557dba544"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/ptv3/ptv3.py",
+    "sha256": "c5fbd9d0237fb842a028f63679d22f0223baf8c9a2f625b7a8ed29cc8a57e7ca"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/ptv3/serialization/hilbert.py",
+    "sha256": "7166e14531407d93e151749f3b2cade69690516cea0d6a7a5968a3273770cc36"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/ptv3/serialization/__init__.py",
+    "sha256": "b603ea41625a5969f4c5aead1efaea22c0839c1a6426a74e73be4b0f65d9d794"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/ptv3/serialization/default.py",
+    "sha256": "f357650a22e6a4e73c02500aa1da1a81bd7eac1726a05403311d9e705e3d660b"
+  },
+  {
+    "path": "third_party/GraspGen/grasp_gen/models/ptv3/serialization/z_order.py",
+    "sha256": "a0dd8f5d2df3751bce2a375bfc5e56ece3ff73f16fe7b66977d3417a029dd6df"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/__init__.py",
+    "sha256": "be165621b27eba43fa0c2e21e046a6b890902a91bc1d05733cecc511d7623e31"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_version.py",
+    "sha256": "10f9a05ce7562a4b394bffd9307ecdbbac6901e56b6697f1685cb8a7292ec9e2"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/pointnet2_modules.py",
+    "sha256": "3c8e6570ce7dcf56e25870fc2888fc13bbc0a592ea25bf66382ecd3256e633e4"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/pointnet2_utils.py",
+    "sha256": "c3ceefaabee93ba7fdfc0f50956906c6c9a54e692177f679c057862ec1838ea0"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/sampling_gpu.cu",
+    "sha256": "a1ec92aabdb6e4ab3ad0b982ebb28fa79b1b1fc95e3accbfaa511ef9bc317fe4"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/group_points_gpu.cu",
+    "sha256": "cf0bc3c20f709ed5be113c5d2618d3d61dcc49fb2449d53323596c5d1d4857fb"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/interpolate.cpp",
+    "sha256": "057785ab82f2b9b51ec118cd5865a9670f816300ae475ef977c8bd9a47828643"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/ball_query_gpu.cu",
+    "sha256": "7253c10da9db4b02d25e43b7a713ee956dae27b4ec25220f1b2abbaccc79530f"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/group_points.cpp",
+    "sha256": "059af834f295e962da5260632f292a42c7a837ba52e4dda875fda707c559e459"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/sampling.cpp",
+    "sha256": "4dd411a21a5a603a4e5eeeacd9746b238368277b9ab144b6c2e56b658fb7d6ba"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/ball_query.cpp",
+    "sha256": "f8e008957504a257f211aeb2367c58f77ab7ab2551dad605cf4e728fa68d1ba1"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/interpolate_gpu.cu",
+    "sha256": "e4a327f15d49bcefe62bd72adc407157f97039c3b34037f8fc767b9a15936173"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/src/bindings.cpp",
+    "sha256": "542241ad191246365594c3861e93b1e1d625fb0fd1fd95eec113fed98c66d8b5"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/ball_query.h",
+    "sha256": "595e651f7ac88e14248199cba61e9d0ddd3e18f8535e1ce38d471b30a246427a"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/cuda_utils.h",
+    "sha256": "de26c10e6748e61da7f6516863f2a20d923ccd78e539efdfe18db8a0aeb0a288"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/sampling.h",
+    "sha256": "e1b919a8bacf4c077dff6d86d2226df4eeb041e5d135be2a2d829c5de933d068"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/group_points.h",
+    "sha256": "e702934ff68b3030b052af38b469f00786ea7b3620e017ef58bcc4cf5f0d6325"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/utils.h",
+    "sha256": "e0f94d69288a2010d12aa35494f127b7e3dccd154d9aebdecef84f05a6fc6fbe"
+  },
+  {
+    "path": "third_party/GraspGen/pointnet2_ops/pointnet2_ops/_ext-src/include/interpolate.h",
+    "sha256": "9d96cc311411e9e95cc03e47ea6d63269a1b888342d54d074348b967c96d07c8"
+  },
+  {
+    "path": "third_party/franka_gripper/src/franka_gripper.cpp",
+    "sha256": "8d5700e8b946b57080e0b3425910dabf19547632a49dcb8006dfdcfb6351870b"
+  },
+  {
+    "path": "third_party/franka_gripper/src/franka_gripper_node.cpp",
+    "sha256": "868af97ea9f9201583e4f934c8ecb1b151381b06e1b1ef7700b662530d65fd1a"
+  },
+  {
+    "path": "third_party/franka_gripper/action/Stop.action",
+    "sha256": "aedd673bb95547e22bac742906d3156edc9fcb06ae25b5efbb0b184462748563"
+  },
+  {
+    "path": "third_party/franka_gripper/action/Move.action",
+    "sha256": "d16aacc4fd045a97900bc006a77f2de64d69636694cf52d08861ad623321136b"
+  },
+  {
+    "path": "third_party/franka_gripper/action/Homing.action",
+    "sha256": "aedd673bb95547e22bac742906d3156edc9fcb06ae25b5efbb0b184462748563"
+  },
+  {
+    "path": "third_party/franka_gripper/action/Grasp.action",
+    "sha256": "48f029a4217b5ec4465acca9a2763fdb1a146597b592f23fa3b15562b99364f3"
+  },
+  {
+    "path": "third_party/franka_gripper/config/franka_gripper_node.yaml",
+    "sha256": "95337d0ec096dabcc870ddba1baa3b34801032077dfc37bef0ac4ee958444161"
+  },
+  {
+    "path": "third_party/franka_gripper/msg/GraspEpsilon.msg",
+    "sha256": "10f2e3d822ce0f2372c76d9d7796529ca36ba9336e7ff7631c9e72f09c8b7477"
+  },
+  {
+    "path": "third_party/franka_gripper/launch/franka_gripper.launch",
+    "sha256": "21f2211ba4f730aba4ebb41ccb79279be1ce3f6396eb5f74fc8f851da94b6f4c"
+  },
+  {
+    "path": "third_party/franka_gripper/include/franka_gripper/franka_gripper.h",
+    "sha256": "0aa326493ca241c41f7953d8cd9d9a9e9c0631447112fac388cf7b85dd1dce59"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/bullet.py",
+    "sha256": "b3a0cf2d7571d07a5f4608d327b622302488d2ebe827aa301072d40351ab8131"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/utils.py",
+    "sha256": "1131f79fbd32fd0592422c6ec6d0b2e53a828371172141947e56dca4094a7282"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/spatial.py",
+    "sha256": "c527e29f62e1258b0922b651252eb7792f24089550f9ebe8741564f4935211bf"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/model.py",
+    "sha256": "8cc623894b0d2ae800aed738e09f4500048d8f0cab5bb5f59240ea05b8a942f3"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/perception.py",
+    "sha256": "595aa0a4e29c82167ece79cf49471a46a2979cf8195cf9bd1068f02ad400f84e"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/io.py",
+    "sha256": "6fb7646afd5fb7ae4db5a633e6c1a150fd8a0d254a66fae3cfd0b698d23d8d4e"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/timer.py",
+    "sha256": "87b085d943a9017d9c8667f62399a5873a018bd4d0330ba391ffd6c2bd4292c2"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/rviz.py",
+    "sha256": "848b9f18bec3e20cea42b726c03fff4d1e444504e602db23193e99722e876a71"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/tf.py",
+    "sha256": "9a871a693889c4f7d27bb356a28a1182befed4d6b8d6fd09bbd3883fde75bcf3"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/panda.py",
+    "sha256": "0057b650f7d2aeebfe48dd55c3d430acbc9d4fa71959cce766aff74ff49eaf61"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/conversions.py",
+    "sha256": "8117b67a459e27f7ab6ea8e073391f3dd2569dd909ed07df1c67c547a698c00d"
+  },
+  {
+    "path": "third_party/robot_helpers/robot_helpers/ros/moveit.py",
+    "sha256": "47146abb17b98c85862e541d183b6b38aed3cdf4f93cd8453ab0e19ccd7f58b3"
+  },
+  {
+    "path": "third_party/vgn/srv/PredictGrasps.srv",
+    "sha256": "05b2e2d00379099c8b0b08efc74e26eb0c22465fb8f044bd9b572f34af83e8c3"
+  },
+  {
+    "path": "third_party/vgn/srv/GetSceneCloud.srv",
+    "sha256": "8f2099a42ec30e82b964c2788faa8bc0ce8a5958cd1461001fb11d8b064c90e7"
+  },
+  {
+    "path": "third_party/vgn/srv/GetMapCloud.srv",
+    "sha256": "838fa4541bfdb801104445fd5d36c18c4d85f05cd95297aa1a93c6e5d2438f6b"
+  },
+  {
+    "path": "third_party/vgn/assets/overview.png",
+    "sha256": "eac1152b4d1827b41af14e81a7eb71656357e8672149621005dd04e84b531ccd"
+  },
+  {
+    "path": "third_party/vgn/nodes/tsdf_server.py",
+    "sha256": "1401776876980d478b2d2fbdd171275fe5a493399777103c06c29c8264970f45"
+  },
+  {
+    "path": "third_party/vgn/nodes/vgn_server.py",
+    "sha256": "57bf3bd3e2a6238ff34e6abd6995f9f45d620fddd680ce97abb2abf4169ddba9"
+  },
+  {
+    "path": "third_party/vgn/test/test_sim.py",
+    "sha256": "19b6d7a847cbde1c903e7f9930f94fe6df98fb3a7f74ecfde13c37ba160f1500"
+  },
+  {
+    "path": "third_party/vgn/scripts/visualize_data.py",
+    "sha256": "4196384b2b73420f569aa0f828d0cf6262eb8747beccc1615486830ef1987cbc"
+  },
+  {
+    "path": "third_party/vgn/scripts/visualize_dataset.py",
+    "sha256": "b6420d022cd67f16d91775747c3fe0ef34680c5902cfd14696c8a9dbf5742d0b"
+  },
+  {
+    "path": "third_party/vgn/scripts/create_dataset.py",
+    "sha256": "11dcb9f70b3741cda3ba6f46e6cb61d0c996821ab3a2b4ac539d564d316b78c3"
+  },
+  {
+    "path": "third_party/vgn/scripts/train_vgn.py",
+    "sha256": "829cbd57d2f96019551ee3da8c83b49955caba94914c95bfdb7e52dbdcad1935"
+  },
+  {
+    "path": "third_party/vgn/scripts/generate_data.py",
+    "sha256": "1b4f22c04d72d7dd11657b79f4044ed58878d4d2b4d75fee2338561976ae647a"
+  },
+  {
+    "path": "third_party/vgn/scripts/panda_grasp.py",
+    "sha256": "1a849e2c3d09167ae2a6ee28f0a115c976c46d5fbe09e3664fefa40e5cdcfc3e"
+  },
+  {
+    "path": "third_party/vgn/scripts/process_data.ipynb",
+    "sha256": "bc70e7d5fc415449bbc5312d28bdcccf8ba6a5fd9663a68f39bb94a67800b54b"
+  },
+  {
+    "path": "third_party/vgn/scripts/sim_grasp.py",
+    "sha256": "c6c8b2d365ff3794f14eb5fc894555ef24346240353703d1e9d74be55a5619a8"
+  },
+  {
+    "path": "third_party/vgn/msg/GraspConfig.msg",
+    "sha256": "4b57c60001aa6ce16ebb9240edd04c0a85f8f331e296403f1183d9823b0500dd"
+  },
+  {
+    "path": "third_party/vgn/launch/panda_grasp.launch",
+    "sha256": "198a89e9a803be7cf76bb58f20fefdb107baeca5b939ce318c60ae8439859de8"
+  },
+  {
+    "path": "third_party/vgn/assets/models/vgn_conv.pth",
+    "sha256": "ba3391d0805e9c9b178cd18106866313cee808ff2b654f689663e92a814cec4b"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/networks.py",
+    "sha256": "971dc6bf67b172d8d62074e808127f1e69d6915bf7aa8f6cd5190e7d18b7a33a"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/rviz.py",
+    "sha256": "ae7c8f9f277d5e61ffe016a8e5aebbdd225b5428f7155599b28b93fe428f2387"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/dataset.py",
+    "sha256": "634b6543a33e7b6f0ad9b9e5ed4186061b61e8e709786ec84aafbb8a08df3681"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/visualizer.py",
+    "sha256": "0fdac4d6253906a8d44367e9c35bee22636d33291205e16782d60a1959890130"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/grasp.py",
+    "sha256": "4c2218478a5ed44e6a09e33ffbf91eccd6077139772a0206d2b8363adfb99abf"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/utils.py",
+    "sha256": "9c75cd4d81022f9e6f186b0f972d462653eb24c8d1d4527b58ce8f1a1f39bf69"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/envs.py",
+    "sha256": "2effca98db352c0460c5f6a208f833189639e17eeb49f75dc67b802d265252c9"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/simulation.py",
+    "sha256": "4a779d3948ee73fc46c20d724fc10058c3cb303cdfc7c5e88059d867e5198420"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/perception.py",
+    "sha256": "7671c28c6b8e8b7a3a79cf7ab3c2dd2d33259cb9f2d68779d3a054a820e2de71"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/detection.py",
+    "sha256": "b7a5e1cd99fc460566f11f5df5c3e565270b1b1ea5902064ca89252119f303a3"
+  },
+  {
+    "path": "third_party/vgn/src/vgn/data.py",
+    "sha256": "ec2669f6fbdae1935add87928b0a2cdf2c287abb5e551787e1b63ee1830782e2"
+  },
+  {
+    "path": "third_party/vgn/cfg/sim/packed.yaml",
+    "sha256": "9e98429effcc9fcc42e19f09d70eeb3497d42c7d3ae2c145d3b277e7632b79ad"
+  },
+  {
+    "path": "third_party/vgn/cfg/sim/blocks.yaml",
+    "sha256": "872d6305f3dfeafe2a01f73b3a988a58e2b1b040c3b6dc99dbfe0499b1725612"
+  },
+  {
+    "path": "third_party/vgn/cfg/hw/panda_grasp.rviz",
+    "sha256": "030c754c98c02cf119c1c15e8e716579593c6182197a00d61177ca7b59ca7752"
+  },
+  {
+    "path": "third_party/vgn/cfg/hw/panda_grasp.yaml",
+    "sha256": "51134e0b5de5607a4e3dd472adf143cf83458518bc7634ed815eb11f40569ee0"
+  },
+  {
+    "path": "third_party/vgn/cfg/dataset/blocks.yaml",
+    "sha256": "614a0ea988f04e84ba423c2865600ff70d22dcadc8dc3c75137f5ef3211ef84b"
+  }
+]

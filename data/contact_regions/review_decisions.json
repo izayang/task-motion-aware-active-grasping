@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-17",
+  "scope": "user review of object geometry and contact region annotations, not grasp validation",
+  "accepted_by_user": [
+    "025_mug",
+    "043_phillips_screwdriver",
+    "048_hammer",
+    "033_spatula",
+    "006_mustard_bottle",
+    "polyhaven_wooden_spoon"
+  ],
+  "needs_replacement_or_repair": {
+    "031_spoon": {
+      "issue": "User observed a large irregular bulge in the spoon bowl.",
+      "verification": "The same bulge is present in the unchanged original Google 16k mesh and the simplified reviewer mesh; it was not introduced by part labels or preview decimation.",
+      "evidence": "review/spoon-mesh-comparison.png",
+      "experiment_status": "exclude from contact-region grasp trials until geometry is corrected and reviewed",
+      "repair_applied": false,
+      "replacement_object_id": "polyhaven_wooden_spoon",
+      "status": "retired_from_active_catalog"
+    }
+  },
+  "online_integration_completed": false,
+  "replacement_reviewed": {
+    "polyhaven_wooden_spoon": {
+      "source": "https://polyhaven.com/a/wooden_spoon",
+      "geometry_checks": [
+        "front/back/side visual inspection",
+        "watertight and consistently wound after welding coincident UV seam vertices",
+        "one connected component",
+        "original physical scale preserved"
+      ],
+      "old_local_bulge_present": false,
+      "full_resolution_preview": true,
+      "grasp_trials_run": 0,
+      "user_accepted": true
+    }
+  }
+}

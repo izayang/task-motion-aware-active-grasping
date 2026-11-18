@@ -1,0 +1,28 @@
+YCB Object and Model Set
+Authors: Berk Calli, Arjun Singh, Aaron Walsman, Siddhartha Srinivasa,
+Pieter Abbeel, and Aaron M. Dollar (YCB benchmark team).
+Source: https://ycb-benchmarks.s3.amazonaws.com/index.html
+Dataset listing: https://registry.opendata.aws/ycb-benchmarks/
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+Downloaded: 2026-11-17
+
+Objects: 025_mug, 043_phillips_screwdriver, 048_hammer, 033_spatula,
+031_spoon, 006_mustard_bottle. Google 16k mesh variants.
+Archive URLs and SHA-256 checksums are recorded in sources.json.
+
+Raw downloaded OBJ, MTL, and texture images are retained unchanged.
+Local modifications: newly authored per-face semantic labels and task presets;
+per-part mesh simplification, display centering/orientation/normalization,
+and recoloring in review derivatives. Original physical scale is preserved
+in the raw source models. Annotations remain draft pending user review.
+
+Replacement asset (2026-11-17): Wooden Spoon by Ronnie Barter / Poly Haven
+Source: https://polyhaven.com/a/wooden_spoon
+License: CC0 1.0 Universal, https://polyhaven.com/license
+Download and hashes: raw/polyhaven_wooden_spoon/provenance.json
+Raw glTF, binary buffer and textures are unchanged. Prepared OBJ bakes glTF
+scene transforms and rotates Y-up to Z-up without changing scale or shape.
+Three functional regions are locally annotated; display is recolored.
+This replaces the distorted YCB 031_spoon in catalog.json and the viewer.
+The old YCB spoon remains on disk solely for provenance and defect inspection.

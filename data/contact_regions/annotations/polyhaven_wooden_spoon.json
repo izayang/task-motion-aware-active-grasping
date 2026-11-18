@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "object_id": "polyhaven_wooden_spoon",
+  "name": "木勺（替换模型）",
+  "status": "accepted_by_user",
+  "source_obj": "data/contact_regions/prepared/polyhaven_wooden_spoon/geometry.obj",
+  "source": "Poly Haven · Ronnie Barter · CC0",
+  "source_url": "https://polyhaven.com/a/wooden_spoon",
+  "source_obj_sha256": "da614486e1c6234f21050e6a3a7c1e0fa6e5ac388d3d9c9eb0b6dbe5b8f3d9b9",
+  "vertex_count": 3554,
+  "face_count": 6576,
+  "units": "metres",
+  "labels_file": "polyhaven_wooden_spoon.npz",
+  "parts": {
+    "1": "握柄",
+    "2": "颈部",
+    "3": "勺头"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "仅握柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "只允许长握柄，不包含颈部与勺头",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "bowl",
+      "name": "仅勺头",
+      "allowed_parts": [
+        3
+      ],
+      "note": "允许勺头正反两面",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "handle_stem",
+      "name": "握柄＋颈部",
+      "allowed_parts": [
+        1,
+        2
+      ],
+      "note": "允许握柄与连接勺头的颈部",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      0.0005382285708862862,
+      0.014347209218328438
+    ],
+    "axial_unit_xy": [
+      0.027563792164665812,
+      0.99962004649842
+    ],
+    "annotation_axis": "prepared Z-up mesh Y",
+    "handle_boundary_y_m": 0.065,
+    "bowl_boundary_y_m": 0.03,
+    "note": "Functional regions of one wooden object, not material boundaries"
+  },
+  "counts": {
+    "1": 1080,
+    "2": 185,
+    "3": 5311
+  },
+  "area_m2": {
+    "1": 0.006144968937022632,
+    "2": 0.0019431540930485234,
+    "3": 0.01740815896371506
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

@@ -1,0 +1,23 @@
+{
+  "object_id": "polyhaven_wooden_spoon",
+  "source_obj": "data/contact_regions/prepared/polyhaven_wooden_spoon/geometry.obj",
+  "source_sha256": "da614486e1c6234f21050e6a3a7c1e0fa6e5ac388d3d9c9eb0b6dbe5b8f3d9b9",
+  "source_center_m": [
+    -0.0003973650000000002,
+    0.05494318,
+    -0.0034739149999999993
+  ],
+  "dimensions_m": [
+    0.08666011000000001,
+    0.27763508,
+    0.02511353
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.08,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "01e7f989b215c9c58c0c0e73e7d9c7e6d9b643d921bc58acbe717f02e360da4a",
+  "vhacd_hulls": 13
+}

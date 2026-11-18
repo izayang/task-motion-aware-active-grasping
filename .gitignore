@@ -129,5 +129,34 @@ dmypy.json
 .pyre/
 
 .vscode/
-assets/
 logs/
+
+# Local environments, downloaded networks and experiment recordings.
+.conda/
+.cache/
+.local/
+.env.*
+!.env.example
+outputs/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.sock
+*.pem
+*.key
+data/contact_regions/simulation/*/vhacd.log
+data/contact_regions/review/*.png
+data/contact_regions/review/contact-region-review.html
+data/contact_regions/review/meshes.json
+data/graspgen/environment.freeze.txt
+
+# Track dependency manifests, not nested third-party Git repositories.
+third_party/GraspGenX/
+third_party/GraspGen/fig/
+third_party/GraspGen/runs/
+cfg/local.*
+repository-audit.local.json
+
+# Small baseline network retained; large networks are private Release assets.
+!third_party/vgn/assets/models/vgn_conv.pth

@@ -107,7 +107,7 @@
 
 第 12 帧的 141 个未知点全部不在历史图像里，高度约 0.574—0.744 m，而目标顶部约 0.316 m。图中橙色点位于目标上方、相机附近；绿色框是目标包围盒。深度画面和空间点均来自保存的数据。
 
-![补看位置及逐帧等待原因](/home/ps/Documents/ChatGPT/467finalproj/outputs/path_information_20261117/paired/analysis/reobservation_trial_15.png)
+补看位置及逐帧等待原因（本机附件：`outputs/path_information_20261117/paired/analysis/reobservation_trial_15.png`）
 
 85.2%→73.0% **不是同一路径越看越不清楚**。新的相机位置、抓取候选或 IK/规划轨迹会改变需要检查的空间。固定追踪第 12 帧的那 141 个未知点，第 38 帧已有 31 个获得了自由证据；第 38 帧的新动作却留下了另外一组 314 个未知点。这表明系统会追逐不断改变的通道。
 
@@ -134,14 +134,14 @@
 
 ## 9. 数据、实现与复查
 
-- [基准逐试验诊断 JSON](/home/ps/Documents/ChatGPT/467finalproj/outputs/motion_cost_20261117/paired_time_v1/analysis/reobservation_diagnosis.json)
-- [最新 48 次诊断 JSON](/home/ps/Documents/ChatGPT/467finalproj/outputs/path_information_20261117/paired/analysis/reobservation_diagnosis.json)
-- [离线审计脚本](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/scripts/diagnose_reobservation.py)
-- [诊断图脚本](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/scripts/plot_reobservation.py)
-- [通道采样与深度证据](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/corridor_observation.py:32)
-- [恢复等待与重检规则](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/feedback_controller.py:68)
-- [稳定候选判断](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/feedback_policy.py:48)
-- [完整动作及 90% 门槛](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/grasp_validation.py:21)
-- [原版停止规则](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_original/src/active_grasp/nbv.py:87)
+- 基准逐试验诊断 JSON（本机附件：`outputs/motion_cost_20261117/paired_time_v1/analysis/reobservation_diagnosis.json`）
+- 最新 48 次诊断 JSON（本机附件：`outputs/path_information_20261117/paired/analysis/reobservation_diagnosis.json`）
+- [离线审计脚本](../scripts/diagnose_reobservation.py)
+- [诊断图脚本](../scripts/plot_reobservation.py)
+- [通道采样与深度证据](../src/active_grasp/corridor_observation.py)
+- [恢复等待与重检规则](../src/active_grasp/feedback_controller.py)
+- [稳定候选判断](../src/active_grasp/feedback_policy.py)
+- [完整动作及 90% 门槛](../src/active_grasp/grasp_validation.py)
+- [原版停止规则](https://github.com/ethz-asl/active_grasp/blob/f48c5e76f16951f92881fa23b4fa94867afaf664/src/active_grasp/nbv.py)
 
 复查时，72 次试验的深度帧数、观测日志长度与 VGN 调用次数逐一相等；每个保存的未知点都重新验证当时确实没有满足自由空间条件；投影和深度分类还用视野外、量程外、被表面挡住、6 mm 余量不足四种合成边界例检查。分类与帧状态仅是诊断，不更改原始结果。

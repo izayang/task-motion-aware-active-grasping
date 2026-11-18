@@ -69,7 +69,7 @@
 
 ## 正式结果：72 次全部完成
 
-正式数据在 [paired 输出目录](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired)。6 次接口预检不混入以下统计。每组 24 次，全部失败保留，无基础设施异常中断。
+正式数据在 paired 输出目录（本机附件：`outputs/workspace_knowledge_20261117/paired`）。6 次接口预检不混入以下统计。每组 24 次，全部失败保留，无基础设施异常中断。
 
 这里的“严格成功”指：完成指定方向抓取，并且全程没有记录到非预期接触。正常的手指抓住目标允许；机器人碰非目标物体、机器人非手指部位碰目标、机器人碰桌面，以及观察阶段手指碰目标，属于非预期接触。物理日志以 60 Hz 记录，接触力大于 0.01 N 时计入。因此“任务抓起来了”和“整个过程没有误碰”是两个不同指标。
 
@@ -97,7 +97,7 @@
 | 45 s | 13/24 | 15/24 | 18/24 |
 | 60 s | 14/24 | 15/24 | 19/24 |
 
-![成功、限时完成与配对耗时](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/analysis/workspace_comparison.png)
+成功、限时完成与配对耗时（本机附件：`outputs/workspace_knowledge_20261117/paired/analysis/workspace_comparison.png`）
 
 ### 收益主要在哪里
 
@@ -131,7 +131,7 @@
 - 试验 5（中遮挡盒状目标、顶抓）：第 41 帧的可执行候选有 930 个通道样本；658 个有深度自由证据，272 个只有先验自由证据。深度独自覆盖 70.75%，两者并集为 100%，因此通过原有门槛。
 - 试验 12（侧抓）：第 32 帧仍有 141 个样本既没有深度自由证据，也不在有效先验内部，覆盖率只有 89.06%，系统继续观察；第 61 帧才接受动作。先验没有把目标附近所有未知点一起当作空闲。
 
-另外，固定实际地图和已规划路径，离线重算两种视角分数：任务组的 41 次决策中，28 次选择与改用几何评分时不同，覆盖 19/24 次试验。这说明任务评分确实改变了选视角；该检查不是重新执行另一条闭环，也不能单独证明成功差异由某次选视角造成。详见 [视角重评分记录](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/analysis/view_score_counterfactual.json)。
+另外，固定实际地图和已规划路径，离线重算两种视角分数：任务组的 41 次决策中，28 次选择与改用几何评分时不同，覆盖 19/24 次试验。这说明任务评分确实改变了选视角；该检查不是重新执行另一条闭环，也不能单独证明成功差异由某次选视角造成。详见 视角重评分记录（本机附件：`outputs/workspace_knowledge_20261117/paired/analysis/view_score_counterfactual.json`）。
 
 ## 未解决的问题与失败
 
@@ -157,12 +157,12 @@
 
 | 要看什么 | 左侧 → 右侧 | 具体结果 | 视频 |
 |---|---|---|---|
-| 明确先验后减少补看 | 深度＋任务 → 先验＋任务 | FruitTea 中遮挡顶抓，两侧均严格成功；38 → 12 帧，23.93 → 15.88 s | [试验 28 / 29](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/videos/pair_28_29_depth_task_vs_prior_task.mp4) |
-| 同先验下任务评分帮助完成任务 | 先验＋几何 → 先验＋任务 | PotatoeDumplings 中遮挡顶抓；左侧未找到可执行候选，右侧严格成功；31.58 → 32.78 s，不能称提速 | [试验 4 / 5](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/videos/pair_04_05_prior_geometry_vs_prior_task.mp4) |
-| 任务评分也会更慢 | 先验＋几何 → 先验＋任务 | Paprika 严重遮挡侧抓，两侧均严格成功；26 → 74 帧，21.98 → 45.13 s | [试验 24 / 23](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/videos/pair_24_23_prior_geometry_vs_prior_task.mp4) |
-| 更快但发生误碰 | 深度＋任务 → 先验＋任务 | BakingVanilla 轻遮挡侧抓，42.74 → 23.54 s；左侧严格成功，右侧抓起目标但碰倒非目标物体 | [试验 64 / 65](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/videos/pair_64_65_depth_task_vs_prior_task.mp4) |
+| 明确先验后减少补看 | 深度＋任务 → 先验＋任务 | FruitTea 中遮挡顶抓，两侧均严格成功；38 → 12 帧，23.93 → 15.88 s | 试验 28 / 29（本机附件：`outputs/workspace_knowledge_20261117/paired/videos/pair_28_29_depth_task_vs_prior_task.mp4`） |
+| 同先验下任务评分帮助完成任务 | 先验＋几何 → 先验＋任务 | PotatoeDumplings 中遮挡顶抓；左侧未找到可执行候选，右侧严格成功；31.58 → 32.78 s，不能称提速 | 试验 4 / 5（本机附件：`outputs/workspace_knowledge_20261117/paired/videos/pair_04_05_prior_geometry_vs_prior_task.mp4`） |
+| 任务评分也会更慢 | 先验＋几何 → 先验＋任务 | Paprika 严重遮挡侧抓，两侧均严格成功；26 → 74 帧，21.98 → 45.13 s | 试验 24 / 23（本机附件：`outputs/workspace_knowledge_20261117/paired/videos/pair_24_23_prior_geometry_vs_prior_task.mp4`） |
+| 更快但发生误碰 | 深度＋任务 → 先验＋任务 | BakingVanilla 轻遮挡侧抓，42.74 → 23.54 s；左侧严格成功，右侧抓起目标但碰倒非目标物体 | 试验 64 / 65（本机附件：`outputs/workspace_knowledge_20261117/paired/videos/pair_64_65_depth_task_vs_prior_task.mp4`） |
 
-视频 24/23 中，任务组到第 59 帧才第一次出现稳定的任务抓取候选，最终第 74 帧执行。这个拖慢案例主要等待的是候选稳定与动作检查，不能用“再扩大上方自由先验”解决。四个视频均通过解码检查，源记录与视频哈希见 [video_manifest.json](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/videos/video_manifest.json)。
+视频 24/23 中，任务组到第 59 帧才第一次出现稳定的任务抓取候选，最终第 74 帧执行。这个拖慢案例主要等待的是候选稳定与动作检查，不能用“再扩大上方自由先验”解决。四个视频均通过解码检查，源记录与视频哈希见 video_manifest.json（本机附件：`outputs/workspace_knowledge_20261117/paired/videos/video_manifest.json`）。
 
 ## 可复查性与代码位置
 
@@ -170,10 +170,10 @@
 
 对应条件的初始物体位置最大差异约 6.36 微米，来自物理落稳，不是逐位相同。方法在同一条件内相邻运行、顺序随机，但 OMPL 和实时感知时序未完全固定；每条件仅一次，不能宣称统计显著或泛化。视频渲染在全部计时试验结束后开始。
 
-- [冻结计划](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/experiment_plan.json)、[协议与哈希](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/protocol.json)。
-- [全部 72 次逐次结果与接触表](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/analysis/knowledge_report.md)。
-- [控制变量及证据核验](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/analysis/protocol_verification.json)、[完整物理轨迹的先验审计](/home/ps/Documents/ChatGPT/467finalproj/outputs/workspace_knowledge_20261117/paired/analysis/prior_physics_audit.json)。
-- [信息分类模块](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/workspace_knowledge.py)、[控制器接入](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/src/active_grasp/knowledge_feedback.py)、[统一先验配置](/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/cfg/workspace_prior.json)。
+- 冻结计划（本机附件：`outputs/workspace_knowledge_20261117/paired/experiment_plan.json`）、协议与哈希（本机附件：`outputs/workspace_knowledge_20261117/paired/protocol.json`）。
+- 全部 72 次逐次结果与接触表（本机附件：`outputs/workspace_knowledge_20261117/paired/analysis/knowledge_report.md`）。
+- 控制变量及证据核验（本机附件：`outputs/workspace_knowledge_20261117/paired/analysis/protocol_verification.json`）、完整物理轨迹的先验审计（本机附件：`outputs/workspace_knowledge_20261117/paired/analysis/prior_physics_audit.json`）。
+- [信息分类模块](../src/active_grasp/workspace_knowledge.py)、[控制器接入](../src/active_grasp/knowledge_feedback.py)、[统一先验配置](../cfg/workspace_prior.json)。
 
 重跑时在项目根目录加载原有 Conda/ROS 环境，并使用新的输出目录，不能覆盖已有记录：
 

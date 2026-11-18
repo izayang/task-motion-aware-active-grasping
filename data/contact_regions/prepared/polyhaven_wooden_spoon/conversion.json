@@ -1,0 +1,42 @@
+{
+  "source": "data/contact_regions/raw/polyhaven_wooden_spoon/wooden_spoon_1k.gltf",
+  "source_sha256": "a52eb77766cc5fa4327c307dcc343ad5810f1c756c1d00a361faa929c496e1d9",
+  "units": "metres",
+  "source_to_z_up": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale_factor": 1.0,
+  "scene_transforms_baked": true,
+  "geometry_changed": false,
+  "face_count": 6576,
+  "dimensions_mm": [
+    86.66010573506355,
+    277.6350826025009,
+    25.113525800406933
+  ],
+  "watertight_after_welding_uv_seams": true,
+  "connected_components": 1
+}

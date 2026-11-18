@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "object_id": "033_spatula",
+  "name": "锅铲",
+  "status": "accepted_by_user",
+  "source_obj": "data/contact_regions/raw/033_spatula/textured.obj",
+  "source": "YCB · CC BY 4.0",
+  "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "source_obj_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
+  "vertex_count": 8470,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "033_spatula.npz",
+  "parts": {
+    "1": "握柄",
+    "2": "连接杆",
+    "3": "铲面"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "仅握柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "只允许手握的柄部，不包含连接杆",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "paddle",
+      "name": "仅铲面",
+      "allowed_parts": [
+        3
+      ],
+      "note": "只允许宽铲面",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "handle_stem",
+      "name": "握柄＋连接杆",
+      "allowed_parts": [
+        1,
+        2
+      ],
+      "note": "允许柄部与连接杆，不包含宽铲面",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      0.0011199571067565797,
+      -0.09109711217340037
+    ],
+    "axial_unit_xy": [
+      0.9660065456247076,
+      -0.25851760831753773
+    ],
+    "handle_boundary_m": -0.07,
+    "paddle_boundary_m": 0.022
+  },
+  "counts": {
+    "1": 3913,
+    "2": 3848,
+    "3": 8623
+  },
+  "area_m2": {
+    "1": 0.008204031346362392,
+    "2": 0.004907273761021869,
+    "3": 0.015807801486434098
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

@@ -29,7 +29,9 @@ def contact_hypotheses(prediction, voxel_size, task_to_base, bbox_min,
     width = prediction.width[tuple(ids.T)]*voxel_size
     tips = centers + .05*rot[:,:,2]
     angles = np.rad2deg(np.arccos(np.clip(-rot[:,2,2],-1,1)))
-    if task == 'top':
+    if task == 'unconstrained':
+        direction = np.ones(len(angles), dtype=bool)
+    elif task == 'top':
         direction = angles <= 30
     elif task == 'side':
         direction = (angles >= 60) & (angles <= 120)

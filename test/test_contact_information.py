@@ -23,6 +23,8 @@ class ContactInformationTest(unittest.TestCase):
         np.testing.assert_allclose(top['normals'][:,2],0.,atol=1e-7)
         np.testing.assert_allclose(abs(side['normals'][:,2]),1.)
         self.assertFalse(np.allclose(top['points'],side['points']))
+        all_directions=contact_hypotheses(p,.01,np.eye(4),np.zeros(3),np.ones(3),'unconstrained')
+        self.assertEqual(all_directions['grasp_count'],2)
 
     def test_only_an_intervening_surface_blocks_the_contact(self):
         c=np.zeros(3);points=np.array([[0.,0.,1.]])

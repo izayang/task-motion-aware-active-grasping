@@ -1,0 +1,41 @@
+{
+  "object_id": "polyhaven_wooden_spoon",
+  "title": "Wooden Spoon",
+  "author": "Ronnie Barter",
+  "source_url": "https://polyhaven.com/a/wooden_spoon",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "downloaded": "2026-11-17",
+  "files": [
+    {
+      "path": "wooden_spoon_1k.gltf",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_spoon/wooden_spoon_1k.gltf",
+      "bytes": 2773,
+      "sha256": "a52eb77766cc5fa4327c307dcc343ad5810f1c756c1d00a361faa929c496e1d9"
+    },
+    {
+      "path": "textures/wooden_spoon_arm_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_spoon/wooden_spoon_arm_1k.jpg",
+      "bytes": 550279,
+      "sha256": "6ed31d6e211975d3181bc512f1617e8898821cab70f8ed8fc6cf2f91a5dfc6a2"
+    },
+    {
+      "path": "textures/wooden_spoon_diff_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_spoon/wooden_spoon_diff_1k.jpg",
+      "bytes": 416433,
+      "sha256": "3eff89d7363e54e2476749b4caa03e28547d86f6194e4c6db138ce78343de41b"
+    },
+    {
+      "path": "wooden_spoon.bin",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_spoon/wooden_spoon.bin",
+      "bytes": 153184,
+      "sha256": "c5127424529569f326cdd5290ebce748f2e2947a584df28c6d8f01cb63a93535"
+    },
+    {
+      "path": "textures/wooden_spoon_nor_gl_1k.jpg",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_spoon/wooden_spoon_nor_gl_1k.jpg",
+      "bytes": 851908,
+      "sha256": "89968d316e323070dcfe598fec9c86c7586764ff83e9a413f83e52b4d6c84f5a"
+    }
+  ]
+}

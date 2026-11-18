@@ -1,56 +1,69 @@
-# Closed-Loop Next-Best-View Planning for Target-Driven Grasping
+# Task- and Motion-Aware Active Grasping under Occlusion
 
-**Course development repository.** The independent `active_grasp_original`
-repository preserves the upstream baseline. Additive task/motion extensions,
-their literature sources, controlled experiments, and known limitations are
-described in [the implementation notes](docs/task_motion_pilot.md). The new
-`PlannedCameraController` evaluates collision-checked arm trajectories and
-continues online TSDF/VGN inference during their execution. This is an
-experimental extension; it is not a validated reproduction of ActPerMoMa.
+ME4670J 课程项目。机器人通过移动手腕相机补充被遮挡的信息，再抓取任务指定的物体部位；观察决策同时考虑任务信息与机械臂运动代价。
 
-The upstream setup and usage instructions follow.
+本仓库是课程开发代码，基于 [ActiveGrasp（IROS 2022）](https://github.com/ethz-asl/active_grasp) 的持续观测、TSDF、抓取与执行闭环扩展。它不是作者官方仓库，也不是原论文完整复现结果。保留上游 Git 历史、[MIT 许可证](LICENSE)及[来源说明](THIRD_PARTY.md)。Python／ROS 包名 `active_grasp` 保持兼容。
 
-This repository contains the implementation of our IROS 2022 submission, _"Closed-Loop Next-Best-View Planning for Target-Driven Grasping"_. [[Paper](http://arxiv.org/abs/2207.10543)][[Video](https://youtu.be/67W_VbSsAMQ)]
+## 当前实现
 
-## Setup
+- 指定允许接触部位；方向可以不限，也可另加约束。
+- 只使用当前可见部位标注和过去观测；不向在线策略提供隐藏部位或完整目标几何。
+- VGN／GraspGen 后端、可见部位候选提议、任务区域与接触信息视角评分。
+- 相机路径规划与运动时间代价；完整抓取接近检查、到位核验、规划失败反馈。
+- 观测桌面软代价、候选稳定性检查和统一选择规则。
+- 实际物理接触离线核验、逐次失败分析和状态回放视频。
 
-The experiments were conducted with a Franka Emika Panda arm and a Realsense D435 attached to the wrist of the robot. The code was developed and tested on Ubuntu 20.04 with ROS Noetic. It depends on the following external packages:
+目前不做自然语言任务理解、任意部件自动识别或物体姿态估计。部位标注作为理想输入；目标裁剪框及机器人／相机标定是共享先验。预测隐藏接触再核验的试验分支未证明总体改善，默认关闭。
 
-- [MoveIt](https://github.com/ros-planning/panda_moveit_config)
-- [robot_helpers](https://github.com/mbreyer/robot_helpers)
-- [TRAC-IK](http://wiki.ros.org/trac_ik)
-- [VGN](https://github.com/ethz-asl/vgn/tree/devel)
-- franka_ros and realsense2_camera (only required for hardware experiments)
+## 最新实验（2026-11-18）
 
-Additional Python dependencies can be installed with
+完成四轮共 224 次正式闭环尝试，每轮控制改动项，不混合样本量。最后一轮两个物体、四种部位任务、两个朝向，每个条件重复两次，各方法 16 次：
 
+| 相同后端、视角评分和执行器 | 抓起 | 严格指定部位成功 | 平均任务时间 |
+|---|---:|---:|---:|
+| 桌面软代价＋原候选停止规则 | 12/16 | 8/16 | 21.95 s |
+| 桌面软代价＋一致稳定选择 | 15/16 | 11/16 | 27.94 s |
+
+这组结果是成功率与时间的取舍，尚无提速、未见物体泛化或无碰撞成功结论。杯柄完全隐藏仍有失败；三个杯壁接触归属不确定的抓起案例未计入任务成功。当前推荐设置按本阶段范围暂不将环境地图放入抓取规划，物理碰撞始终保留，相机规划仍使用观测地图。
+
+[完整实验记录](docs/graspgen_night_experiments_20261118.md) · [逐次结果与配对统计](results/graspgen_20261118/README.md) · [演示视频](demos/graspgen_20261118/README.md) · [推荐配置](cfg/contact_regions/graspgen_recommended.json)
+
+## 文件入口
+
+| 目录 | 内容 |
+|---|---|
+| `src/active_grasp/` | 感知、任务评分、抓取后端、运动与执行模块 |
+| `scripts/part_grasp/` | 当前部位抓取实验注册、运行、分析、视频入口 |
+| `scripts/contact_smoke/` | 不限部位抓取能力与执行器诊断 |
+| `cfg/` | ROS 配置、任务接口、推荐实验设置 |
+| `test/` | 几何适配、评分、历史证据、执行等单元检查 |
+| `data/contact_regions/` | 六种物体的标注、仿真网格、来源与交互检查页面 |
+| `docs/` | 方法、实验边界、历史诊断；见[阅读索引](docs/README.md) |
+| `results/` / `demos/` | 精简实验报告与精选成功／失败视频 |
+| `third_party/` | 实际使用的第三方源码、版本清单和许可证 |
+
+## 在现有工作站运行
+
+当前运行脚本、仿真接口、第三方源码和机器人／物体资产已收进本仓库，演示不依赖旧开发工作区。先从本私有仓库 Release 安装大权重，再建立隔离环境并编译 ROS；完整命令和验证边界见[安装说明](docs/setup.md)。
+
+在当前工作站，从本仓库目录执行：
+
+```bash
+bash scripts/part_grasp/demo_graspgen.sh
 ```
-pip install -r requirements.txt
+
+该入口注册一次新的杯柄演示，运行、核验并生成视频；不会覆盖历史输出。动作规划存在波动，不保证每次复跑成功。模型使用官方预训练权重，无本项目新训练。
+
+无需 ROS 即可查看部位标注：
+
+```bash
+python -m http.server 8766 --directory data/contact_regions/review
 ```
 
-Run `catkin build active_grasp` to build the package.
+打开 `http://127.0.0.1:8766/index.html`，可切换物体、接触部位并拖拽旋转。
 
-Finally, download the [assets folder](https://drive.google.com/file/d/1xJF9Cd82ybCH3nCdXtQRktTr4swDcNFD/view) and extract it inside the repository.
+## 版本管理
 
-## Experiments
+这是用户的独立私有项目仓库：`izayang/task-motion-aware-active-grasping`。本地开发仓库的 Git 远程只指向此仓库，不再保留指向官方或本地基线的远程。官方来源保留为引用，不作为推送目标。所有后续开发继续在同一个目录，不另建开发副本。
 
-Start a roscore.
-
-```
-roscore
-```
-
-To run simulation experiments.
-
-```
-roslaunch active_grasp env.launch sim:=true
-python3 scripts/run.py nbv
-```
-
-To run real-world experiments.
-
-```
-roslaunch active_grasp hw.launch
-roslaunch active_grasp env.launch sim:=false
-python3 scripts/run.py nbv --wait-for-input
-```
+GraspGen 大权重及 GPU 依赖安装包保存在同一私有仓库的 Release；VGN 小权重、标注模型、第三方源码和精选视频随 Git 保存。Conda 环境和完整实验轨迹不进入 Git。原始实验记录未删除，完整数据仍可在现有工作区追溯。

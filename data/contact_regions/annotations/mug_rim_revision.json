@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-17",
+  "request": "Merge cup rim into inner and outer walls",
+  "changed_faces": 1836,
+  "outer_rim_faces": 1604,
+  "inner_rim_faces": 232,
+  "other_labels_unchanged": true,
+  "source_geometry_unchanged": true
+}

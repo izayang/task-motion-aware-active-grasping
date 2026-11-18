@@ -1,0 +1,16 @@
+{
+  "phase": "visible_part_conditioned_active_grasping",
+  "recommended_config": "graspgen_recommended.json",
+  "note": "Configuration summary only. Runtime flags are registered by prepare_graspgen.py; see the recommended config for current grasp-map and execution settings.",
+  "collision_profile": "observed_geometry_only",
+  "grasp_execution_profile": "activegrasp",
+  "motion_objective": {
+    "weight": 0.25,
+    "metric": "trajectory_time",
+    "rule": "normalized_difference"
+  },
+  "pose_estimation": false,
+  "annotation_status": "six_objects_approved_by_user_rim_merged_into_walls",
+  "online_part_conditioning": true,
+  "online_input_contract": "Only visible current-frame surface labels and accumulated past observations; full model and simulator poses stay in rendering/evaluation."
+}

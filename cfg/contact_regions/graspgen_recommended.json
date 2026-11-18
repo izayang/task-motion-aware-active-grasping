@@ -1,0 +1,38 @@
+{
+  "name": "2026-11-18 success-priority demonstration",
+  "method": "gg_contact_support_best_nomap",
+  "finger_contact_guard": true,
+  "objects": ["025_mug", "043_phillips_screwdriver"],
+  "tasks": ["handle", "body_inner", "metal"],
+  "yaw": [0, 90],
+  "occlusion": ["external"],
+  "repeats": 2,
+  "seed": 2026111804,
+  "default_demo": {"object": "025_mug", "task": "handle", "yaw": 0},
+  "tested_batch": "outputs/graspgen_20261118/support_selection_32",
+  "tested_outcomes": {"trials": 16, "pickups": 15, "strict_part_successes": 11, "mean_task_seconds": 27.9371},
+  "algorithm_settings_reference": {
+    "backend": "part_obb",
+    "information": "contacts",
+    "quality_threshold": 0.8,
+    "fixed_pose_history_frames": 12,
+    "view_information_weights": {"geometry": 0.2, "part_region": 0.4, "contact_improvement": 0.4},
+    "camera_trajectory_time_weight": 0.25,
+    "support_cost_weight": 10.0,
+    "stable_priority_gap": 0.02,
+    "author_candidate_limit": 4,
+    "author_complete_approach": true,
+    "author_planning_feedback": true,
+    "author_grasp_map": "empty_diagnostic",
+    "physical_collisions": true,
+    "imagination_enabled": false
+  },
+  "reference_note": "prepare_graspgen.py resolves method into runtime flags; algorithm_settings_reference documents the tested defaults, not independent runtime overrides.",
+  "limits": [
+    "Two objects and fixed development scenes; not held-out generalization.",
+    "Higher success and longer time than paired control; no acceleration claim.",
+    "Grasp planning omits environment geometry; physical collisions, self-collision, path completion and arrival checks remain. No collision-avoidance claim.",
+    "Visible-only ideal part labels and accumulated observations; reset-supplied target crop AABB and known horizontal-table assumption are shared priors.",
+    "Unknown actual part contacts are not counted as task success."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "vgn_region_nomap": {
+    "trials": 16,
+    "pickups": 5,
+    "task_successes": 4,
+    "mean_task_seconds": 24.648323194123805,
+    "mean_frames": 57.5,
+    "mean_decisions": 3.125,
+    "failures": {
+      "未找到稳定且可达的部位候选：maximum_observations": 9,
+      "执行阶段：failed": 2,
+      "抓起，但实际部位未确定": 1
+    }
+  },
+  "gg_verify_nomap": {
+    "trials": 16,
+    "pickups": 7,
+    "task_successes": 6,
+    "mean_task_seconds": 19.99214210230275,
+    "mean_frames": 18.4375,
+    "mean_decisions": 1.5,
+    "failures": {
+      "执行阶段：failed": 1,
+      "执行阶段：approach_execution_failed": 7,
+      "执行阶段：grasp_pose_not_reached": 1,
+      "抓起，但接触了不允许部位": 1
+    }
+  },
+  "gg_contact_feedback": {
+    "trials": 16,
+    "pickups": 7,
+    "task_successes": 4,
+    "mean_task_seconds": 69.53006418302539,
+    "mean_frames": 40.8125,
+    "mean_decisions": 4.0625,
+    "failures": {
+      "抓起，但实际部位未确定": 3,
+      "规划反馈后仍未找到可执行部位候选：maximum_observations": 2,
+      "执行阶段：grasp_pose_not_reached": 4,
+      "规划反馈后仍未找到可执行部位候选：maximum_decisions": 3
+    }
+  },
+  "gg_region_nomap": {
+    "trials": 16,
+    "pickups": 8,
+    "task_successes": 6,
+    "mean_task_seconds": 20.917611120647052,
+    "mean_frames": 19.5625,
+    "mean_decisions": 1.625,
+    "failures": {
+      "抓起，但接触了不允许部位": 1,
+      "执行阶段：approach_execution_failed": 6,
+      "执行阶段：grasp_pose_not_reached": 2,
+      "抓起，但实际部位未确定": 1
+    }
+  },
+  "gg_contact_nomap": {
+    "trials": 16,
+    "pickups": 9,
+    "task_successes": 7,
+    "mean_task_seconds": 20.85734297937597,
+    "mean_frames": 19.6875,
+    "mean_decisions": 1.6875,
+    "failures": {
+      "执行阶段：approach_execution_failed": 6,
+      "抓起，但实际部位未确定": 2,
+      "执行阶段：grasp_pose_not_reached": 1
+    }
+  }
+}

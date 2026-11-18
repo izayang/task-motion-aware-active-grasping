@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "object_id": "031_spoon",
+  "name": "勺子",
+  "status": "draft_pending_user_review",
+  "source_obj": "data/contact_regions/raw/031_spoon/textured.obj",
+  "source_obj_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
+  "vertex_count": 8825,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "031_spoon.npz",
+  "parts": {
+    "1": "塑料握柄",
+    "2": "金属连接杆",
+    "3": "勺头"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "仅塑料握柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "只允许红色塑料握柄",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "bowl",
+      "name": "仅勺头",
+      "allowed_parts": [
+        3
+      ],
+      "note": "允许勺头正反两面",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "handle_stem",
+      "name": "握柄＋连接杆",
+      "allowed_parts": [
+        1,
+        2
+      ],
+      "note": "允许柄部与细金属连接杆",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      -0.03824033302108746,
+      -0.002949707885760587
+    ],
+    "axial_unit_xy": [
+      0.9409558348034174,
+      -0.3385293442958884
+    ],
+    "handle_boundary_m": 0.023,
+    "bowl_boundary_m": -0.024
+  },
+  "counts": {
+    "1": 4112,
+    "2": 2578,
+    "3": 9694
+  },
+  "area_m2": {
+    "1": 0.0040961077628995125,
+    "2": 0.001191573439416009,
+    "3": 0.00518127714229534
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

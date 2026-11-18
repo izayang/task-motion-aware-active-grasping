@@ -1,0 +1,18 @@
+# 项目文档索引
+
+当前项目入口是根目录 [README](../README.md)。历史实验不自动成为最新默认设置。
+
+| 文档 | 用途与状态 |
+|---|---|
+| [最新 GraspGen 实验](graspgen_night_experiments_20261118.md) | 224 次闭环实验、最后推荐配置、成功与失败边界 |
+| [GraspGen 接入](graspgen_closed_loop.md) | 后端、坐标变换、评分接口；首轮实现说明 |
+| [接触部位任务](part_conditioned_grasping.md) | 可见标注、历史融合、物理部位核验 |
+| [部位标注](contact_regions.md) | 六物体区域定义和交互检查界面 |
+| [相关工作](contact_region_related_work.md) | 指定部位抓取的论文与开源线索 |
+| [杯柄诊断](mug_handle_diagnosis.md) | VGN 候选与遮挡失败分析 |
+| [执行器对齐](execution_alignment.md) | 执行逻辑及碰撞设置的历史对照 |
+| [安装与工作区](setup.md) | 本机运行依赖、下载与迁移限制 |
+
+较早的 `task_motion_pilot.md`、`path_information_experiment.md`、`reobservation_diagnosis_20261117.md` 和 `workspace_knowledge_experiment.md` 保留为研究过程。尤其人工已知空域方案已被否决为主方法，不能引用其结果代表当前能力。
+
+文档内标为“本机附件”的历史数据没有上传，路径相对原工作区；它们不是 GitHub 网页链接。当前 2026-11-18 的精简报告已收进 [results](../results/graspgen_20261118/README.md)，演示收进 [demos](../demos/graspgen_20261118/README.md)。

@@ -1,0 +1,23 @@
+{
+  "object_id": "043_phillips_screwdriver",
+  "source_obj": "data/contact_regions/raw/043_phillips_screwdriver/textured.obj",
+  "source_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+  "source_center_m": [
+    -0.042698,
+    0.003381499999999999,
+    0.0173985
+  ],
+  "dimensions_m": [
+    0.194858,
+    0.106967,
+    0.035515000000000005
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.1,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "e21044ec376a04faa6b7f4b583049d940d8905e158f0e0d16b67068fc163014b",
+  "vhacd_hulls": 4
+}

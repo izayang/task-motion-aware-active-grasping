@@ -1,0 +1,23 @@
+{
+  "object_id": "048_hammer",
+  "source_obj": "data/contact_regions/raw/048_hammer/textured.obj",
+  "source_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+  "source_center_m": [
+    -0.03772299999999999,
+    -0.022710999999999995,
+    0.015792
+  ],
+  "dimensions_m": [
+    0.18219999999999997,
+    0.33272199999999996,
+    0.032862
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.65,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "a84f7fc1cdd38461e1037728942ab6a1264c80e5d809bd65959ea5d73cb1ef90",
+  "vhacd_hulls": 8
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "name": "robot_helpers",
+    "url": "/home/ps/Documents/ChatGPT/467finalproj/third_party/robot_helpers",
+    "commit": "ba6e7afeda5e74afdf509384d4f3aad895396b19",
+    "local_modifications": " robot_helpers/ros/moveit.py | 6 +++++-\n 1 file changed, 5 insertions(+), 1 deletion(-)\n"
+  },
+  {
+    "name": "vgn",
+    "url": "/home/ps/Documents/ChatGPT/467finalproj/third_party/vgn",
+    "commit": "f51c3fda136f12326b50141aa519395644da5c27",
+    "local_modifications": ""
+  },
+  {
+    "name": "trac_ik",
+    "url": "https://github.com/traclabs/trac_ik.git",
+    "commit": "799a4e7aa668b57a8c1782e19ac15ecaaa92c28d",
+    "local_modifications": ""
+  },
+  {
+    "name": "franka_gripper",
+    "url": "https://github.com/frankaemika/franka_ros.git",
+    "commit": "35e1f654426e04bc9f83b73af4ab68a3fb145c84",
+    "local_modifications": " franka_gripper/CMakeLists.txt | 14 +++++++++++---\n 1 file changed, 11 insertions(+), 3 deletions(-)\n"
+  },
+  {
+    "name": "GraspGen",
+    "url": "https://github.com/NVlabs/GraspGen.git",
+    "commit": "2dd8852e1be60f5f9d277fafcc621835cdf59110",
+    "local_modifications": "data/graspgen/lazy_optional_imports.patch; included in vendored files"
+  }
+]

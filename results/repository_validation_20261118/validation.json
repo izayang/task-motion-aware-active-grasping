@@ -1,0 +1,19 @@
+{
+  "purpose": "Packaging/path migration validation, excluded from historical 224-trial statistics",
+  "ros_build": "10/10 packages succeeded in repository-local workspace",
+  "unit_tests": "26/26 passed",
+  "demo_summary": {
+    "gg_contact_support_best_nomap": {
+      "trials": 1,
+      "pickups": 1,
+      "task_successes": 1,
+      "mean_task_seconds": 18.166999683715403,
+      "mean_frames": 24.0,
+      "mean_decisions": 1.0,
+      "failures": {}
+    }
+  },
+  "algorithm_changes": "No thresholds, scores or sampling settings retuned; runtime and asset paths moved into repository",
+  "platform": "Linux x86_64, RTX 5080; existing locked environments reused",
+  "fresh_os_install_tested": false
+}

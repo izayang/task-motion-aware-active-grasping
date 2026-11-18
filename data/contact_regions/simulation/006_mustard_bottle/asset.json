@@ -1,0 +1,23 @@
+{
+  "object_id": "006_mustard_bottle",
+  "source_obj": "data/contact_regions/raw/006_mustard_bottle/textured.obj",
+  "source_sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+  "source_center_m": [
+    -0.015338999999999998,
+    -0.0234985,
+    0.09249750000000001
+  ],
+  "dimensions_m": [
+    0.09719799999999999,
+    0.066621,
+    0.191301
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.6,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "389585c139b00668db5fed01bfbd1255f0fe6b6f7ea8e7a032a4f4cc8e96e55b",
+  "vhacd_hulls": 4
+}

@@ -18,16 +18,40 @@ from .grasp_validation import GraspValidation
 from .corridor_observation import corridor_view_gains,seen_free
 from .view_objective import rank_views
 from .timer import Timer
+from .author_execution import execute_author_candidates,execute_prepared_author
 
 
 class FeedbackGraspController(GraspValidation,PlannedCameraController):
     recovery=True
     environment_padding=.0075
+    grasp_execution_profile='checked'
 
     def __init__(self,policy):
         super().__init__(policy)
         self.state_validity=rospy.ServiceProxy('/check_state_validity',GetStateValidity)
         self.forward_kinematics=rospy.ServiceProxy('/compute_fk',GetPositionFK)
+
+    def configure_grasp_execution(self, profile):
+        if profile not in ('checked','activegrasp'):
+            raise ValueError('Expected checked or activegrasp grasp execution')
+        self.grasp_execution_profile=profile
+
+    def select_author_candidate(self):
+        """Keep online stability/quality; defer motion to the author executor."""
+        candidates=self.eligible_candidates()
+        event=dict(frame=len(self.policy.views),candidates=[],
+            execution_profile='activegrasp',full_action_preflight=False,
+            result='no_stable_candidate')
+        self.validation_trace.append(event)
+        if not candidates:return None
+        candidate=candidates[0]
+        event['candidates'].append(dict(rank=0,quality=candidate['quality'],
+            voxel=list(candidate['voxel_index']),pose=candidate['grasp'].pose.as_matrix().tolist(),
+            attempts=[],feedback='deferred_to_author_executor'))
+        event.update(result='selected_for_author_execution',selected_rank=0)
+        self.policy.best_grasp=candidate['grasp']
+        return dict(execution_profile='activegrasp',grasp=candidate['grasp'],
+            fallback_candidates=candidates[:getattr(self,'author_candidate_limit',1)])
 
     def add_collision_mesh(self,name,mesh):
         super().add_collision_mesh(name,mesh)
@@ -79,12 +103,18 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 validation_eligible=bool(self.eligible_candidates()),feedback_cooldown_until=self.validation_after)
 
     def validate_candidates(self):
+        if self.grasp_execution_profile=='activegrasp':
+            return self.select_author_candidate()
         self.phase_callback('grasp_validation')
         start=time.monotonic()
         map_log=self.refresh_observed_scene()
         self.executor_log.update(target_padding_m=self.policy.tsdf.voxel_size,
             target_permission_links=['panda_leftfinger','panda_rightfinger'])
-        event=dict(frame=len(self.policy.views),recovery=self.recovery,candidates=[],map=map_log)
+        event=dict(frame=len(self.policy.views),recovery=self.recovery,candidates=[],map=map_log,
+            collision_profile=getattr(self,'collision_profile','strict_depth_evidence'),
+            minimum_corridor_free=self.minimum_corridor_free,
+            corridor_gate_enabled=self.minimum_corridor_free>0,
+            environment_padding_m=self.environment_padding)
         if len(self.unknown_points):
             p=self.policy
             intr={k:getattr(p.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
@@ -140,7 +170,10 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                     if reason in ('quality_history_stable','maximum_observations') and self.eligible_candidates():
                         prepared=self.validate_candidates()
                         if prepared is not None:
-                            self.stop_reason='executable_grasp_found';return prepared
+                            self.stop_reason=('stable_grasp_for_author_execution'
+                                if prepared.get('execution_profile')=='activegrasp'
+                                else 'executable_grasp_found')
+                            return prepared
                         if not self.recovery:
                             self.stop_reason='single_candidate_rejected';return None
                         self.feedback_trace.append(dict(frame=len(self.policy.views),
@@ -201,5 +234,10 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         result=self.stop_reason or 'aborted'
         if prepared is not None:
             self.phase_callback('grasp_execution')
-            with Timer('grasp_time'):result=self.execute_prepared(prepared)
+            with Timer('grasp_time'):
+                result=(execute_author_candidates(self,prepared)
+                    if prepared.get('execution_profile')=='activegrasp'
+                    else execute_prepared_author(self,prepared)
+                    if prepared.get('execution_profile')=='author_prepared'
+                    else self.execute_prepared(prepared))
         return self.collect_info(result)

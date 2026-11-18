@@ -1,0 +1,114 @@
+{
+  "paired_screw_handle_09_vs_10.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 1920,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "23.400000"
+    }
+  },
+  "trial_06.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "23.800000"
+    }
+  },
+  "trial_09.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "15.300000"
+    }
+  },
+  "trial_10.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "23.400000"
+    }
+  },
+  "trial_13.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "31.700000"
+    }
+  },
+  "trial_17.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "21.900000"
+    }
+  },
+  "trial_19.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "30.400000"
+    }
+  },
+  "trial_32.mp4": {
+    "decode_ok": true,
+    "programs": [],
+    "streams": [
+      {
+        "width": 960,
+        "height": 720,
+        "r_frame_rate": "10/1"
+      }
+    ],
+    "format": {
+      "duration": "30.200000"
+    }
+  }
+}

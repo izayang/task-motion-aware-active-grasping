@@ -34,7 +34,8 @@ class ContactTaskPolicy(PlannedTaskPolicy):
         task_fields={};contact_gains={};combined={}
         # Both tasks scored on exactly the same observed state for a diagnostic
         # counterfactual. Both G and T pay this instrumentation cost equally.
-        for task in ('top','side'):
+        tasks = ('top','side','unconstrained') if self.task == 'unconstrained' else ('top','side')
+        for task in tasks:
             hypotheses=contact_hypotheses(self.latest_prediction,self.tsdf.voxel_size,
                 self.T_base_task.as_matrix(),self.bbox.min,self.bbox.max,task)
             gains,metadata=contact_utilities(hypotheses,poses,cloud,self.camera_frames,

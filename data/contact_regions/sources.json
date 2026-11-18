@@ -1,0 +1,141 @@
+{
+  "dataset": "Yale-CMU-Berkeley Object and Model Set",
+  "index_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "accessed_date": "2026-11-17",
+  "objects": [
+    {
+      "id": "025_mug",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/025_mug_google_16k.tgz",
+      "archive_sha256": "4b640afc1baaa940b66948d1e59426d8da2c5a16558c7c7a118bbe28d0737de5",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/025_mug/texture_map.png",
+          "bytes": 5777448,
+          "sha256": "1131a0ee591d59e0a77e55ff9d72aeac07af76a0f9ed09cbd01489498649ef1f"
+        },
+        {
+          "path": "data/contact_regions/raw/025_mug/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/025_mug/textured.obj",
+          "bytes": 1489543,
+          "sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57"
+        }
+      ]
+    },
+    {
+      "id": "043_phillips_screwdriver",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/043_phillips_screwdriver_google_16k.tgz",
+      "archive_sha256": "74db04d49c13cd7cb79a29dd4e25d497970cdaebecd78e34bd6263d8b281b26c",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/043_phillips_screwdriver/texture_map.png",
+          "bytes": 3527454,
+          "sha256": "1d7036713920d3d4780ad1194e18bbcf14d852b35900bdf146640cc5f4e63b89"
+        },
+        {
+          "path": "data/contact_regions/raw/043_phillips_screwdriver/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/043_phillips_screwdriver/textured.obj",
+          "bytes": 1431783,
+          "sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314"
+        }
+      ]
+    },
+    {
+      "id": "048_hammer",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/048_hammer_google_16k.tgz",
+      "archive_sha256": "4745093ebe83e71e4ec80f5fa438a42a7175a0df6e5e2c6964a23085bc6ae195",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/048_hammer/texture_map.png",
+          "bytes": 4403069,
+          "sha256": "e43d661b221f620e0f87f542682694ce34bb0651a9a9c7c979c4000d8abf1a8c"
+        },
+        {
+          "path": "data/contact_regions/raw/048_hammer/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/048_hammer/textured.obj",
+          "bytes": 1434085,
+          "sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430"
+        }
+      ]
+    },
+    {
+      "id": "033_spatula",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/033_spatula_google_16k.tgz",
+      "archive_sha256": "0e1e538e1d27c3fbb911841c4696cf6044f9f7f55925499fd0371b5d5b1a1344",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/033_spatula/texture_map.png",
+          "bytes": 3632414,
+          "sha256": "118d5aa0c705aa1c67beab3d13580738b669fd356db1734a2e4a3ee065150b65"
+        },
+        {
+          "path": "data/contact_regions/raw/033_spatula/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/033_spatula/textured.obj",
+          "bytes": 1435119,
+          "sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1"
+        }
+      ]
+    },
+    {
+      "id": "031_spoon",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/031_spoon_google_16k.tgz",
+      "archive_sha256": "cb1b73e9fcd2d40076ac051d954c2979fc7dedc988a7ff3434159d7db93b2de8",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/031_spoon/texture_map.png",
+          "bytes": 2763484,
+          "sha256": "119f29b0ea54b7e8d2d865a1c4f7d16954efdcd60c5ca2b58604e90abdb46c8b"
+        },
+        {
+          "path": "data/contact_regions/raw/031_spoon/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/031_spoon/textured.obj",
+          "bytes": 1442630,
+          "sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f"
+        }
+      ]
+    },
+    {
+      "id": "006_mustard_bottle",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/006_mustard_bottle_google_16k.tgz",
+      "archive_sha256": "992621f78a4fa6267da71418e530cd547bd066775da0242e578ddfb561d7cb5d",
+      "files": [
+        {
+          "path": "data/contact_regions/raw/006_mustard_bottle/texture_map.png",
+          "bytes": 8912487,
+          "sha256": "1e0114f5ce3c98fbf7e14f7bd8c46a995b992d0a92b7370cb5fbd046e0e2c63d"
+        },
+        {
+          "path": "data/contact_regions/raw/006_mustard_bottle/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/raw/006_mustard_bottle/textured.obj",
+          "bytes": 1435064,
+          "sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19"
+        }
+      ]
+    }
+  ]
+}

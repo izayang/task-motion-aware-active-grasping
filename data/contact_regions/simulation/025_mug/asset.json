@@ -1,0 +1,23 @@
+{
+  "object_id": "025_mug",
+  "source_obj": "data/contact_regions/raw/025_mug/textured.obj",
+  "source_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+  "source_center_m": [
+    -0.008857000000000004,
+    0.0173395,
+    0.040119499999999995
+  ],
+  "dimensions_m": [
+    0.116984,
+    0.09313099999999999,
+    0.08130299999999999
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.12,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "d972ed95207eccee59346607f1865129f20c129ced2321ac4d906d531d2bc3a3",
+  "vhacd_hulls": 45
+}

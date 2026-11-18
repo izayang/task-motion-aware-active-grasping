@@ -22,6 +22,7 @@ class TaskNextBestView(NextBestView):
         self.decision_trace=[]
 
     def compatible(self,angles):
+        if self.task=='unconstrained':return np.ones_like(np.asarray(angles),dtype=bool)
         if self.task=='top':return np.asarray(angles)<=30
         if self.task=='side':return (np.asarray(angles)>=60)&(np.asarray(angles)<=120)
         raise ValueError(self.task)

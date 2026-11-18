@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "object_id": "043_phillips_screwdriver",
+  "name": "螺丝刀",
+  "status": "accepted_by_user",
+  "source_obj": "data/contact_regions/raw/043_phillips_screwdriver/textured.obj",
+  "source": "YCB · CC BY 4.0",
+  "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "source_obj_sha256": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+  "vertex_count": 8481,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "043_phillips_screwdriver.npz",
+  "parts": {
+    "1": "握柄",
+    "2": "金属杆",
+    "3": "十字刀头"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "仅握柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "夹持塑料／橡胶握柄",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "metal",
+      "name": "握柄以外的金属部分",
+      "allowed_parts": [
+        2,
+        3
+      ],
+      "note": "允许金属长杆与刀头，不包含握柄",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      -0.009883780949882636,
+      0.015918550346055087
+    ],
+    "axial_unit_xy": [
+      0.8938354600321852,
+      0.44839510522423387
+    ],
+    "handle_boundary_m": -0.045,
+    "tip_boundary_m": -0.132
+  },
+  "counts": {
+    "1": 13040,
+    "2": 2800,
+    "3": 544
+  },
+  "area_m2": {
+    "1": 0.011465274605567746,
+    "2": 0.0017320192887435686,
+    "3": 0.00023258689756851985
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

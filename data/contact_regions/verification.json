@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-17",
+  "objects": [
+    {
+      "object_id": "025_mug",
+      "faces": 16384,
+      "tasks": 3,
+      "status": "accepted_by_user",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    },
+    {
+      "object_id": "043_phillips_screwdriver",
+      "faces": 16384,
+      "tasks": 2,
+      "status": "accepted_by_user",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    },
+    {
+      "object_id": "048_hammer",
+      "faces": 16384,
+      "tasks": 2,
+      "status": "accepted_by_user",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    },
+    {
+      "object_id": "033_spatula",
+      "faces": 16384,
+      "tasks": 3,
+      "status": "accepted_by_user",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    },
+    {
+      "object_id": "polyhaven_wooden_spoon",
+      "faces": 6576,
+      "tasks": 3,
+      "status": "draft_pending_user_review",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    },
+    {
+      "object_id": "006_mustard_bottle",
+      "faces": 16384,
+      "tasks": 2,
+      "status": "accepted_by_user",
+      "source_hash_matches": true,
+      "all_faces_labeled": true
+    }
+  ],
+  "total_faces": 88496,
+  "total_tasks": 15,
+  "spoon_preview_preserves_all_faces": true,
+  "controller_tests_passed_previous_phase": 21,
+  "closed_loop_grasp_trials": 0,
+  "annotation_status": "five accepted by user; replacement spoon pending review",
+  "replacement_spoon_browser_checked": [
+    "model replacement and source credit",
+    "top concave surface",
+    "side silhouette",
+    "back surface via drag",
+    "handle+neck isolated selection",
+    "all three part colors"
+  ]
+}

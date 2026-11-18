@@ -1,0 +1,42 @@
+diff --git a/grasp_gen/grasp_server.py b/grasp_gen/grasp_server.py
+index 4699ef7..93bd974 100644
+--- a/grasp_gen/grasp_server.py
++++ b/grasp_gen/grasp_server.py
+@@ -17,7 +17,6 @@ from pathlib import Path
+ 
+ from grasp_gen.dataset.dataset import collate
+ from grasp_gen.models.grasp_gen import GraspGen
+-from grasp_gen.models.m2t2 import M2T2
+ from grasp_gen.utils.point_cloud_utils import knn_points, point_cloud_outlier_removal
+ from grasp_gen.robot import load_control_points_for_visualization
+ from grasp_gen.utils.logging_config import get_logger
+@@ -97,6 +96,7 @@ class GraspGenSampler:
+         self.cfg = cfg
+         # Initialize model and load checkpoint
+         if cfg.eval.model_name == "m2t2":
++            from grasp_gen.models.m2t2 import M2T2
+             model = M2T2.from_config(cfg.m2t2)
+             ckpt = torch.load(cfg.eval.checkpoint)
+             model.load_state_dict(ckpt["model"])
+diff --git a/grasp_gen/models/model_utils.py b/grasp_gen/models/model_utils.py
+index 759d000..413c5ed 100644
+--- a/grasp_gen/models/model_utils.py
++++ b/grasp_gen/models/model_utils.py
+@@ -17,7 +17,6 @@ import numpy as np
+ import torch
+ import torch.nn as nn
+ 
+-from grasp_gen.models.pointnet.pointnet2_modules import PointnetSAModule
+ from grasp_gen.utils.logging_config import get_logger
+ 
+ logger = get_logger(__name__)
+@@ -134,6 +133,9 @@ class PointNetPlusPlus(nn.Module):
+     def __init__(
+         self, activation="relu", bn=False, output_embedding_dim=512, feature_dim=-1
+     ):
++        # Load the CUDA PointNet extension only for a PointNet checkpoint.
++        # The released Franka checkpoint uses PTv3 and never calls this branch.
++        from grasp_gen.models.pointnet.pointnet2_modules import PointnetSAModule
+         mlp = []
+         for elem in OBJ_MLPS:
+             mlp.append(elem.copy())

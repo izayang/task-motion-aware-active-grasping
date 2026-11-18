@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "object_id": "048_hammer",
+  "name": "锤子",
+  "status": "accepted_by_user",
+  "source_obj": "data/contact_regions/raw/048_hammer/textured.obj",
+  "source": "YCB · CC BY 4.0",
+  "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "source_obj_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
+  "vertex_count": 8521,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "048_hammer.npz",
+  "parts": {
+    "1": "木柄",
+    "2": "金属锤头"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "仅木柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "夹持木质柄部",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "head",
+      "name": "仅锤头",
+      "allowed_parts": [
+        2
+      ],
+      "note": "允许金属锤头，包含锤面与拔钉爪",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      -0.034875294578915174,
+      -0.003506709490675028
+    ],
+    "axial_unit_xy": [
+      0.37316324824372704,
+      -0.9277656978786134
+    ],
+    "head_boundary_m": -0.086,
+    "claw_extension_axial_max_m": -0.055,
+    "claw_extension_cross_min_m": 0.018
+  },
+  "counts": {
+    "1": 6770,
+    "2": 9614
+  },
+  "area_m2": {
+    "1": 0.02624229370055036,
+    "2": 0.014885675852423823
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

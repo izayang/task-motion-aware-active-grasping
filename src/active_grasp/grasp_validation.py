@@ -23,6 +23,11 @@ class GraspValidation:
 
     def corridor_evidence(self, trajectories):
         """Default remains depth-only; experiments can declare other evidence."""
+        if self.minimum_corridor_free <= 0.:
+            return np.empty((0, 3)), dict(samples=0, free_samples=0,
+                free_fraction=0., check_enabled=False,
+                criterion='disabled_by_collision_profile; no free-space certification',
+                scope='known-geometry path checks remain; unknown-space gate disabled')
         return corridor_evidence(self.policy, trajectories)
 
     def _scene_snapshot(self):
