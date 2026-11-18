@@ -66,4 +66,4 @@ python -m http.server 8766 --directory data/contact_regions/review
 
 这是用户的独立私有项目仓库：`izayang/task-motion-aware-active-grasping`。本地开发仓库的 Git 远程只指向此仓库，不再保留指向官方或本地基线的远程。官方来源保留为引用，不作为推送目标。所有后续开发继续在同一个目录，不另建开发副本。
 
-GraspGen 大权重及 GPU 依赖安装包保存在同一私有仓库的 Release；VGN 小权重、标注模型、第三方源码和精选视频随 Git 保存。Conda 环境和完整实验轨迹不进入 Git。原始实验记录未删除，完整数据仍可在现有工作区追溯。
+GraspGen 大权重保存在同一私有仓库的 Release；VGN 小权重、标注模型、第三方源码和精选视频随 Git 保存。GPU 及其他软件依赖通过 `environment/` 中的版本清单安装，不上传安装包或 Conda 环境。完整实验轨迹不进入 Git；原始实验记录未删除，完整数据仍可在现有工作区追溯。

@@ -128,6 +128,7 @@ scikit-learn==1.9.1
 scipy==1.15.3
 setuptools==80.10.2
 shapely==2.2.0
+spconv-cu126==2.3.8
 stack-data==0.6.3
 svg.path==7.1
 sympy==1.14.0

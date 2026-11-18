@@ -4,7 +4,7 @@
 
 ## 仓库包含什么
 
-算法、运行记录器、仿真接口、机器人网格、六物体原始／仿真网格与标注、VGN 小权重，以及实际使用的 GraspGen、VGN、robot_helpers、TRAC-IK、Franka gripper 源码均随 Git 保存。GraspGen 的两个大权重和本机验证过的 spconv 安装包放在同一私有仓库的 Release `v0.1.0-graspgen-demo`。许可见根目录 THIRD_PARTY.md 和各依赖目录。
+算法、运行记录器、仿真接口、机器人网格、六物体原始／仿真网格与标注、VGN 小权重，以及实际使用的 GraspGen、VGN、robot_helpers、TRAC-IK、Franka gripper 源码均随 Git 保存。GraspGen 的两个大权重放在同一私有仓库的 Release `v0.1.1-graspgen-demo`。GPU 及其他依赖仅保存环境 txt 和安装命令；例如 spconv-cu126==2.3.8 由 pip 从官方包源安装，不需要 Release 安装包。许可见根目录 THIRD_PARTY.md 和各依赖目录。
 
 活动演示入口不再依赖旧的 `active_grasp_original`、父目录 `runtime` 或 `reproduction`。历史顶层分析脚本保留作旧实验资料；当前支持入口是 `scripts/part_grasp/demo_graspgen.sh` 和本页命令。
 
