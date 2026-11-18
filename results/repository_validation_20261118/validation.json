@@ -15,5 +15,29 @@
   },
   "algorithm_changes": "No thresholds, scores or sampling settings retuned; runtime and asset paths moved into repository",
   "platform": "Linux x86_64, RTX 5080; existing locked environments reused",
-  "fresh_os_install_tested": false
+  "fresh_os_install_tested": false,
+  "clean_checkout": {
+    "commit": "7b63842f2c23afcdadaefe137d29c193daf46b2d",
+    "method": "Temporary clean Git clone, own catkin workspace, reused locked Conda environments and hash-verified Release weights",
+    "build": "10/10 packages succeeded",
+    "entrypoint_exit_code": 0,
+    "demo_summary": {
+      "gg_contact_support_best_nomap": {
+        "trials": 1,
+        "pickups": 1,
+        "task_successes": 1,
+        "mean_task_seconds": 17.763589542359114,
+        "mean_frames": 23.0,
+        "mean_decisions": 1.0,
+        "failures": {}
+      }
+    },
+    "video": "clean_checkout_demo.mp4",
+    "fixes_found": [
+      "VGN weight excluded by upstream nested .gitignore; explicitly tracked",
+      "Experiment provenance paths now support output outside repository"
+    ]
+  },
+  "annotated_objects": "All six catalog objects: source mesh SHA-256 matches; source, labels, simulation assets and review HTML tracked",
+  "official_repository": "Commit, clean status, git config and 38 tracked file hashes unchanged"
 }
