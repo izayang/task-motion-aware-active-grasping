@@ -4,7 +4,7 @@
 
 ## 仓库包含什么
 
-算法、运行记录器、仿真接口、机器人网格、六物体原始／仿真网格与标注、VGN 小权重，以及实际使用的 GraspGen、VGN、robot_helpers、TRAC-IK、Franka gripper 源码均随 Git 保存。GraspGen 的两个大权重放在同一私有仓库的 Release `v0.1.1-graspgen-demo`。GPU 及其他依赖仅保存环境 txt 和安装命令；例如 spconv-cu126==2.3.8 由 pip 从官方包源安装，不需要 Release 安装包。许可见根目录 THIRD_PARTY.md 和各依赖目录。
+算法、运行记录器、仿真接口、机器人网格、六物体原始／仿真网格与标注、VGN 小权重，以及实际使用的 GraspGen、VGN、robot_helpers、TRAC-IK、Franka gripper 源码均随 Git 保存。GraspGen 的两个大权重不放入普通 Git，安装脚本从作者固定版本 `ec1ccbb5eec0680db669246ac312a3636f16ee43` 下载并校验。GPU 及其他依赖仅保存环境 txt 和安装命令；例如 spconv-cu126==2.3.8 由 pip 从官方包源安装，不需要 Release 安装包。许可见根目录 THIRD_PARTY.md 和各依赖目录。
 
 活动演示入口不再依赖旧的 `active_grasp_original`、父目录 `runtime` 或 `reproduction`。历史顶层分析脚本保留作旧实验资料；当前支持入口是 `scripts/part_grasp/demo_graspgen.sh` 和本页命令。
 
@@ -13,13 +13,15 @@
 本轮环境是 Linux x86_64、Conda、NVIDIA 驱动和 CUDA 12.8 版 PyTorch，显卡 RTX 5080。环境锁是该平台的已安装版本快照，不是跨平台配置。系统需有编译工具、CMake、SWIG、pkg-config、ffmpeg 和 Noto CJK 字体；大部分 ROS 依赖由 Conda 提供。Ubuntu 可安装 `build-essential cmake swig pkg-config ffmpeg fonts-noto-cjk`。先安装 Conda；不要手动向系统 Python 混装 ROS 依赖。
 
 1. 克隆自己的私有仓库。保留 `third_party/`，无需克隆作者 ActiveGrasp 仓库。
-2. 从本仓库 Release 下载全部附件，在浏览器已登录有权限的 GitHub 账户即可。将文件放在同一下载目录，然后运行：
+2. 下载本项目实际使用的两个权重：
 
 ```bash
-python3 tools/install_release_assets.py --from-dir /path/to/downloaded-assets
+python3 tools/install_release_assets.py
 ```
 
-也可在已登录 GitHub CLI 的终端运行 `python3 tools/install_release_assets.py`。脚本从本私有仓库下载，并逐个校验大小和 SHA-256 后安装；不会内置 token。VGN 小权重已经在 Git 内。
+默认通过作者公开下载地址安装，不需要 GitHub CLI 或账号凭据。固定来源、完整大小和 SHA-256 在 `environment/release_assets.json`；下载完成并校验通过后才安装。VGN 小权重已经在 Git 内。
+
+也可按清单中的地址手动下载到同一目录，再运行 `python3 tools/install_release_assets.py --from-dir /path/to/downloaded-weights`。只有本私有仓库 Release 已上传对应镜像时，才使用可选的 `--source release`（需要已登录的 GitHub CLI）。软件依赖安装包无需下载为 Release 附件。
 
 3. 创建隔离环境并编译本仓库的 ROS 工作区：
 

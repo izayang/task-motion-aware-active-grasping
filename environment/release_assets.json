@@ -1,20 +1,22 @@
 {
   "repository": "izayang/task-motion-aware-active-grasping",
-  "tag": "v0.1.1-graspgen-demo",
+  "tag": "v0.1.2-graspgen-demo",
   "assets": [
     {
       "name": "graspgen_franka_panda_gen.pth",
       "path": "data/graspgen/checkpoints/graspgen_franka_panda_gen.pth",
       "bytes": 907408223,
       "sha256": "0597583b89b322d42ceb4e596967d6ed68d1b56cba4039895909ccd5bdc66eff",
-      "kind": "weight"
+      "kind": "weight",
+      "source_url": "https://huggingface.co/adithyamurali/GraspGenModels/resolve/ec1ccbb5eec0680db669246ac312a3636f16ee43/checkpoints/graspgen_franka_panda_gen.pth"
     },
     {
       "name": "graspgen_franka_panda_dis.pth",
       "path": "data/graspgen/checkpoints/graspgen_franka_panda_dis.pth",
       "bytes": 165853892,
       "sha256": "e47d703c63b54c2d11fbc1effd43898f251b4147250888541e3b16e9c0d19e1c",
-      "kind": "weight"
+      "kind": "weight",
+      "source_url": "https://huggingface.co/adithyamurali/GraspGenModels/resolve/ec1ccbb5eec0680db669246ac312a3636f16ee43/checkpoints/graspgen_franka_panda_dis.pth"
     }
   ]
 }
