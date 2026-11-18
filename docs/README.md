@@ -4,6 +4,7 @@
 
 | 文档 | 用途与状态 |
 |---|---|
+| [针对性评分与速度优化](focused_efficiency_20261118.md) | 后续 64 次四组对照：计算提速、接触证据评分和少量沿途信息；含独立效果与局限 |
 | [最新 GraspGen 实验](graspgen_night_experiments_20261118.md) | 224 次闭环实验、最后推荐配置、成功与失败边界 |
 | [GraspGen 接入](graspgen_closed_loop.md) | 后端、坐标变换、评分接口；首轮实现说明 |
 | [接触部位任务](part_conditioned_grasping.md) | 可见标注、历史融合、物理部位核验 |

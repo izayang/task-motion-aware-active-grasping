@@ -1,0 +1,65 @@
+{
+  "scope": "Compact result tables, frozen protocol, recorded hardware and selected paired videos; raw trajectories/observations stay in the ignored local outputs directory.",
+  "files": [
+    {
+      "path": "results/focused_efficiency_20261118/optimization_report.md",
+      "source": "outputs/focused_efficiency_20261118/paired_64/analysis/optimization_report.md",
+      "sha256": "e00d435fd4cdcdd8ccd60acfb18ac431825a458298194eca749d2827e842177b"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/optimization_summary.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/analysis/optimization_summary.json",
+      "sha256": "01dc2514946fc29d559bc4c2fa04ba4306b66d65abe4192b89e14017eb8e6578"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/deadline_success.png",
+      "source": "outputs/focused_efficiency_20261118/paired_64/analysis/deadline_success.png",
+      "sha256": "c85b5c5cc7bb4de29db15ecf6f0cd5d3a4035de7f4ea78a7b7e48247ae795e81"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/phase_contact_audit.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/analysis/phase_contact_audit.json",
+      "sha256": "5155a82a5cf2ffab03f6abbdc44aa43f64e439ddd47d665766cf504073dccb78"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/experiment_plan.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/experiment_plan.json",
+      "sha256": "72cb8a599dfccdce6510a0be0a3315c21215aa8cfe0bec76ac6a0755e534f1ac"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/evaluation_protocol.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/evaluation_protocol.json",
+      "sha256": "09850b5f62306ea391733d756e5edc35d10cc8ae9d7ee99f391a69e60dd1f5b1"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/protocol.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/protocol.json",
+      "sha256": "30f1c71b49d2124fcf8e82e5d8a7de55cb6c54206608836e74f827a6b3617c6e"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/compute.json",
+      "source": "outputs/focused_efficiency_20261118/paired_64/compute.json",
+      "sha256": "9fcce2b5c0b6b2e5cf63864b92ee73ecb7fa2cf3fd84f4e435995fc342c9fa15"
+    },
+    {
+      "path": "results/focused_efficiency_20261118/contact_microbenchmark.json",
+      "source": "outputs/focused_efficiency_20261118/contact_microbenchmark.json",
+      "sha256": "7bc4c76f81d52fea83dc4ad35b0f2a9833981a0846a84f13acd7b1d72aafcd4c"
+    },
+    {
+      "path": "demos/focused_efficiency_20261118/pair_45_48_wall.mp4",
+      "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_45_48_wall.mp4",
+      "sha256": "c74acd27d56d23058dd4c39999c6d95120573b655049b20e1b690a474f60e130"
+    },
+    {
+      "path": "demos/focused_efficiency_20261118/pair_44_43_wall.mp4",
+      "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_44_43_wall.mp4",
+      "sha256": "8e80b308d2d1f96c26fce7014bccb61d1fdc702baf18fbce3d1fef2634f2bab5"
+    },
+    {
+      "path": "demos/focused_efficiency_20261118/pair_54_56_wall.mp4",
+      "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_54_56_wall.mp4",
+      "sha256": "e77c8a37f7be9337f9b1598f2372e3eebe71a41c9f33b5d4d8dab166d22bd260"
+    }
+  ]
+}

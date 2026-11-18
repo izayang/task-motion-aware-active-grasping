@@ -72,8 +72,9 @@ class CandidateMemory:
     New near-duplicate samples cannot inherit old evidence for a moved pose.
     Cached poses are re-evaluated on CURRENT accumulated observed geometry.
     """
-    def __init__(self,window=12,threshold=.8,capacity=64,priority_fn=None):
+    def __init__(self,window=12,threshold=.8,capacity=64,priority_fn=None,accelerated=False):
         self.window=window;self.threshold=threshold;self.capacity=capacity
+        self.accelerated=accelerated
         self.priority_fn=priority_fn or (lambda pose,score:float(score))
         self.records=[];self.next_id=0
 
@@ -89,7 +90,14 @@ class CandidateMemory:
         for index in sorted(eligible,key=lambda i:-priorities[i]):
             score=float(new_scores[index]);pose=new_poses[index];evidence=new_evidence[index]
             if score<.4 or not evidence['compatible']:continue
-            if any(same_pose(pose,r['pose']) for r in self.records):continue
+            if self.accelerated and self.records:
+                pool=np.asarray([r['pose'] for r in self.records])
+                close=np.linalg.norm(pool[:,:3,3]-pose[:3,3],axis=1)<=.008
+                approach=pool[:,:3,2]@pose[:3,2]
+                closing=abs(pool[:,:3,0]@pose[:3,0])
+                duplicate=bool(np.any(close & (np.minimum(approach,closing)>=np.cos(np.deg2rad(15)))))
+            else:duplicate=any(same_pose(pose,r['pose']) for r in self.records)
+            if duplicate:continue
             if len(self.records)>=self.capacity:
                 replaceable=[r for r in self.records if not self.stable(r)]
                 weakest=min(replaceable,key=lambda r:r['priority'],default=None)

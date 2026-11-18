@@ -1,0 +1,54 @@
+{
+  "scope": "Frozen observed-input contact microbenchmark, not end-to-end speedup",
+  "warmup_excluded": true,
+  "cases": [
+    {
+      "trial": 3,
+      "frame": 20,
+      "observed_points": 9043,
+      "candidate_count": 64,
+      "median_seconds": {
+        "reference": 0.03996974183246493,
+        "compiled": 0.005408864002674818
+      },
+      "speedup": 7.389674026320296,
+      "all_checks_agree": true
+    },
+    {
+      "trial": 8,
+      "frame": 24,
+      "observed_points": 11725,
+      "candidate_count": 64,
+      "median_seconds": {
+        "reference": 0.05040431581437588,
+        "compiled": 0.007020676042884588
+      },
+      "speedup": 7.179410573353593,
+      "all_checks_agree": true
+    },
+    {
+      "trial": 11,
+      "frame": 24,
+      "observed_points": 3135,
+      "candidate_count": 64,
+      "median_seconds": {
+        "reference": 0.017110986169427633,
+        "compiled": 0.001012751366943121
+      },
+      "speedup": 16.895544876997075,
+      "all_checks_agree": true
+    },
+    {
+      "trial": 21,
+      "frame": 30,
+      "observed_points": 8902,
+      "candidate_count": 64,
+      "median_seconds": {
+        "reference": 0.03937472263351083,
+        "compiled": 0.006056268233805895
+      },
+      "speedup": 6.5014826149413905,
+      "all_checks_agree": true
+    }
+  ]
+}

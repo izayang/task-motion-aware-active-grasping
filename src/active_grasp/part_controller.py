@@ -13,6 +13,38 @@ from .author_execution import execute_author_grasp
 
 
 class PartGraspController(MotionCostFeedbackController):
+    def information_for_paths(self,views,paths,gains,geometry,field):
+        if not getattr(self,'contact_path_samples',False) or self.policy.focused_context is None:
+            return gains,dict(mode='endpoint',additional_scoring_s=0.)
+        from .focused_contact import contact_quality,deficit_gain,combine_focused
+        from .path_information import sample_path_points
+        start=time.monotonic();p=self.policy;c=p.focused_context
+        endpoint_scores,endpoint_choice,_=self.rank_planned_views(gains,paths)
+        indices=[int(i) for i in np.argsort(-endpoint_scores,kind='stable') if paths[int(i)]['feasible']][:4]
+        contacts=np.asarray(field['contact_gains']).copy();details=[]
+        for i in indices:
+            best=c['qualities'][i].copy();samples=sample_path_points(paths[i],3);logged=[]
+            for sample in samples:
+                transforms=p.self_mask.transforms(sample['q'])
+                pose=np.linalg.inv(transforms[p.base_frame])@transforms[p.cam_frame]
+                if sample is paths[i]['points'][-1]:
+                    error=float(np.linalg.norm(pose[:3,3]-views[i].translation))
+                    if error>.005:raise ValueError(f'Camera path endpoint FK mismatch {error} m')
+                else:
+                    quality=contact_quality(pose,c['points'],c['normals'],c['scene'],c['target'],c['intrinsic'])
+                    best=np.maximum(best,quality)
+                    logged.append(dict(t=sample['t'],pose=pose.tolist()))
+            contacts[i]=deficit_gain(best,c['prior'],c['weights'])
+            details.append(dict(view=i,intermediate_samples=logged,contact_gain=float(contacts[i])))
+        combined=combine_focused(geometry,field['region_gains'],contacts)
+        _,choice,_=self.rank_planned_views(combined,paths)
+        return combined,dict(mode='shortlisted_contact_path',shortlist_limit=4,
+            intermediate_samples_per_path=2,paths=details,endpoint_choice=endpoint_choice,
+            chosen=choice,choice_changed=choice!=endpoint_choice,
+            endpoint_contact_gains=field['contact_gains'],path_contact_gains=contacts.tolist(),
+            additional_scoring_s=time.monotonic()-start,
+            duplicate_contacts_counted_once=True,full_geometry_raycast_added=False)
+
     def select_author_candidate(self):
         if not getattr(self,'author_planning_feedback',False):return super().select_author_candidate()
         candidates=self.eligible_candidates()[:self.author_candidate_limit]

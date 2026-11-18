@@ -54,6 +54,10 @@ class PartTaskPolicy(FeedbackTaskPolicy):
         geometry=np.asarray([len(i) for i in indices],float)
         allowed=self.part_map.allowed_points(self.region_task)
         regional=np.zeros(len(views))
+        sigma=.025
+        if getattr(self,'information_mode',None)=='focused':
+            from .focused_contact import observed_part_scale
+            sigma=observed_part_scale(allowed,self.tsdf.voxel_size)
         # Weight only unknown/behind-surface TSDF samples already used by the
         # author's information metric. The ROI comes from PAST visible labels,
         # never from a hidden part mesh or a configured object location.
@@ -63,12 +67,12 @@ class PartTaskPolicy(FeedbackTaskPolicy):
                 points=self.T_base_task.apply(ids*self.tsdf.voxel_size)
                 if len(points):
                     d=tree.query(points)[0]
-                    regional[i]=np.exp(-.5*(d/.025)**2).sum()
+                    regional[i]=np.exp(-.5*(d/sigma)**2).sum()
         combined=combine_information(geometry,regional,.8)
         self.weighted=self.part_scoring
         return geometry,combined,dict(method='observed_part_region_information',
             task=self.region_task.name,approach=self.task,allowed_parts=list(self.region_task.allowed_parts),
-            observed_allowed_points=len(allowed),region_sigma_m=.025,task_weight=.8,
+            observed_allowed_points=len(allowed),region_sigma_m=sigma,task_weight=.8,
             geometry_weight=.2,region_gains=regional.tolist(),combined_scores=combined.tolist(),
             fallback='geometry_until_part_becomes_visible' if not len(allowed) else None,
             no_hidden_labels=True)

@@ -1,0 +1,25 @@
+{
+  "status": "development_candidate_after_paired_64_not_a_tagged_release",
+  "method": "gg_focus_support_best_fast_nomap",
+  "seed": 2026111812,
+  "occlusion": ["external"],
+  "finger_contact_guard": true,
+  "fast_contacts": true,
+  "contact_path_samples": false,
+  "default_demo": {"object": "025_mug", "task": "handle", "yaw": 0},
+  "tested_batch": "outputs/focused_efficiency_20261118/paired_64",
+  "tested_outcomes": {
+    "trials": 16,
+    "pickups": 15,
+    "primary_part_successes": 15,
+    "legacy_strict_part_successes": 13,
+    "mean_task_seconds": 20.605370480916463,
+    "matched_success_pairs_against_concurrent_baseline": 10,
+    "mean_seconds_saved_on_these_pairs": 6.74182308036834
+  },
+  "evaluation": {"mapping_tolerance_m": 0.005, "minimum_target_normal_force_fraction_per_finger_per_frame": 0.8},
+  "unchanged": {"history_frames": 12, "quality_threshold": 0.8, "motion_time_weight": 0.25, "physical_collisions": true},
+  "entry_point": "scripts/part_grasp/prepare_graspgen.py --methods gg_focus_support_best_fast_nomap --finger-contact-guard",
+  "reference_note": "The method key resolves all runtime settings. This file documents the tested candidate and does not override the released default demo.",
+  "limits": ["Fixed development objects/layouts; not held-out generalization.", "Scoring changes tested as one package, not individually ablated.", "No fewer-observation claim relative to computation-only acceleration.", "Grasp planning still uses the shared relaxed environment-map setting; no collision-avoidance guarantee."]
+}

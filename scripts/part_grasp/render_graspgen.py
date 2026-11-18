@@ -28,6 +28,9 @@ replay_render.METHODS.update({
  'vgn_region_nomap':'VGN 部位 NBV｜抓取规划不加环境地图',
  'gg_contact_support_nomap':'接触 NBV＋桌面软代价｜物理碰撞保留',
  'gg_contact_support_best_nomap':'接触 NBV＋桌面代价＋一致稳定选择',
+ 'gg_contact_support_best_fast_nomap':'当前基准＋计算提速',
+ 'gg_focus_support_best_fast_nomap':'计算提速＋针对性视角评分',
+ 'gg_path_support_best_fast_nomap':'针对性视角评分＋少量沿途信息',
 })
 
 

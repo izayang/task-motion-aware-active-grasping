@@ -1,0 +1,1248 @@
+{
+  "metric": {
+    "frozen_before_batch": true,
+    "primary": "stable lift AND each finger at each final audit frame has at least 80% recorded normal contact force on requested parts",
+    "mapping_tolerance_m": 0.005,
+    "minimum_force_fraction": 0.8,
+    "audit_scope": "last 30 physics frames / 0.5 seconds of successful lift",
+    "rationale": "User permits secondary contact; prior geometry audit found 3.3-4.6 mm visual/collision mismatch in valid cup-wall contacts. Same operational rule applies to every arm.",
+    "caveat": "Engineering operational definition, not a calibrated universal manipulation metric. Normal-force fraction is not gravity support fraction.",
+    "separately_report": [
+      "stable pickup",
+      "legacy all-contacts 3 mm metric",
+      "5 mm all-contacts metric",
+      "50% and 90% force-fraction sensitivity",
+      "phase-separated unintended environment contacts"
+    ],
+    "time_metrics": [
+      "all-attempt mean (includes failures)",
+      "matched jointly successful completion time",
+      "success within 20/30/45/60 seconds",
+      "observation frames",
+      "view decisions",
+      "compute and path cost"
+    ],
+    "scope": "Fixed development objects and layouts; randomized method order within each condition; not held-out generalization"
+  },
+  "methods": {
+    "gg_contact_support_best_nomap": {
+      "n": 16,
+      "pickups": 12,
+      "primary_successes": 10,
+      "legacy_strict_successes": 9,
+      "strict_5mm_successes": 10,
+      "force_50_successes": 11,
+      "force_90_successes": 10,
+      "mean_all_s": 26.773393601586577,
+      "mean_success_s": 27.569410843914376,
+      "mean_frames": 22.625,
+      "mean_view_decisions": 2.1875,
+      "mean_backend_s": 7.324059082893655,
+      "mean_camera_planning_s": 3.078699777543079,
+      "mean_camera_motion_phase_s": 10.070061644917587,
+      "mean_grasp_execution_s": 9.794539101159899,
+      "mean_contact_timing_s": {
+        "pad_evidence_s": 1.2096380460716318,
+        "finger_guard_s": 4.061213879729621,
+        "candidate_pool_s": 1.0481462931493297,
+        "inference_s": 0.8958299968508072,
+        "wall_s": 7.324059082893655
+      },
+      "mean_endpoint_scoring_s": 0.30824366994784214,
+      "mean_extra_path_scoring_s": 0.0,
+      "path_choices_changed": 0,
+      "deadlines": {
+        "20": 1,
+        "30": 7,
+        "45": 10,
+        "60": 10
+      },
+      "by_task": {
+        "025_mug/body_inner": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 32.86767636460718
+        },
+        "025_mug/handle": {
+          "n": 4,
+          "successes": 2,
+          "pickups": 4,
+          "mean_s": 20.775451711262576
+        },
+        "043_phillips_screwdriver/handle": {
+          "n": 4,
+          "successes": 2,
+          "pickups": 2,
+          "mean_s": 26.48763108626008
+        },
+        "043_phillips_screwdriver/metal": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 26.962815244216472
+        }
+      }
+    },
+    "gg_contact_support_best_fast_nomap": {
+      "n": 16,
+      "pickups": 15,
+      "primary_successes": 13,
+      "legacy_strict_successes": 9,
+      "strict_5mm_successes": 12,
+      "force_50_successes": 13,
+      "force_90_successes": 13,
+      "mean_all_s": 19.985717290750472,
+      "mean_success_s": 19.672597971637376,
+      "mean_frames": 23.6875,
+      "mean_view_decisions": 1.25,
+      "mean_backend_s": 1.82630793529097,
+      "mean_camera_planning_s": 1.7503774147480726,
+      "mean_camera_motion_phase_s": 5.807115085044643,
+      "mean_grasp_execution_s": 9.3853447631991,
+      "mean_contact_timing_s": {
+        "pad_evidence_s": 0.19748254140722565,
+        "finger_guard_s": 0.2211897525121458,
+        "candidate_pool_s": 0.3653236672107596,
+        "inference_s": 0.9445393638452515,
+        "wall_s": 1.82630793529097
+      },
+      "mean_endpoint_scoring_s": 0.1735857623280026,
+      "mean_extra_path_scoring_s": 0.0,
+      "path_choices_changed": 0,
+      "deadlines": {
+        "20": 8,
+        "30": 13,
+        "45": 13,
+        "60": 13
+      },
+      "by_task": {
+        "025_mug/body_inner": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 19.09612432809081
+        },
+        "025_mug/handle": {
+          "n": 4,
+          "successes": 2,
+          "pickups": 4,
+          "mean_s": 20.248527259915136
+        },
+        "043_phillips_screwdriver/handle": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 18.448948167730123
+        },
+        "043_phillips_screwdriver/metal": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 22.14926940726582
+        }
+      }
+    },
+    "gg_focus_support_best_fast_nomap": {
+      "n": 16,
+      "pickups": 15,
+      "primary_successes": 15,
+      "legacy_strict_successes": 13,
+      "strict_5mm_successes": 15,
+      "force_50_successes": 15,
+      "force_90_successes": 15,
+      "mean_all_s": 20.605370480916463,
+      "mean_success_s": 20.775762134324758,
+      "mean_frames": 24.5,
+      "mean_view_decisions": 1.625,
+      "mean_backend_s": 1.966861311084358,
+      "mean_camera_planning_s": 2.270224466890795,
+      "mean_camera_motion_phase_s": 5.990804352913983,
+      "mean_grasp_execution_s": 9.034959031734616,
+      "mean_contact_timing_s": {
+        "pad_evidence_s": 0.2257312536239624,
+        "finger_guard_s": 0.2208284436201211,
+        "candidate_pool_s": 0.4137384284986183,
+        "inference_s": 0.9958100084913895,
+        "wall_s": 1.966861311084358
+      },
+      "mean_endpoint_scoring_s": 0.2274708543845918,
+      "mean_extra_path_scoring_s": 0.0,
+      "path_choices_changed": 0,
+      "deadlines": {
+        "20": 6,
+        "30": 15,
+        "45": 15,
+        "60": 15
+      },
+      "by_task": {
+        "025_mug/body_inner": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 20.579204597277567
+        },
+        "025_mug/handle": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 20.646341525833122
+        },
+        "043_phillips_screwdriver/handle": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 18.751721010892652
+        },
+        "043_phillips_screwdriver/metal": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 22.44421478966251
+        }
+      }
+    },
+    "gg_path_support_best_fast_nomap": {
+      "n": 16,
+      "pickups": 14,
+      "primary_successes": 14,
+      "legacy_strict_successes": 10,
+      "strict_5mm_successes": 13,
+      "force_50_successes": 14,
+      "force_90_successes": 14,
+      "mean_all_s": 20.450235029129544,
+      "mean_success_s": 20.454971166893042,
+      "mean_frames": 25.0625,
+      "mean_view_decisions": 1.5,
+      "mean_backend_s": 2.0519243799790274,
+      "mean_camera_planning_s": 2.0798020970250946,
+      "mean_camera_motion_phase_s": 6.233519787114346,
+      "mean_grasp_execution_s": 8.925434296979802,
+      "mean_contact_timing_s": {
+        "pad_evidence_s": 0.23489503125892952,
+        "finger_guard_s": 0.27221066440688446,
+        "candidate_pool_s": 0.4284203751012683,
+        "inference_s": 1.00952167561627,
+        "wall_s": 2.0519243799790274
+      },
+      "mean_endpoint_scoring_s": 0.20696945517556742,
+      "mean_extra_path_scoring_s": 0.010680337116355076,
+      "path_choices_changed": 1,
+      "deadlines": {
+        "20": 7,
+        "30": 14,
+        "45": 14,
+        "60": 14
+      },
+      "by_task": {
+        "025_mug/body_inner": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 19.94518006115686
+        },
+        "025_mug/handle": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 20.697027587564662
+        },
+        "043_phillips_screwdriver/handle": {
+          "n": 4,
+          "successes": 4,
+          "pickups": 4,
+          "mean_s": 19.48624967620708
+        },
+        "043_phillips_screwdriver/metal": {
+          "n": 4,
+          "successes": 3,
+          "pickups": 3,
+          "mean_s": 21.672482791589573
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "left": "gg_contact_support_best_nomap",
+      "right": "gg_contact_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 8,
+      "left_only": 2,
+      "right_only": 5,
+      "mean_right_minus_left_s": -8.242307671636809,
+      "median_right_minus_left_s": -8.344088214682415,
+      "mean_right_minus_left_frames": 0.25,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 7,
+          "right_trial": 5,
+          "left_s": 29.482717695180327,
+          "right_s": 18.58271785778925,
+          "delta_s": -10.899999837391078,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 39,
+          "right_trial": 37,
+          "left_s": 30.020026232115924,
+          "right_s": 20.335060249548405,
+          "delta_s": -9.684965982567519,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 2,
+          "right_trial": 4,
+          "left_s": 21.78986587515101,
+          "right_s": 17.73618886899203,
+          "delta_s": -4.053677006158978,
+          "delta_frames": -8
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 45,
+          "right_trial": 47,
+          "left_s": 31.766728323418647,
+          "right_s": 19.368736152071506,
+          "delta_s": -12.397992171347141,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 24,
+          "right_trial": 21,
+          "left_s": 28.370188439264894,
+          "right_s": 22.47801130404696,
+          "delta_s": -5.892177135217935,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            2
+          ],
+          "left_trial": 53,
+          "right_trial": 55,
+          "left_s": 29.45772750629112,
+          "right_s": 22.45451705949381,
+          "delta_s": -7.003210446797311,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 26,
+          "right_trial": 28,
+          "left_s": 24.366738306824118,
+          "right_s": 20.10131528507918,
+          "delta_s": -4.265423021744937,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 59,
+          "right_trial": 58,
+          "left_s": 31.595501532778144,
+          "right_s": 19.854485760908574,
+          "delta_s": -11.74101577186957,
+          "delta_frames": 0
+        }
+      ]
+    },
+    {
+      "left": "gg_contact_support_best_nomap",
+      "right": "gg_focus_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 10,
+      "left_only": 0,
+      "right_only": 5,
+      "mean_right_minus_left_s": -6.74182308036834,
+      "median_right_minus_left_s": -7.179595905356109,
+      "mean_right_minus_left_frames": 0.9,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 7,
+          "right_trial": 6,
+          "left_s": 29.482717695180327,
+          "right_s": 20.94769019819796,
+          "delta_s": -8.535027496982366,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 39,
+          "right_trial": 38,
+          "left_s": 30.020026232115924,
+          "right_s": 18.123733214568347,
+          "delta_s": -11.896293017547578,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 2,
+          "right_trial": 1,
+          "left_s": 21.78986587515101,
+          "right_s": 20.294020434841514,
+          "delta_s": -1.4958454403094947,
+          "delta_frames": -4
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 45,
+          "right_trial": 48,
+          "left_s": 31.766728323418647,
+          "right_s": 19.181274780072272,
+          "delta_s": -12.585453543346375,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 42,
+          "right_trial": 43,
+          "left_s": 19.9839304308407,
+          "right_s": 22.536381334532052,
+          "delta_s": 2.5524509036913514,
+          "delta_frames": 8
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 24,
+          "right_trial": 22,
+          "left_s": 28.370188439264894,
+          "right_s": 23.482813495211303,
+          "delta_s": -4.88737494405359,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            2
+          ],
+          "left_trial": 53,
+          "right_trial": 54,
+          "left_s": 29.45772750629112,
+          "right_s": 22.426193702034652,
+          "delta_s": -7.031533804256469,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 26,
+          "right_trial": 25,
+          "left_s": 24.366738306824118,
+          "right_s": 19.953082527965307,
+          "delta_s": -4.413655778858811,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 59,
+          "right_trial": 57,
+          "left_s": 31.595501532778144,
+          "right_s": 19.797661857213825,
+          "delta_s": -11.797839675564319,
+          "delta_frames": -4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            2
+          ],
+          "left_trial": 62,
+          "right_trial": 63,
+          "left_s": 28.860684097278863,
+          "right_s": 21.533026090823114,
+          "delta_s": -7.327658006455749,
+          "delta_frames": 1
+        }
+      ]
+    },
+    {
+      "left": "gg_contact_support_best_nomap",
+      "right": "gg_path_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 9,
+      "left_only": 1,
+      "right_only": 5,
+      "mean_right_minus_left_s": -6.433566988808,
+      "median_right_minus_left_s": -6.21653659734875,
+      "mean_right_minus_left_frames": 2.0,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 7,
+          "right_trial": 8,
+          "left_s": 29.482717695180327,
+          "right_s": 18.603175214026123,
+          "delta_s": -10.879542481154203,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 39,
+          "right_trial": 40,
+          "left_s": 30.020026232115924,
+          "right_s": 19.135599797591567,
+          "delta_s": -10.884426434524357,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 2,
+          "right_trial": 3,
+          "left_s": 21.78986587515101,
+          "right_s": 20.713603561744094,
+          "delta_s": -1.0762623134069145,
+          "delta_frames": -3
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 45,
+          "right_trial": 46,
+          "left_s": 31.766728323418647,
+          "right_s": 22.454042095225304,
+          "delta_s": -9.312686228193343,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 42,
+          "right_trial": 41,
+          "left_s": 19.9839304308407,
+          "right_s": 22.081350314896554,
+          "delta_s": 2.097419884055853,
+          "delta_frames": 8
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 24,
+          "right_trial": 23,
+          "left_s": 28.370188439264894,
+          "right_s": 23.273368830326945,
+          "delta_s": -5.096819608937949,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 26,
+          "right_trial": 27,
+          "left_s": 24.366738306824118,
+          "right_s": 19.698696496896446,
+          "delta_s": -4.668041809927672,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 59,
+          "right_trial": 60,
+          "left_s": 31.595501532778144,
+          "right_s": 19.730294222943485,
+          "delta_s": -11.865207309834659,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            2
+          ],
+          "left_trial": 62,
+          "right_trial": 64,
+          "left_s": 28.860684097278863,
+          "right_s": 22.644147499930114,
+          "delta_s": -6.21653659734875,
+          "delta_frames": 4
+        }
+      ]
+    },
+    {
+      "left": "gg_contact_support_best_fast_nomap",
+      "right": "gg_focus_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 13,
+      "left_only": 0,
+      "right_only": 2,
+      "mean_right_minus_left_s": 0.9094808429407959,
+      "median_right_minus_left_s": 0.6394109395332634,
+      "mean_right_minus_left_frames": 0.6923076923076923,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 5,
+          "right_trial": 6,
+          "left_s": 18.58271785778925,
+          "right_s": 20.94769019819796,
+          "delta_s": 2.3649723404087126,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 37,
+          "right_trial": 38,
+          "left_s": 20.335060249548405,
+          "right_s": 18.123733214568347,
+          "delta_s": -2.2113270349800587,
+          "delta_frames": -4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 4,
+          "right_trial": 1,
+          "left_s": 17.73618886899203,
+          "right_s": 20.294020434841514,
+          "delta_s": 2.557831565849483,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 33,
+          "right_trial": 36,
+          "left_s": 19.939602514263242,
+          "right_s": 21.705468654166907,
+          "delta_s": 1.7658661399036646,
+          "delta_frames": 7
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 15,
+          "right_trial": 13,
+          "left_s": 18.097983052954078,
+          "right_s": 24.064120196271688,
+          "delta_s": 5.96613714331761,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 47,
+          "right_trial": 48,
+          "left_s": 19.368736152071506,
+          "right_s": 19.181274780072272,
+          "delta_s": -0.18746137199923396,
+          "delta_frames": -1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 18,
+          "right_trial": 19,
+          "left_s": 16.605553534347564,
+          "right_s": 17.38229062827304,
+          "delta_s": 0.7767370939254761,
+          "delta_frames": -1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 50,
+          "right_trial": 51,
+          "left_s": 17.234438090585172,
+          "right_s": 17.873849030118436,
+          "delta_s": 0.6394109395332634,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 21,
+          "right_trial": 22,
+          "left_s": 22.47801130404696,
+          "right_s": 23.482813495211303,
+          "delta_s": 1.0048021911643445,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            2
+          ],
+          "left_trial": 55,
+          "right_trial": 54,
+          "left_s": 22.45451705949381,
+          "right_s": 22.426193702034652,
+          "delta_s": -0.028323357459157705,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 28,
+          "right_trial": 25,
+          "left_s": 20.10131528507918,
+          "right_s": 19.953082527965307,
+          "delta_s": -0.14823275711387396,
+          "delta_frames": -1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 58,
+          "right_trial": 57,
+          "left_s": 19.854485760908574,
+          "right_s": 19.797661857213825,
+          "delta_s": -0.05682390369474888,
+          "delta_frames": -4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            1
+          ],
+          "left_trial": 30,
+          "right_trial": 32,
+          "left_s": 22.955163901206106,
+          "right_s": 22.33482587058097,
+          "delta_s": -0.6203380306251347,
+          "delta_frames": 0
+        }
+      ]
+    },
+    {
+      "left": "gg_contact_support_best_fast_nomap",
+      "right": "gg_path_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 12,
+      "left_only": 1,
+      "right_only": 2,
+      "mean_right_minus_left_s": 0.6962368291569874,
+      "median_right_minus_left_s": 0.4079074412584305,
+      "mean_right_minus_left_frames": 1.4166666666666667,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 5,
+          "right_trial": 8,
+          "left_s": 18.58271785778925,
+          "right_s": 18.603175214026123,
+          "delta_s": 0.020457356236875057,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 37,
+          "right_trial": 40,
+          "left_s": 20.335060249548405,
+          "right_s": 19.135599797591567,
+          "delta_s": -1.1994604519568384,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 4,
+          "right_trial": 3,
+          "left_s": 17.73618886899203,
+          "right_s": 20.713603561744094,
+          "delta_s": 2.9774146927520633,
+          "delta_frames": 5
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 33,
+          "right_trial": 34,
+          "left_s": 19.939602514263242,
+          "right_s": 19.718391314148903,
+          "delta_s": -0.2212112001143396,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 15,
+          "right_trial": 14,
+          "left_s": 18.097983052954078,
+          "right_s": 19.58790313778445,
+          "delta_s": 1.4899200848303735,
+          "delta_frames": 6
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 47,
+          "right_trial": 46,
+          "left_s": 19.368736152071506,
+          "right_s": 22.454042095225304,
+          "delta_s": 3.0853059431537986,
+          "delta_frames": 3
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 18,
+          "right_trial": 20,
+          "left_s": 16.605553534347564,
+          "right_s": 18.29677994688973,
+          "delta_s": 1.6912264125421643,
+          "delta_frames": 2
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 50,
+          "right_trial": 52,
+          "left_s": 17.234438090585172,
+          "right_s": 20.219228038098663,
+          "delta_s": 2.984789947513491,
+          "delta_frames": 5
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 21,
+          "right_trial": 23,
+          "left_s": 22.47801130404696,
+          "right_s": 23.273368830326945,
+          "delta_s": 0.7953575262799859,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 28,
+          "right_trial": 27,
+          "left_s": 20.10131528507918,
+          "right_s": 19.698696496896446,
+          "delta_s": -0.40261878818273544,
+          "delta_frames": -1
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 58,
+          "right_trial": 60,
+          "left_s": 19.854485760908574,
+          "right_s": 19.730294222943485,
+          "delta_s": -0.12419153796508908,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            1
+          ],
+          "left_trial": 30,
+          "right_trial": 31,
+          "left_s": 22.955163901206106,
+          "right_s": 20.213015866000205,
+          "delta_s": -2.7421480352059007,
+          "delta_frames": -4
+        }
+      ]
+    },
+    {
+      "left": "gg_focus_support_best_fast_nomap",
+      "right": "gg_path_support_best_fast_nomap",
+      "matched": 16,
+      "both_success": 14,
+      "left_only": 1,
+      "right_only": 0,
+      "mean_right_minus_left_s": -0.20290299830958247,
+      "median_right_minus_left_s": -0.13840614957734942,
+      "mean_right_minus_left_frames": 0.7857142857142857,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "joint_success_details": [
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 6,
+          "right_trial": 8,
+          "left_s": 20.94769019819796,
+          "right_s": 18.603175214026123,
+          "delta_s": -2.3445149841718376,
+          "delta_frames": -3
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 38,
+          "right_trial": 40,
+          "left_s": 18.123733214568347,
+          "right_s": 19.135599797591567,
+          "delta_s": 1.0118665830232203,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 1,
+          "right_trial": 3,
+          "left_s": 20.294020434841514,
+          "right_s": 20.713603561744094,
+          "delta_s": 0.41958312690258026,
+          "delta_frames": 1
+        },
+        {
+          "key": [
+            "025_mug_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 36,
+          "right_trial": 34,
+          "left_s": 21.705468654166907,
+          "right_s": 19.718391314148903,
+          "delta_s": -1.9870773400180042,
+          "delta_frames": -7
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            1
+          ],
+          "left_trial": 13,
+          "right_trial": 14,
+          "left_s": 24.064120196271688,
+          "right_s": 19.58790313778445,
+          "delta_s": -4.4762170584872365,
+          "delta_frames": 2
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "body_inner",
+            2
+          ],
+          "left_trial": 48,
+          "right_trial": 46,
+          "left_s": 19.181274780072272,
+          "right_s": 22.454042095225304,
+          "delta_s": 3.2727673151530325,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "025_mug_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 43,
+          "right_trial": 41,
+          "left_s": 22.536381334532052,
+          "right_s": 22.081350314896554,
+          "delta_s": -0.4550310196354985,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            1
+          ],
+          "left_trial": 19,
+          "right_trial": 20,
+          "left_s": 17.38229062827304,
+          "right_s": 18.29677994688973,
+          "delta_s": 0.9144893186166883,
+          "delta_frames": 3
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "handle",
+            2
+          ],
+          "left_trial": 51,
+          "right_trial": 52,
+          "left_s": 17.873849030118436,
+          "right_s": 20.219228038098663,
+          "delta_s": 2.3453790079802275,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw000_external",
+            "metal",
+            1
+          ],
+          "left_trial": 22,
+          "right_trial": 23,
+          "left_s": 23.482813495211303,
+          "right_s": 23.273368830326945,
+          "delta_s": -0.20944466488435864,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            1
+          ],
+          "left_trial": 25,
+          "right_trial": 27,
+          "left_s": 19.953082527965307,
+          "right_s": 19.698696496896446,
+          "delta_s": -0.2543860310688615,
+          "delta_frames": 0
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "handle",
+            2
+          ],
+          "left_trial": 57,
+          "right_trial": 60,
+          "left_s": 19.797661857213825,
+          "right_s": 19.730294222943485,
+          "delta_s": -0.0673676342703402,
+          "delta_frames": 4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            1
+          ],
+          "left_trial": 32,
+          "right_trial": 31,
+          "left_s": 22.33482587058097,
+          "right_s": 20.213015866000205,
+          "delta_s": -2.121810004580766,
+          "delta_frames": -4
+        },
+        {
+          "key": [
+            "043_phillips_screwdriver_yaw090_external",
+            "metal",
+            2
+          ],
+          "left_trial": 63,
+          "right_trial": 64,
+          "left_s": 21.533026090823114,
+          "right_s": 22.644147499930114,
+          "delta_s": 1.1111214091069996,
+          "delta_frames": 3
+        }
+      ]
+    }
+  ],
+  "registered_hashes_verified": 106,
+  "shared_configuration_keys_verified": [
+    "scene_id",
+    "config",
+    "object_id",
+    "part_task",
+    "allowed_parts",
+    "task",
+    "backend",
+    "backend_seed",
+    "target_index",
+    "view_library",
+    "recovery",
+    "lazy_views",
+    "event_recovery",
+    "stability_window",
+    "motion_objective",
+    "collision_profile",
+    "grasp_execution_profile",
+    "author_candidate_limit",
+    "author_complete_approach",
+    "author_planning_feedback",
+    "finger_contact_guard",
+    "support_cost_weight",
+    "support_best_stable",
+    "author_grasp_map"
+  ],
+  "matched_conditions": 16,
+  "postprocessing_sha256": {
+    "summarize_focused.py": "178493248064e6980d542e8743cb5faa85b7d89f034409f014f011bd3ecead2f",
+    "audit_contact_tolerance.py": "eb6979b2b4c5ca14358187e6930a77d70e3d065aaf95f736bb3db20d3255d787",
+    "analyze_graspgen.py": "1752993f7bc90bf972787b9d1c9461ac99c08e225566a4bdcfc57ae35a7c26f2"
+  }
+}

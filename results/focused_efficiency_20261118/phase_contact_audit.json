@@ -1,0 +1,2746 @@
+[
+  {
+    "trial": 1,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 6
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 6
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 178
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 178
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 2,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 6
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 6
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 181
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 181
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 3,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 9
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 9
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 184
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 184
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 4,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但接触了不允许部位",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 5
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 5
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 179
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 179
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 5,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 9
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 9
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 6,
+        "contact_steps": 31
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 114
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 196
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 195
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 6,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 8
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 8
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 190
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 193
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 7,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 7
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 7
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 189
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 186
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 8,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 5
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 5
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 186
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 184
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 9,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "approach_execution_failed",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 8",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 5
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 74
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 10,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 9
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 9
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 6,
+        "contact_steps": 136
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 285
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 8,
+        "contact_steps": 21
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 10,
+        "contact_steps": 64
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 311
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 266
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_nonfinger",
+        "link": 8,
+        "contact_steps": 111
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 11,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但接触了不允许部位",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 11
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 11
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 129
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 412
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 224
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_nonfinger",
+        "link": 8,
+        "contact_steps": 209
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 12,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "approach_execution_failed",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 8",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 10
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 89
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 13,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 641
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 328
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 326
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 14,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 9
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 9
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 172
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 171
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 15,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 12
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 12
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 196
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 195
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 16,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "failed",
+    "explanation": "执行阶段：failed",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 6,
+        "contact_steps": 50
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 8,
+        "contact_steps": 418
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 287
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 10,
+        "contact_steps": 212
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_nonfinger",
+        "link": 6,
+        "contact_steps": 8
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_nonfinger",
+        "link": 8,
+        "contact_steps": 8
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 17,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 5",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 65
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 18,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 11
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 11
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 193
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 195
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 19,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 201
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 200
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 20,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 12
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 12
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 200
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 201
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 21,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 17
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 214
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 214
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 22,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 14
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 14
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 207
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 207
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 23,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 205
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 206
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 24,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 15
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 208
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 210
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 25,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 15
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 15
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 197
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 200
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 26,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 13
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 9,
+        "contact_steps": 4
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 201
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 204
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 27,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 18
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 18
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 21
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 1
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 204
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 206
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 28,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 18
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 18
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 51
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 191
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 190
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 29,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": false,
+    "official_result": "approach_execution_failed",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 8, 非目标遮挡物—机器人 link 10",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 14
+      },
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 14
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 97
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 18
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 30,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 20
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 20
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 15
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 199
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 199
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 31,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 17
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 17
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 42
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 113
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 10,
+        "contact_steps": 113
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 206
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 207
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 32,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 16
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 16
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 14
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 197
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 199
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 33,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 21
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 21
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 183
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 182
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 34,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 17
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 17
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 178
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 178
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 35,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但接触了不允许部位",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 17
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 17
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 182
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 182
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 36,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 24
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 24
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 181
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 180
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 37,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 22
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 22
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 175
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 175
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 38,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 22
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 22
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 184
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 184
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 39,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 22
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 22
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 178
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 180
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 40,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 21
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 21
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 170
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 170
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 41,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但接触了不允许部位",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 24
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 24
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 296
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 188
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 188
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 42,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 21
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 21
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 41
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 191
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 190
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 43,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 24
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 24
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 24
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 318
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 193
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 193
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 44,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但接触了不允许部位",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 25
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 25
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 6,
+        "contact_steps": 119
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 153
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 8,
+        "contact_steps": 13
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 10,
+        "contact_steps": 63
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 413
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 264
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_nonfinger",
+        "link": 8,
+        "contact_steps": 18
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 45,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 26
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 26
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 178
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 182
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 46,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 27
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 27
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 178
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 177
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 47,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 28
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 28
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 185
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 185
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 48,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "task_success": false,
+    "official_result": "succeeded",
+    "explanation": "抓起，但实际部位未确定",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 25
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 25
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 174
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 176
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 49,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": false,
+    "official_result": "failed",
+    "explanation": "执行阶段：failed",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 3
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 9,
+        "contact_steps": 43
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 220
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 192
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 50,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 27
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 27
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 39
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 188
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 188
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 51,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 25
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 25
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 190
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 190
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": false,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 52,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 28
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 28
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 115
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 19
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 210
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 211
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 53,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 30
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 30
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 61
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 214
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 214
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 54,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 33
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 33
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 0,
+        "contact_steps": 3
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 28
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 1
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 197
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 197
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 55,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 32
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 32
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 100
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 157
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 185
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 199
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 56,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "task_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 5, 非目标遮挡物—机器人 link 8",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 30
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 65
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 184
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 57,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 30
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 30
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 20
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 1
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 206
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 208
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 58,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 32
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 32
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 125
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 137
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 135
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 59,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 35
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 35
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 44
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 204
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 204
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 60,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 34
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 34
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 126
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 139
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 137
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 61,
+    "method": "gg_contact_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "explanation": "实际执行未完成；该阶段记录到 非目标遮挡物—机器人 link 5, 非目标遮挡物—机器人 link 8, 非目标遮挡物—机器人 link 10",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 35
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 5,
+        "contact_steps": 75
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 185
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 3
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": true
+  },
+  {
+    "trial": 62,
+    "method": "gg_contact_support_best_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 38
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 38
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 14
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 7
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 200
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 201
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 63,
+    "method": "gg_focus_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 35
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 35
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 80
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 9,
+        "contact_steps": 116
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "table",
+        "link": 10,
+        "contact_steps": 116
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 209
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 209
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  },
+  {
+    "trial": 64,
+    "method": "gg_path_support_best_fast_nomap",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "task_success": true,
+    "official_result": "succeeded",
+    "explanation": "实际抓起且双指部位核验通过",
+    "contacts_by_link_and_phase": [
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 37
+      },
+      {
+        "phase": "finished",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 37
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": -1,
+        "contact_steps": 1
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 0,
+        "contact_steps": 1
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 8,
+        "contact_steps": 63
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "non_target",
+        "link": 10,
+        "contact_steps": 56
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 9,
+        "contact_steps": 197
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_finger",
+        "link": 10,
+        "contact_steps": 199
+      }
+    ],
+    "observation_environment_contact": false,
+    "grasp_environment_contact": true,
+    "failed_motion_with_environment_contact": false
+  }
+]

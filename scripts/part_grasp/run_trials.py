@@ -28,6 +28,11 @@ def configure(controller,item):
     controller.policy.finger_contact_guard=item.get('finger_contact_guard',False)
     controller.policy.support_cost_weight=item.get('support_cost_weight',0.)
     controller.policy.support_best_stable=item.get('support_best_stable',False)
+    controller.policy.fast_contacts=item.get('fast_contacts',False)
+    controller.contact_path_samples=item.get('contact_path_samples',False)
+    if controller.policy.fast_contacts:
+        from active_grasp.fast_contact import warmup_fast_contact
+        warmup_fast_contact()
 
 if __name__=='__main__':
     shared.main(controller_factory=PartGraspController,configure_trial=configure)

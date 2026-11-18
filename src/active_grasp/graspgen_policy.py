@@ -20,7 +20,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
 
     def configure_backend(self,backend='vgn',information='region',seed=17000):
         if backend not in ('vgn','diffusion','part_obb'):raise ValueError(backend)
-        if information not in ('geometry','region','contacts','verify'):raise ValueError(information)
+        if information not in ('geometry','region','contacts','verify','focused'):raise ValueError(information)
         self.backend=backend;self.information_mode=information;self.backend_seed=seed
         if backend!='vgn' and self.worker is None:self.worker=GraspGenClient()
 
@@ -30,7 +30,9 @@ class GraspGenPartPolicy(PartTaskPolicy):
         self.support_height=None;self.support_info=None;self.support_cost_cache={}
         self.support_model=SupportGraspCost() if getattr(self,'support_cost_weight',0)>0 else None
         self.memory=CandidateMemory(window=self.T,threshold=.8,capacity=64,
+            accelerated=getattr(self,'fast_contacts',False),
             priority_fn=self.candidate_priority if self.support_model is not None else None)
+        self.focused_context=None
         self.finger_geometry=(FingerContactGeometry() if getattr(self,'finger_contact_guard',False)
                               and self.backend!='vgn' else None)
         super().activate(bbox,view_sphere)
@@ -62,14 +64,28 @@ class GraspGenPartPolicy(PartTaskPolicy):
             old=np.array([r['pose'] for r in self.memory.records]).reshape(-1,4,4)
             result=self.worker.predict(points=points,labels=labels,allowed=self.region_task.allowed_parts,
                 old_poses=old,mode=self.backend,generate=generate,seed=self.backend_seed+frame)
-            old_evidence=contact_evidence(points,labels,old,self.region_task.allowed_parts)
-            new_evidence=contact_evidence(points,labels,result['poses'],self.region_task.allowed_parts)
+            evidence_fn=contact_evidence
+            if getattr(self,'fast_contacts',False):
+                from .fast_contact import fast_contact_evidence
+                evidence_fn=fast_contact_evidence
+            evidence_start=time.perf_counter()
+            old_evidence=evidence_fn(points,labels,old,self.region_task.allowed_parts)
+            new_evidence=evidence_fn(points,labels,result['poses'],self.region_task.allowed_parts)
+            event['pad_evidence_s']=time.perf_counter()-evidence_start
+            guard_start=time.perf_counter()
             if self.finger_geometry is not None:
-                old_rejected=self.finger_geometry.veto_known_forbidden(points,labels,old,old_evidence,self.region_task.allowed_parts)
-                new_rejected=self.finger_geometry.veto_known_forbidden(points,labels,result['poses'],new_evidence,self.region_task.allowed_parts)
+                veto=self.finger_geometry.veto_known_forbidden
+                if getattr(self,'fast_contacts',False):
+                    from .fast_contact import fast_finger_veto
+                    veto=lambda *args:fast_finger_veto(self.finger_geometry,*args)
+                old_rejected=veto(points,labels,old,old_evidence,self.region_task.allowed_parts)
+                new_rejected=veto(points,labels,result['poses'],new_evidence,self.region_task.allowed_parts)
                 event.update(old_known_forbidden_finger_contacts=old_rejected,
                              new_known_forbidden_finger_contacts=new_rejected)
+            event['finger_guard_s']=time.perf_counter()-guard_start
+            pool_start=time.perf_counter()
             self.memory.update(result['old_scores'],old_evidence,result['poses'],result['scores'],new_evidence)
+            event['candidate_pool_s']=time.perf_counter()-pool_start
             if self.information_mode=='verify' and generate:
                 # These poses never enter the execution pool without the same
                 # real bilateral evidence and 12-frame history as other arms.
@@ -131,6 +147,9 @@ class GraspGenPartPolicy(PartTaskPolicy):
     def gains(self,views):
         geometry,regional,field=super().gains(views)
         self.weighted=self.information_mode!='geometry'
+        self.focused_context=None
+        if self.information_mode=='focused' and self.backend!='vgn':
+            return self.focused_gains(views,geometry,regional,field)
         if self.information_mode=='verify' and self.backend!='vgn':
             return self.verification_gains(views,geometry,regional,field)
         if self.information_mode!='contacts' or self.backend=='vgn':return geometry,regional,field
@@ -157,6 +176,23 @@ class GraspGenPartPolicy(PartTaskPolicy):
         field.update(method='observed_region_and_candidate_contacts',contact_gains=gain.tolist(),
                      contact_field=metadata,contact_fraction_of_task=.5,
                      combined_scores=combined.tolist(),no_imagined_geometry=True)
+        return geometry,combined,field
+
+    def focused_gains(self,views,geometry,regional,field):
+        from .focused_contact import focused_utilities,combine_focused
+        tracks=sorted([r for r in self.memory.records if r['evidence']['compatible']],
+                      key=lambda r:-r['priority'])[:12]
+        if not tracks:
+            field['contact_fallback']='no_observed_contact_hypothesis'
+            return geometry,regional,field
+        cloud=np.asarray(self.world_tsdf.get_scene_cloud().voxel_down_sample(.01).points)+self.world_origin
+        intr={k:getattr(self.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
+        gain,metadata,self.focused_context=focused_utilities(tracks,[v.as_matrix() for v in views],
+            cloud,self.part_map.points,self.camera_frames,self.depth_frames,intr)
+        combined=combine_focused(geometry,field['region_gains'],gain)
+        field.update(method='observed_scale_and_weak_contact_evidence',contact_gains=gain.tolist(),
+            contact_field=metadata,contact_fraction_of_task=.5,combined_scores=combined.tolist(),
+            no_imagined_geometry=True)
         return geometry,combined,field
 
     def verification_gains(self,views,geometry,regional,field):

@@ -30,6 +30,9 @@ NAMES={
  'vgn_region_nomap':'VGN 部位区域 NBV＋相同执行设置',
  'gg_contact_support_nomap':'接触 NBV＋观测桌面软代价',
  'gg_contact_support_best_nomap':'接触 NBV＋桌面软代价＋一致稳定选择',
+ 'gg_contact_support_best_fast_nomap':'同一基准＋接触计算提速',
+ 'gg_focus_support_best_fast_nomap':'计算提速＋部位尺度与弱侧接触评分',
+ 'gg_path_support_best_fast_nomap':'针对性评分＋少量沿途接触评价',
 }
 
 

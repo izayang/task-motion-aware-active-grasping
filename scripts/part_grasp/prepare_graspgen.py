@@ -26,6 +26,9 @@ METHODS={
     'vgn_region_nomap':('vgn','region','VGN + region NBV + same no-scene-map grasp planning'),
     'gg_contact_support_nomap':('part_obb','contacts','Same contact NBV and execution; soft observed-table grasp priority'),
     'gg_contact_support_best_nomap':('part_obb','contacts','Same soft table cost; consistent near-best stable selection'),
+    'gg_contact_support_best_fast_nomap':('part_obb','contacts','Baseline decisions with accelerated visible-contact and candidate checks'),
+    'gg_focus_support_best_fast_nomap':('part_obb','focused','Same accelerated backend; observed-part scale and weak-contact NBV'),
+    'gg_path_support_best_fast_nomap':('part_obb','focused','Same weak-contact NBV; two intermediate contact samples on four shortlisted paths'),
 }
 
 
@@ -56,6 +59,8 @@ def main():
                     finger_contact_guard=a.finger_contact_guard,
                     support_cost_weight=10. if '_support_' in str(method) else 0.,
                     support_best_stable='_best_' in str(method),
+                    fast_contacts='_fast_' in str(method),
+                    contact_path_samples=str(method).startswith('gg_path_'),
                     author_grasp_map='empty_diagnostic' if str(method).endswith('_nomap') else 'local_hulls')
                 rows.append(row)
     plan.update(seed=a.seed,trials=rows,planned_trials=len(rows),methods={m:METHODS[m][2] for m in a.methods},

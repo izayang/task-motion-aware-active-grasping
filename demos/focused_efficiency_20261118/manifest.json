@@ -1,0 +1,32 @@
+[
+  {
+    "left": 45,
+    "right": 48,
+    "path": "pair_45_48_wall.mp4",
+    "sha256": "c74acd27d56d23058dd4c39999c6d95120573b655049b20e1b690a474f60e130",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_45_48_wall.mp4"
+  },
+  {
+    "left": 44,
+    "right": 43,
+    "path": "pair_44_43_wall.mp4",
+    "sha256": "8e80b308d2d1f96c26fce7014bccb61d1fdc702baf18fbce3d1fef2634f2bab5",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_44_43_wall.mp4"
+  },
+  {
+    "left": 54,
+    "right": 56,
+    "path": "pair_54_56_wall.mp4",
+    "sha256": "e77c8a37f7be9337f9b1598f2372e3eebe71a41c9f33b5d4d8dab166d22bd260",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_54_56_wall.mp4"
+  }
+]
