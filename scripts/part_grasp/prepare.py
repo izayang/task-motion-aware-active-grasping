@@ -1,5 +1,5 @@
 """Register part-conditioned closed-loop trials, including external occlusion."""
-import argparse,hashlib,json,subprocess,sys
+import argparse,hashlib,json,subprocess,sys,os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import numpy as np
@@ -61,7 +61,7 @@ for oid in a.objects:
     files+=list((REPO/'data/contact_regions/simulation'/oid).glob('*'))
     files+=[REPO/'data/contact_regions/annotations'/f'{oid}.{ext}' for ext in ('json','npz')]
 for f in files:
-    if f.is_file():protocol['source_sha256'][str(f.relative_to(ROOT))]=hashlib.sha256(f.read_bytes()).hexdigest()
+    if f.is_file():protocol['source_sha256'][os.path.relpath(f,ROOT)]=hashlib.sha256(f.read_bytes()).hexdigest()
 protocol['plan_sha256']=hashlib.sha256((out/'experiment_plan.json').read_bytes()).hexdigest()
 (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')
 print('Registered',len(trials),'part trials:',out)

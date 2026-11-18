@@ -70,7 +70,7 @@ files += [ROOT/f for f in ['runtime/efficiency/run_trials.py','runtime/efficienc
 for item in catalog:files+=list((REPO/'data/contact_regions/simulation'/item['object_id']).glob('*'))
 files += list(out.glob('*.yaml'))+list(out.glob('*.launch'))
 protocol=dict(plan_sha256=hashlib.sha256((out/'experiment_plan.json').read_bytes()).hexdigest(),
- source_sha256={str(f.relative_to(ROOT)):hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.is_file()},
+ source_sha256={os.path.relpath(f, ROOT):hashlib.sha256(f.read_bytes()).hexdigest() for f in files if f.is_file()},
  original_commit='f48c5e76f16951f92881fa23b4fa94867afaf664',
  source_storage='Existing dev repo only; hashes, no extra source checkout or source copy.')
 # Upstream repository is not an online dependency; source attribution is pinned above.
