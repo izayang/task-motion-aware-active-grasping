@@ -1,0 +1,926 @@
+[
+  {
+    "trial": 11,
+    "case_id": 58,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.8209134340286255,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.012063238848098928,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.012063238848098928
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.8438342809677124,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.02027687853106963,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.017307522596768432,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.02027687853106963
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.8939911723136902,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.009292934680648013,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.009292934680648013,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.03960425308318696,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.03960425308318696,
+              "panda_leftfinger": 0.027956127077486237,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.9441498517990112,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.12778105311024732,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.026490431573469087,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.005440487771076252
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.050030016384001064,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.010241684802542061,
+              "panda_link6": 0.023003500802154436,
+              "panda_link7": 0.0,
+              "panda_hand": 0.050030016384001064,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.028938291598861132
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 13,
+    "case_id": 54,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.9034290313720703,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.023131958209159836,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.021992603488651674,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.023131958209159836
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.8233308792114258,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.021682532605691335,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.018651157299493903,
+              "panda_leftfinger": 0.021682532605691335,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.903600811958313,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.029877287154213283,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.029877287154213283,
+              "panda_leftfinger": 0.02752459565783877,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.9078525304794312,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.031090845968244518,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.031090845968244518,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.029225500090487078
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 50,
+    "case_id": 48,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.8448848128318787,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.020413700199867685,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.013477748083636526,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.020413700199867685
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.9287452101707458,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0016304949853663542,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0016304949853663542,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.03486939937160177,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.03486939937160177,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.026558529585191365
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.9515379071235657,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.021570066496543472,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.021570066496543472,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.00495518886372745
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.04853637397121102,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.04853637397121102,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.031836042676952864
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.8588173985481262,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0029009063830334747,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0029009063830334747,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.03341430444120727,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.03341430444120727,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.022948515418483834
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 56,
+    "case_id": 79,
+    "object": "瓶子",
+    "task": "仅瓶身",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.9192689657211304,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.053813501616153114,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "no_motion_plan_found",
+        "quality": 0.9035677313804626,
+        "stages": {}
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.8813742399215698,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0696551304812772,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.8713935613632202,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.06725891559844038,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 60,
+    "case_id": 44,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.9337239861488342,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.02629731587641554,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.02629731587641554,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.022321290502675284
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.9424739480018616,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.005128434705212681,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.005128434705212681,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.03679219202947931,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.03679219202947931,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.026557558957434446
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.8039808869361877,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0026753985166194927,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.03345726901788856,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.03345726901788856,
+              "panda_leftfinger": 0.027959747479199715,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.9510287642478943,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.025071631409460726,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.025071631409460726,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.006294447438695394
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.05028739449776204,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.05028739449776204,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.03144183729904318
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 68,
+    "case_id": 60,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.8960927128791809,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.020258457315270567,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.01697076011010773,
+              "panda_leftfinger": 0.020258457315270567,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.8701095581054688,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.02941684272559658,
+            "terminal_penetrations_m": {
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.02941684272559658,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.025356175500787975
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.9035371541976929,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.017736361969437064,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.017736361969437064,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0026092870275713775
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.04604574161132424,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.04604574161132424,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.030912107017129098
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.896925151348114,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.02089842878484416,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.019984140792267346,
+              "panda_leftfinger": 0.02089842878484416,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "trial": 73,
+    "case_id": 42,
+    "object": "木勺（替换模型）",
+    "task": "仅勺头",
+    "candidates": [
+      {
+        "rank": 0,
+        "result": "known_geometry_blocked",
+        "quality": 0.8588153123855591,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.0,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.024508368247196904,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.014995811158799388,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.024508368247196904
+            }
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "result": "known_geometry_blocked",
+        "quality": 0.9317706227302551,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.01158724076027523,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.01158724076027523,
+              "panda_leftfinger": 0.0003084497675161779,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.04277392791052598,
+            "terminal_penetrations_m": {
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.04277392791052598,
+              "panda_leftfinger": 0.031414236094485515,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "result": "known_geometry_blocked",
+        "quality": 0.8580138087272644,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.011561800368737107,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.011561800368737107,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.0412405476317263,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.0412405476317263,
+              "panda_leftfinger": 0.0,
+              "panda_rightfinger": 0.02848668654322606
+            }
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "result": "known_geometry_blocked",
+        "quality": 0.9394484758377075,
+        "stages": {
+          "pre": {
+            "maximum_penetration_m": 0.022271159301783583,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.0,
+              "panda_hand": 0.022271159301783583,
+              "panda_leftfinger": 0.00608921935082174,
+              "panda_rightfinger": 0.0
+            }
+          },
+          "approach": {
+            "maximum_penetration_m": 0.049659941021169496,
+            "terminal_penetrations_m": {
+              "panda_link3": 0.0,
+              "panda_link4": 0.0,
+              "panda_link5": 0.0,
+              "panda_link6": 0.0,
+              "panda_link7": 0.004900526760841489,
+              "panda_hand": 0.049659941021169496,
+              "panda_leftfinger": 0.033441192706698375,
+              "panda_rightfinger": 0.0
+            }
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,7 +1,7 @@
 {
-  "name": "Task-aware grasping with contact-preserving pose refinement",
+  "name": "Task-aware active grasping with bounded execution and conditional candidate rescue",
   "method": "gg_focus_support_best_fast_nomap",
-  "ablation_arm": "contact_refinement",
+  "ablation_arm": "conditional_candidates",
   "seed_offset": 2000,
   "runtime_overrides": {
     "observed_sweep_weight": 0.2,
@@ -9,7 +9,12 @@
     "table_refinement": true,
     "support_surface_preference": true,
     "direction_diversity": true,
-    "contact_refinement": true
+    "contact_refinement": true,
+    "bounded_execution": true,
+    "motion_feasibility": true,
+    "candidate_screening": true,
+    "arm_configurations": false,
+    "balanced_search": false
   },
   "demo": {
     "scene_id": "025_mug_yaw000_external",
@@ -17,16 +22,17 @@
   },
   "tested_outcomes": {
     "attempts": 100,
-    "stable_pickups": 68,
-    "part_successes": 66,
-    "successful_pickup_mean_s": 21.189980225363637
+    "stable_pickups": 81,
+    "part_successes": 81,
+    "successful_pickup_mean_s": 19.006697570134737
   },
-  "evidence": "docs/contact_refinement_20261119.md",
-  "scope": "100 paired occlusion scenes (33 light, 33 moderate, 34 heavy), five objects. Only contact_refinement differed from baseline b1f162d. Existing demo/22-fixture runner uses this configuration; those fixtures are not the 100-scene evaluation.",
+  "evidence": "docs/conditional_candidates_20261119.md",
+  "scope": "Single-version evaluation on the previously registered 100 scenes (33 light, 33 moderate, 34 heavy), five objects. Previous 68/100 result is a historical reference, not a concurrently rerun baseline or a candidate-screening-only ablation.",
   "limits": [
-    "Known table plane and visible-only part labels; no hidden target geometry supplied online.",
-    "Physical contacts remain enabled; observed interference and table penetration are soft costs.",
-    "No continuous collision guarantee or visual target correction during grasp execution.",
+    "Known finite table plane and accumulated visible-only part labels; no hidden target geometry supplied online.",
+    "Sampled gross table-penetration checks are hard constraints; observed obstacle interference remains a soft score. Physical contacts are enabled.",
+    "At most four full candidate plans and a nominal 1.5 s action-check budget; 16 coarse probes use up to 0.25 s within that budget. A planner call may finish after its deadline.",
+    "The grasp environment map remains empty; sampled checks do not guarantee collision-free execution. No visual target correction during approach.",
     "Asynchronous perception and planning are not bitwise deterministic."
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "attempts": 100,
+  "unique_cases": 100,
+  "only_arm": [
+    "conditional_candidates"
+  ],
+  "row_parameters_match_registered_plan": true,
+  "overlap_parameters_match_previous_conditional_arm": true,
+  "hashes_verified": {
+    "source": true,
+    "scenes": true,
+    "plan": true,
+    "evaluation": true
+  },
+  "all_actual_occlusion_in_registered_bands": true,
+  "all_actual_part_occlusion_at_least_25pct": true,
+  "audits_complete": true,
+  "historical_baseline_rerun": false,
+  "new_demo_videos": 0
+}

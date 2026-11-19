@@ -19,6 +19,12 @@ def configure(controller,item):
     controller.author_complete_approach=item.get('author_complete_approach',False)
     controller.author_planning_feedback=item.get('author_planning_feedback',False)
     controller.author_grasp_map=item.get('author_grasp_map','local_hulls')
+    controller.bounded_execution=item.get('bounded_execution',False)
+    controller.motion_feasibility=item.get('motion_feasibility',False)
+    controller.arm_configurations=item.get('arm_configurations',False)
+    controller.candidate_screening=item.get('candidate_screening',False)
+    controller.balanced_search=item.get('balanced_search',False)
+    controller.motion_check_budget_s=1.5
     controller.policy.known_table_prior=item.get('known_table_prior')
     controller.policy.observed_sweep_weight=item.get('observed_sweep_weight',0.)
     controller.policy.table_refinement=item.get('table_refinement',False)
@@ -36,6 +42,13 @@ def configure(controller,item):
         if not hasattr(controller,'observed_motion_model'):
             controller.observed_motion_model=ObservedMotionCost()
             controller.observed_motion_model.warmup()
+        if controller.motion_feasibility and not hasattr(controller,'action_feasibility_model'):
+            from active_grasp.action_feasibility import ActionFeasibility
+            controller.action_feasibility_model=ActionFeasibility(controller.observed_motion_model)
+            controller.action_feasibility_model.warmup()
+        if controller.arm_configurations and not hasattr(controller,'arm_configuration_model'):
+            from active_grasp.arm_configurations import ArmConfigurations
+            controller.arm_configuration_model=ArmConfigurations(controller.observed_motion_model.robot)
     controller.policy.configure_part_task(PartTask(item['part_task_name'],tuple(item['allowed_parts']),item['task']),
         scoring=item.get('information','region' if item['method']=='part_nbv' else 'geometry')!='geometry')
     controller.policy.configure_backend(item.get('backend','vgn'),

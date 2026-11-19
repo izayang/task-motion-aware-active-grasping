@@ -24,4 +24,6 @@ if __name__=='__main__':
     author=runpy.run_path(str(root/'scripts/bt_sim_node.py'),run_name='author_sim')
     cls=author['JointTrajectoryControllerPlugin']
     cls.update=cancellable_update(cls.update)
+    from active_grasp.trajectory_feedback import install_endpoint_feedback
+    install_endpoint_feedback(cls)
     author['main']()

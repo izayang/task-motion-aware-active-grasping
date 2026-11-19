@@ -1,6 +1,6 @@
-# 接触姿态修正：当前实现与 100 场景验证
+# 接触姿态修正：历史实现与 100 场景验证
 
-默认运行现有 `scripts/part_grasp/demo_approach_repair.sh` 即启用本版。配置仍在 `cfg/contact_regions/approach_repair.json`，没有新增版本入口、模型权重或依赖。官方 ActiveGrasp 仓库未修改。
+本页保留提交 `2a475f9` 的历史结果；现有命令已默认运行后续的[条件补选版](conditional_candidates_20261119.md)。配置仍在 `cfg/contact_regions/approach_repair.json`，官方 ActiveGrasp 仓库未修改。
 
 ## 方法与代码
 

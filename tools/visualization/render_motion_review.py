@@ -15,7 +15,9 @@ NAMES={'restored':'恢复版＋已知桌面','hand_sweep':'再加夹爪接近评
        'motion_repair':'整臂评分＋有限替代动作','table_proposals':'夹爪评分＋桌面感知候选',
        'combined_proposals_motion':'候选修正＋整臂评分',
        'combined_surface_preference':'组合＋表面接触优先评分',
-       'directions':'任务主动观察＋保留不同方向候选'}
+       'directions':'任务主动观察＋保留不同方向候选',
+       'contact_refinement':'任务主动观察＋接触姿态修正',
+       'conditional_candidates':'首选受阻后补充／重排稳定抓法'}
 replay.METHODS.update(NAMES)
 
 

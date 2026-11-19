@@ -1,6 +1,6 @@
 # 安装、运行与复现
 
-当前代码为“任务主动观察＋保留不同方向候选”，同批开发测试 17/22 合格成功、平均 20.04 秒。使用原有运行命令即可，无需选择版本。
+当前默认是“首选受阻后补充／重排稳定候选＋有限预算动作检查与到位反馈”。完整 100 场景抓起 81 次，81 次均通过部位核验，成功任务平均 19.01 秒。使用原有运行命令即可，无需选择版本。
 
 ## 仓库包含什么
 
@@ -67,7 +67,23 @@ python tools/diagnostics/audit_target_motion.py "$PWD/outputs/grasping_22"
 python tools/diagnostics/audit_execution_stages.py "$PWD/outputs/grasping_22"
 ```
 
-配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留和接触方向／深度修正。上述 22 条件是已有烟雾测试场景，不等同于本次 100 个分级遮挡场景，不能期待复现相同成功计数。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
+配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留、接触姿态修正、条件补选、动作可行性检查及到位反馈；替代 IK 构型保持关闭。上述 22 条件是已有烟雾测试场景，不等同于本次 100 个分级遮挡场景，不能期待复现相同成功计数。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
+
+## 运行本次 100 个分级遮挡场景
+
+场景与原始种子已保存在仓库中，不需要重新随机生成，也不依赖旧 `outputs/`。仍使用同一个注册与运行入口；`--evaluation` 只选择数据集，不选择算法版本。
+
+```bash
+source tools/env.sh
+python scripts/part_grasp/prepare_approach_repair.py --evaluation --output "$PWD/outputs/grasping_100"
+bash scripts/part_grasp/run.sh "$PWD/outputs/grasping_100" 11636
+env -u PYTHONPATH -u PYTHONHOME OPENBLAS_NUM_THREADS=1 "$AG_ANALYSIS_PYTHON" \
+  scripts/part_grasp/analyze_graspgen.py "$PWD/outputs/grasping_100"
+python tools/diagnostics/audit_target_motion.py "$PWD/outputs/grasping_100"
+python tools/diagnostics/audit_execution_stages.py "$PWD/outputs/grasping_100"
+```
+
+这会重建相同的几何、任务、顺序、初始化与神经采样种子，并运行当前默认代码；异步观测、数值与运动规划仍可能造成逐次结果波动。登记后修改源码会触发运行前哈希校验失败，应重新登记到新目录。只有运行完全部 100 次才能计算本数据集成功率。
 
 ## 看模型与视频
 
@@ -80,4 +96,4 @@ python3 -m http.server 8766 --directory data/contact_regions/review
 
 ## 结果口径
 
-成功核验要求稳定抬升与真实双指允许部位接触，不用网络高分代替成功；未知接触归属不算成功。当前暂不把环境地图放入抓取规划，物理碰撞保留，存在执行中碰到遮挡物的成功例，所以不能称为无碰撞任务成功率。任务条件和碰撞开关已写入每次注册计划。
+抓起成功以仿真中的稳定抬升为主指标；指定部位核验另列，未知归属不算部位通过，不会反过来抹掉抓起记录。时间按各版本自身抓起成功任务的搜索＋执行均时计算。抓取规划的环境地图仍为空，但增加了已知桌面的采样穿透检查和已观测障碍的软评分。物理碰撞保留，过程擦碰本身不判失败；不能称为无碰撞成功率。

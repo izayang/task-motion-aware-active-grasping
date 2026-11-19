@@ -6,6 +6,9 @@ from pathlib import Path
 import subprocess
 import sys
 import zipfile
+import xml.etree.ElementTree as ET
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -13,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--demo', action='store_true', help='Register one mug-handle condition instead of all 22')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--demo', action='store_true', help='Register one mug-handle condition instead of all 22')
+    mode.add_argument('--evaluation', action='store_true', help='Use the saved 100 occlusion scenes and seeds')
     args = parser.parse_args()
     out = args.output.resolve()
     preset_path = ROOT/'cfg/contact_regions/approach_repair.json'
@@ -21,25 +26,43 @@ def main():
     subprocess.run([sys.executable, str(Path(__file__).with_name('prepare_table_candidates.py')),
                     '--output', str(out)], check=True)
     plan = json.loads((out/'experiment_plan.json').read_text())
+    fixture_path = ROOT/'cfg/contact_regions/occlusion100.json'
+    fixture = json.loads(fixture_path.read_text()) if args.evaluation else None
     rows = []
-    for row in plan['trials']:
+    for row in fixture['trials'] if fixture else plan['trials']:
         if not row['table_refinement']:
             continue
         if args.demo and any(row[key] != value for key, value in preset['demo'].items()):
             continue
         assert row['method'] == preset['method']
         row.update(preset['runtime_overrides'])
-        row['backend_seed'] += preset['seed_offset']
+        if fixture:
+            scene = fixture['scenes'][row['scene_id']]
+            for obj in scene['objects']:
+                obj['object_id'] = str(ROOT/obj['object_id'])
+            row['config'] = str(out/(row['scene_id']+'.yaml'))
+            Path(row['config']).write_text(yaml.safe_dump(scene))
+        else:
+            row['backend_seed'] += preset['seed_offset']
         row.update(global_trial=len(rows)+1, ablation_arm=preset['ablation_arm'])
         rows.append(row)
-    assert len(rows) == (1 if args.demo else 22)
+    assert len(rows) == (100 if fixture else 1 if args.demo else 22)
+    if fixture:
+        plan['seed'] = fixture['seed']
+        launch = ET.parse(out/'environment.launch')
+        launch.getroot().find("param[@name='/bt_sim/scene']").set('value', rows[0]['config'])
+        launch.write(out/'environment.launch', encoding='utf-8', xml_declaration=True)
     plan.update(trials=rows, planned_trials=len(rows), experiment=preset['name'],
-        arm_definition={preset['ablation_arm']: 'Task NBV and motion costs, direction-diverse candidates, and contact-preserving orientation/depth refinement; same neural scoring and execution checks.'},
-        controls='Current configuration on the existing 22 smoke-test fixtures, not the reported 100-scene evaluation. 64 candidate tracks, 16 IK attempts and 8 feasible candidates.',
+        arm_definition={preset['ablation_arm']: 'Task NBV and motion cost, diverse stable candidates and contact refinement; bounded execution and sampled action checks; rescue/reorder candidates only after the first plan is unavailable or interfered with. Alternate arm configurations disabled.'},
+        controls=('Saved 100 occlusion scenes in original order with original seeds. One current configuration only.' if fixture else 'Existing 22 smoke-test fixtures, not the reported 100-scene evaluation.')+' Four full candidate plans, nominal 1.5 s action-check budget; coarse screening uses up to 16 probes / 0.25 s within that budget.',
         limitations=preset['limits'], preset=str(preset_path.relative_to(ROOT)))
     (out/'experiment_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2)+'\n')
     protocol = json.loads((out/'protocol.json').read_text())
     names = set(protocol['source_sha256']) | {str(preset_path.relative_to(ROOT)), str(Path(__file__).relative_to(ROOT))}
+    if fixture:
+        names.add(str(fixture_path.relative_to(ROOT)))
+        names.update(str(p.relative_to(ROOT)) for p in (ROOT/'cfg/contact_regions/fixtures/occlusion100').rglob('*.urdf'))
+        names.update(str(Path(r['config']).relative_to(ROOT)) for r in rows)
     protocol['source_sha256'] = {n: hashlib.sha256((ROOT/n).read_bytes()).hexdigest() for n in sorted(names)}
     protocol['plan_sha256'] = hashlib.sha256((out/'experiment_plan.json').read_bytes()).hexdigest()
     (out/'protocol.json').write_text(json.dumps(protocol, indent=2)+'\n')

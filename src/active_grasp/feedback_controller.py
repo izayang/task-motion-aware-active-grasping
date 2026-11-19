@@ -174,6 +174,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                                 if prepared.get('execution_profile')=='activegrasp'
                                 else 'executable_grasp_found')
                             return prepared
+                        if self.validation_terminal_reason:
+                            self.stop_reason=self.validation_terminal_reason
+                            return None
                         if not self.recovery:
                             self.stop_reason='single_candidate_rejected';return None
                         self.feedback_trace.append(dict(frame=len(self.policy.views),
@@ -227,6 +230,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
     def run(self):
         self.observation_trace=[];self.path_decisions=[];self.validation_trace=[];self.feedback_trace=[]
         self.executor_log={};self.stop_reason=None;self.blocked_until={};self.validation_after=0
+        self.validation_terminal_reason=None
         self.await_recovery_arrival=False
         self.unknown_points=np.empty((0,3))
         bbox=self.reset();self.switch_to_joint_trajectory_control()

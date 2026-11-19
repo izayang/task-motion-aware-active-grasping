@@ -10,6 +10,7 @@ import numpy as np
 from numba import njit
 from .expanded_map import RobotSelfMask
 from .author_execution import execute_author_grasp
+from robot_helpers.spatial import Transform
 
 
 @njit(cache=True)
@@ -80,6 +81,8 @@ class ObservedMotionCost:
 
 
 def select_motion_candidate(controller):
+    if getattr(controller,'motion_feasibility',False):
+        return select_feasible_candidate(controller)
     p=controller.policy
     candidates=controller.eligible_candidates()[:controller.author_candidate_limit]
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
@@ -123,4 +126,161 @@ def select_motion_candidate(controller):
     p.best_grasp=candidate['grasp']
     event.update(result='ready',selected_rank=rank,selected_score=float(score),
                  ready_comparisons=len(ready),changed_first_ready=rank!=ready[0][1])
+    return dict(prepared,execution_profile='author_prepared',grasp=candidate['grasp'])
+
+
+def select_feasible_candidate(controller):
+    """Reuse stable proposals; at most four plans under one wall-time budget.
+
+    Gross table penetration does not request more views. Observed arm overlap
+    is a ranking cost: sampled point overlap alone cannot prove execution fails.
+    A planning timeout alone is never cached as geometric impossibility.
+    """
+    p=controller.policy;started=time.monotonic()
+    budget=controller.motion_check_budget_s
+    original=controller.eligible_candidates()
+    candidates=list(original)
+    for c in getattr(p,'candidates',[]):
+        if c.get('history_stable') and all(c['track_id']!=x['track_id'] for x in candidates):
+            if len(p.views)>=controller.blocked_until.get(controller.candidate_key(c),0):candidates.append(c)
+    cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
+    cloud=cloud[cloud[:,2]>p.support_height+.005]
+    controller.motion_check_cloud=cloud
+    event=dict(frame=len(p.views),execution_profile='author_prepared',candidates=[],
+               result='no_executable_candidate',full_action_preflight=True,
+               selection='bounded_action_feasibility',budget_s=budget,
+               near_best_count=len(original),stable_backup_count=len(candidates)-len(original))
+    alternatives=getattr(controller,'arm_configurations',False)
+    if alternatives:
+        event.update(arm_configurations=True,max_alternatives_per_grasp=2,
+                     extra_nominal_motion_cap_s=1.5)
+    controller.validation_trace.append(event);controller.phase_callback('grasp_validation')
+    screen_pending=getattr(controller,'candidate_screening',False)
+    balanced=alternatives and getattr(controller,'balanced_search',False)
+    if balanced:
+        from .candidate_screening import primary_plan_quota
+        quota=primary_plan_quota(len(candidates),controller.author_candidate_limit)
+        event['primary_plan_quota']=quota
+    ready=[];blocked=0;repairable=[]
+    def attempt(candidate,grasp_rank,configuration=None,reference_duration=None):
+        nonlocal blocked
+        remaining=budget-(time.monotonic()-started)
+        if remaining<.15 or len(event['candidates'])>=controller.author_candidate_limit:
+            return None
+        controller.grasp_planning_time_s=min(.5,remaining)
+        kwargs={} if configuration is None else dict(pregrasp_joints=configuration['q'])
+        prepared=execute_author_grasp(controller,candidate['grasp'],prepare_only=True,**kwargs)
+        rank=len(event['candidates'])
+        check=dict(rank=rank,grasp_rank=grasp_rank,
+                       quality=candidate['quality'],track_id=int(candidate['track_id']),
+                       priority=float(candidate.get('priority',candidate['quality'])),voxel=list(candidate['voxel_index']),
+                       pose=candidate['grasp'].pose.as_matrix().tolist(),
+                       result='ready' if isinstance(prepared,dict) else prepared,
+                       executor=copy.deepcopy(controller.executor_log),attempts=[])
+        if configuration is not None:
+            check['alternative_configuration']={k:(v.tolist() if isinstance(v,np.ndarray) else v)
+                                                for k,v in configuration.items()}
+        event['candidates'].append(check)
+        if not isinstance(prepared,dict):return None
+        duration=sum(prepared[k].joint_trajectory.points[-1].time_from_start.to_sec()
+                     for k in ('pre','approach','retreat'))
+        check['nominal_motion_s']=duration
+        if reference_duration is not None and duration>reference_duration+1.5:
+            check.update(result='extra_motion_budget',reference_nominal_s=reference_duration)
+            return None
+        geometry=controller.action_feasibility_model.evaluate(cloud,
+                {k:prepared[k] for k in ('pre','approach')},p.known_table_prior)
+        check['geometry']=geometry
+        if geometry['gross_table_blocked']:
+            check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
+            blocked+=1
+        else:
+            score=candidate.get('priority',candidate['quality'])-.15*geometry['table_severity']-.015*geometry['deep_arm_points']
+            check['selection_score']=float(score)
+            ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
+        clear=geometry['deep_arm_points']<=2 and geometry['table_severity']<=.25
+        return prepared,clear,duration,check
+    def try_alternatives(candidate,grasp_rank,primary):
+        prepared,clear,duration,check=primary
+        _,terminal_plane=controller.action_feasibility_model.state(
+            np.empty((0,3)),prepared['approach'].joint_trajectory.points[-1].positions,
+            p.known_table_prior)
+        if any(depth>(.012 if 'finger' in name else .008)
+               for name,depth in terminal_plane.items()
+               if name=='panda_hand' or 'finger' in name):
+            check['alternative_ik_skipped']='fixed_hand_goal_below_table'
+            return False
+        tick=time.monotonic()
+        configurations=controller.arm_configuration_model.sample(
+            prepared['target']*Transform.t_[0,0,-.06],
+            prepared['pre'].joint_trajectory.points[-1].positions,
+            started+budget-.15)
+        check.update(alternative_ik_wall_s=time.monotonic()-tick,
+                     distinct_ik_configurations=len(configurations))
+        if balanced:
+            # Both IK branches are cheap; spend the remaining full-plan slot
+            # on the less obstructed pregrasp branch, without adding a new veto.
+            def branch_cost(config):
+                arm,depth=controller.action_feasibility_model.state(cloud,config['q'],p.known_table_prior)
+                table=max((d/(.012 if 'finger' in n else .008) for n,d in depth.items()),default=0.)
+                return .015*arm+.15*table
+            configurations.sort(key=branch_cost)
+        for configuration in configurations:
+            result=attempt(candidate,grasp_rank,configuration,duration)
+            if result is not None and result[1]:return True
+        return False
+    try:
+        clear=False;queue=list(candidates);checked_ids=set();primary_count=0
+        primary_limit=quota if balanced else controller.author_candidate_limit
+        while queue and primary_count<primary_limit:
+            candidate=queue.pop(0)
+            if candidate['track_id'] in checked_ids:continue
+            checked_ids.add(candidate['track_id']);grasp_rank=primary_count;primary_count+=1
+            primary=attempt(candidate,grasp_rank)
+            if primary is not None and primary[1]:
+                clear=True
+                break
+            if screen_pending:
+                # Preserve an already good first action. Rescue is conditional
+                # on a failed/obstructed full plan, and never deletes that plan.
+                from .candidate_screening import screen_candidates
+                candidates,event['prescreen']=screen_candidates(controller,candidates,cloud,started+budget-.15)
+                event['prescreen']['trigger']='first_full_plan_not_clear'
+                queue=[c for c in candidates if c['track_id'] not in checked_ids]
+                screen_pending=False
+                if balanced:
+                    primary_limit=primary_plan_quota(primary_count+len(queue),controller.author_candidate_limit)
+                    event['primary_plan_quota']=primary_limit
+            if primary is None:continue
+            if alternatives and len(event['candidates'])<controller.author_candidate_limit:
+                if balanced:
+                    repairable.append((candidate,grasp_rank,primary))
+                elif try_alternatives(candidate,grasp_rank,primary):
+                    clear=True
+                    break
+        if balanced and not clear:
+            repairable.sort(key=lambda r:r[2][3].get('selection_score',-np.inf),reverse=True)
+            for candidate,grasp_rank,primary in repairable:
+                if len(event['candidates'])>=controller.author_candidate_limit:break
+                if try_alternatives(candidate,grasp_rank,primary):
+                    clear=True
+                    break
+            if not clear:
+                while queue and len(event['candidates'])<controller.author_candidate_limit:
+                    candidate=queue.pop(0)
+                    if candidate['track_id'] in checked_ids:continue
+                    checked_ids.add(candidate['track_id'])
+                    primary=attempt(candidate,primary_count);primary_count+=1
+                    if primary is not None and primary[1]:break
+    finally:
+        controller.grasp_planning_time_s=3.0
+        event['wall_s']=time.monotonic()-started
+        event['budget_overrun_s']=max(0.,event['wall_s']-budget)
+    if not ready:
+        event['result']='known_geometry_blocked' if blocked else 'planning_budget_exhausted'
+        controller.validation_terminal_reason=event['result']
+        return None
+    score,rank,candidate,prepared,log=max(ready,key=lambda r:r[0])
+    controller.executor_log=log;p.best_grasp=candidate['grasp']
+    event.update(result='ready',selected_rank=rank,selected_score=float(score),ready_comparisons=len(ready))
     return dict(prepared,execution_profile='author_prepared',grasp=candidate['grasp'])
