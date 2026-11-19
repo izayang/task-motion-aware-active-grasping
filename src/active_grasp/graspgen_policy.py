@@ -78,16 +78,18 @@ class GraspGenPartPolicy(PartTaskPolicy):
                       (allowed_count>=12 and self.last_allowed_count<12))
             old=np.array([r['pose'] for r in self.memory.records]).reshape(-1,4,4)
             extra={}
-            if getattr(self,'table_refinement',False):
+            if getattr(self,'table_refinement',False) or getattr(self,'contact_refinement',False):
                 # Fixed robot geometry, expressed in GraspGen's hand frame.
                 from scipy.spatial.transform import Rotation
                 rotate=Rotation.from_euler('z',-90,degrees=True).as_matrix()
-                extra=dict(table_refinement=True,table_height=self.support_height,
+                extra=dict(table_refinement=getattr(self,'table_refinement',False),
+                    contact_refinement=getattr(self,'contact_refinement',False),table_height=self.support_height,
                     palm_vertices=self.support_model.palm@rotate.T,
                     finger_vertices=self.support_model.fingers@rotate.T)
             result=self.worker.predict(points=points,labels=labels,allowed=self.region_task.allowed_parts,
                 old_poses=old,mode=self.backend,generate=generate,seed=self.backend_seed+frame,**extra)
             event['table_refinement_candidates']=sum(s.startswith('table_') for s in result.get('sources',[]))
+            event['contact_refinement_candidates']=sum(s=='observed_contact_refined' for s in result.get('sources',[]))
             evidence_fn=contact_evidence
             if getattr(self,'fast_contacts',False):
                 from .fast_contact import fast_contact_evidence
@@ -125,6 +127,9 @@ class GraspGenPartPolicy(PartTaskPolicy):
                     poses_with_observed_interference=int(np.count_nonzero(counts)))
             pool_start=time.perf_counter()
             self.memory.update(result['old_scores'],old_evidence,result['poses'],result['scores'],new_evidence)
+            sources={pose.tobytes():source for pose,source in zip(result['poses'],result.get('sources',[]))}
+            for record in self.memory.records:
+                record.setdefault('source',sources.get(record['pose'].tobytes(),'unrecorded'))
             event['candidate_pool_s']=time.perf_counter()-pool_start
             if self.information_mode=='verify' and generate:
                 # These poses never enter the execution pool without the same
@@ -174,7 +179,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             support_estimate=self.support_info,support_cost_weight=getattr(self,'support_cost_weight',0),
             near_best_stable_gap=.02 if best_stopping else None,
             best_ik_candidate_priority=max((c['priority'] for c in candidates),default=None),
-            tracks=[dict(id=r['id'],score=r['score'],history=r['history'],
+            tracks=[dict(id=r['id'],source=r.get('source','unrecorded'),score=r['score'],history=r['history'],
                          priority=r['priority'],support_geometry=self.support_cost_cache.get(r['pose'].tobytes(),(0,None))[1],
                          observed_sweep_points=self.observed_sweep_cache.get(r['pose'].tobytes(),(0.,0))[1],
                          stable=self.memory.stable(r),compatible=r['evidence']['compatible'],

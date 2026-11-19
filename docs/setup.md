@@ -67,7 +67,7 @@ python tools/diagnostics/audit_target_motion.py "$PWD/outputs/grasping_22"
 python tools/diagnostics/audit_execution_stages.py "$PWD/outputs/grasping_22"
 ```
 
-配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留，网络种子与所选实验组一致。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
+配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留和接触方向／深度修正。上述 22 条件是已有烟雾测试场景，不等同于本次 100 个分级遮挡场景，不能期待复现相同成功计数。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
 
 ## 看模型与视频
 

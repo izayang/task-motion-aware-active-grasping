@@ -15,7 +15,7 @@ sys.path.insert(0,str(ROOT/'third_party/GraspGen'))
 from grasp_gen.grasp_server import GraspGenSampler,load_grasp_cfg
 from grasp_gen.samplers.graspmoe import _run_obb_branch,_score_grasps_world
 sys.path.insert(0,str(ROOT/'src/active_grasp'))
-from table_candidates import propose as propose_table_candidates
+from table_candidates import propose as propose_table_candidates,refine_contacts
 
 
 def main():
@@ -65,6 +65,15 @@ def main():
                         parents=np.concatenate([old,poses[np.argsort(-scores)[:64]]])
                         extra,extra_sources=propose_table_candidates(points,labels,request['allowed'],parents,
                             request['table_height'],request['palm_vertices'],request['finger_vertices'])
+                        extra_scores=_score_grasps_world(extra,tensor,center,model)
+                        poses=np.concatenate([poses,extra]);scores=np.r_[scores,extra_scores]
+                        sources+=extra_sources
+                    if request.get('contact_refinement',False):
+                        order=np.argsort(-scores)[:64]
+                        parents=np.concatenate([old,poses[order]])
+                        parent_scores=np.r_[old_scores,scores[order]]
+                        extra,extra_sources=refine_contacts(points,labels,request['allowed'],parents,
+                            parent_scores,request['table_height'],request['palm_vertices'],request['finger_vertices'])
                         extra_scores=_score_grasps_world(extra,tensor,center,model)
                         poses=np.concatenate([poses,extra]);scores=np.r_[scores,extra_scores]
                         sources+=extra_sources

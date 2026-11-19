@@ -1,25 +1,28 @@
 {
-  "name": "Direction-diverse task-aware grasping",
+  "name": "Task-aware grasping with contact-preserving pose refinement",
   "method": "gg_focus_support_best_fast_nomap",
-  "ablation_arm": "directions",
+  "ablation_arm": "contact_refinement",
   "seed_offset": 2000,
   "runtime_overrides": {
     "observed_sweep_weight": 0.2,
     "observed_motion_selection": true,
     "table_refinement": true,
     "support_surface_preference": true,
-    "direction_diversity": true
+    "direction_diversity": true,
+    "contact_refinement": true
   },
-  "demo": {"scene_id": "025_mug_yaw000_external", "part_task": "handle"},
+  "demo": {
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle"
+  },
   "tested_outcomes": {
-    "attempts": 22,
-    "stable_pickups": 18,
-    "part_successes": 17,
-    "successes_after_recorded_disturbance_review": 17,
-    "mean_task_seconds": 20.03914753277786
+    "attempts": 100,
+    "stable_pickups": 68,
+    "part_successes": 66,
+    "successful_pickup_mean_s": 21.189980225363637
   },
-  "evidence": "docs/contact_alternatives_20261119.md",
-  "scope": "The directions arm of the corrected 88-trial ablation: five objects, 11 part tasks, two fixed placements, neural seed 21000. No new contact-margin penalty or alternative-contact observation branch.",
+  "evidence": "docs/contact_refinement_20261119.md",
+  "scope": "100 paired occlusion scenes (33 light, 33 moderate, 34 heavy), five objects. Only contact_refinement differed from baseline b1f162d. Existing demo/22-fixture runner uses this configuration; those fixtures are not the 100-scene evaluation.",
   "limits": [
     "Known table plane and visible-only part labels; no hidden target geometry supplied online.",
     "Physical contacts remain enabled; observed interference and table penetration are soft costs.",

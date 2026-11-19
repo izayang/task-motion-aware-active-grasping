@@ -1,9 +1,27 @@
 import unittest
 import numpy as np
 from active_grasp.support_grasp_cost import estimate_support,SupportGraspCost
+from active_grasp.table_candidates import refine_contacts
+from active_grasp.graspgen_geometry import contact_evidence
+from scipy.spatial.transform import Rotation
 
 
 class SupportCostTests(unittest.TestCase):
+    def test_contact_refinement_preserves_bilateral_evidence_and_table_clearance(self):
+        model=SupportGraspCost(palm_tolerance=0,finger_tolerance=0)
+        rot=Rotation.from_euler('z',-90,degrees=True).as_matrix()
+        parent=np.diag([1.,-1.,-1.,1.]);parent[:3,3]=[.5,0,.32]
+        points=np.array([[.49,0,.22],[.51,0,.22]])
+        poses,_=refine_contacts(points,np.ones(2,int),[1],[parent],[.9],.2,
+                               model.palm@rot.T,model.fingers@rot.T)
+        self.assertGreater(len(poses),0)
+        self.assertLessEqual(len(poses),160)
+        self.assertTrue(all(e['compatible'] for e in contact_evidence(points,np.ones(2,int),poses,[1])))
+        self.assertTrue(all(model.evaluate(p,.2)[0]<1e-7 for p in poses))
+        # Contact points straddling allowed/forbidden parts cannot seed proposals.
+        denied,_=refine_contacts(points,np.array([1,2]),[1],[parent],[.9],.2,
+                                model.palm@rot.T,model.fingers@rot.T)
+        self.assertEqual(len(denied),0)
     def test_support_is_estimated_from_non_target_observation(self):
         # Camera looks down from 1m; table at .2m, central target at .3m.
         depth=np.full((100,100),.8);labels=np.zeros((100,100),int)

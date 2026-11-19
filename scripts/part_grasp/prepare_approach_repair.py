@@ -34,8 +34,8 @@ def main():
         rows.append(row)
     assert len(rows) == (1 if args.demo else 22)
     plan.update(trials=rows, planned_trials=len(rows), experiment=preset['name'],
-        arm_definition={preset['ablation_arm']: 'Existing task NBV and motion costs, with direction-diverse candidate retention and IK shortlist; no contact-margin or extra observation branch.'},
-        controls='The selected directions arm: same fixtures and neural seeds as the corrected 88-trial ablation, 64 candidate tracks, 16 IK attempts and 8 feasible candidates.',
+        arm_definition={preset['ablation_arm']: 'Task NBV and motion costs, direction-diverse candidates, and contact-preserving orientation/depth refinement; same neural scoring and execution checks.'},
+        controls='Current configuration on the existing 22 smoke-test fixtures, not the reported 100-scene evaluation. 64 candidate tracks, 16 IK attempts and 8 feasible candidates.',
         limitations=preset['limits'], preset=str(preset_path.relative_to(ROOT)))
     (out/'experiment_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2)+'\n')
     protocol = json.loads((out/'protocol.json').read_text())
