@@ -136,6 +136,28 @@
           "sha256": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19"
         }
       ]
+    },
+    {
+      "id": "040_large_marker",
+      "archive_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/040_large_marker_google_16k.tgz",
+      "archive_sha256": "393d956da5f6cfe50614829faf4755bdb786c7db95abc1488f3b60505b1e2740",
+      "files": [
+        {
+          "path": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
+          "bytes": 1438396,
+          "sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037"
+        },
+        {
+          "path": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.mtl",
+          "bytes": 66,
+          "sha256": "a779e1d8a29bdbc18ee724b7faa2e1e53591cbc2ee451ff38c64df7222c3f31e"
+        },
+        {
+          "path": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/texture_map.png",
+          "bytes": 3098605,
+          "sha256": "beff8661ad871417c5beb6623a99fcf4d9b8646657e1267b3ce8d06ad72fb6cf"
+        }
+      ]
     }
   ]
 }

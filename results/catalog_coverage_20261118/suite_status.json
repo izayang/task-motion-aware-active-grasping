@@ -1,0 +1,54 @@
+{
+  "planned": 120,
+  "completed": 119,
+  "exceptions": 1,
+  "attempted": 120,
+  "blocks": [
+    {
+      "directory": "outputs/catalog_coverage_20261118/paired_120",
+      "start": 1,
+      "completed": 25,
+      "exceptions": [
+        {
+          "scheduled_trial": 26,
+          "local_trial": 26,
+          "error": "RuntimeError('Camera trajectory did not stop within 10 seconds')"
+        }
+      ]
+    },
+    {
+      "directory": "outputs/catalog_coverage_20261118/continue_027_050",
+      "start": 27,
+      "stop": 50,
+      "completed": 24,
+      "exceptions": []
+    },
+    {
+      "directory": "outputs/catalog_coverage_20261118/continue_051_074",
+      "start": 51,
+      "stop": 74,
+      "completed": 24,
+      "exceptions": [],
+      "exit_code": 0
+    },
+    {
+      "directory": "outputs/catalog_coverage_20261118/continue_075_098",
+      "start": 75,
+      "stop": 98,
+      "completed": 24,
+      "exceptions": [],
+      "exit_code": 0
+    },
+    {
+      "directory": "outputs/catalog_coverage_20261118/continue_099_120",
+      "start": 99,
+      "stop": 120,
+      "completed": 22,
+      "exceptions": [],
+      "exit_code": 0
+    }
+  ],
+  "active": null,
+  "supervision": "Detached supervisor adopted the running block without restarting its robot process.",
+  "finished": true
+}

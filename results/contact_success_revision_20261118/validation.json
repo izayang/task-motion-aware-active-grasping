@@ -1,0 +1,23 @@
+{
+  "unit_tests": {
+    "passed": 5,
+    "command": "python -m unittest discover -s tests -p test_contact_success.py -v"
+  },
+  "historical_records_rechecked": 104,
+  "old_5mm80_results_reproduced": true,
+  "original_records_unchanged": true,
+  "raw_recording_integration": {
+    "trial": 3,
+    "new_primary_success": true,
+    "legacy_strict_success": false,
+    "analyzer_and_paired_report_passed": true
+  },
+  "future_registration_smoke": {
+    "objects": 5,
+    "part_tasks": 13,
+    "planned_trials": 104,
+    "executed_trials": 0,
+    "protocol_and_archive_verified": true
+  },
+  "python_syntax_and_git_diff_check": "passed"
+}

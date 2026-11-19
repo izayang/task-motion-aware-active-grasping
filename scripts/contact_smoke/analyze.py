@@ -42,13 +42,16 @@ def contacts_on_target(frame):
             yield link, point, c['normal_force_n']
 
 
-def audit_contacts(row, physics, tolerance=.003):
+def audit_contacts(row, physics, tolerance=.003, annotation_provider=None):
     oid = row['object_id']
     asset = json.loads((DATA/'simulation'/oid/'asset.json').read_text())
-    annotation = json.loads((DATA/'annotations'/f'{oid}.json').read_text())
+    if annotation_provider is None:
+        annotation = json.loads((DATA/'annotations'/f'{oid}.json').read_text())
+        labels = np.load(DATA/'annotations'/f'{oid}.npz')['face_part_ids']
+    else:
+        annotation, labels = annotation_provider.get(oid)
     mesh = trimesh.load(REPO / asset['source_obj'], process=False)
     assert sha(REPO / asset['source_obj']) == annotation['source_obj_sha256']
-    labels = np.load(DATA/'annotations'/f'{oid}.npz')['face_part_ids']
     assert len(labels) == len(mesh.faces)
     # Stable end-of-trial contact is the part-compliance measure. Failed trials
     # are still described using their last contacting frame, never counted successes.

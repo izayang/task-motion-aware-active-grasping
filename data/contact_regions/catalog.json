@@ -158,142 +158,6 @@
     },
     {
       "schema_version": 1,
-      "object_id": "048_hammer",
-      "name": "锤子",
-      "status": "accepted_by_user",
-      "source_obj": "data/contact_regions/raw/048_hammer/textured.obj",
-      "source": "YCB · CC BY 4.0",
-      "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
-      "source_obj_sha256": "cece40fcb2da1f9414d0c8bd02e910015b42ff0080fe1be37b0aafbe3f283430",
-      "vertex_count": 8521,
-      "face_count": 16384,
-      "units": "metres",
-      "labels_file": "048_hammer.npz",
-      "parts": {
-        "1": "木柄",
-        "2": "金属锤头"
-      },
-      "tasks": [
-        {
-          "id": "handle",
-          "name": "仅木柄",
-          "allowed_parts": [
-            1
-          ],
-          "note": "夹持木质柄部",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        },
-        {
-          "id": "head",
-          "name": "仅锤头",
-          "allowed_parts": [
-            2
-          ],
-          "note": "允许金属锤头，包含锤面与拔钉爪",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        }
-      ],
-      "annotation_parameters": {
-        "axial_origin_xy": [
-          -0.034875294578915174,
-          -0.003506709490675028
-        ],
-        "axial_unit_xy": [
-          0.37316324824372704,
-          -0.9277656978786134
-        ],
-        "head_boundary_m": -0.086,
-        "claw_extension_axial_max_m": -0.055,
-        "claw_extension_cross_min_m": 0.018
-      },
-      "counts": {
-        "1": 6770,
-        "2": 9614
-      },
-      "area_m2": {
-        "1": 0.02624229370055036,
-        "2": 0.014885675852423823
-      },
-      "pose_estimation": false,
-      "annotation_scope": "offline_full_mesh_only",
-      "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
-    },
-    {
-      "schema_version": 1,
-      "object_id": "033_spatula",
-      "name": "锅铲",
-      "status": "accepted_by_user",
-      "source_obj": "data/contact_regions/raw/033_spatula/textured.obj",
-      "source": "YCB · CC BY 4.0",
-      "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
-      "source_obj_sha256": "f2492bad2bff049f8f6cb153d9621f80c43d66b46992f293930449ce3bb9abf1",
-      "vertex_count": 8470,
-      "face_count": 16384,
-      "units": "metres",
-      "labels_file": "033_spatula.npz",
-      "parts": {
-        "1": "握柄",
-        "2": "连接杆",
-        "3": "铲面"
-      },
-      "tasks": [
-        {
-          "id": "handle",
-          "name": "仅握柄",
-          "allowed_parts": [
-            1
-          ],
-          "note": "只允许手握的柄部，不包含连接杆",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        },
-        {
-          "id": "paddle",
-          "name": "仅铲面",
-          "allowed_parts": [
-            3
-          ],
-          "note": "只允许宽铲面",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        },
-        {
-          "id": "handle_stem",
-          "name": "握柄＋连接杆",
-          "allowed_parts": [
-            1,
-            2
-          ],
-          "note": "允许柄部与连接杆，不包含宽铲面",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        }
-      ],
-      "annotation_parameters": {
-        "axial_origin_xy": [
-          0.0011199571067565797,
-          -0.09109711217340037
-        ],
-        "axial_unit_xy": [
-          0.9660065456247076,
-          -0.25851760831753773
-        ],
-        "handle_boundary_m": -0.07,
-        "paddle_boundary_m": 0.022
-      },
-      "counts": {
-        "1": 3913,
-        "2": 3848,
-        "3": 8623
-      },
-      "area_m2": {
-        "1": 0.008204031346362392,
-        "2": 0.004907273761021869,
-        "3": 0.015807801486434098
-      },
-      "pose_estimation": false,
-      "annotation_scope": "offline_full_mesh_only",
-      "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
-    },
-    {
-      "schema_version": 1,
       "object_id": "polyhaven_wooden_spoon",
       "name": "木勺（替换模型）",
       "status": "accepted_by_user",
@@ -306,18 +170,17 @@
       "units": "metres",
       "labels_file": "polyhaven_wooden_spoon.npz",
       "parts": {
-        "1": "握柄",
-        "2": "颈部",
+        "1": "勺柄",
         "3": "勺头"
       },
       "tasks": [
         {
           "id": "handle",
-          "name": "仅握柄",
+          "name": "仅勺柄",
           "allowed_parts": [
             1
           ],
-          "note": "只允许长握柄，不包含颈部与勺头",
+          "note": "勺头以外的全部区域，包含原握柄、颈部及连接处",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
@@ -326,17 +189,7 @@
           "allowed_parts": [
             3
           ],
-          "note": "允许勺头正反两面",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        },
-        {
-          "id": "handle_stem",
-          "name": "握柄＋颈部",
-          "allowed_parts": [
-            1,
-            2
-          ],
-          "note": "允许握柄与连接勺头的颈部",
+          "note": "允许勺头正反两面；勺头边界保持原标注",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -350,18 +203,17 @@
           0.99962004649842
         ],
         "annotation_axis": "prepared Z-up mesh Y",
-        "handle_boundary_y_m": 0.065,
+        "annotation_revision": 2,
         "bowl_boundary_y_m": 0.03,
-        "note": "Functional regions of one wooden object, not material boundaries"
+        "handle_semantics": "Every face outside the bowl; former handle and neck merged into part 1",
+        "note": "User requested two regions on 2026-11-18. Bowl faces and source geometry unchanged; part 2 retired."
       },
       "counts": {
-        "1": 1080,
-        "2": 185,
+        "1": 1265,
         "3": 5311
       },
       "area_m2": {
-        "1": 0.006144968937022632,
-        "2": 0.0019431540930485234,
+        "1": 0.008088123030071157,
         "3": 0.01740815896371506
       },
       "pose_estimation": false,
@@ -423,6 +275,68 @@
       "area_m2": {
         "1": 0.04065760726578575,
         "2": 0.004842190134341193
+      },
+      "pose_estimation": false,
+      "annotation_scope": "offline_full_mesh_only",
+      "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+    },
+    {
+      "schema_version": 1,
+      "object_id": "040_large_marker",
+      "name": "粗记号笔",
+      "status": "draft_pending_user_review",
+      "source_obj": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
+      "source": "YCB · CC BY 4.0",
+      "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+      "source_obj_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+      "vertex_count": 8549,
+      "face_count": 16384,
+      "units": "metres",
+      "labels_file": "040_large_marker.npz",
+      "parts": {
+        "1": "笔身",
+        "2": "笔帽"
+      },
+      "tasks": [
+        {
+          "id": "body",
+          "name": "仅笔身",
+          "allowed_parts": [
+            1
+          ],
+          "note": "夹持白色笔身及其印刷区域，不包含黑色笔帽",
+          "contact_rule": "both_finger_contacts_in_allowed_union"
+        },
+        {
+          "id": "cap",
+          "name": "仅笔帽",
+          "allowed_parts": [
+            2
+          ],
+          "note": "夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽",
+          "contact_rule": "both_finger_contacts_in_allowed_union"
+        }
+      ],
+      "annotation_parameters": {
+        "axial_origin_xy": [
+          -0.035706934884095806,
+          -0.008310396651428211
+        ],
+        "axial_unit_xy": [
+          0.02131274923499671,
+          -0.9997728575631799
+        ],
+        "cap_boundary_y_m": 0.024,
+        "annotation_revision": 1,
+        "note": "Manual offline cut at the visible barrel/cap seam; original geometry and scale retained"
+      },
+      "counts": {
+        "1": 10695,
+        "2": 5689
+      },
+      "area_m2": {
+        "1": 0.005483522737831558,
+        "2": 0.0018399136049309828
       },
       "pose_estimation": false,
       "annotation_scope": "offline_full_mesh_only",

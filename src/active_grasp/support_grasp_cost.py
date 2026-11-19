@@ -1,8 +1,9 @@
-"""Soft grasp cost from a depth-estimated horizontal tabletop and known hand.
+"""Soft grasp cost from a supplied/measured horizontal plane and known hand.
 
 No object model/pose or simulator support height is read. This module neither
 fills free space nor rejects a candidate: the planner and physical audit remain
-separate. Small finger/table contact is deliberately tolerated in the cost.
+separate. Defaults retain the earlier penetration dead zones; zero dead zones
+are an optional known-plane scoring ablation, never a hard rejection.
 """
 from pathlib import Path
 import numpy as np
@@ -32,7 +33,9 @@ def estimate_support(depth,labels,camera_pose,intrinsic,bbox_min,bbox_max):
 
 
 class SupportGraspCost:
-    def __init__(self,mesh_root=None):
+    def __init__(self,mesh_root=None,palm_tolerance=.003,finger_tolerance=.005):
+        self.palm_tolerance=float(palm_tolerance)
+        self.finger_tolerance=float(finger_tolerance)
         if mesh_root is None:
             mesh_root=Path(__file__).resolve().parents[2]/'assets/franka/meshes/collision'
         root=Path(mesh_root)
@@ -48,10 +51,10 @@ class SupportGraspCost:
         hand=raw.copy();hand[:3,3]-=.065*hand[:3,2]
         palm_z=(self.palm@hand[:3,:3].T+hand[:3,3])[:,2].min()
         finger_z=(self.fingers@hand[:3,:3].T+hand[:3,3])[:,2].min()
-        palm_penetration=max(float(table_height-.003-palm_z),0.)
-        finger_penetration=max(float(table_height-.005-finger_z),0.)
+        palm_penetration=max(float(table_height-self.palm_tolerance-palm_z),0.)
+        finger_penetration=max(float(table_height-self.finger_tolerance-finger_z),0.)
         cost=palm_penetration+.5*finger_penetration
         return cost,dict(available=True,palm_min_z_m=float(palm_z),finger_min_z_m=float(finger_z),
             palm_penetration_after_tolerance_m=palm_penetration,
             finger_penetration_after_tolerance_m=finger_penetration,
-            palm_tolerance_m=.003,finger_tolerance_m=.005,hard_rejection=False)
+            palm_tolerance_m=self.palm_tolerance,finger_tolerance_m=self.finger_tolerance,hard_rejection=False)

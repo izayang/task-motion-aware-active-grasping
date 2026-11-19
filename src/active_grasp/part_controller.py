@@ -46,6 +46,9 @@ class PartGraspController(MotionCostFeedbackController):
             duplicate_contacts_counted_once=True,full_geometry_raycast_added=False)
 
     def select_author_candidate(self):
+        if getattr(self,'observed_motion_selection',False):
+            from .observed_motion_selection import select_motion_candidate
+            return select_motion_candidate(self)
         if not getattr(self,'author_planning_feedback',False):return super().select_author_candidate()
         candidates=self.eligible_candidates()[:self.author_candidate_limit]
         event=dict(frame=len(self.policy.views),execution_profile='author_prepared',

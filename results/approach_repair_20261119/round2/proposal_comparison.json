@@ -1,0 +1,75 @@
+{
+  "methods": {
+    "hand_sweep": {
+      "n": 22,
+      "pickup": 15,
+      "part_success": 15,
+      "part_success_after_recorded_motion_review": 15,
+      "mean_s": 20.800420868273992,
+      "median_s": 19.367504470515996,
+      "p90_s": 28.378970236983154,
+      "mean_frames": 20.545454545454547,
+      "within_30s": 15,
+      "results": {
+        "succeeded": 15,
+        "approach_execution_failed": 1,
+        "grasp_pose_not_reached": 4,
+        "retreat_execution_failed": 1,
+        "failed": 1
+      },
+      "target_motion_review": [
+        29
+      ]
+    },
+    "table_proposals": {
+      "n": 22,
+      "pickup": 14,
+      "part_success": 14,
+      "part_success_after_recorded_motion_review": 12,
+      "mean_s": 20.204335500147533,
+      "median_s": 19.289025586331263,
+      "p90_s": 23.19430159847252,
+      "mean_frames": 20.5,
+      "within_30s": 14,
+      "results": {
+        "succeeded": 14,
+        "approach_execution_failed": 1,
+        "grasp_pose_not_reached": 6,
+        "retreat_execution_failed": 1
+      },
+      "target_motion_review": [
+        19,
+        39
+      ]
+    }
+  },
+  "pair": {
+    "both_success": 13,
+    "gained": [
+      [
+        "006_mustard_bottle_yaw000_external",
+        "body"
+      ]
+    ],
+    "lost": [
+      [
+        "043_phillips_screwdriver_yaw000_external",
+        "metal"
+      ],
+      [
+        "040_large_marker_yaw090_external",
+        "body"
+      ]
+    ],
+    "both_success_mean_time_change_s": 0.07573020350761138,
+    "maximum_initial_object_translation_difference_m": 0.0,
+    "nontriggered_outcome_disagreements": [
+      [
+        "006_mustard_bottle_yaw000_external",
+        "body"
+      ]
+    ],
+    "triggered_conditions": 12
+  },
+  "scope": "Second seed, all 22 conditions, one toggle within each pair. No success threshold changes."
+}

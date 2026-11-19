@@ -5,8 +5,12 @@ import imageio.v2 as imageio
 import pybullet as p
 from PIL import Image
 import render as replay_render
+from contact_success import primary_success
 
 replay_render.METHODS.update({
+ 'execution_baseline':'现有可见障碍检查＋首个可行抓法',
+ 'execution_recovery':'失败后开放稳定备选＋减少重复尝试',
+ 'execution_duration':'同一候选池＋预计动作时间选择',
  'vgn_region':'VGN＋部位区域 NBV',
  'gg_diffusion_region':'GraspGen 普通采样＋部位区域 NBV',
  'gg_part_region':'GraspGen 部位引导采样＋部位区域 NBV',
@@ -30,6 +34,9 @@ replay_render.METHODS.update({
  'gg_contact_support_best_nomap':'接触 NBV＋桌面代价＋一致稳定选择',
  'gg_contact_support_best_fast_nomap':'当前基准＋计算提速',
  'gg_focus_support_best_fast_nomap':'计算提速＋针对性视角评分',
+ 'gg_fix_support_best_fast_nomap':'只修桌面估计与重试',
+ 'gg_observed_support_best_fast_feedback':'桌面修复＋可见障碍避让＋手掌接近检查',
+ 'gg_obstacles_support_best_fast_feedback':'共享已知桌面＋仅可见遮挡物路径检查',
  'gg_path_support_best_fast_nomap':'针对性视角评分＋少量沿途信息',
 })
 
@@ -48,7 +55,8 @@ def main():
    for i,thumb in enumerate(thumbs):sheet.paste(thumb,(0,720*i))
    sheet.save(dest.with_suffix('.jpg'))
    manifest.append(dict(trial=trial,path=str(dest),sha256=replay_render.sha(dest),
-     physical_success=row['physical_success'],task_success=row['task_success'],
+     physical_success=row['physical_success'],task_success=primary_success(row),
+     legacy_strict_part_success=row['task_success'],
      method=row['method'],playback='1x recorded simulation time',selection='Posthoc explanatory demo, not a success-rate estimate'))
    print(dest,flush=True)
  finally:p.disconnect()

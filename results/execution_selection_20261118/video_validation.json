@@ -1,0 +1,135 @@
+[
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/marker_8/videos/trial_07.mp4",
+    "sha256": "2ad0f7fec71afab5cf79797b1397135c626e5d57fc6df85765ce08833480e8a0",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "31.400000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/marker_8/videos/trial_03.mp4",
+    "sha256": "259a18d59bc658e61e31174dbb6530434eba0f24abf060793d6003b4bd6ebc1d",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "104.000000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/marker_8/videos/trial_02.mp4",
+    "sha256": "67198412df639bd966eac501cc10acea6826cac7f76c7e04094ccd952b37fc83",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "18.100000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/active_objects_54/videos/trial_22.mp4",
+    "sha256": "00052fd4f4e3699e35282c1b4a611b3094751038aee561bbc23324ec964b1798",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "40.500000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/active_objects_54/videos/trial_24.mp4",
+    "sha256": "1fc78ff27a4e00566e80aaf07768d06a1a12922e3d6fadfc9275e147ed82f3a0",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "54.500000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/active_objects_54/videos/trial_37.mp4",
+    "sha256": "a2577a932915f71d81b873e1dfa6d17568d7f8feb37f14a6e7f9ff955ecfb452",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "35.100000"
+      }
+    }
+  },
+  {
+    "path": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/execution_selection_20261118/active_objects_54/videos/trial_38.mp4",
+    "sha256": "e25b8acec49b647d04e0d6231f76f709250f18a540ce50d665968eae214efd81",
+    "decode_verified": true,
+    "probe": {
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 960,
+          "height": 720,
+          "r_frame_rate": "10/1"
+        }
+      ],
+      "format": {
+        "duration": "114.400000"
+      }
+    }
+  }
+]

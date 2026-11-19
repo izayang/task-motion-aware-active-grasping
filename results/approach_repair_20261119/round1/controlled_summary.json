@@ -1,0 +1,170 @@
+{
+  "methods": {
+    "restored": {
+      "n": 22,
+      "pickups": 12,
+      "part_successes": 12,
+      "mean_s": 18.15628853368319,
+      "median_s": 17.98565038200468,
+      "p90_s": 21.59585564238951,
+      "mean_search_s": 10.145439774305983,
+      "mean_grasp_s": 8.010848759377206,
+      "mean_frames": 20.454545454545453,
+      "success_by_deadline": {
+        "20": 9,
+        "30": 12,
+        "45": 12
+      },
+      "official_results": {
+        "succeeded": 12,
+        "approach_execution_failed": 1,
+        "grasp_pose_not_reached": 6,
+        "failed": 1,
+        "retreat_execution_failed": 2
+      },
+      "changed_first_ready": 0,
+      "motion_checks": 0,
+      "motion_check_time_s": 0,
+      "preclosure_motion_review": 1
+    },
+    "hand_sweep": {
+      "n": 22,
+      "pickups": 15,
+      "part_successes": 15,
+      "mean_s": 19.871868352299895,
+      "median_s": 18.74416308919899,
+      "p90_s": 24.258970691170546,
+      "mean_search_s": 11.239714162445374,
+      "mean_grasp_s": 8.632154189854521,
+      "mean_frames": 19.727272727272727,
+      "success_by_deadline": {
+        "20": 9,
+        "30": 14,
+        "45": 15
+      },
+      "official_results": {
+        "succeeded": 15,
+        "grasp_pose_not_reached": 6,
+        "retreat_execution_failed": 1
+      },
+      "changed_first_ready": 0,
+      "motion_checks": 0,
+      "motion_check_time_s": 0,
+      "preclosure_motion_review": 0
+    },
+    "full_motion": {
+      "n": 22,
+      "pickups": 15,
+      "part_successes": 15,
+      "mean_s": 20.21787808744491,
+      "median_s": 18.736375245032832,
+      "p90_s": 26.432837706012656,
+      "mean_search_s": 11.649745590011166,
+      "mean_grasp_s": 8.568132497433743,
+      "mean_frames": 20.636363636363637,
+      "success_by_deadline": {
+        "20": 7,
+        "30": 15,
+        "45": 15
+      },
+      "official_results": {
+        "succeeded": 15,
+        "approach_execution_failed": 1,
+        "grasp_pose_not_reached": 6
+      },
+      "changed_first_ready": 1,
+      "motion_checks": 24,
+      "motion_check_time_s": 0.37483064690604806,
+      "preclosure_motion_review": 0
+    }
+  },
+  "pairs": {
+    "hand_sweep": {
+      "both_success": 11,
+      "gained": [
+        [
+          "025_mug_yaw090_external",
+          "handle",
+          1
+        ],
+        [
+          "043_phillips_screwdriver_yaw090_external",
+          "handle",
+          1
+        ],
+        [
+          "polyhaven_wooden_spoon_yaw090_external",
+          "handle",
+          1
+        ],
+        [
+          "006_mustard_bottle_yaw000_external",
+          "body",
+          1
+        ]
+      ],
+      "lost": [
+        [
+          "polyhaven_wooden_spoon_yaw000_external",
+          "handle",
+          1
+        ]
+      ],
+      "both_success_mean_time_change_s": 1.0656318963843991,
+      "max_initial_joint_component_difference_rad": 0.0,
+      "max_initial_object_translation_difference_m": 0.0
+    },
+    "full_motion": {
+      "both_success": 10,
+      "gained": [
+        [
+          "043_phillips_screwdriver_yaw090_external",
+          "handle",
+          1
+        ],
+        [
+          "polyhaven_wooden_spoon_yaw090_external",
+          "handle",
+          1
+        ],
+        [
+          "006_mustard_bottle_yaw000_external",
+          "body",
+          1
+        ],
+        [
+          "040_large_marker_yaw000_external",
+          "cap",
+          1
+        ],
+        [
+          "040_large_marker_yaw090_external",
+          "body",
+          1
+        ]
+      ],
+      "lost": [
+        [
+          "polyhaven_wooden_spoon_yaw000_external",
+          "handle",
+          1
+        ],
+        [
+          "040_large_marker_yaw000_external",
+          "body",
+          1
+        ]
+      ],
+      "both_success_mean_time_change_s": 1.0579724146518856,
+      "max_initial_joint_component_difference_rad": 0.0,
+      "max_initial_object_translation_difference_m": 0.0
+    }
+  },
+  "initialization": {
+    "n": 66,
+    "maximum_setup_sim_s": 5.766666666666667,
+    "maximum_final_linear_m_s": 3.880943501533497e-05,
+    "maximum_final_angular_rad_s": 0.0013891807851470815
+  },
+  "protocol_sha256": "27d56a3f2dd53d639604e07d7a7971c123531485cc89856b999a453bfc61066b"
+}

@@ -1,0 +1,398 @@
+[
+  {
+    "global_trial": 1,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 18.599901594687253,
+    "vgn_calls": 14,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 14,
+      "distance": 0.30093290407540263,
+      "search_time": 9.326032901648432,
+      "tsdf_integration": 0.010824220720678568,
+      "grasp_prediction": 0.1444456991739571,
+      "grasp_selection": 1.958738427143544,
+      "grasp_time": 9.273868693038821
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194191003539758,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.00023485019942121044
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 5.237941810443874,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1132516111247241
+    }
+  },
+  {
+    "global_trial": 2,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 48.87130368873477,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.8797388077949828,
+      "search_time": 36.376730484422296,
+      "tsdf_integration": 0.01681044464930892,
+      "grasp_prediction": 0.07912356918677688,
+      "grasp_selection": 11.092745618429035,
+      "grasp_time": 12.494573204312474
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194191003539758,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.00023485019942121044,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.366738833521051,
+    "planning_checks": {
+      "attempts": 6,
+      "results": {
+        "no_motion_plan_found": 2,
+        "approach_plan_incomplete": 3,
+        "ready": 1
+      },
+      "wall_s": 13.824795325752348
+    }
+  },
+  {
+    "global_trial": 3,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 122.46233398187906,
+    "vgn_calls": 54,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 54,
+      "distance": 4.493018055721042,
+      "search_time": 122.46233398187906,
+      "tsdf_integration": 0.036663617473095655,
+      "grasp_prediction": 0.18274281453341246,
+      "grasp_selection": 62.92125540273264
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194567316019796,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.0002360965782858826,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 9,
+      "results": {
+        "approach_plan_incomplete": 2,
+        "no_motion_plan_found": 7
+      },
+      "wall_s": 32.41279128193855
+    }
+  },
+  {
+    "global_trial": 4,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.104220820125192,
+    "vgn_calls": 13,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 13,
+      "distance": 0.288364890091853,
+      "search_time": 8.541105276905,
+      "tsdf_integration": 0.010862138587981462,
+      "grasp_prediction": 0.04376533534377813,
+      "grasp_selection": 2.2022736496292055,
+      "grasp_time": 7.563115543220192
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194469835300372,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.00023530581765723868
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1252592871896923
+    }
+  },
+  {
+    "global_trial": 5,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.07421293016523,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.4855595895456498,
+      "search_time": 9.2897838819772,
+      "tsdf_integration": 0.012658034916967154,
+      "grasp_prediction": 0.05418588453903794,
+      "grasp_selection": 2.3415428614243865,
+      "grasp_time": 9.78442904818803
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019613367324179,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.0002320329508386232
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 5.354695319243056,
+    "target_displacement_before_closure_mm": 0.17929188921150452,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.152222502976656
+    }
+  },
+  {
+    "global_trial": 6,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 134.7449289211072,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 11.50001376721706,
+      "search_time": 134.7449289211072,
+      "tsdf_integration": 0.047247357200831175,
+      "grasp_prediction": 0.25438709557056427,
+      "grasp_selection": 66.06258650356904
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196162057890965,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023076144816802646,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 17,
+      "results": {
+        "approach_plan_incomplete": 12,
+        "no_motion_plan_found": 5
+      },
+      "wall_s": 37.967532308306545
+    }
+  },
+  {
+    "global_trial": 7,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 113.30898277089,
+    "vgn_calls": 46,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 46,
+      "distance": 2.5595946231357742,
+      "search_time": 113.30898277089,
+      "tsdf_integration": 0.03248019376769662,
+      "grasp_prediction": 0.15382915176451206,
+      "grasp_selection": 71.48565530451015
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196435147462566,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023220087455799732,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 10,
+      "results": {
+        "approach_plan_incomplete": 9,
+        "no_motion_plan_found": 1
+      },
+      "wall_s": 16.927046143915504
+    }
+  },
+  {
+    "global_trial": 8,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.344223874155432,
+    "vgn_calls": 12,
+    "official": {
+      "result": "retreat_execution_failed",
+      "view_count": 12,
+      "distance": 0.2553847959934888,
+      "search_time": 7.861470358911902,
+      "tsdf_integration": 0.00903425831347704,
+      "grasp_prediction": 0.039770456962287426,
+      "grasp_selection": 1.9088318212889135,
+      "grasp_time": 8.48275351524353
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196452851060587,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023371303979913272
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.1796205896848283,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1137135359458625
+    }
+  }
+]

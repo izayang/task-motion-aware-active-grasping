@@ -1,0 +1,764 @@
+{
+  "source_verified_unchanged": true,
+  "trials": 48,
+  "table_height_m": 0.2,
+  "collision_scope": "visible occluders only; no table, target, palm or carried-object hard checks",
+  "rows": [
+    {
+      "trial": 1,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 29,
+      "mapping_s": 0.22451918153092265,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 2,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.16551630198955536,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 3,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.152693931479007,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 4,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.1336478851735592,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 5,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "body_inner",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.15287333214655519,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 6,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "body_inner",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.12526196567341685,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 7,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "handle",
+      "result": "maximum_observations",
+      "frames": 80,
+      "mapping_s": 0.6286675217561424,
+      "attempts": 6,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "no_motion_plan_found": 6
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 8,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "handle",
+      "result": "approach_execution_failed",
+      "frames": 29,
+      "mapping_s": 0.22942673787474632,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 9,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 20,
+      "mapping_s": 0.11968787154182792,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 10,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 28,
+      "mapping_s": 0.16773079335689545,
+      "attempts": 2,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 11,
+      "arm": "obstacles",
+      "object": "025_mug",
+      "task": "body_inner",
+      "result": "succeeded",
+      "frames": 20,
+      "mapping_s": 0.1308232774026692,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 12,
+      "arm": "off",
+      "object": "025_mug",
+      "task": "body_inner",
+      "result": "succeeded",
+      "frames": 15,
+      "mapping_s": 0.09442182211205363,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 13,
+      "arm": "off",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 16,
+      "mapping_s": 0.11365682864561677,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 14,
+      "arm": "obstacles",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.07708081277087331,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 15,
+      "arm": "obstacles",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "result": "maximum_observations",
+      "frames": 80,
+      "mapping_s": 0.5639418372884393,
+      "attempts": 6,
+      "distinct_rounded_poses": 4,
+      "plan_results": {
+        "approach_plan_incomplete": 5,
+        "no_motion_plan_found": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 16,
+      "arm": "off",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "result": "grasp_pose_not_reached",
+      "frames": 24,
+      "mapping_s": 0.1678766319528222,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 17,
+      "arm": "off",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.159770832862705,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 18,
+      "arm": "obstacles",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 24,
+      "mapping_s": 0.18691391171887517,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 19,
+      "arm": "obstacles",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "result": "maximum_observations",
+      "frames": 80,
+      "mapping_s": 0.5988902896642685,
+      "attempts": 8,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "no_motion_plan_found": 8
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 20,
+      "arm": "off",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "result": "succeeded",
+      "frames": 28,
+      "mapping_s": 0.2006833851337433,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 21,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.05228817043825984,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 22,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.08830456808209419,
+      "attempts": 3,
+      "distinct_rounded_poses": 3,
+      "plan_results": {
+        "approach_plan_incomplete": 1,
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 23,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "paddle",
+      "result": "grasp_pose_not_reached",
+      "frames": 20,
+      "mapping_s": 0.09556778753176332,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 24,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "paddle",
+      "result": "approach_execution_failed",
+      "frames": 20,
+      "mapping_s": 0.0994783597998321,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 25,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "result": "grasp_pose_not_reached",
+      "frames": 12,
+      "mapping_s": 0.06430771527811885,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 26,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.08474423130974174,
+      "attempts": 2,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 27,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.06259232200682163,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 28,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.07072737580165267,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 29,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "paddle",
+      "result": "grasp_pose_not_reached",
+      "frames": 20,
+      "mapping_s": 0.1161271808668971,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 30,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "paddle",
+      "result": "grasp_pose_not_reached",
+      "frames": 58,
+      "mapping_s": 0.39488662919029593,
+      "attempts": 2,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 31,
+      "arm": "obstacles",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.05513721099123359,
+      "attempts": 2,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 32,
+      "arm": "off",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "result": "failed",
+      "frames": 12,
+      "mapping_s": 0.09361520688980818,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 33,
+      "arm": "off",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "result": "grasp_pose_not_reached",
+      "frames": 12,
+      "mapping_s": 0.07442202419042587,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 34,
+      "arm": "obstacles",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 46,
+      "mapping_s": 0.3660799446515739,
+      "attempts": 12,
+      "distinct_rounded_poses": 8,
+      "plan_results": {
+        "no_motion_plan_found": 10,
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 35,
+      "arm": "obstacles",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "result": "approach_execution_failed",
+      "frames": 21,
+      "mapping_s": 0.121283327229321,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 36,
+      "arm": "off",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "result": "grasp_pose_not_reached",
+      "frames": 12,
+      "mapping_s": 0.060102957766503096,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 37,
+      "arm": "off",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 14,
+      "mapping_s": 0.12955699861049652,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 38,
+      "arm": "obstacles",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "result": "succeeded",
+      "frames": 15,
+      "mapping_s": 0.0761403446085751,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 39,
+      "arm": "obstacles",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.05200317036360502,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 40,
+      "arm": "off",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "result": "retreat_execution_failed",
+      "frames": 12,
+      "mapping_s": 0.07356567261740565,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 41,
+      "arm": "off",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "result": "approach_execution_failed",
+      "frames": 20,
+      "mapping_s": 0.13163817394524813,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 42,
+      "arm": "obstacles",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 19,
+      "mapping_s": 0.12732905056327581,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 43,
+      "arm": "obstacles",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.06836921954527497,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 44,
+      "arm": "off",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.06388609390705824,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 45,
+      "arm": "off",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "result": "failed",
+      "frames": 14,
+      "mapping_s": 0.09370821574702859,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 46,
+      "arm": "obstacles",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.0684028142131865,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 47,
+      "arm": "obstacles",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.04713867884129286,
+      "attempts": 2,
+      "distinct_rounded_poses": 2,
+      "plan_results": {
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    },
+    {
+      "trial": 48,
+      "arm": "off",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "result": "succeeded",
+      "frames": 12,
+      "mapping_s": 0.08878663182258606,
+      "attempts": 1,
+      "distinct_rounded_poses": 1,
+      "plan_results": {
+        "ready": 1
+      },
+      "table_source": "supplied_known_table"
+    }
+  ],
+  "efficiency": {
+    "off": {
+      "mean_mapping_s": 0.11703230361066137,
+      "successful_by_seconds": {
+        "20": 10,
+        "30": 13,
+        "45": 13,
+        "60": 13
+      },
+      "mean_observing_and_planning_s": 8.993850927082045,
+      "mean_execution_s_all_trials": 8.152718039695174,
+      "mean_success_time_s": 18.422160677146167
+    },
+    "obstacles": {
+      "mean_mapping_s": 0.18772916425950825,
+      "successful_by_seconds": {
+        "20": 9,
+        "30": 14,
+        "45": 17,
+        "60": 17
+      },
+      "mean_observing_and_planning_s": 19.11524555083209,
+      "mean_execution_s_all_trials": 10.305665298675498,
+      "mean_success_time_s": 26.209183117167818
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "scripts/part_grasp/prepare_catalog.py": "114cde8ef0e86bae158509a85ea085ded83707e02a72088ffee0e58e2819fd21",
+  "scripts/part_grasp/diagnose_catalog.py": "54d30d86b51f79586308c5f0f9162b7b697d3bc7b2336ba3d83e733cac6800f4",
+  "scripts/part_grasp/analyze_catalog_suite.py": "12040c524626701deff17cdebc921897d70f94ace39c135a58b6fbc158d3e10e",
+  "scripts/part_grasp/continue_catalog.py": "fe66da9b77a2cf344b0e0dd76d2920732d6a043cac0c7101d2e7b99c813177f1",
+  "scripts/part_grasp/render_catalog.py": "24a8a0d95b1a7b229258e31bfdc16db746d99d6df4c4633b2e3dcf24597b5acc",
+  "scripts/part_grasp/summarize_catalog.py": "7c125c7490081f5e1759220feec5b9e4bf6a5e3fe54c129d1cf37ba4cb40daa9"
+}

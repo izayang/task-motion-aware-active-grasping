@@ -1,0 +1,23 @@
+{
+  "scope": "Manual review of pre-closure target disturbance, separate from physical pickup and part-contact metrics.",
+  "trigger_note": "10 mm / 15 deg only selects cases for review. Decision uses timed contact and motion evidence; normal closure and lift are excluded.",
+  "cases": [
+    {
+      "global_trial": 7,
+      "decision": "not_accepted_as_undisturbed_task_success",
+      "reason": "During pregrasp the robot contacted the occluder, then occluder contacted the target; target translated 10.14 mm and rotated 17.3 degrees before closure. This violates the requested no-unintended-target-displacement condition despite later correct handle pickup.",
+      "evidence": {
+        "phase": "pregrasp",
+        "translation_m": 0.010138487863034328,
+        "rotation_deg": 17.304102197708968,
+        "robot_occluder_preclosure_frames": 224,
+        "target_occluder_preclosure_frames": 13
+      },
+      "sources": [
+        "execution_stage_audit.json",
+        "target_motion_audit.json",
+        "../physics_trial_07.jsonl"
+      ]
+    }
+  ]
+}

@@ -19,6 +19,21 @@ def configure(controller,item):
     controller.author_complete_approach=item.get('author_complete_approach',False)
     controller.author_planning_feedback=item.get('author_planning_feedback',False)
     controller.author_grasp_map=item.get('author_grasp_map','local_hulls')
+    controller.policy.known_table_prior=item.get('known_table_prior')
+    controller.policy.observed_sweep_weight=item.get('observed_sweep_weight',0.)
+    controller.policy.table_refinement=item.get('table_refinement',False)
+    controller.policy.support_surface_preference=item.get('support_surface_preference',False)
+    if controller.policy.observed_sweep_weight>0:
+        from active_grasp.observed_sweep_cost import ObservedHandSweepCost
+        if not hasattr(controller.policy,'observed_sweep_model'):
+            controller.policy.observed_sweep_model=ObservedHandSweepCost()
+            controller.policy.observed_sweep_model.warmup()
+    controller.observed_motion_selection=item.get('observed_motion_selection',False)
+    if controller.observed_motion_selection:
+        from active_grasp.observed_motion_selection import ObservedMotionCost
+        if not hasattr(controller,'observed_motion_model'):
+            controller.observed_motion_model=ObservedMotionCost()
+            controller.observed_motion_model.warmup()
     controller.policy.configure_part_task(PartTask(item['part_task_name'],tuple(item['allowed_parts']),item['task']),
         scoring=item.get('information','region' if item['method']=='part_nbv' else 'geometry')!='geometry')
     controller.policy.configure_backend(item.get('backend','vgn'),

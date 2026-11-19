@@ -1,0 +1,7 @@
+{
+  "frame_id": "panda_link0",
+  "height_m": 0.2,
+  "xy_min_m": [0.2, -0.3],
+  "xy_max_m": [0.8, 0.3],
+  "description": "Explicit shared table calibration for the fixed tabletop setup: top at z=0.2 m, 0.6 m square centered at (0.5, 0). The online policy receives only these declared table values, not target or occluder geometry. This input changes the soft support cost's height source; it does not enable additional collision checks."
+}

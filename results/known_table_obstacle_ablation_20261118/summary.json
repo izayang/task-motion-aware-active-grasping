@@ -1,0 +1,502 @@
+{
+  "batch": "outputs/known_table_obstacle_ablation_20261118/paired_48",
+  "methods": {
+    "off": {
+      "n": 24,
+      "executed": 24,
+      "pickup": 13,
+      "task": 13,
+      "mean_s": 17.14656896677722,
+      "median_s": 16.948816356481984,
+      "mean_frames": 17.875,
+      "mean_palm_guard_s": 0,
+      "mean_support_estimation_s": 0.0012123750057071447,
+      "mean_candidate_plan_s": 1.1404134707020905,
+      "candidate_planning_attempts": 24,
+      "missing_table": 0,
+      "max_occluder_penetration_mm": 15.506349385274845,
+      "occluder_penetration_above_5mm": 5,
+      "contacts": {
+        "occluder_any": 12,
+        "occluder_observation": 0,
+        "occluder_grasp": 12,
+        "palm_arm_table": 4,
+        "finger_table": 9,
+        "target_nonfinger": 0,
+        "target_occluder": 2
+      },
+      "failures": {
+        "approach_execution_failed": 3,
+        "grasp_pose_not_reached": 5,
+        "failed": 2,
+        "retreat_execution_failed": 1
+      },
+      "objects": {
+        "025_mug": {
+          "n": 6,
+          "pickup": 5,
+          "task": 5,
+          "mean_s": 19.065220420248806
+        },
+        "043_phillips_screwdriver": {
+          "n": 4,
+          "pickup": 3,
+          "task": 3,
+          "mean_s": 19.60281076875981
+        },
+        "033_spatula": {
+          "n": 6,
+          "pickup": 2,
+          "task": 2,
+          "mean_s": 15.27119838601599
+        },
+        "polyhaven_wooden_spoon": {
+          "n": 4,
+          "pickup": 1,
+          "task": 1,
+          "mean_s": 16.228827467071824
+        },
+        "006_mustard_bottle": {
+          "n": 4,
+          "pickup": 2,
+          "task": 2,
+          "mean_s": 15.543147355434485
+        }
+      }
+    },
+    "obstacles": {
+      "n": 24,
+      "executed": 21,
+      "pickup": 18,
+      "task": 18,
+      "mean_s": 29.42091084950759,
+      "median_s": 20.5413596436847,
+      "mean_frames": 27.958333333333332,
+      "mean_palm_guard_s": 0,
+      "mean_support_estimation_s": 0.0019680317297267416,
+      "mean_candidate_plan_s": 6.419998074066825,
+      "candidate_planning_attempts": 59,
+      "missing_table": 0,
+      "max_occluder_penetration_mm": 0.0,
+      "occluder_penetration_above_5mm": 0,
+      "contacts": {
+        "occluder_any": 0,
+        "occluder_observation": 0,
+        "occluder_grasp": 0,
+        "palm_arm_table": 4,
+        "finger_table": 8,
+        "target_nonfinger": 0,
+        "target_occluder": 0
+      },
+      "failures": {
+        "maximum_observations": 3,
+        "grasp_pose_not_reached": 2,
+        "approach_execution_failed": 1
+      },
+      "objects": {
+        "025_mug": {
+          "n": 6,
+          "pickup": 5,
+          "task": 5,
+          "mean_s": 26.129420197025564
+        },
+        "043_phillips_screwdriver": {
+          "n": 4,
+          "pickup": 2,
+          "task": 2,
+          "mean_s": 36.05323380441405
+        },
+        "033_spatula": {
+          "n": 6,
+          "pickup": 4,
+          "task": 4,
+          "mean_s": 30.079411529315013
+        },
+        "polyhaven_wooden_spoon": {
+          "n": 4,
+          "pickup": 3,
+          "task": 3,
+          "mean_s": 38.84197567589581
+        },
+        "006_mustard_bottle": {
+          "n": 4,
+          "pickup": 4,
+          "task": 4,
+          "mean_s": 17.3170080272248
+        }
+      }
+    }
+  },
+  "paired": {
+    "comparison_arm": "obstacles",
+    "n": 24,
+    "both_success": 12,
+    "new_only": 6,
+    "old_only": 1,
+    "mean_time_change_on_joint_success_s": 4.2025093282572925,
+    "initial_joint_max_error_rad": 0.0,
+    "initial_object_pose_max_abs_difference": 0.0
+  },
+  "pairs": [
+    {
+      "scene": [
+        "025_mug_yaw000_external",
+        "handle",
+        1
+      ],
+      "old_trial": 1,
+      "new_trial": 2,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 20.708451993763447,
+      "new_s": 17.377956076990813,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "025_mug_yaw000_external",
+        "body",
+        1
+      ],
+      "old_trial": 4,
+      "new_trial": 3,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 18.11192843131721,
+      "new_s": 18.852395922876894,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "025_mug_yaw000_external",
+        "body_inner",
+        1
+      ],
+      "old_trial": 5,
+      "new_trial": 6,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 19.084551544860005,
+      "new_s": 19.32894608285278,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "025_mug_yaw090_external",
+        "handle",
+        1
+      ],
+      "old_trial": 8,
+      "new_trial": 7,
+      "old_success": false,
+      "new_success": false,
+      "old_s": 20.46299517620355,
+      "new_s": 53.77794640697539,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "025_mug_yaw090_external",
+        "body",
+        1
+      ],
+      "old_trial": 9,
+      "new_trial": 10,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 17.577626801095903,
+      "new_s": 26.898727496620268,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "025_mug_yaw090_external",
+        "body_inner",
+        1
+      ],
+      "old_trial": 12,
+      "new_trial": 11,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 18.445768574252725,
+      "new_s": 20.54054919583723,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "043_phillips_screwdriver_yaw000_external",
+        "handle",
+        1
+      ],
+      "old_trial": 13,
+      "new_trial": 14,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 20.274215084966272,
+      "new_s": 16.800073864404112,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "043_phillips_screwdriver_yaw000_external",
+        "metal",
+        1
+      ],
+      "old_trial": 16,
+      "new_trial": 15,
+      "old_success": false,
+      "new_success": false,
+      "old_s": 15.777704975567758,
+      "new_s": 40.579707379918545,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "043_phillips_screwdriver_yaw090_external",
+        "handle",
+        1
+      ],
+      "old_trial": 17,
+      "new_trial": 18,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 19.18243006663397,
+      "new_s": 20.54217009153217,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "043_phillips_screwdriver_yaw090_external",
+        "metal",
+        1
+      ],
+      "old_trial": 20,
+      "new_trial": 19,
+      "old_success": true,
+      "new_success": false,
+      "old_s": 23.176892947871238,
+      "new_s": 66.29098388180137,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw000_external",
+        "handle",
+        1
+      ],
+      "old_trial": 21,
+      "new_trial": 22,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 16.059752855449915,
+      "new_s": 27.488564355764538,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw000_external",
+        "paddle",
+        1
+      ],
+      "old_trial": 24,
+      "new_trial": 23,
+      "old_success": false,
+      "new_success": false,
+      "old_s": 13.005013341084123,
+      "new_s": 16.207067259587348,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw000_external",
+        "handle_stem",
+        1
+      ],
+      "old_trial": 25,
+      "new_trial": 26,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 12.417976723052561,
+      "new_s": 28.16569506796077,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw090_external",
+        "handle",
+        1
+      ],
+      "old_trial": 28,
+      "new_trial": 27,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 17.000908128917217,
+      "new_s": 33.5317177916877,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw090_external",
+        "paddle",
+        1
+      ],
+      "old_trial": 29,
+      "new_trial": 30,
+      "old_success": false,
+      "new_success": false,
+      "old_s": 15.935874721966684,
+      "new_s": 41.14567945804447,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "033_spatula_yaw090_external",
+        "handle_stem",
+        1
+      ],
+      "old_trial": 32,
+      "new_trial": 31,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 17.20766454562545,
+      "new_s": 33.93774524284527,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "polyhaven_wooden_spoon_yaw000_external",
+        "handle",
+        1
+      ],
+      "old_trial": 33,
+      "new_trial": 34,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 13.465924530755728,
+      "new_s": 86.93254696205258,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "polyhaven_wooden_spoon_yaw000_external",
+        "bowl",
+        1
+      ],
+      "old_trial": 36,
+      "new_trial": 35,
+      "old_success": false,
+      "new_success": false,
+      "old_s": 15.941099225077778,
+      "new_s": 16.335179892834276,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "polyhaven_wooden_spoon_yaw090_external",
+        "handle",
+        1
+      ],
+      "old_trial": 37,
+      "new_trial": 38,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 18.912872020620853,
+      "new_s": 33.49293780839071,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "polyhaven_wooden_spoon_yaw090_external",
+        "bowl",
+        1
+      ],
+      "old_trial": 40,
+      "new_trial": 39,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 16.595414091832936,
+      "new_s": 18.607238040305674,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "006_mustard_bottle_yaw000_external",
+        "body",
+        1
+      ],
+      "old_trial": 41,
+      "new_trial": 42,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 14.323174484539777,
+      "new_s": 19.916665378957987,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "006_mustard_bottle_yaw000_external",
+        "cap",
+        1
+      ],
+      "old_trial": 44,
+      "new_trial": 43,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 15.291133167222142,
+      "new_s": 15.066073643043637,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "006_mustard_bottle_yaw090_external",
+        "body",
+        1
+      ],
+      "old_trial": 45,
+      "new_trial": 46,
+      "old_success": false,
+      "new_success": true,
+      "old_s": 16.89672458404675,
+      "new_s": 17.464097622781992,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    },
+    {
+      "scene": [
+        "006_mustard_bottle_yaw090_external",
+        "cap",
+        1
+      ],
+      "old_trial": 48,
+      "new_trial": 47,
+      "old_success": true,
+      "new_success": true,
+      "old_s": 15.661557185929269,
+      "new_s": 16.82119546411559,
+      "initial_joint_max_error_rad": 0.0,
+      "initial_object_pose_max_abs_difference": 0.0
+    }
+  ]
+}

@@ -14,6 +14,8 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'third_party/GraspGen'))
 from grasp_gen.grasp_server import GraspGenSampler,load_grasp_cfg
 from grasp_gen.samplers.graspmoe import _run_obb_branch,_score_grasps_world
+sys.path.insert(0,str(ROOT/'src/active_grasp'))
+from table_candidates import propose as propose_table_candidates
 
 
 def main():
@@ -57,6 +59,15 @@ def main():
                             obb_density='dense-topandside',obb_position_spacing_m=.01)
                         poses=np.concatenate([poses,extra]);scores=np.r_[scores,extra_scores]
                         sources+=['observed_part_obb']*len(extra)
+                    if request.get('table_refinement',False):
+                        # New poses are scored by the SAME discriminator;
+                        # original candidates and their scores are retained.
+                        parents=np.concatenate([old,poses[np.argsort(-scores)[:64]]])
+                        extra,extra_sources=propose_table_candidates(points,labels,request['allowed'],parents,
+                            request['table_height'],request['palm_vertices'],request['finger_vertices'])
+                        extra_scores=_score_grasps_world(extra,tensor,center,model)
+                        poses=np.concatenate([poses,extra]);scores=np.r_[scores,extra_scores]
+                        sources+=extra_sources
                 torch.cuda.synchronize()
                 conn.send(dict(poses=poses,scores=scores,old_scores=old_scores,
                     elapsed_s=time.perf_counter()-start,sampled_indices=ids,sources=sources))

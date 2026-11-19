@@ -3,6 +3,7 @@ from pathlib import Path
 import runpy
 from active_grasp.simulation import Simulation
 from visible_sensor import VisiblePartRenderer,install_camera_plugin
+from scene_initialization import settle_scene
 
 ROOT=Path(__file__).resolve().parents[2]
 Simulation.check_for_grasps=lambda self,bbox:True
@@ -11,7 +12,15 @@ Simulation.check_for_grasps=lambda self,bbox:True
 Simulation.select_target=lambda self:self.scene.object_uids[0]
 original_reset=Simulation.reset
 def reset(self):
+    # A previous trajectory can leave a stale Bullet position target behind.
+    # Hold the reset configuration during the author's initial physics steps.
+    self.arm.set_desired_joint_positions([0., -1.39, 0., -2.36, 0., 1.57, .79])
     bbox=original_reset(self)
+    # All comparison arms start from a stationary scene. Recompute the shared
+    # target ROI after passive settling, before recording or perception starts.
+    self.arm.set_desired_joint_positions(self.scene.scene['q'])
+    settle_scene(self)
+    bbox=self.get_target_bbox(self.scene.object_uids[0])
     self.camera.visible_part_renderer=VisiblePartRenderer(
         self.scene.scene['objects'][0]['object_id'],self.scene.object_uids[0])
     return bbox

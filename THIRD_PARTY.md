@@ -9,7 +9,7 @@ This is a student course project extending existing research software. Removing 
 | GraspGen | [NVlabs/GraspGen](https://github.com/NVlabs/GraspGen) | Official pretrained generator/discriminator and later GraspMoE proposals; locally patched optional imports only. Separate dependency, not relicensed as this project. |
 | robot_helpers | [mbreyer/robot_helpers](https://github.com/mbreyer/robot_helpers) | ROS, geometry, camera and Bullet utilities. |
 | MoveIt / TRAC-IK | [MoveIt](https://github.com/moveit/moveit), [TRAC-IK](https://github.com/ros-industrial-consortium/trac_ik) | Planning and IK through the existing ROS environment. |
-| YCB objects | [YCB data](https://ycb-benchmarks.s3.amazonaws.com/index.html) | Cup, screwdriver, hammer, spatula and bottle models; locally added region annotations and simulation collision meshes. |
+| YCB objects | [YCB data](https://ycb-benchmarks.s3.amazonaws.com/index.html) | Mug, screwdriver, bottle and marker in the active set; hammer/spatula retained only as historical assets. Locally added region annotations and simulation collision meshes. |
 | Poly Haven wooden spoon | [Asset page](https://polyhaven.com/a/wooden_spoon) | Replacement spoon by Ronnie Barter; CC0. |
 
 Object attribution and exact download hashes are in [data/contact_regions/ATTRIBUTION.txt](data/contact_regions/ATTRIBUTION.txt) and [sources.json](data/contact_regions/sources.json). Model derivatives and annotations do not imply calibrated real-world masses or contact geometry.

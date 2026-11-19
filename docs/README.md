@@ -4,11 +4,13 @@
 
 | 文档 | 用途与状态 |
 |---|---|
+| [本次版本改动](version_changes_20261119.md) | 相对 GitHub speedup 的文件、运行入口、结果和验证清单 |
+| [接近与闭合排查](approach_closure_diagnosis_20261119.md) | 当前 154 次受控试验，直接失败原因与修复结果 |
 | [针对性评分与速度优化](focused_efficiency_20261118.md) | 后续 64 次四组对照：计算提速、接触证据评分和少量沿途信息；含独立效果与局限 |
-| [最新 GraspGen 实验](graspgen_night_experiments_20261118.md) | 224 次闭环实验、最后推荐配置、成功与失败边界 |
+| [历史 GraspGen 实验](graspgen_night_experiments_20261118.md) | 历史 224 次闭环实验、当时推荐配置和边界 |
 | [GraspGen 接入](graspgen_closed_loop.md) | 后端、坐标变换、评分接口；首轮实现说明 |
 | [接触部位任务](part_conditioned_grasping.md) | 可见标注、历史融合、物理部位核验 |
-| [部位标注](contact_regions.md) | 六物体区域定义和交互检查界面 |
+| [部位标注](contact_regions.md) | 五类活动物体、退役记录与交互检查界面 |
 | [相关工作](contact_region_related_work.md) | 指定部位抓取的论文与开源线索 |
 | [杯柄诊断](mug_handle_diagnosis.md) | VGN 候选与遮挡失败分析 |
 | [执行器对齐](execution_alignment.md) | 执行逻辑及碰撞设置的历史对照 |

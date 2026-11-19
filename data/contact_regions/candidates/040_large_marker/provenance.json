@@ -1,0 +1,10 @@
+{
+  "source": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "download_url": "https://ycb-benchmarks.s3.amazonaws.com/data/google/040_large_marker_google_16k.tgz",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Berk Calli, Arjun Singh, Aaron Walsman, Siddhartha Srinivasa, Pieter Abbeel, Aaron M. Dollar; YCB Object and Model Set",
+  "sha256": "393d956da5f6cfe50614829faf4755bdb786c7db95abc1488f3b60505b1e2740",
+  "bytes": 4902250,
+  "status": "active catalog asset; barrel/cap labels and simulation derivatives tested in 2026-11-19 experiments"
+}

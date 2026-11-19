@@ -26,3 +26,10 @@ scene transforms and rotates Y-up to Z-up without changing scale or shape.
 Three functional regions are locally annotated; display is recolored.
 This replaces the distorted YCB 031_spoon in catalog.json and the viewer.
 The old YCB spoon remains on disk solely for provenance and defect inspection.
+
+Update (2026-11-19): YCB 040_large_marker is the active replacement for the
+retired spatula. Source archive URL/SHA-256 and original OBJ provenance are
+in candidates/040_large_marker/provenance.json and sources.json. Original
+OBJ, MTL and texture are retained; simulation mesh is centered without scaling,
+with VHACD collision meshes and locally authored barrel/cap face labels.
+The spoon now has two regions: bowl and every non-bowl face as handle.

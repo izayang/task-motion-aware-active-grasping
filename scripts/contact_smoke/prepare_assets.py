@@ -1,5 +1,6 @@
 """Build transparent simulation approximations of the reviewed source meshes."""
 import hashlib
+import argparse
 import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -9,12 +10,14 @@ import trimesh
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO / 'data/contact_regions'
-MASSES = {'025_mug': .12, '043_phillips_screwdriver': .10, '048_hammer': .65,
+MASSES = {'040_large_marker':.025,'025_mug': .12, '043_phillips_screwdriver': .10, '048_hammer': .65,
           '033_spatula': .05, 'polyhaven_wooden_spoon': .08, '006_mustard_bottle': .60}
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--objects',nargs='+');args=parser.parse_args()
     for item in json.loads((DATA / 'catalog.json').read_text())['objects']:
+        if args.objects and item['object_id'] not in args.objects:continue
         oid = item['object_id']; out = DATA / 'simulation' / oid
         out.mkdir(parents=True, exist_ok=True)
         source = REPO / item['source_obj']; mesh = trimesh.load(source, process=False)

@@ -1,0 +1,23 @@
+{
+  "object_id": "040_large_marker",
+  "source_obj": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
+  "source_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+  "source_center_m": [
+    -0.03569,
+    -0.0050825,
+    0.0091745
+  ],
+  "dimensions_m": [
+    0.021022,
+    0.120969,
+    0.018895000000000002
+  ],
+  "scale": 1.0,
+  "mass_kg": 0.025,
+  "mass_status": "declared approximate simulation mass, not measured",
+  "inertia": "axis-aligned bounding-box approximation",
+  "friction": 0.8,
+  "collision": "VHACD convex decomposition, resolution=500000, concavity=0.001, 32 vertices/hull",
+  "collision_sha256": "1c946a127ef2f51d43baa7df464ec925bd6c5a828d7fa55c22c4345293774d00",
+  "vhacd_hulls": 2
+}

@@ -1,0 +1,26 @@
+{
+  "gg_contact_support_best_fast_nomap": {
+    "n": 52,
+    "pickups": 32,
+    "old_part_successes": 28,
+    "new_part_successes": 31,
+    "changed_trials": [
+      10,
+      64,
+      70
+    ],
+    "mean_all_s": 17.70343691704329
+  },
+  "gg_focus_support_best_fast_nomap": {
+    "n": 52,
+    "pickups": 31,
+    "old_part_successes": 28,
+    "new_part_successes": 31,
+    "changed_trials": [
+      3,
+      63,
+      103
+    ],
+    "mean_all_s": 17.582856671177208
+  }
+}

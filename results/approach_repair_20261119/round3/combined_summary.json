@@ -1,0 +1,70 @@
+{
+  "methods": {
+    "combined_proposals_motion": {
+      "n": 22,
+      "physical_pickup": 16,
+      "part_success": 14,
+      "part_success_after_recorded_motion_review": 14,
+      "unflagged_part_success": 14,
+      "successes_requiring_motion_review": [],
+      "mean_s": 20.875484731175344,
+      "median_s": 19.963759902166203,
+      "p90_s": 25.098837391100826,
+      "mean_frames": 20.681818181818183,
+      "unflagged_successes_by_30s": 13,
+      "results": {
+        "succeeded": 16,
+        "retreat_execution_failed": 1,
+        "grasp_pose_not_reached": 5
+      }
+    },
+    "combined_surface_preference": {
+      "n": 22,
+      "physical_pickup": 19,
+      "part_success": 18,
+      "part_success_after_recorded_motion_review": 17,
+      "unflagged_part_success": 17,
+      "successes_requiring_motion_review": [
+        7
+      ],
+      "mean_s": 20.81206059523604,
+      "median_s": 20.08690558676608,
+      "p90_s": 25.287094172695657,
+      "mean_frames": 20.40909090909091,
+      "unflagged_successes_by_30s": 16,
+      "results": {
+        "succeeded": 19,
+        "grasp_pose_not_reached": 3
+      }
+    }
+  },
+  "within_batch_surface_pairs": {
+    "gained": [
+      [
+        "043_phillips_screwdriver_yaw000_external",
+        "metal"
+      ],
+      [
+        "polyhaven_wooden_spoon_yaw000_external",
+        "handle"
+      ],
+      [
+        "040_large_marker_yaw000_external",
+        "cap"
+      ]
+    ],
+    "lost": [],
+    "maximum_initial_object_translation_difference_m": 0.0
+  },
+  "manually_excluded_success_trials": [
+    7
+  ],
+  "manual_motion_review_available": true,
+  "sequential_comparison": {
+    "batch": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/table_candidate_repair_20261119/paired_44",
+    "arm": "table_proposals",
+    "matched_conditions": 22,
+    "caution": "Sequential same-seed development comparison; no randomized interleaving across batches."
+  },
+  "motion_review_caution": "Unflagged success means no >10 mm or >15 deg pre-closure review trigger; it is not a certificate of zero motion. Review flagged successes before counting them acceptable."
+}

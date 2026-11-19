@@ -12,18 +12,17 @@
   "units": "metres",
   "labels_file": "polyhaven_wooden_spoon.npz",
   "parts": {
-    "1": "握柄",
-    "2": "颈部",
+    "1": "勺柄",
     "3": "勺头"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "仅握柄",
+      "name": "仅勺柄",
       "allowed_parts": [
         1
       ],
-      "note": "只允许长握柄，不包含颈部与勺头",
+      "note": "勺头以外的全部区域，包含原握柄、颈部及连接处",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
@@ -32,17 +31,7 @@
       "allowed_parts": [
         3
       ],
-      "note": "允许勺头正反两面",
-      "contact_rule": "both_finger_contacts_in_allowed_union"
-    },
-    {
-      "id": "handle_stem",
-      "name": "握柄＋颈部",
-      "allowed_parts": [
-        1,
-        2
-      ],
-      "note": "允许握柄与连接勺头的颈部",
+      "note": "允许勺头正反两面；勺头边界保持原标注",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],
@@ -56,18 +45,17 @@
       0.99962004649842
     ],
     "annotation_axis": "prepared Z-up mesh Y",
-    "handle_boundary_y_m": 0.065,
+    "annotation_revision": 2,
     "bowl_boundary_y_m": 0.03,
-    "note": "Functional regions of one wooden object, not material boundaries"
+    "handle_semantics": "Every face outside the bowl; former handle and neck merged into part 1",
+    "note": "User requested two regions on 2026-11-18. Bowl faces and source geometry unchanged; part 2 retired."
   },
   "counts": {
-    "1": 1080,
-    "2": 185,
+    "1": 1265,
     "3": 5311
   },
   "area_m2": {
-    "1": 0.006144968937022632,
-    "2": 0.0019431540930485234,
+    "1": 0.008088123030071157,
     "3": 0.01740815896371506
   },
   "pose_estimation": false,

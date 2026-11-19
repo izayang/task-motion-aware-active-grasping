@@ -1,0 +1,76 @@
+{
+  "source_records": "outputs/catalog_coverage_20261118/combined/analysis/evaluation_records.json",
+  "source_sha256": "9d63f558e7f1fe6cf37287ff58d2529030e1822b0275d87d50efcf499dc40560",
+  "original_records_unchanged": true,
+  "active_catalog_sha256": "e69d2a57f13f1bcf4e10f1ef3ce535a5bd01d4649af53515f15844ddff4b5d13",
+  "protocol_sha256": "fe1a2a37816c3b6c67c3b2a1aca94823d4c4c1932b92923f15f7e35fbc2a57e4",
+  "code_sha256": {
+    "review_contact_success.py": "3cd5b5a40f05f4b41d901dd9388bf6a9f1ff26912e01f3690acc50c0241ff869",
+    "contact_success.py": "130e0355eea57ae6431965493e08398e94b4f4b9fdcf0e4c9d7f6b5712524dc9"
+  },
+  "total_completed_source_rows": 119,
+  "evaluated_rows": 104,
+  "excluded_rows": [
+    {
+      "trial": 21,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 22,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 23,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 24,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 25,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 27,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 28,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 81,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 82,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 83,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 84,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 85,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 86,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 87,
+      "object_id": "048_hammer"
+    },
+    {
+      "trial": 88,
+      "object_id": "048_hammer"
+    }
+  ],
+  "legacy_5mm80_reproduced": true
+}

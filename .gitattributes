@@ -1,0 +1,4 @@
+# Preserve exact imported/generated mesh bytes and recorded provenance hashes.
+data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.mtl whitespace=-blank-at-eol,-blank-at-eof
+data/contact_regions/simulation/040_large_marker/collision.obj whitespace=-blank-at-eol,-blank-at-eof
+data/contact_regions/simulation/040_large_marker/visual.obj whitespace=-blank-at-eol,-blank-at-eof

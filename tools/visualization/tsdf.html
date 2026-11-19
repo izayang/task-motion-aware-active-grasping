@@ -1,0 +1,68 @@
+<div id="grasp-tsdf-growth">
+  <h3>三维表面怎样融合，哪些空间仍然未知</h3>
+  <div class="viz-controls"><label class="form-label">观测案例<select class="form-select" data-case aria-label="TSDF案例"></select></label><label class="form-label">表面显示<select class="form-select" data-mode><option value="mesh">融合网格</option><option value="points">表面点云</option></select></label></div>
+  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>播放</button><span class="text-small text-muted">逐帧融合回放</span></div>
+  <label class="form-label"><span class="sr-only">融合帧</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="TSDF融合帧"></label>
+  <div class="tsdf-panels"><div><div class="text-small">局部融合网格 · 灰色为目标观测之外的表面</div><canvas data-surface role="img" aria-label="由真实深度重融合得到的TSDF表面，包含部分桌面和遮挡板"></canvas></div><div><label class="form-label">水平切片高度 <span data-height class="tabular-nums"></span><input class="form-range" data-z type="range" min="0" max="39" value="13" aria-label="切片高度"></label><canvas data-slice role="img" aria-label="TSDF水平切片，区分未观测、表面前方和后方"></canvas></div></div>
+  <div class="viz-row"><span class="tsdf-key unknown"><i></i>未观测</span><span class="tsdf-key front"><i></i>表面前方</span><span class="tsdf-key near"><i></i>表面附近</span><span class="tsdf-key behind"><i></i>表面后方截断带</span></div>
+  <div data-detail class="text-small tabular-nums" aria-live="polite"></div>
+  <script type="application/octet-stream" data-payload>__DATA__</script>
+</div>
+<style>
+#grasp-tsdf-growth .tsdf-panels{display:grid;grid-template-columns:1fr 1fr;gap:18px;min-width:0}
+#grasp-tsdf-growth .tsdf-panels>div{min-width:0}
+#grasp-tsdf-growth canvas{display:block;touch-action:none}
+#grasp-tsdf-growth [data-surface]{cursor:grab}
+#grasp-tsdf-growth .tsdf-key{display:inline-flex;align-items:center;gap:6px}
+#grasp-tsdf-growth .tsdf-key i{width:9px;height:9px;background:var(--muted)}
+#grasp-tsdf-growth .front i{background:var(--viz-series-1)}
+#grasp-tsdf-growth .near i{background:var(--viz-series-2)}
+#grasp-tsdf-growth .behind i{background:var(--viz-series-3)}
+@media(max-width:600px){#grasp-tsdf-growth .tsdf-panels{grid-template-columns:1fr}}
+</style>
+<script>
+(async()=>{const root=document.getElementById('grasp-tsdf-growth');
+__COMMON__
+const surface=$('[data-surface]'),slice=$('[data-slice]'),zSlider=$('[data-z]');
+let previousCase=-1;
+function draw(){
+  if(!data)return;const d=data[caseIndex],f=d.frames[frameIndex];
+  if(previousCase!==caseIndex){zSlider.value=Math.max(0,Math.min(39,Math.floor((d.center[2]-d.origin[2])/7.5)));previousCase=caseIndex;}
+  const z=Number(zSlider.value),height=d.origin[2]+(z+.5)*7.5;
+  $('[data-height]').textContent=(height/10).toFixed(1)+' cm（基座坐标）';
+  const isMesh=$('[data-mode]').value==='mesh';
+  const view=view3d(surface,isMesh?[]:f.surface,{...d,allowed:[1]});
+  if(isMesh){
+    const vertices=f.mesh.vertices,projected=vertices.map(view.project);
+    const faces=f.mesh.triangles.map((tri,index)=>({tri,index})).sort((a,b)=>a.tri.reduce((s,i)=>s+projected[i][2],0)-b.tri.reduce((s,i)=>s+projected[i][2],0));
+    const direction=[Math.sin(yaw)*Math.cos(pitch),Math.cos(yaw)*Math.cos(pitch),Math.sin(pitch)];
+    for(const {tri,index} of faces){const a=vertices[tri[0]],b=vertices[tri[1]],cc=vertices[tri[2]];
+      const u=b.map((x,i)=>x-a[i]),v=cc.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+      const dot=Math.abs(n.reduce((s,x,i)=>s+x*direction[i],0))/Math.max(1,Math.hypot(...n));
+      const tint=f.mesh.target_nearby[index]?view.col.s1:view.col.muted;
+      probe.style.color=`color-mix(in srgb, ${tint} ${Math.round(30+65*dot)}%, ${view.col.bg})`;
+      view.c.fillStyle=getComputedStyle(probe).color;view.c.globalAlpha=1;view.c.beginPath();
+      tri.forEach((i,j)=>{const p=projected[i];j?view.c.lineTo(p[0],p[1]):view.c.moveTo(p[0],p[1]);});view.c.closePath();view.c.fill();}
+    view.c.globalAlpha=1;
+  }
+  const {c,w,h}=context(slice,Math.min(350,Math.max(280,slice.parentElement.clientWidth))),col=palette();
+  const size=Math.min(w-64,h-58),left=49,top=8,cell=size/40;
+  if(!f.decoded)f.decoded=Uint8Array.from(atob(f.grid),x=>x.charCodeAt(0));
+  for(let x=0;x<40;x++)for(let y=0;y<40;y++){
+    const v=f.decoded[x*1600+y*40+z];
+    c.fillStyle=v===0?col.empty:v===2?col.s2:v===1?col.s1:col.s3;
+    c.globalAlpha=v===0||v===2?1:.4;
+    c.fillRect(left+x*cell,top+(39-y)*cell,cell+.2,cell+.2);
+    if(v===0){c.fillStyle=col.grid;c.globalAlpha=1;c.fillRect(left+(x+.5)*cell,top+(39-y+.5)*cell,1,1);}
+  }
+  c.globalAlpha=1;c.strokeStyle=col.grid;c.lineWidth=1;c.strokeRect(left,top,size,size);
+  c.fillStyle=col.fg;c.textAlign='center';
+  for(const v of [0,20,40]){c.fillText(((d.origin[0]+v*7.5)/10).toFixed(0),left+v*cell,top+size+19);}
+  c.fillText('X / cm',left+size/2,top+size+42);c.textAlign='right';
+  for(const v of [0,20,40]){c.fillText(((d.origin[1]+v*7.5)/10).toFixed(0),left-8,top+(40-v)*cell+4);}
+  c.save();c.translate(12,top+size/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText('Y / cm',0,0);c.restore();
+  $('[data-detail]').textContent=`试验 ${d.trial} · 7.5 mm 体素 · 已更新 ${f.observed} / 64000 单元 · ${f.surface.length} 个显示表面点`;
+}
+zSlider.addEventListener('input',draw);$('[data-mode]').addEventListener('change',draw);setupOrbit(surface);update();
+})().catch(e=>{document.getElementById('grasp-tsdf-growth').append('加载失败：'+e.message);});
+</script>

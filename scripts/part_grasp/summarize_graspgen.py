@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 import numpy as np
 from analyze_graspgen import NAMES
+from contact_success import primary_success, describe
 
 
 def main():
@@ -13,7 +14,7 @@ def main():
     key=lambda r:(r['scene_id'],r['part_task'],r.get('repeat',1))
     avg=lambda xs:float(np.mean(xs)) if xs else None
     for m in methods:
-        group=[r for r in rows if r['method']==m];ok=[r for r in group if r['task_success']]
+        group=[r for r in rows if r['method']==m];ok=[r for r in group if primary_success(r)]
         statistics[m]=dict(n=len(group),successes=len(ok),pickups=sum(r['physical_success'] for r in group),
             mean_all_s=avg([r['total_task_s'] for r in group]),
             mean_success_s=avg([r['total_task_s'] for r in ok]),
@@ -23,12 +24,12 @@ def main():
             support_contact_trials=sum(r['audit']['robot_support_contact_steps']>0 for r in group),
             candidate_attempts=sum(len(r['executor'].get('candidate_attempts',[])) for r in group),
             by_task={task:dict(n=len(rs:=[r for r in group if (r['object_name']+'/'+r['part_task_name'])==task]),
-                              successes=sum(r['task_success'] for r in rs),
+                              successes=sum(primary_success(r) for r in rs),
                               pickups=sum(r['physical_success'] for r in rs))
                      for task in dict.fromkeys(r['object_name']+'/'+r['part_task_name'] for r in group)})
     for left,right in itertools.combinations(methods,2):
         x={key(r):r for r in rows if r['method']==left};y={key(r):r for r in rows if r['method']==right}
-        common=sorted(x.keys()&y.keys());both=[k for k in common if x[k]['task_success'] and y[k]['task_success']]
+        common=sorted(x.keys()&y.keys());both=[k for k in common if primary_success(x[k]) and primary_success(y[k])]
         # All methods must reset to the same actual joint and object states.
         qdiff=[];odiff=[]
         for k in common:
@@ -36,19 +37,21 @@ def main():
             for ox,oy in zip(x[k]['audit']['initial_objects'],y[k]['audit']['initial_objects']):
                 odiff.append(np.max(abs(np.r_[ox['pose'][0],ox['pose'][1]]-np.r_[oy['pose'][0],oy['pose'][1]])))
         pairs.append(dict(left=left,right=right,matched=len(common),both_success=len(both),
-            left_only=sum(x[k]['task_success'] and not y[k]['task_success'] for k in common),
-            right_only=sum(y[k]['task_success'] and not x[k]['task_success'] for k in common),
+            left_only=sum(primary_success(x[k]) and not primary_success(y[k]) for k in common),
+            right_only=sum(primary_success(y[k]) and not primary_success(x[k]) for k in common),
             mean_right_minus_left_on_joint_success_s=avg([y[k]['total_task_s']-x[k]['total_task_s'] for k in both]),
             maximum_initial_joint_difference=max(qdiff,default=None),
             maximum_initial_object_pose_component_difference=max(odiff,default=None)))
     (out/'paired_statistics.json').write_text(json.dumps(dict(methods=statistics,pairs=pairs),ensure_ascii=False,indent=2)+'\n')
     fmt=lambda x:'—' if x is None else f'{x:.2f}'
-    lines=['# 配对统计与失败审计','',
+    metric_path=base/'evaluation_protocol.json'
+    metric_text=describe(json.loads(metric_path.read_text())) if metric_path.exists() else '历史批次沿用 3 mm 全接触指标。'
+    lines=['# 配对统计与失败审计','',metric_text,'',
         '下表的总耗时有两个口径。全部尝试均值会受到“失败后提前结束”的影响，不能直接解释为完成任务更快；成功耗时只用于描述成功子集。配对同时成功的时间差另列。','',
         '| 方法 | 部位任务成功 | 抓起 | 全部尝试平均秒 | 成功尝试平均秒 | 平均融合帧 |',
         '|---|---:|---:|---:|---:|---:|']
     for m,s in statistics.items():lines.append(f"| {NAMES[m]} | {s['successes']}/{s['n']} | {s['pickups']}/{s['n']} | {fmt(s['mean_all_s'])} | {fmt(s['mean_success_s'])} | {fmt(s['mean_frames'])} |")
-    lines+=['','## 分任务','','| 方法 | 任务 | 严格部位成功 | 抓起 |','|---|---|---:|---:|']
+    lines+=['','## 分任务','','| 方法 | 任务 | 本批部位成功 | 抓起 |','|---|---|---:|---:|']
     for m,s in statistics.items():
         for t,n in s['by_task'].items():lines.append(f"| {NAMES[m]} | {t} | {n['successes']}/{n['n']} | {n['pickups']}/{n['n']} |")
     lines+=['','## 配对成功与耗时','','右减左为负才表示右方更快；同时成功的配对数很少时不能据此作稳定加速结论。',

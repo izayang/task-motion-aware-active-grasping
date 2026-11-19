@@ -1,0 +1,64 @@
+{
+  "scope": "Four-run input integration check only; no claim of success-rate improvement",
+  "checked_known_table_frames": 48,
+  "all_frames_used_registered_prior": true,
+  "trials": [
+    {
+      "trial": 1,
+      "arm": "off",
+      "scene": "033_spatula_yaw000_external",
+      "frames": 12,
+      "supplied_height_m": 0.2,
+      "sources": [
+        "supplied_known_table"
+      ],
+      "estimated_attempts": 0,
+      "official_result": "grasp_pose_not_reached",
+      "task_time_s": 13.768420518841594
+    },
+    {
+      "trial": 2,
+      "arm": "support",
+      "scene": "033_spatula_yaw000_external",
+      "frames": 12,
+      "supplied_height_m": 0.2,
+      "sources": [
+        "supplied_known_table"
+      ],
+      "estimated_attempts": 0,
+      "official_result": "succeeded",
+      "task_time_s": 18.915906019043177
+    },
+    {
+      "trial": 3,
+      "arm": "support",
+      "scene": "033_spatula_yaw090_external",
+      "frames": 12,
+      "supplied_height_m": 0.2,
+      "sources": [
+        "supplied_known_table"
+      ],
+      "estimated_attempts": 0,
+      "official_result": "succeeded",
+      "task_time_s": 17.401701487135142
+    },
+    {
+      "trial": 4,
+      "arm": "off",
+      "scene": "033_spatula_yaw090_external",
+      "frames": 12,
+      "supplied_height_m": 0.2,
+      "sources": [
+        "supplied_known_table"
+      ],
+      "estimated_attempts": 0,
+      "official_result": "succeeded",
+      "task_time_s": 17.18386561796069
+    }
+  ],
+  "code_tests": {
+    "total": 23,
+    "analysis_environment_passed": 21,
+    "ros_environment_passed": 2
+  }
+}

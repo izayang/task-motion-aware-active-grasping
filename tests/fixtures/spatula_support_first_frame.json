@@ -1,0 +1,7 @@
+{
+  "source": "outputs/catalog_coverage_20261118/continue_027_050/observations_04.npz",
+  "sha256": "432e371e3ac34c08ddc7d39317337ee7290e43bdbb2fb18bcbaa6df4a7da7c1f",
+  "frame": 0,
+  "trial": 30,
+  "scope": "Recorded simulation depth for the table-filter regression; no weights or network access needed."
+}

@@ -1,10 +1,11 @@
-"""Reproducible offline part labels for five YCB meshes and a Poly Haven spoon.
+"""Reproducible offline labels; retired assets stay out of the active catalog.
 
 The coordinates and manually selected cuts are asset-specific annotations,
 not online grasp/view rules. Source vertices and faces are never reordered.
 The compact review mesh is a derivative for display only.
 """
 import hashlib
+import argparse
 import json
 from pathlib import Path
 
@@ -26,6 +27,11 @@ def task(key, name, parts, note):
 
 
 SPECS = {
+    "040_large_marker": dict(name="粗记号笔", parts={1:"笔身",2:"笔帽"},
+        source_obj="data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
+        source="YCB · CC BY 4.0", source_url="https://ycb-benchmarks.s3.amazonaws.com/index.html",
+        tasks=[task("body","仅笔身",[1],"夹持白色笔身及其印刷区域，不包含黑色笔帽"),
+               task("cap","仅笔帽",[2],"夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽")]),
     "025_mug": dict(name="杯子", parts={1:"杯柄", 2:"杯身外壁", 3:"杯子内壁", 5:"杯底外侧", 6:"杯底内侧"},
         tasks=[task("handle", "仅杯柄", [1], "两指接触杯柄，杯身不在允许区域内"),
                task("body", "仅杯身外壁", [2], "允许外壁及杯口外侧，不包含杯柄和内壁"),
@@ -40,12 +46,11 @@ SPECS = {
         tasks=[task("handle", "仅握柄", [1], "只允许手握的柄部，不包含连接杆"),
                task("paddle", "仅铲面", [3], "只允许宽铲面"),
                task("handle_stem", "握柄＋连接杆", [1,2], "允许柄部与连接杆，不包含宽铲面")]),
-    "polyhaven_wooden_spoon": dict(name="木勺（替换模型）", parts={1:"握柄", 2:"颈部", 3:"勺头"},
+    "polyhaven_wooden_spoon": dict(name="木勺（替换模型）", parts={1:"勺柄", 3:"勺头"},
         source_obj="data/contact_regions/prepared/polyhaven_wooden_spoon/geometry.obj",
         source="Poly Haven · Ronnie Barter · CC0", source_url="https://polyhaven.com/a/wooden_spoon",
-        tasks=[task("handle", "仅握柄", [1], "只允许长握柄，不包含颈部与勺头"),
-               task("bowl", "仅勺头", [3], "允许勺头正反两面"),
-               task("handle_stem", "握柄＋颈部", [1,2], "允许握柄与连接勺头的颈部")]),
+        tasks=[task("handle", "仅勺柄", [1], "勺头以外的全部区域，包含原握柄、颈部及连接处"),
+               task("bowl", "仅勺头", [3], "允许勺头正反两面；勺头边界保持原标注")]),
     "006_mustard_bottle": dict(name="瓶子", parts={1:"瓶身", 2:"瓶盖／出料嘴"},
         tasks=[task("body", "仅瓶身", [1], "允许瓶身和肩部，不包含瓶盖"),
                task("cap", "仅瓶盖／出料嘴", [2], "允许上部瓶盖与出料嘴")]),
@@ -69,7 +74,11 @@ def annotate(mesh, object_id):
     origin, axis = axial_frame(mesh)
     a = (c[:, :2]-origin) @ axis
     params = dict(axial_origin_xy=origin.tolist(), axial_unit_xy=axis.tolist())
-    if object_id == "043_phillips_screwdriver":
+    if object_id == "040_large_marker":
+        labels[c[:,1]>.024] = 2
+        params.update(cap_boundary_y_m=.024,annotation_revision=1,
+                      note="Manual offline cut at the visible barrel/cap seam; original geometry and scale retained")
+    elif object_id == "043_phillips_screwdriver":
         labels[a < -.045] = 2
         labels[a < -.132] = 3
         params.update(handle_boundary_m=-.045, tip_boundary_m=-.132)
@@ -83,10 +92,11 @@ def annotate(mesh, object_id):
         labels[a > .022] = 3
         params.update(handle_boundary_m=-.070, paddle_boundary_m=.022)
     elif object_id == "polyhaven_wooden_spoon":
-        labels[c[:, 1] < .065] = 2
         labels[c[:, 1] < .030] = 3
-        params.update(annotation_axis="prepared Z-up mesh Y", handle_boundary_y_m=.065,
-                      bowl_boundary_y_m=.030, note="Functional regions of one wooden object, not material boundaries")
+        params.update(annotation_axis="prepared Z-up mesh Y", annotation_revision=2,
+                      bowl_boundary_y_m=.030,
+                      handle_semantics="Every face outside the bowl; former handle and neck merged into part 1",
+                      note="User requested two regions on 2026-11-18. Bowl faces and source geometry unchanged; part 2 retired.")
     elif object_id == "006_mustard_bottle":
         labels[c[:, 2] > .150] = 2
         params.update(cap_base_z_m=.150)
@@ -184,12 +194,23 @@ def compact_preview(mesh, labels, spec, object_id):
 
 
 def main():
+    parser=argparse.ArgumentParser();parser.add_argument('--objects',nargs='+',choices=list(SPECS))
+    args=parser.parse_args()
     output = DATA / "annotations"
     output.mkdir(parents=True, exist_ok=True)
     decisions = json.loads((DATA / 'review_decisions.json').read_text())
     accepted = set(decisions.get('accepted_by_user', []))
+    excluded = set(decisions.get('excluded_from_active_scope', {}))
     previews, records = [], []
+    if args.objects:
+        records=[x for x in json.loads((DATA/'catalog.json').read_text())['objects']
+                 if x['object_id'] not in args.objects and x['object_id'] not in excluded]
+        previews=[x for x in json.loads((DATA/'review/meshes.json').read_text())['objects']
+                  if x['id'] not in args.objects and x['id'] not in excluded]
     for object_id, spec in SPECS.items():
+        if args.objects and object_id not in args.objects:continue
+        if object_id in excluded:
+            continue
         path = ROOT / spec['source_obj'] if 'source_obj' in spec else DATA / "raw" / object_id / "textured.obj"
         mesh = trimesh.load(path, force="mesh", process=False)
         labels, params = annotate(mesh, object_id)

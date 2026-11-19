@@ -1,0 +1,534 @@
+{
+  "description": "Versioned initial scene geometry and initial joints from the audited catalog layouts. Preparation reads current tasks and labels from catalog.json, not historical task definitions. Full geometry is scene setup only, never an online collision prior.",
+  "source_batch": "outputs/execution_repair_20261118/paired_final_52",
+  "scenes": {
+    "025_mug_yaw000_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/025_mug",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0446515
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "025_mug_yaw090_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/025_mug",
+          "rpy": [
+            0.0,
+            0.0,
+            90.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0446515
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "043_phillips_screwdriver_yaw000_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/043_phillips_screwdriver",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.021757500000000003
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.12499999999999999,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "043_phillips_screwdriver_yaw090_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/043_phillips_screwdriver",
+          "rpy": [
+            0.0,
+            0.0,
+            90.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.021757500000000003
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "polyhaven_wooden_spoon_yaw000_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/polyhaven_wooden_spoon",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.016556765
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "polyhaven_wooden_spoon_yaw090_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/polyhaven_wooden_spoon",
+          "rpy": [
+            0.0,
+            0.0,
+            90.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.016556765
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.165,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "006_mustard_bottle_yaw000_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/006_mustard_bottle",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0996505
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "006_mustard_bottle_yaw090_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/006_mustard_bottle",
+          "rpy": [
+            0.0,
+            0.0,
+            90.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.0996505
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "040_large_marker_yaw000_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/040_large_marker",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.013447500000000001
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.085,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    },
+    "040_large_marker_yaw090_external.yaml": {
+      "center": [
+        0.5,
+        0.0,
+        0.2
+      ],
+      "objects": [
+        {
+          "object_id": "data/contact_regions/simulation/040_large_marker",
+          "rpy": [
+            0.0,
+            0.0,
+            90.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            0.0,
+            0.0,
+            0.013447500000000001
+          ]
+        },
+        {
+          "object_id": "@occluder",
+          "rpy": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scale": 1.0,
+          "xyz": [
+            -0.095,
+            0.0,
+            0.09
+          ]
+        }
+      ],
+      "q": [
+        0.0,
+        -1.39,
+        0.0,
+        -2.36,
+        0.0,
+        1.57,
+        0.79
+      ]
+    }
+  },
+  "occluder_urdf": "<robot name=\"occlusion_screen\"><link name=\"screen\"><inertial><mass value=\"5\"/><inertia ixx=\".01\" ixy=\"0\" ixz=\"0\" iyy=\".01\" iyz=\"0\" izz=\".01\"/></inertial><visual><geometry><box size=\".04 .10 .18\"/></geometry><material name=\"blue\"><color rgba=\".15 .35 .7 1\"/></material></visual><collision><geometry><box size=\".04 .10 .18\"/></geometry></collision></link></robot>",
+  "fixture_setup_audit": [
+    {
+      "config": "025_mug_yaw000_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "025_mug_yaw090_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "043_phillips_screwdriver_yaw000_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.12499999999999999,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "043_phillips_screwdriver_yaw090_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "polyhaven_wooden_spoon_yaw000_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "polyhaven_wooden_spoon_yaw090_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.165,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "006_mustard_bottle_yaw000_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    },
+    {
+      "config": "006_mustard_bottle_yaw090_external.yaml",
+      "screen_x_before": -0.085,
+      "screen_x_after": -0.085,
+      "collision_clearance_at_initial_pose_m": 0.005,
+      "setup_only": true,
+      "not_an_online_collision_prior": true
+    }
+  ],
+  "scope": "Five active objects; existing audited setups. No spatula or hammer. Fixture geometry initializes simulation only, never enters online geometry inputs."
+}

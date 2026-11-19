@@ -1,0 +1,27 @@
+{
+  "name": "2026-11-19 approach/closure repair development preset",
+  "method": "gg_focus_support_best_fast_nomap",
+  "ablation_arm": "combined_surface_preference",
+  "runtime_overrides": {
+    "observed_sweep_weight": 0.2,
+    "observed_motion_selection": true,
+    "table_refinement": true,
+    "support_surface_preference": true
+  },
+  "demo": {"scene_id": "025_mug_yaw000_external", "part_task": "handle"},
+  "tested_outcomes": {
+    "attempts": 22,
+    "stable_pickups": 19,
+    "part_successes": 18,
+    "successes_after_recorded_disturbance_review": 17,
+    "mean_task_seconds": 20.81206059523604
+  },
+  "evidence": "results/approach_repair_20261119/round3/combined_summary.json",
+  "scope": "Five objects, 11 part tasks, two fixed occlusion placements, second sampling seed. Development evidence, not an original-paper benchmark or held-out generalization.",
+  "limits": [
+    "Known table plane and visible-only part labels; no hidden target geometry supplied online.",
+    "Physical contacts remain enabled; observed interference and table penetration are soft costs.",
+    "No continuous collision guarantee or visual target correction during grasp execution.",
+    "Asynchronous perception and planning are not bitwise deterministic."
+  ]
+}

@@ -59,7 +59,7 @@ def render(row, dest, base):
             draw = ImageDraw.Draw(canvas)
             draw.text((12, 3), f"{row['object_name']}：{row['part_task_name']}｜方向不限", font=TITLE, fill='white')
             draw.text((12, 36), METHODS[row['method']] + '｜仅使用可见标签，保留历史观察', font=NORMAL, fill='white')
-            draw.text((12, 60), f"最终抓起 {'成功' if row['physical_success'] else '失败'}；实际部位核验 {'通过' if row['task_success'] else '未通过'}"
+            draw.text((12, 60), f"最终抓起 {'成功' if row['physical_success'] else '失败'}；实际部位核验 {'通过' if row.get('primary_part_success', row['task_success']) else '未通过'}"
                       f"｜{row['vgn_calls']} 帧｜搜索＋执行 {row['total_task_s']:.1f}s", font=NORMAL, fill=(200, 222, 240))
             canvas.paste(Image.fromarray(world.external(640, 390, [.34, 0, .40], 1.20)), (0, 92))
             canvas.paste(Image.fromarray(world.external(320, 390, [.50, 0, .26], .45)), (640, 92))
@@ -77,7 +77,7 @@ def render(row, dest, base):
             draw.text((652, 608), f"仿真时间 {frame['step']/60:.1f}s；抬高 {frame['target_lift_m']*100:.1f}cm", font=SMALL, fill='white')
             draw.text((652, 635), str(detail.get('phase', 'initialization')), font=SMALL, fill='white')
             draw.text((652, 677), '真实执行状态回放，1×仿真时间', font=SMALL, fill=(200, 222, 240))
-            draw.text((652, 699), '物理碰撞开启；未增加抓取碰撞门槛', font=SMALL, fill=(200, 222, 240))
+            draw.text((652, 699), '物理碰撞开启；回放实际执行记录', font=SMALL, fill=(200, 222, 240))
             writer.append_data(np.asarray(canvas))
             if index in (0, len(frames) // 2, len(frames) - 1):
                 thumbnails.append(canvas.copy())

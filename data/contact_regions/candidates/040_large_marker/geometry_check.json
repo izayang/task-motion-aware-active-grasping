@@ -1,0 +1,27 @@
+{
+  "vertices": 8549,
+  "faces": 16384,
+  "watertight": false,
+  "original_extents_m": [
+    0.021022,
+    0.120969,
+    0.018895
+  ],
+  "principal_axis_extents_m": [
+    0.12089400031563088,
+    0.01960943368606589,
+    0.01920453780452599
+  ],
+  "components": 20,
+  "texture": "texture",
+  "centroid": [
+    -0.035706934884095806,
+    -0.008310396651428211,
+    0.009013464400828926
+  ],
+  "after_merge_vertices": {
+    "vertices": 8192,
+    "watertight": true,
+    "components": 1
+  }
+}

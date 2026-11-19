@@ -1,0 +1,4137 @@
+[
+  {
+    "global_trial": 1,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 135,
+        "duration_sim_s": 2.25,
+        "maximum_translation_m": 2.069743625903177e-06,
+        "maximum_rotation_deg": 0.0043403595093809725,
+        "final_translation_m": 2.0632170869160898e-06,
+        "final_height_change_m": 2.0474357820265965e-08,
+        "width_start_m": 0.07999999310878916,
+        "width_final_m": 0.0799960221795869,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 4.486585547771602e-08,
+        "maximum_rotation_deg": 8.065337137365915e-05,
+        "final_translation_m": 4.486585547771602e-08,
+        "final_height_change_m": -1.4302745099392666e-10,
+        "width_start_m": 0.07999619708077707,
+        "width_final_m": 0.07999648663014557,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.00012021161516804337,
+        "maximum_rotation_deg": 0.29862917218874696,
+        "final_translation_m": 9.355940680437631e-05,
+        "final_height_change_m": 1.3825656499405481e-05,
+        "width_start_m": 0.07666343997308235,
+        "width_final_m": 0.019629007980352088,
+        "bilateral_frames": 47,
+        "first_bilateral_epoch_s": 1795017000.0944142,
+        "contact_frames_by_body_link": {
+          "target/link10": 47,
+          "target/link9": 47
+        }
+      },
+      "retreat": {
+        "frames": 76,
+        "duration_sim_s": 1.2666666666666666,
+        "maximum_translation_m": 0.04982753966413147,
+        "maximum_rotation_deg": 0.2992472386658491,
+        "final_translation_m": 0.04982753966413147,
+        "final_height_change_m": 0.049826860615268864,
+        "width_start_m": 0.019629004307676376,
+        "width_final_m": 0.01948370885581151,
+        "bilateral_frames": 76,
+        "first_bilateral_epoch_s": 1795017000.8802593,
+        "contact_frames_by_body_link": {
+          "target/link10": 76,
+          "target/link9": 76
+        }
+      }
+    },
+    "hand_position_error_m": 0.00018906514164720572,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 2,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 133,
+        "duration_sim_s": 2.216666666666667,
+        "maximum_translation_m": 2.2696283377048305e-06,
+        "maximum_rotation_deg": 0.004737070731623559,
+        "final_translation_m": 2.2534426929534637e-06,
+        "final_height_change_m": 1.9954358193574606e-08,
+        "width_start_m": 0.07999999252428441,
+        "width_final_m": 0.07999577805917452,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 3.41317821294962e-08,
+        "maximum_rotation_deg": 6.03950570239397e-05,
+        "final_translation_m": 3.41317821294962e-08,
+        "final_height_change_m": -2.0867310657202154e-10,
+        "width_start_m": 0.07999603981565206,
+        "width_final_m": 0.07999627393360707,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 6.9161981078752e-05,
+        "maximum_rotation_deg": 0.0892879735852031,
+        "final_translation_m": 5.677389641716559e-05,
+        "final_height_change_m": 4.605657470593827e-05,
+        "width_start_m": 0.07999631707188709,
+        "width_final_m": 0.019076640189333506,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017019.9156427,
+        "contact_frames_by_body_link": {
+          "target/link10": 45,
+          "target/link9": 45
+        }
+      },
+      "retreat": {
+        "frames": 74,
+        "duration_sim_s": 1.2333333333333334,
+        "maximum_translation_m": 0.049873168390239524,
+        "maximum_rotation_deg": 0.37567636390290277,
+        "final_translation_m": 0.049873168390239524,
+        "final_height_change_m": 0.04987309891551167,
+        "width_start_m": 0.019076690260621247,
+        "width_final_m": 0.01908544418961724,
+        "bilateral_frames": 74,
+        "first_bilateral_epoch_s": 1795017020.661838,
+        "contact_frames_by_body_link": {
+          "target/link10": 74,
+          "target/link9": 74
+        }
+      }
+    },
+    "hand_position_error_m": 5.10497501754517e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 3,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 134,
+        "duration_sim_s": 2.2333333333333334,
+        "maximum_translation_m": 2.2611251818183296e-06,
+        "maximum_rotation_deg": 0.0047155265675923805,
+        "final_translation_m": 2.2432881172479526e-06,
+        "final_height_change_m": 2.0246914284038908e-08,
+        "width_start_m": 0.07999999252389017,
+        "width_final_m": 0.07999590964175732,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 7.444618362708433e-08,
+        "maximum_rotation_deg": 0.00013219989497074093,
+        "final_translation_m": 7.444618362708433e-08,
+        "final_height_change_m": -1.4356249522506914e-10,
+        "width_start_m": 0.0799960461546351,
+        "width_final_m": 0.07999627218122908,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 8.767158547330322e-05,
+        "maximum_rotation_deg": 0.08054159397969893,
+        "final_translation_m": 8.668701376345087e-05,
+        "final_height_change_m": 4.048078653415277e-05,
+        "width_start_m": 0.0766631648009925,
+        "width_final_m": 0.019104139417789205,
+        "bilateral_frames": 46,
+        "first_bilateral_epoch_s": 1795017040.5065029,
+        "contact_frames_by_body_link": {
+          "target/link10": 46,
+          "target/link9": 46
+        }
+      },
+      "retreat": {
+        "frames": 72,
+        "duration_sim_s": 1.2,
+        "maximum_translation_m": 0.049848691414811866,
+        "maximum_rotation_deg": 0.26655680377070734,
+        "final_translation_m": 0.049848691414811866,
+        "final_height_change_m": 0.049848532647945504,
+        "width_start_m": 0.019104131143877663,
+        "width_final_m": 0.019105744826010566,
+        "bilateral_frames": 72,
+        "first_bilateral_epoch_s": 1795017041.2683215,
+        "contact_frames_by_body_link": {
+          "target/link10": 72,
+          "target/link9": 72
+        }
+      }
+    },
+    "hand_position_error_m": 6.160167253705688e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 4,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 199,
+        "duration_sim_s": 3.316666666666667,
+        "maximum_translation_m": 1.951229928544397e-06,
+        "maximum_rotation_deg": 0.0040646609406018545,
+        "final_translation_m": 1.929473433061725e-06,
+        "final_height_change_m": 2.0489348495633664e-08,
+        "width_start_m": 0.07999766649197262,
+        "width_final_m": 0.07999968807028826,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 1.750757150603779e-09,
+        "maximum_rotation_deg": 2.4148365394514667e-06,
+        "final_translation_m": 4.886696510398615e-10,
+        "final_height_change_m": 7.731315587733434e-13,
+        "width_start_m": 0.07999987211118743,
+        "width_final_m": 0.07999940041525158,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 68,
+        "duration_sim_s": 1.1333333333333333,
+        "maximum_translation_m": 0.004276254559575709,
+        "maximum_rotation_deg": 7.175436672594975,
+        "final_translation_m": 0.004276254559575709,
+        "final_height_change_m": 0.0026380752984343503,
+        "width_start_m": 0.07666608502258107,
+        "width_final_m": 0.01415296801753765,
+        "bilateral_frames": 50,
+        "first_bilateral_epoch_s": 1795017065.800365,
+        "contact_frames_by_body_link": {
+          "target/link10": 52,
+          "target/link9": 50
+        }
+      },
+      "retreat": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 0.04996565442867615,
+        "maximum_rotation_deg": 0.2495259326689865,
+        "final_translation_m": 0.04996565442867615,
+        "final_height_change_m": 0.049965509196862296,
+        "width_start_m": 0.014150786263160586,
+        "width_final_m": 0.014027575785681699,
+        "bilateral_frames": 80,
+        "first_bilateral_epoch_s": 1795017066.6011744,
+        "contact_frames_by_body_link": {
+          "target/link10": 80,
+          "target/link9": 80
+        }
+      }
+    },
+    "hand_position_error_m": 9.813613118099479e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 5,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 183,
+        "duration_sim_s": 3.05,
+        "maximum_translation_m": 1.7062225271456951e-06,
+        "maximum_rotation_deg": 0.0035587366692024992,
+        "final_translation_m": 1.6849029802104745e-06,
+        "final_height_change_m": 2.0482879448113778e-08,
+        "width_start_m": 0.07999999801823482,
+        "width_final_m": 0.07999973899261359,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 74,
+        "duration_sim_s": 1.2333333333333334,
+        "maximum_translation_m": 4.385588454249457e-10,
+        "maximum_rotation_deg": 2.4148365394514667e-06,
+        "final_translation_m": 3.555230332220185e-10,
+        "final_height_change_m": -2.295552636866205e-12,
+        "width_start_m": 0.07999938336908839,
+        "width_final_m": 0.07999875823996239,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 63,
+        "duration_sim_s": 1.05,
+        "maximum_translation_m": 0.012401316125677126,
+        "maximum_rotation_deg": 22.7783684883296,
+        "final_translation_m": 0.012399931797371973,
+        "final_height_change_m": 0.01134642994117388,
+        "width_start_m": 0.07666561890191956,
+        "width_final_m": 0.012315879243588875,
+        "bilateral_frames": 47,
+        "first_bilateral_epoch_s": 1795017091.284702,
+        "contact_frames_by_body_link": {
+          "target/link10": 48,
+          "target/link9": 47
+        }
+      },
+      "retreat": {
+        "frames": 82,
+        "duration_sim_s": 1.3666666666666667,
+        "maximum_translation_m": 0.05007102445965424,
+        "maximum_rotation_deg": 0.2650672681417687,
+        "final_translation_m": 0.05007102445965424,
+        "final_height_change_m": 0.05007085566364572,
+        "width_start_m": 0.01231606245776911,
+        "width_final_m": 0.012197962112110005,
+        "bilateral_frames": 82,
+        "first_bilateral_epoch_s": 1795017092.0691755,
+        "contact_frames_by_body_link": {
+          "target/link10": 82,
+          "target/link9": 82
+        }
+      }
+    },
+    "hand_position_error_m": 2.014061463999246e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 6,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 156,
+        "duration_sim_s": 2.6,
+        "maximum_translation_m": 1.549650850252173e-06,
+        "maximum_rotation_deg": 0.0032315439656161187,
+        "final_translation_m": 1.527337233607334e-06,
+        "final_height_change_m": 2.0721311333460335e-08,
+        "width_start_m": 0.07999870993918551,
+        "width_final_m": 0.08000000410725902,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 1.7537820160139593e-09,
+        "maximum_rotation_deg": 2.9575586669421963e-06,
+        "final_translation_m": 1.7537820160139593e-09,
+        "final_height_change_m": 7.275260949235474e-11,
+        "width_start_m": 0.08000000232762966,
+        "width_final_m": 0.0800000034974046,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.002710905243344632,
+        "maximum_rotation_deg": 3.4969639204368734,
+        "final_translation_m": 0.002710905243344632,
+        "final_height_change_m": 0.0010130300225298927,
+        "width_start_m": 0.07666673756303871,
+        "width_final_m": 0.013872021613363678,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017111.9187398,
+        "contact_frames_by_body_link": {
+          "target/link9": 47,
+          "target/link10": 45
+        }
+      },
+      "retreat": {
+        "frames": 72,
+        "duration_sim_s": 1.2,
+        "maximum_translation_m": 0.04934445980323858,
+        "maximum_rotation_deg": 2.0492176648613403,
+        "final_translation_m": 0.04934445980323858,
+        "final_height_change_m": 0.049320547091610406,
+        "width_start_m": 0.013872337760836108,
+        "width_final_m": 0.013908623945833792,
+        "bilateral_frames": 72,
+        "first_bilateral_epoch_s": 1795017112.6697333,
+        "contact_frames_by_body_link": {
+          "target/link10": 72,
+          "target/link9": 72
+        }
+      }
+    },
+    "hand_position_error_m": 1.6108707206768484e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 7,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 239,
+        "duration_sim_s": 3.9833333333333334,
+        "maximum_translation_m": 5.859423067411682e-07,
+        "maximum_rotation_deg": 0.0012775227069841786,
+        "final_translation_m": 5.846491387882159e-07,
+        "final_height_change_m": -4.0726749750419344e-10,
+        "width_start_m": 0.07999858822917952,
+        "width_final_m": 0.08000002081627516,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 90,
+        "duration_sim_s": 1.5,
+        "maximum_translation_m": 4.024634570642032e-07,
+        "maximum_rotation_deg": 0.0008185423204321028,
+        "final_translation_m": 3.396303678339529e-07,
+        "final_height_change_m": -1.038307378964376e-08,
+        "width_start_m": 0.08000001999189318,
+        "width_final_m": 0.07999979351230745,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.002629523100958179,
+        "maximum_rotation_deg": 2.9906914874893387,
+        "final_translation_m": 0.002626981791233487,
+        "final_height_change_m": 0.0006035891103716995,
+        "width_start_m": 0.07999980941546578,
+        "width_final_m": 0.013582786788108986,
+        "bilateral_frames": 44,
+        "first_bilateral_epoch_s": 1795017140.5408044,
+        "contact_frames_by_body_link": {
+          "target/link10": 45,
+          "target/link9": 44
+        }
+      },
+      "retreat": {
+        "frames": 96,
+        "duration_sim_s": 1.6,
+        "maximum_translation_m": 0.0499658543656816,
+        "maximum_rotation_deg": 0.2329151125786662,
+        "final_translation_m": 0.0499658543656816,
+        "final_height_change_m": 0.049965691882910696,
+        "width_start_m": 0.013582748569433941,
+        "width_final_m": 0.013584247868236818,
+        "bilateral_frames": 96,
+        "first_bilateral_epoch_s": 1795017141.2747355,
+        "contact_frames_by_body_link": {
+          "target/link10": 96,
+          "target/link9": 96
+        }
+      }
+    },
+    "hand_position_error_m": 2.5265212636961887e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 8,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 170,
+        "duration_sim_s": 2.8333333333333335,
+        "maximum_translation_m": 2.1654614522300954e-06,
+        "maximum_rotation_deg": 0.004509568390559926,
+        "final_translation_m": 2.1434709280706225e-06,
+        "final_height_change_m": 2.056242959236343e-08,
+        "width_start_m": 0.07999772536208259,
+        "width_final_m": 0.07999990255042204,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 82,
+        "duration_sim_s": 1.3666666666666667,
+        "maximum_translation_m": 8.662974783495361e-10,
+        "maximum_rotation_deg": 2.4148365394514667e-06,
+        "final_translation_m": 8.634283394891449e-10,
+        "final_height_change_m": 2.473021787352536e-13,
+        "width_start_m": 0.08000000187754516,
+        "width_final_m": 0.0800000013370108,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.006886221343493546,
+        "maximum_rotation_deg": 11.325521547511018,
+        "final_translation_m": 0.006886221343493546,
+        "final_height_change_m": 0.005398682588753284,
+        "width_start_m": 0.07666653548339056,
+        "width_final_m": 0.011912065847513536,
+        "bilateral_frames": 46,
+        "first_bilateral_epoch_s": 1795017162.3060634,
+        "contact_frames_by_body_link": {
+          "target/link10": 47,
+          "target/link9": 46
+        }
+      },
+      "retreat": {
+        "frames": 74,
+        "duration_sim_s": 1.2333333333333334,
+        "maximum_translation_m": 0.04929574363271843,
+        "maximum_rotation_deg": 2.678661309694482,
+        "final_translation_m": 0.04929574363271843,
+        "final_height_change_m": 0.04926271708516208,
+        "width_start_m": 0.011908888837079737,
+        "width_final_m": 0.011549541485612764,
+        "bilateral_frames": 74,
+        "first_bilateral_epoch_s": 1795017163.0736566,
+        "contact_frames_by_body_link": {
+          "target/link10": 74,
+          "target/link9": 74
+        }
+      }
+    },
+    "hand_position_error_m": 4.758821391834737e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 9,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 174,
+        "duration_sim_s": 2.9,
+        "maximum_translation_m": 2.0853252852031857e-06,
+        "maximum_rotation_deg": 0.004345696118180834,
+        "final_translation_m": 2.065321852446057e-06,
+        "final_height_change_m": 2.0418387786103054e-08,
+        "width_start_m": 0.07999767857533988,
+        "width_final_m": 0.0799987764800568,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 4.077212688305064e-09,
+        "maximum_rotation_deg": 1.0799477313527668e-05,
+        "final_translation_m": 3.552845569432308e-09,
+        "final_height_change_m": 7.93273585708576e-10,
+        "width_start_m": 0.07999498516502941,
+        "width_final_m": 0.08000000585804956,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0015087704361526903,
+        "maximum_rotation_deg": 1.6671533042258342,
+        "final_translation_m": 0.0015079869864279467,
+        "final_height_change_m": 0.0007050396791044855,
+        "width_start_m": 0.07666417053893997,
+        "width_final_m": 0.014107563386532036,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017184.0613432,
+        "contact_frames_by_body_link": {
+          "target/link9": 47,
+          "target/link10": 45
+        }
+      },
+      "retreat": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 0.04976098285499842,
+        "maximum_rotation_deg": 0.24924757104619216,
+        "final_translation_m": 0.04976098285499842,
+        "final_height_change_m": 0.0497607074077871,
+        "width_start_m": 0.01410756441518378,
+        "width_final_m": 0.014021359202741383,
+        "bilateral_frames": 84,
+        "first_bilateral_epoch_s": 1795017184.808033,
+        "contact_frames_by_body_link": {
+          "target/link10": 84,
+          "target/link9": 84
+        }
+      }
+    },
+    "hand_position_error_m": 6.377275903652356e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 10,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "approach_execution_failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 194,
+        "duration_sim_s": 3.2333333333333334,
+        "maximum_translation_m": 9.562630631629471e-07,
+        "maximum_rotation_deg": 0.002131980667676767,
+        "final_translation_m": 9.416550680433818e-07,
+        "final_height_change_m": 8.624882280594548e-09,
+        "width_start_m": 0.07999885993264493,
+        "width_final_m": 0.07992445756429487,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 39
+        }
+      },
+      "approach": {
+        "frames": 14,
+        "duration_sim_s": 0.23333333333333334,
+        "maximum_translation_m": 1.0547666541992283e-12,
+        "maximum_rotation_deg": 0.0,
+        "final_translation_m": 1.0547666541992283e-12,
+        "final_height_change_m": -7.216449660063518e-16,
+        "width_start_m": 0.06574893320606165,
+        "width_final_m": 0.07484196990643338,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 14
+        }
+      }
+    },
+    "hand_position_error_m": null,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 11,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 191,
+        "duration_sim_s": 3.183333333333333,
+        "maximum_translation_m": 9.845089140163966e-07,
+        "maximum_rotation_deg": 0.002200240118239383,
+        "final_translation_m": 9.72345762410167e-07,
+        "final_height_change_m": 8.626775516162866e-09,
+        "width_start_m": 0.07999934162414504,
+        "width_final_m": 0.07999549695721365,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 32
+        }
+      },
+      "approach": {
+        "frames": 82,
+        "duration_sim_s": 1.3666666666666667,
+        "maximum_translation_m": 1.0503640019271388e-12,
+        "maximum_rotation_deg": 1.7075472925031877e-06,
+        "final_translation_m": 1.0503640019271388e-12,
+        "final_height_change_m": -1.0813572259849025e-13,
+        "width_start_m": 0.07999616534315403,
+        "width_final_m": 0.07999743600017986,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 82
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.002080931334773506,
+        "maximum_rotation_deg": 2.264543564942875,
+        "final_translation_m": 0.0020087574606698242,
+        "final_height_change_m": 3.082037228610557e-05,
+        "width_start_m": 0.07666099765793014,
+        "width_final_m": 0.021058098173310558,
+        "bilateral_frames": 47,
+        "first_bilateral_epoch_s": 1795017228.2804794,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 64,
+          "target/link9": 50,
+          "target/link10": 50
+        }
+      },
+      "retreat": {
+        "frames": 81,
+        "duration_sim_s": 1.35,
+        "maximum_translation_m": 0.049930209476806514,
+        "maximum_rotation_deg": 4.821413095064385,
+        "final_translation_m": 0.049930209476806514,
+        "final_height_change_m": 0.04985780232541512,
+        "width_start_m": 0.021058191939774568,
+        "width_final_m": 0.019672883676021033,
+        "bilateral_frames": 81,
+        "first_bilateral_epoch_s": 1795017229.064393,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 81,
+          "target/link10": 81,
+          "target/link9": 81
+        }
+      }
+    },
+    "hand_position_error_m": 0.00031816813686947167,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 12,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "approach_execution_failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 231,
+        "duration_sim_s": 3.85,
+        "maximum_translation_m": 1.3608285667243381e-06,
+        "maximum_rotation_deg": 0.00303154524281129,
+        "final_translation_m": 1.3461694683534881e-06,
+        "final_height_change_m": 8.625368946857392e-09,
+        "width_start_m": 0.0799991498429205,
+        "width_final_m": 0.07344042870275319,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 35
+        }
+      },
+      "approach": {
+        "frames": 13,
+        "duration_sim_s": 0.21666666666666667,
+        "maximum_translation_m": 0.0012675361507356075,
+        "maximum_rotation_deg": 1.993984104356636,
+        "final_translation_m": 0.0012675361507356075,
+        "final_height_change_m": 0.0005056545980319793,
+        "width_start_m": 0.05969886882713665,
+        "width_final_m": 0.06552287450270153,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 13
+        }
+      }
+    },
+    "hand_position_error_m": null,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 13,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 295,
+        "duration_sim_s": 4.916666666666667,
+        "maximum_translation_m": 2.0914539065951996e-06,
+        "maximum_rotation_deg": 0.0046835267545055105,
+        "final_translation_m": 2.0893152987799414e-06,
+        "final_height_change_m": 8.623356168024898e-09,
+        "width_start_m": 0.07999731948666586,
+        "width_final_m": 0.07999758005766579,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 5.0056899339569006e-09,
+        "maximum_rotation_deg": 9.956626120759429e-06,
+        "final_translation_m": 4.833416873955761e-09,
+        "final_height_change_m": -5.062616992290714e-14,
+        "width_start_m": 0.07999735794714648,
+        "width_final_m": 0.07999425316255196,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.007431045066324271,
+        "maximum_rotation_deg": 9.68732985408874,
+        "final_translation_m": 0.007356519718750942,
+        "final_height_change_m": 0.0017898287410140212,
+        "width_start_m": 0.07666054246518805,
+        "width_final_m": 0.014185207104575284,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017269.4562657,
+        "contact_frames_by_body_link": {
+          "target/link9": 48,
+          "target/link10": 45
+        }
+      },
+      "retreat": {
+        "frames": 90,
+        "duration_sim_s": 1.5,
+        "maximum_translation_m": 0.04953798114177205,
+        "maximum_rotation_deg": 0.30431415540236884,
+        "final_translation_m": 0.04953798114177205,
+        "final_height_change_m": 0.0495376541464187,
+        "width_start_m": 0.014202690110630812,
+        "width_final_m": 0.014103022439303989,
+        "bilateral_frames": 90,
+        "first_bilateral_epoch_s": 1795017270.2062624,
+        "contact_frames_by_body_link": {
+          "target/link10": 90,
+          "target/link9": 90
+        }
+      }
+    },
+    "hand_position_error_m": 0.00014190917252063492,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 14,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 232,
+        "duration_sim_s": 3.8666666666666667,
+        "maximum_translation_m": 1.8266548796514007e-06,
+        "maximum_rotation_deg": 0.004067046092260602,
+        "final_translation_m": 1.8118310392481063e-06,
+        "final_height_change_m": 8.626517722376548e-09,
+        "width_start_m": 0.07999755033891892,
+        "width_final_m": 0.08000000052789108,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 102,
+        "duration_sim_s": 1.7,
+        "maximum_translation_m": 3.997009346831784e-11,
+        "maximum_rotation_deg": 1.7075472925031877e-06,
+        "final_translation_m": 3.997009346831784e-11,
+        "final_height_change_m": 1.0519363158323358e-14,
+        "width_start_m": 0.0800000023662459,
+        "width_final_m": 0.08000000293896131,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 62,
+        "duration_sim_s": 1.0333333333333334,
+        "maximum_translation_m": 0.008503018692175393,
+        "maximum_rotation_deg": 10.475184910414159,
+        "final_translation_m": 0.008101730033416162,
+        "final_height_change_m": 0.005888411467034421,
+        "width_start_m": 0.07666665602941375,
+        "width_final_m": 0.014060268704501507,
+        "bilateral_frames": 44,
+        "first_bilateral_epoch_s": 1795017290.531583,
+        "contact_frames_by_body_link": {
+          "target/link10": 46,
+          "target/link9": 44
+        }
+      },
+      "retreat": {
+        "frames": 68,
+        "duration_sim_s": 1.1333333333333333,
+        "maximum_translation_m": 0.05037095217781502,
+        "maximum_rotation_deg": 1.6621534487612812,
+        "final_translation_m": 0.05037095217781502,
+        "final_height_change_m": 0.050361295254533534,
+        "width_start_m": 0.014028097299395154,
+        "width_final_m": 0.01407049947143758,
+        "bilateral_frames": 68,
+        "first_bilateral_epoch_s": 1795017291.2650044,
+        "contact_frames_by_body_link": {
+          "target/link10": 68,
+          "target/link9": 68
+        }
+      }
+    },
+    "hand_position_error_m": 3.428610513651385e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 15,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 298,
+        "duration_sim_s": 4.966666666666667,
+        "maximum_translation_m": 2.017957798421898e-06,
+        "maximum_rotation_deg": 0.004521609734852838,
+        "final_translation_m": 2.016662730744922e-06,
+        "final_height_change_m": 8.624914588084565e-09,
+        "width_start_m": 0.07999531185611061,
+        "width_final_m": 0.07999719762824989,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 3.0535296165779078e-09,
+        "maximum_rotation_deg": 5.399738656763832e-06,
+        "final_translation_m": 2.5269712342973256e-09,
+        "final_height_change_m": -1.942890293094024e-14,
+        "width_start_m": 0.07999708738540237,
+        "width_final_m": 0.07999510469288709,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.007986977586271574,
+        "maximum_rotation_deg": 10.211596264001749,
+        "final_translation_m": 0.007942239776014237,
+        "final_height_change_m": 0.0021847113093564907,
+        "width_start_m": 0.07666131979548955,
+        "width_final_m": 0.014135134432923427,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017311.3170912,
+        "contact_frames_by_body_link": {
+          "target/link9": 48,
+          "target/link10": 45
+        }
+      },
+      "retreat": {
+        "frames": 94,
+        "duration_sim_s": 1.5666666666666667,
+        "maximum_translation_m": 0.04968788721491236,
+        "maximum_rotation_deg": 0.3487270700748772,
+        "final_translation_m": 0.04968788721491236,
+        "final_height_change_m": 0.04968764828169436,
+        "width_start_m": 0.014135131527109882,
+        "width_final_m": 0.014136372668822894,
+        "bilateral_frames": 94,
+        "first_bilateral_epoch_s": 1795017312.0682824,
+        "contact_frames_by_body_link": {
+          "target/link10": 94,
+          "target/link9": 94
+        }
+      }
+    },
+    "hand_position_error_m": 0.00013018706787590697,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 16,
+    "ablation_arm": "full_motion",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 287,
+        "duration_sim_s": 4.783333333333333,
+        "maximum_translation_m": 1.999473705871316e-06,
+        "maximum_rotation_deg": 0.004458748327498501,
+        "final_translation_m": 1.9881638706745613e-06,
+        "final_height_change_m": 8.534371986890221e-09,
+        "width_start_m": 0.08000029775913997,
+        "width_final_m": 0.08000014845321332,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 4.916985721891623e-10,
+        "maximum_rotation_deg": 1.7075472925031877e-06,
+        "final_translation_m": 4.849330453510929e-10,
+        "final_height_change_m": -8.697487174913476e-13,
+        "width_start_m": 0.08000000793100856,
+        "width_final_m": 0.07999838974529117,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.008083999354538948,
+        "maximum_rotation_deg": 10.586686001687692,
+        "final_translation_m": 0.007875282090024959,
+        "final_height_change_m": 0.0020102393109574512,
+        "width_start_m": 0.0799985717963394,
+        "width_final_m": 0.014272578643935527,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017333.718317,
+        "contact_frames_by_body_link": {
+          "target/link9": 47,
+          "target/link10": 45
+        }
+      },
+      "retreat": {
+        "frames": 72,
+        "duration_sim_s": 1.2,
+        "maximum_translation_m": 0.04967248476533425,
+        "maximum_rotation_deg": 0.1185777194804809,
+        "final_translation_m": 0.04967248476533425,
+        "final_height_change_m": 0.049672446347488075,
+        "width_start_m": 0.014272587669512678,
+        "width_final_m": 0.014187434528500988,
+        "bilateral_frames": 72,
+        "first_bilateral_epoch_s": 1795017334.467788,
+        "contact_frames_by_body_link": {
+          "target/link10": 72,
+          "target/link9": 72
+        }
+      }
+    },
+    "hand_position_error_m": 6.68845663782929e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 17,
+    "ablation_arm": "restored",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 240,
+        "duration_sim_s": 4.0,
+        "maximum_translation_m": 1.4711373995000258e-06,
+        "maximum_rotation_deg": 0.0032772583790488304,
+        "final_translation_m": 1.4566989990173934e-06,
+        "final_height_change_m": 8.586720307013351e-09,
+        "width_start_m": 0.08000000946065935,
+        "width_final_m": 0.07999981452819643,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 90,
+        "duration_sim_s": 1.5,
+        "maximum_translation_m": 1.8181410029953275e-10,
+        "maximum_rotation_deg": 1.7075472925031877e-06,
+        "final_translation_m": 1.7080995781909624e-10,
+        "final_height_change_m": -1.9567680809018384e-14,
+        "width_start_m": 0.08000000385993922,
+        "width_final_m": 0.08000000693490492,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.00524598151886824,
+        "maximum_rotation_deg": 6.524292755146477,
+        "final_translation_m": 0.005236675267239929,
+        "final_height_change_m": 0.003007037195523782,
+        "width_start_m": 0.07666676809843062,
+        "width_final_m": 0.012544723753748828,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017355.71813,
+        "contact_frames_by_body_link": {
+          "target/link10": 45,
+          "target/link9": 45
+        }
+      },
+      "retreat": {
+        "frames": 70,
+        "duration_sim_s": 1.1666666666666667,
+        "maximum_translation_m": 0.0497713778344931,
+        "maximum_rotation_deg": 0.2616379757059722,
+        "final_translation_m": 0.0497713778344931,
+        "final_height_change_m": 0.04977137672947435,
+        "width_start_m": 0.012544790795037158,
+        "width_final_m": 0.012524110031562775,
+        "bilateral_frames": 70,
+        "first_bilateral_epoch_s": 1795017356.468121,
+        "contact_frames_by_body_link": {
+          "target/link10": 70,
+          "target/link9": 70
+        }
+      }
+    },
+    "hand_position_error_m": 8.366136444089654e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 18,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 286,
+        "duration_sim_s": 4.766666666666667,
+        "maximum_translation_m": 2.0473319003231066e-06,
+        "maximum_rotation_deg": 0.004559167579290989,
+        "final_translation_m": 2.033220014585091e-06,
+        "final_height_change_m": 8.576609727972695e-09,
+        "width_start_m": 0.07999968031409954,
+        "width_final_m": 0.08000001353673007,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 1.3900853588618553e-10,
+        "maximum_rotation_deg": 0.0,
+        "final_translation_m": 1.0942565665585968e-10,
+        "final_height_change_m": -1.0269562977782698e-15,
+        "width_start_m": 0.08000000411022791,
+        "width_final_m": 0.08000005423079296,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 66,
+        "duration_sim_s": 1.1,
+        "maximum_translation_m": 0.006523960185077245,
+        "maximum_rotation_deg": 8.719214661805673,
+        "final_translation_m": 0.006516639893108942,
+        "final_height_change_m": 0.001604023223937684,
+        "width_start_m": 0.07666642691153858,
+        "width_final_m": 0.014220654326502505,
+        "bilateral_frames": 47,
+        "first_bilateral_epoch_s": 1795017377.3919775,
+        "contact_frames_by_body_link": {
+          "target/link9": 49,
+          "target/link10": 47
+        }
+      },
+      "retreat": {
+        "frames": 76,
+        "duration_sim_s": 1.2666666666666666,
+        "maximum_translation_m": 0.04954255822611917,
+        "maximum_rotation_deg": 0.48081763787129966,
+        "final_translation_m": 0.04954255822611917,
+        "final_height_change_m": 0.049541776100971435,
+        "width_start_m": 0.014220818514442884,
+        "width_final_m": 0.014097353735164565,
+        "bilateral_frames": 76,
+        "first_bilateral_epoch_s": 1795017378.2071028,
+        "contact_frames_by_body_link": {
+          "target/link10": 76,
+          "target/link9": 76
+        }
+      }
+    },
+    "hand_position_error_m": 4.4482183305218896e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 19,
+    "ablation_arm": "restored",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 235,
+        "duration_sim_s": 3.9166666666666665,
+        "maximum_translation_m": 1.5875599085322538e-06,
+        "maximum_rotation_deg": 0.01053906101758919,
+        "final_translation_m": 1.5860570033675839e-06,
+        "final_height_change_m": -4.226398848117263e-07,
+        "width_start_m": 0.07999639655358465,
+        "width_final_m": 0.08000002123376591,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 110,
+        "duration_sim_s": 1.8333333333333333,
+        "maximum_translation_m": 4.1977350754302464e-07,
+        "maximum_rotation_deg": 0.004613144035382154,
+        "final_translation_m": 3.0895728590222326e-07,
+        "final_height_change_m": -1.162403506782539e-13,
+        "width_start_m": 0.07999999667935395,
+        "width_final_m": 0.0800899242666451,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 19
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 1.3851199682126126e-07,
+        "maximum_rotation_deg": 0.0015001140680174414,
+        "final_translation_m": 1.3851199682126126e-07,
+        "final_height_change_m": 5.137557046452912e-14,
+        "width_start_m": 0.0798951182856848,
+        "width_final_m": 0.07945905790325397,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 64
+        }
+      },
+      "retreat": {
+        "frames": 100,
+        "duration_sim_s": 1.6666666666666667,
+        "maximum_translation_m": 0.048439672808476025,
+        "maximum_rotation_deg": 1.5893238035428017,
+        "final_translation_m": 0.048439672808476025,
+        "final_height_change_m": 0.04841844770869971,
+        "width_start_m": 0.07945912943334753,
+        "width_final_m": 0.038392520056009384,
+        "bilateral_frames": 84,
+        "first_bilateral_epoch_s": 1795017398.2330298,
+        "contact_frames_by_body_link": {
+          "table/link9": 10,
+          "target/link10": 86,
+          "target/link9": 84
+        }
+      }
+    },
+    "hand_position_error_m": 0.00026499281167329056,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 20,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 220,
+        "duration_sim_s": 3.6666666666666665,
+        "maximum_translation_m": 1.3923710827292553e-06,
+        "maximum_rotation_deg": 0.008035332935549089,
+        "final_translation_m": 1.3923710827292553e-06,
+        "final_height_change_m": -4.2263994362579105e-07,
+        "width_start_m": 0.07999804762807197,
+        "width_final_m": 0.0799999105841707,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 112,
+        "duration_sim_s": 1.8666666666666667,
+        "maximum_translation_m": 1.5516058799436383e-07,
+        "maximum_rotation_deg": 0.001672525793823014,
+        "final_translation_m": 1.5516058799436383e-07,
+        "final_height_change_m": -1.1527168108926844e-12,
+        "width_start_m": 0.0799999415672708,
+        "width_final_m": 0.08015169025675058,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 17
+        }
+      },
+      "closure": {
+        "frames": 62,
+        "duration_sim_s": 1.0333333333333334,
+        "maximum_translation_m": 1.3419999336406492e-07,
+        "maximum_rotation_deg": 0.0014534387382453386,
+        "final_translation_m": 1.3419999336406492e-07,
+        "final_height_change_m": 4.98212582300539e-14,
+        "width_start_m": 0.08002419871794131,
+        "width_final_m": 0.07991010609073765,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 62
+        }
+      },
+      "retreat": {
+        "frames": 102,
+        "duration_sim_s": 1.7,
+        "maximum_translation_m": 0.04653790217385011,
+        "maximum_rotation_deg": 1.1523374314449273,
+        "final_translation_m": 0.04653790217385011,
+        "final_height_change_m": 0.04652509835296956,
+        "width_start_m": 0.07991014810861112,
+        "width_final_m": 0.038414332013023536,
+        "bilateral_frames": 80,
+        "first_bilateral_epoch_s": 1795017419.5325646,
+        "contact_frames_by_body_link": {
+          "table/link9": 12,
+          "target/link10": 82,
+          "target/link9": 80
+        }
+      }
+    },
+    "hand_position_error_m": 0.0002962753093410731,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 21,
+    "ablation_arm": "full_motion",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 215,
+        "duration_sim_s": 3.5833333333333335,
+        "maximum_translation_m": 1.4091024464091268e-06,
+        "maximum_rotation_deg": 0.008253735901721624,
+        "final_translation_m": 1.4091024464091268e-06,
+        "final_height_change_m": -4.226399620277377e-07,
+        "width_start_m": 0.07999804751361947,
+        "width_final_m": 0.07999997343086346,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 114,
+        "duration_sim_s": 1.9,
+        "maximum_translation_m": 1.49696335729643e-07,
+        "maximum_rotation_deg": 0.0016723828369399395,
+        "final_translation_m": 8.929090599608145e-08,
+        "final_height_change_m": -1.5966117317134376e-12,
+        "width_start_m": 0.0799999862374752,
+        "width_final_m": 0.08012041739272993,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 19
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0010163876258741829,
+        "maximum_rotation_deg": 2.024266077176021,
+        "final_translation_m": 0.0009402530365644667,
+        "final_height_change_m": 0.00011990487673194106,
+        "width_start_m": 0.07816808137593259,
+        "width_final_m": 0.038225627241773766,
+        "bilateral_frames": 52,
+        "first_bilateral_epoch_s": 1795017439.599128,
+        "contact_frames_by_body_link": {
+          "table/link9": 8,
+          "target/link10": 54,
+          "target/link9": 52
+        }
+      },
+      "retreat": {
+        "frames": 104,
+        "duration_sim_s": 1.7333333333333334,
+        "maximum_translation_m": 0.05009559650785126,
+        "maximum_rotation_deg": 0.11086032723817527,
+        "final_translation_m": 0.05009559650785126,
+        "final_height_change_m": 0.0500954496328522,
+        "width_start_m": 0.03822740066331078,
+        "width_final_m": 0.03820652793184171,
+        "bilateral_frames": 104,
+        "first_bilateral_epoch_s": 1795017440.4661472,
+        "contact_frames_by_body_link": {
+          "target/link10": 104,
+          "target/link9": 104
+        }
+      }
+    },
+    "hand_position_error_m": 0.00018009992398994112,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 22,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 290,
+        "duration_sim_s": 4.833333333333333,
+        "maximum_translation_m": 1.5132211695660215e-06,
+        "maximum_rotation_deg": 0.009594419237432344,
+        "final_translation_m": 6.971858239640223e-07,
+        "final_height_change_m": 2.603437751491633e-08,
+        "width_start_m": 0.08000071223629587,
+        "width_final_m": 0.07999963240876173,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 1.3393505801831117e-06,
+        "maximum_rotation_deg": 0.013046645359360592,
+        "final_translation_m": 1.314878253404851e-06,
+        "final_height_change_m": -4.3936058119475874e-07,
+        "width_start_m": 0.07999987114272014,
+        "width_final_m": 0.07211284206505861,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 29,
+          "occluder/link4": 27
+        }
+      }
+    },
+    "hand_position_error_m": 0.008417216669452731,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 23,
+    "ablation_arm": "full_motion",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 184,
+        "duration_sim_s": 3.066666666666667,
+        "maximum_translation_m": 1.4121815597243444e-06,
+        "maximum_rotation_deg": 0.008310521983092869,
+        "final_translation_m": 7.649826343774113e-07,
+        "final_height_change_m": -1.398892334747437e-07,
+        "width_start_m": 0.08000075338443509,
+        "width_final_m": 0.07999990972648807,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 124,
+        "duration_sim_s": 2.066666666666667,
+        "maximum_translation_m": 1.84996146575817e-06,
+        "maximum_rotation_deg": 0.014974081474132518,
+        "final_translation_m": 1.3423401355471471e-06,
+        "final_height_change_m": -6.740228400414772e-08,
+        "width_start_m": 0.08000015196923221,
+        "width_final_m": 0.07453197614875516,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 40,
+          "occluder/link4": 38
+        }
+      }
+    },
+    "hand_position_error_m": 0.006749897905755015,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 24,
+    "ablation_arm": "restored",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 177,
+        "duration_sim_s": 2.95,
+        "maximum_translation_m": 1.3656581790894275e-06,
+        "maximum_rotation_deg": 0.0077268599878089735,
+        "final_translation_m": 1.0254189145636555e-06,
+        "final_height_change_m": -3.361485756414595e-07,
+        "width_start_m": 0.07999969281488889,
+        "width_final_m": 0.0799997818279789,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 105,
+        "duration_sim_s": 1.75,
+        "maximum_translation_m": 2.9880513053229475e-06,
+        "maximum_rotation_deg": 0.027861717764750885,
+        "final_translation_m": 2.424863332072404e-06,
+        "final_height_change_m": -1.5766262684291377e-08,
+        "width_start_m": 0.07999985725573769,
+        "width_final_m": 0.0724658395747769,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 29,
+          "occluder/link4": 28
+        }
+      }
+    },
+    "hand_position_error_m": 0.006734558590253165,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 25,
+    "ablation_arm": "full_motion",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 135,
+        "duration_sim_s": 2.25,
+        "maximum_translation_m": 1.1888054132323394e-06,
+        "maximum_rotation_deg": 0.01709429408280525,
+        "final_translation_m": 1.0854507740221404e-06,
+        "final_height_change_m": 1.3270011672839033e-08,
+        "width_start_m": 0.07999723932087109,
+        "width_final_m": 0.07999985795965628,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 1.3222942284988711e-06,
+        "maximum_rotation_deg": 0.022117038688603454,
+        "final_translation_m": 1.3222942284988711e-06,
+        "final_height_change_m": -2.2255118733993662e-07,
+        "width_start_m": 0.07999985839042309,
+        "width_final_m": 0.07999989920607281,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.00030154345307522175,
+        "maximum_rotation_deg": 1.8661511937781634,
+        "final_translation_m": 0.000300662953014723,
+        "final_height_change_m": 1.8645195266703274e-05,
+        "width_start_m": 0.07666666133469732,
+        "width_final_m": 0.03933960289934067,
+        "bilateral_frames": 52,
+        "first_bilateral_epoch_s": 1795017521.5995166,
+        "contact_frames_by_body_link": {
+          "target/link10": 53,
+          "target/link9": 52
+        }
+      },
+      "retreat": {
+        "frames": 86,
+        "duration_sim_s": 1.4333333333333333,
+        "maximum_translation_m": 0.04988970218348564,
+        "maximum_rotation_deg": 0.05014682809580971,
+        "final_translation_m": 0.04988970218348564,
+        "final_height_change_m": 0.04988959143042285,
+        "width_start_m": 0.03933960951452713,
+        "width_final_m": 0.039319445557117,
+        "bilateral_frames": 86,
+        "first_bilateral_epoch_s": 1795017522.4665623,
+        "contact_frames_by_body_link": {
+          "target/link10": 86,
+          "target/link9": 86
+        }
+      }
+    },
+    "hand_position_error_m": 5.562070681292397e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 26,
+    "ablation_arm": "restored",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 139,
+        "duration_sim_s": 2.316666666666667,
+        "maximum_translation_m": 1.198402962275721e-06,
+        "maximum_rotation_deg": 0.019694922741641894,
+        "final_translation_m": 1.1928118132626774e-06,
+        "final_height_change_m": -2.438067775722974e-07,
+        "width_start_m": 0.07999741302166782,
+        "width_final_m": 0.07999869010393545,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 23
+        }
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 6.222058599466042e-06,
+        "maximum_rotation_deg": 0.09233826719293668,
+        "final_translation_m": 6.222058599466042e-06,
+        "final_height_change_m": 6.499754717781414e-08,
+        "width_start_m": 0.07999724949586748,
+        "width_final_m": 0.07745397550701731,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 47,
+          "occluder/link5": 27
+        }
+      }
+    },
+    "hand_position_error_m": 0.006634690016298566,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 27,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 131,
+        "duration_sim_s": 2.183333333333333,
+        "maximum_translation_m": 1.1696367332609483e-06,
+        "maximum_rotation_deg": 0.01725802878657022,
+        "final_translation_m": 1.0885025807537575e-06,
+        "final_height_change_m": 1.3992610098378933e-08,
+        "width_start_m": 0.07999711877497255,
+        "width_final_m": 0.0799998550971025,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 93,
+        "duration_sim_s": 1.55,
+        "maximum_translation_m": 1.6470097157686564e-06,
+        "maximum_rotation_deg": 0.027319556899626993,
+        "final_translation_m": 1.6470097157686564e-06,
+        "final_height_change_m": -2.4222777236793114e-07,
+        "width_start_m": 0.07999976293450509,
+        "width_final_m": 0.07999987029599412,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.00042683170504493516,
+        "maximum_rotation_deg": 3.9131328847631557,
+        "final_translation_m": 0.0002738587517384756,
+        "final_height_change_m": 2.804196645592172e-05,
+        "width_start_m": 0.07666667220343629,
+        "width_final_m": 0.03959175220232989,
+        "bilateral_frames": 53,
+        "first_bilateral_epoch_s": 1795017563.3850172,
+        "contact_frames_by_body_link": {
+          "target/link10": 56,
+          "target/link9": 53
+        }
+      },
+      "retreat": {
+        "frames": 86,
+        "duration_sim_s": 1.4333333333333333,
+        "maximum_translation_m": 0.04989833030620177,
+        "maximum_rotation_deg": 0.18443869619302572,
+        "final_translation_m": 0.04989833030620177,
+        "final_height_change_m": 0.049896301287673944,
+        "width_start_m": 0.039594682523821,
+        "width_final_m": 0.039488096352923885,
+        "bilateral_frames": 86,
+        "first_bilateral_epoch_s": 1795017564.2664037,
+        "contact_frames_by_body_link": {
+          "target/link10": 86,
+          "target/link9": 86
+        }
+      }
+    },
+    "hand_position_error_m": 6.150486426580686e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 28,
+    "ablation_arm": "restored",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 174,
+        "duration_sim_s": 2.9,
+        "maximum_translation_m": 5.04042800910547e-06,
+        "maximum_rotation_deg": 0.0728996371938039,
+        "final_translation_m": 5.04042800910547e-06,
+        "final_height_change_m": 1.3357998909779845e-07,
+        "width_start_m": 0.07999928983951138,
+        "width_final_m": 0.07999898743269296,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 13
+        }
+      },
+      "approach": {
+        "frames": 102,
+        "duration_sim_s": 1.7,
+        "maximum_translation_m": 1.2370461983941811e-05,
+        "maximum_rotation_deg": 0.12073601852921126,
+        "final_translation_m": 1.231221358246751e-05,
+        "final_height_change_m": -5.732011365555678e-08,
+        "width_start_m": 0.07999992498150393,
+        "width_final_m": 0.07999971575626424,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 63,
+        "duration_sim_s": 1.05,
+        "maximum_translation_m": 0.0009257988143563656,
+        "maximum_rotation_deg": 0.3176860634295505,
+        "final_translation_m": 0.0009257988143563656,
+        "final_height_change_m": 1.1975437074318585e-05,
+        "width_start_m": 0.07666626719940164,
+        "width_final_m": 0.011312683519036266,
+        "bilateral_frames": 43,
+        "first_bilateral_epoch_s": 1795017587.7502227,
+        "contact_frames_by_body_link": {
+          "target/link10": 44,
+          "target/link9": 43
+        }
+      },
+      "retreat": {
+        "frames": 96,
+        "duration_sim_s": 1.6,
+        "maximum_translation_m": 0.049935620377866224,
+        "maximum_rotation_deg": 1.5183688126600308,
+        "final_translation_m": 0.049935620377866224,
+        "final_height_change_m": 0.04992931418748531,
+        "width_start_m": 0.01131270745268734,
+        "width_final_m": 0.011443632083367964,
+        "bilateral_frames": 96,
+        "first_bilateral_epoch_s": 1795017588.4664745,
+        "contact_frames_by_body_link": {
+          "target/link10": 96,
+          "target/link9": 96
+        }
+      }
+    },
+    "hand_position_error_m": 3.70397179840019e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 29,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 227,
+        "duration_sim_s": 3.783333333333333,
+        "maximum_translation_m": 6.969419255076537e-06,
+        "maximum_rotation_deg": 0.10294729491828881,
+        "final_translation_m": 6.969419255076537e-06,
+        "final_height_change_m": -3.5540569848224735e-08,
+        "width_start_m": 0.08000000543568686,
+        "width_final_m": 0.07999997204232176,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 17
+        }
+      },
+      "approach": {
+        "frames": 104,
+        "duration_sim_s": 1.7333333333333334,
+        "maximum_translation_m": 9.263041719414091e-06,
+        "maximum_rotation_deg": 0.09696071305725136,
+        "final_translation_m": 9.24830925060746e-06,
+        "final_height_change_m": -1.8335667933966349e-07,
+        "width_start_m": 0.07999995326998335,
+        "width_final_m": 0.07999992447342655,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.004242764302729669,
+        "maximum_rotation_deg": 10.32589110295106,
+        "final_translation_m": 0.004242764302729669,
+        "final_height_change_m": 3.445982414190807e-05,
+        "width_start_m": 0.07666655996300947,
+        "width_final_m": 0.011468969439914677,
+        "bilateral_frames": 45,
+        "first_bilateral_epoch_s": 1795017614.7172663,
+        "contact_frames_by_body_link": {
+          "target/link10": 45,
+          "target/link9": 45
+        }
+      },
+      "retreat": {
+        "frames": 96,
+        "duration_sim_s": 1.6,
+        "maximum_translation_m": 0.04987720316808188,
+        "maximum_rotation_deg": 0.5074591006246371,
+        "final_translation_m": 0.04987720316808188,
+        "final_height_change_m": 0.049875809269508714,
+        "width_start_m": 0.0114691598997365,
+        "width_final_m": 0.011433301240088463,
+        "bilateral_frames": 96,
+        "first_bilateral_epoch_s": 1795017615.4674804,
+        "contact_frames_by_body_link": {
+          "target/link10": 96,
+          "target/link9": 96
+        }
+      }
+    },
+    "hand_position_error_m": 1.0887173435400511e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 30,
+    "ablation_arm": "full_motion",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 175,
+        "duration_sim_s": 2.9166666666666665,
+        "maximum_translation_m": 5.370141060279664e-06,
+        "maximum_rotation_deg": 0.08023674531496504,
+        "final_translation_m": 5.370141060279664e-06,
+        "final_height_change_m": 1.7514469716206627e-07,
+        "width_start_m": 0.07999998528962621,
+        "width_final_m": 0.07999954308002005,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 15
+        }
+      },
+      "approach": {
+        "frames": 102,
+        "duration_sim_s": 1.7,
+        "maximum_translation_m": 1.2384781816517623e-05,
+        "maximum_rotation_deg": 0.12168435642398127,
+        "final_translation_m": 1.2161241697997675e-05,
+        "final_height_change_m": -7.413326713612278e-08,
+        "width_start_m": 0.07999991414013222,
+        "width_final_m": 0.07999970722968883,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0008971922023121678,
+        "maximum_rotation_deg": 0.27635049234242887,
+        "final_translation_m": 0.0008855790677465375,
+        "final_height_change_m": 9.093260588455276e-06,
+        "width_start_m": 0.07666626398476083,
+        "width_final_m": 0.011321306230858329,
+        "bilateral_frames": 44,
+        "first_bilateral_epoch_s": 1795017639.1341069,
+        "contact_frames_by_body_link": {
+          "target/link10": 45,
+          "target/link9": 44
+        }
+      },
+      "retreat": {
+        "frames": 96,
+        "duration_sim_s": 1.6,
+        "maximum_translation_m": 0.04986509234593253,
+        "maximum_rotation_deg": 1.569499164638566,
+        "final_translation_m": 0.04986509234593253,
+        "final_height_change_m": 0.04986025368603525,
+        "width_start_m": 0.011321311879396913,
+        "width_final_m": 0.011450948343170075,
+        "bilateral_frames": 96,
+        "first_bilateral_epoch_s": 1795017639.8664942,
+        "contact_frames_by_body_link": {
+          "target/link10": 96,
+          "target/link9": 96
+        }
+      }
+    },
+    "hand_position_error_m": 3.5597577267419045e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 31,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 219,
+        "duration_sim_s": 3.65,
+        "maximum_translation_m": 1.2759989807611646e-06,
+        "maximum_rotation_deg": 0.0010918172755296528,
+        "final_translation_m": 1.2759989807611646e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999922233748066,
+        "width_final_m": 0.08000000959574521,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 138,
+        "duration_sim_s": 2.3,
+        "maximum_translation_m": 8.019257128367125e-07,
+        "maximum_rotation_deg": 0.0006861854802357554,
+        "final_translation_m": 8.019257128367125e-07,
+        "final_height_change_m": 0.0,
+        "width_start_m": 0.0800000115806376,
+        "width_final_m": 0.07077623519200431,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 55
+        }
+      }
+    },
+    "hand_position_error_m": 0.022404997663442356,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 32,
+    "ablation_arm": "full_motion",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 268,
+        "duration_sim_s": 4.466666666666667,
+        "maximum_translation_m": 1.56281034905624e-06,
+        "maximum_rotation_deg": 0.0013372297702332469,
+        "final_translation_m": 1.56281034905624e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999988160615296,
+        "width_final_m": 0.07999923649212864,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 166,
+        "duration_sim_s": 2.7666666666666666,
+        "maximum_translation_m": 9.658336774055416e-07,
+        "maximum_rotation_deg": 0.00082644230553474,
+        "final_translation_m": 9.658336774055416e-07,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999925870737999,
+        "width_final_m": 0.06913669656162791,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 58
+        }
+      }
+    },
+    "hand_position_error_m": 0.021832412499928996,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 33,
+    "ablation_arm": "restored",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 183,
+        "duration_sim_s": 3.05,
+        "maximum_translation_m": 1.0652837847013005e-06,
+        "maximum_rotation_deg": 0.0009115168302300298,
+        "final_translation_m": 1.0652837847013005e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.08000038915639807,
+        "width_final_m": 0.07634693954927915,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 18
+        }
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 5.059996883519609e-07,
+        "maximum_rotation_deg": 0.0013090196089769167,
+        "final_translation_m": 5.059996883519609e-07,
+        "final_height_change_m": 4.003289094389739e-07,
+        "width_start_m": 0.07998762762206493,
+        "width_final_m": 0.08000129646981892,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 27,
+          "table/link9": 27
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 3.610460946428254e-07,
+        "maximum_rotation_deg": 2.1395506250453414e-05,
+        "final_translation_m": 3.610460946428254e-07,
+        "final_height_change_m": -8.326672684688674e-17,
+        "width_start_m": 0.08000107994621956,
+        "width_final_m": 0.08000128297138465,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 64,
+          "table/link9": 64
+        }
+      },
+      "retreat": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 0.03182423879436566,
+        "maximum_rotation_deg": 1.7040240121835486,
+        "final_translation_m": 0.03182423879436566,
+        "final_height_change_m": 0.031817227678030524,
+        "width_start_m": 0.08000128297138465,
+        "width_final_m": 0.026331855363665727,
+        "bilateral_frames": 51,
+        "first_bilateral_epoch_s": 1795017698.1493788,
+        "contact_frames_by_body_link": {
+          "table/link10": 26,
+          "table/link9": 26,
+          "target/link10": 51,
+          "target/link9": 51
+        }
+      }
+    },
+    "hand_position_error_m": 0.00019298791380551914,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 34,
+    "ablation_arm": "full_motion",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 247,
+        "duration_sim_s": 4.116666666666666,
+        "maximum_translation_m": 1.4399079023283905e-06,
+        "maximum_rotation_deg": 0.0012320731731336656,
+        "final_translation_m": 1.4399079023283905e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999999999211264,
+        "width_final_m": 0.07999964080773528,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 164,
+        "duration_sim_s": 2.7333333333333334,
+        "maximum_translation_m": 9.541342990956702e-07,
+        "maximum_rotation_deg": 0.0008164326281040184,
+        "final_translation_m": 9.541342990956702e-07,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999968653325172,
+        "width_final_m": 0.0512862089762455,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link8": 115
+        }
+      }
+    },
+    "hand_position_error_m": 0.03507696721433322,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 35,
+    "ablation_arm": "restored",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 223,
+        "duration_sim_s": 3.716666666666667,
+        "maximum_translation_m": 1.2994033100070617e-06,
+        "maximum_rotation_deg": 0.0011118388391450932,
+        "final_translation_m": 1.2994033100070617e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999659264921749,
+        "width_final_m": 0.07999999984096592,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 210,
+        "duration_sim_s": 3.5,
+        "maximum_translation_m": 0.0006581342126367945,
+        "maximum_rotation_deg": 2.5703075672808255,
+        "final_translation_m": 0.0006253390558218105,
+        "final_height_change_m": 4.227103104545438e-05,
+        "width_start_m": 0.07999999979610563,
+        "width_final_m": 0.03796790811477882,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link8": 147,
+          "table/link9": 146,
+          "target/link9": 76
+        }
+      }
+    },
+    "hand_position_error_m": 0.026034914055372664,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 36,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 225,
+        "duration_sim_s": 3.75,
+        "maximum_translation_m": 1.3111310782483286e-06,
+        "maximum_rotation_deg": 0.0011218819619940262,
+        "final_translation_m": 1.3111310782483286e-06,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999999999209362,
+        "width_final_m": 0.0799999983991252,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 166,
+        "duration_sim_s": 2.7666666666666666,
+        "maximum_translation_m": 0.00045286724211643424,
+        "maximum_rotation_deg": 1.4170856148121684,
+        "final_translation_m": 0.00045286724211643424,
+        "final_height_change_m": -3.2936699914387635e-05,
+        "width_start_m": 0.07999999839939331,
+        "width_final_m": 0.036271277015558545,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 97,
+          "table/link8": 96,
+          "target/link9": 19
+        }
+      }
+    },
+    "hand_position_error_m": 0.025364583327793396,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 37,
+    "ablation_arm": "restored",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 179,
+        "duration_sim_s": 2.9833333333333334,
+        "maximum_translation_m": 3.4948910341457166e-07,
+        "maximum_rotation_deg": 0.0012675902310738962,
+        "final_translation_m": 1.7206840015002684e-07,
+        "final_height_change_m": -4.141160886428352e-09,
+        "width_start_m": 0.07999989281550146,
+        "width_final_m": 0.07999996564334971,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 110,
+        "duration_sim_s": 1.8333333333333333,
+        "maximum_translation_m": 3.3411195642248793e-07,
+        "maximum_rotation_deg": 0.0012962016128767729,
+        "final_translation_m": 3.0864469624023583e-07,
+        "final_height_change_m": -3.197849268721242e-08,
+        "width_start_m": 0.07999994658885057,
+        "width_final_m": 0.07283146171745167,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link5": 43,
+          "occluder/link4": 20
+        }
+      }
+    },
+    "hand_position_error_m": 0.015499123186885766,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 38,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 203,
+        "duration_sim_s": 3.3833333333333333,
+        "maximum_translation_m": 3.9270367402747537e-07,
+        "maximum_rotation_deg": 0.0012347231848333618,
+        "final_translation_m": 1.646725763498621e-07,
+        "final_height_change_m": 8.422540442865056e-12,
+        "width_start_m": 0.08000447893844265,
+        "width_final_m": 0.07999982033486783,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 106,
+        "duration_sim_s": 1.7666666666666666,
+        "maximum_translation_m": 3.1403806952763255e-07,
+        "maximum_rotation_deg": 0.0012560574426640073,
+        "final_translation_m": 2.99795101812358e-07,
+        "final_height_change_m": -3.118196004181506e-08,
+        "width_start_m": 0.07999987068215467,
+        "width_final_m": 0.07032878235196345,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link4": 40,
+          "occluder/link5": 34
+        }
+      },
+      "closure": {
+        "frames": 67,
+        "duration_sim_s": 1.1166666666666667,
+        "maximum_translation_m": 5.198931957134808e-08,
+        "maximum_rotation_deg": 5.165154157296314e-05,
+        "final_translation_m": 5.198931957134808e-08,
+        "final_height_change_m": 0.0,
+        "width_start_m": 0.07878136118477683,
+        "width_final_m": 0.07878241451553047,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 67,
+          "table/link9": 67,
+          "occluder/link-1": 1
+        }
+      },
+      "retreat": {
+        "frames": 97,
+        "duration_sim_s": 1.6166666666666667,
+        "maximum_translation_m": 0.038562511652115126,
+        "maximum_rotation_deg": 5.611015084036318,
+        "final_translation_m": 0.038562511652115126,
+        "final_height_change_m": 0.03830921151961794,
+        "width_start_m": 0.07878241451553056,
+        "width_final_m": 0.020668441655355432,
+        "bilateral_frames": 61,
+        "first_bilateral_epoch_s": 1795017809.1921892,
+        "contact_frames_by_body_link": {
+          "table/link10": 23,
+          "table/link9": 23,
+          "target/link9": 62,
+          "target/link10": 61
+        }
+      }
+    },
+    "hand_position_error_m": 0.0010613945695873153,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 39,
+    "ablation_arm": "full_motion",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 242,
+        "duration_sim_s": 4.033333333333333,
+        "maximum_translation_m": 3.532823592857075e-07,
+        "maximum_rotation_deg": 0.0012597336845517357,
+        "final_translation_m": 1.969911134623496e-07,
+        "final_height_change_m": 7.965325343750607e-10,
+        "width_start_m": 0.07999999315787423,
+        "width_final_m": 0.08000000007063457,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 3.2646143560599907e-07,
+        "maximum_rotation_deg": 0.0012255122948236481,
+        "final_translation_m": 2.9274262107689205e-07,
+        "final_height_change_m": -3.094506739742542e-08,
+        "width_start_m": 0.08000000010110764,
+        "width_final_m": 0.08000018341576601,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 22,
+          "table/link9": 22,
+          "occluder/link5": 16
+        }
+      },
+      "closure": {
+        "frames": 63,
+        "duration_sim_s": 1.05,
+        "maximum_translation_m": 4.8838363964596015e-08,
+        "maximum_rotation_deg": 4.847750521061102e-05,
+        "final_translation_m": 4.8838363964596015e-08,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.0800016535096822,
+        "width_final_m": 0.08000171246479673,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 63,
+          "occluder/link5": 63,
+          "table/link9": 63
+        }
+      },
+      "retreat": {
+        "frames": 93,
+        "duration_sim_s": 1.55,
+        "maximum_translation_m": 0.03530090327105553,
+        "maximum_rotation_deg": 5.695308477679099,
+        "final_translation_m": 0.03530090327105553,
+        "final_height_change_m": 0.03504507825321179,
+        "width_start_m": 0.08000171246466466,
+        "width_final_m": 0.020778690705996437,
+        "bilateral_frames": 56,
+        "first_bilateral_epoch_s": 1795017841.6830082,
+        "contact_frames_by_body_link": {
+          "table/link10": 22,
+          "occluder/link5": 16,
+          "table/link9": 22,
+          "target/link10": 56,
+          "target/link9": 56
+        }
+      }
+    },
+    "hand_position_error_m": 6.580348219450943e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 40,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 224,
+        "duration_sim_s": 3.7333333333333334,
+        "maximum_translation_m": 3.968613426113077e-07,
+        "maximum_rotation_deg": 0.0010567565846477547,
+        "final_translation_m": 3.968613426113077e-07,
+        "final_height_change_m": -3.118196012508179e-08,
+        "width_start_m": 0.07999408014440358,
+        "width_final_m": 0.07999935126570779,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 126,
+        "duration_sim_s": 2.1,
+        "maximum_translation_m": 9.84781765627311e-08,
+        "maximum_rotation_deg": 9.782323688999226e-05,
+        "final_translation_m": 9.84781765627311e-08,
+        "final_height_change_m": -5.551115123125783e-17,
+        "width_start_m": 0.07999921364047533,
+        "width_final_m": 0.06349494475384156,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 60,
+          "table/link8": 54
+        }
+      }
+    },
+    "hand_position_error_m": 0.019163727667269,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 41,
+    "ablation_arm": "full_motion",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 230,
+        "duration_sim_s": 3.8333333333333335,
+        "maximum_translation_m": 4.019986755247405e-07,
+        "maximum_rotation_deg": 0.0011328672291960485,
+        "final_translation_m": 4.019986755247405e-07,
+        "final_height_change_m": -3.118196009732621e-08,
+        "width_start_m": 0.07999357898963108,
+        "width_final_m": 0.07999911752965201,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 128,
+        "duration_sim_s": 2.1333333333333333,
+        "maximum_translation_m": 1.000649520299209e-07,
+        "maximum_rotation_deg": 9.940506765523588e-05,
+        "final_translation_m": 1.000649520299209e-07,
+        "final_height_change_m": 0.0,
+        "width_start_m": 0.07999901249015098,
+        "width_final_m": 0.0653436294686978,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 62,
+          "table/link8": 56
+        }
+      }
+    },
+    "hand_position_error_m": 0.02129374419089561,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 42,
+    "ablation_arm": "restored",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 277,
+        "duration_sim_s": 4.616666666666666,
+        "maximum_translation_m": 4.415275156642826e-07,
+        "maximum_rotation_deg": 0.0010622714699939668,
+        "final_translation_m": 4.415275156642826e-07,
+        "final_height_change_m": -3.118196009732621e-08,
+        "width_start_m": 0.07999344511598763,
+        "width_final_m": 0.07999847147385775,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 126,
+        "duration_sim_s": 2.1,
+        "maximum_translation_m": 9.847315204900858e-08,
+        "maximum_rotation_deg": 9.779342636457356e-05,
+        "final_translation_m": 9.847315204900858e-08,
+        "final_height_change_m": -2.7755575615628914e-17,
+        "width_start_m": 0.07999839794467797,
+        "width_final_m": 0.053704244094021025,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 60,
+          "table/link8": 52
+        }
+      }
+    },
+    "hand_position_error_m": 0.01810549328028277,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 43,
+    "ablation_arm": "full_motion",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 310,
+        "duration_sim_s": 5.166666666666667,
+        "maximum_translation_m": 6.459005472972678e-05,
+        "maximum_rotation_deg": 0.08920747867009296,
+        "final_translation_m": 6.459005472972678e-05,
+        "final_height_change_m": -1.9006554019540545e-07,
+        "width_start_m": 0.07999779583692546,
+        "width_final_m": 0.08000005558396543,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 232,
+        "duration_sim_s": 3.8666666666666667,
+        "maximum_translation_m": 8.027556683106438e-06,
+        "maximum_rotation_deg": 0.0116761450884075,
+        "final_translation_m": 8.027556683106438e-06,
+        "final_height_change_m": 5.93005639037969e-09,
+        "width_start_m": 0.08000005183849088,
+        "width_final_m": 0.08000181082135151,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0032294512469958703,
+        "maximum_rotation_deg": 1.7113636954108773,
+        "final_translation_m": 0.0031830516677729464,
+        "final_height_change_m": 0.0003794682969900376,
+        "width_start_m": 0.07666870365469301,
+        "width_final_m": 0.06222360344784558,
+        "bilateral_frames": 59,
+        "first_bilateral_epoch_s": 1795017921.6825695,
+        "contact_frames_by_body_link": {
+          "target/link10": 62,
+          "target/link9": 59
+        }
+      },
+      "retreat": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 0.04978728434481752,
+        "maximum_rotation_deg": 0.18851779936713295,
+        "final_translation_m": 0.04978728434481752,
+        "final_height_change_m": 0.049787252369598634,
+        "width_start_m": 0.06222359926207037,
+        "width_final_m": 0.062209678709824225,
+        "bilateral_frames": 84,
+        "first_bilateral_epoch_s": 1795017922.6675153,
+        "contact_frames_by_body_link": {
+          "target/link10": 84,
+          "target/link9": 84
+        }
+      }
+    },
+    "hand_position_error_m": 1.731603610036409e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 44,
+    "ablation_arm": "restored",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "physical_success": false,
+    "official_result": "failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 241,
+        "duration_sim_s": 4.016666666666667,
+        "maximum_translation_m": 5.978995403195375e-05,
+        "maximum_rotation_deg": 0.08255451832328853,
+        "final_translation_m": 5.978995403195375e-05,
+        "final_height_change_m": -1.9727516137324486e-07,
+        "width_start_m": 0.0799967600886469,
+        "width_final_m": 0.0006201008658802641,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link9": 42,
+          "occluder/link8": 40
+        }
+      },
+      "approach": {
+        "frames": 186,
+        "duration_sim_s": 3.1,
+        "maximum_translation_m": 0.03655206737195969,
+        "maximum_rotation_deg": 17.34158948532417,
+        "final_translation_m": 0.03655206737195969,
+        "final_height_change_m": 0.0003744925186546788,
+        "width_start_m": 0.00035152505043655293,
+        "width_final_m": 0.029101841678007348,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link9": 186,
+          "occluder/link8": 163,
+          "target/link9": 66
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.004107517574848052,
+        "maximum_rotation_deg": 4.237744174722269,
+        "final_translation_m": 0.004107517574848052,
+        "final_height_change_m": -0.00035757427723481783,
+        "width_start_m": 0.02072599428747119,
+        "width_final_m": 0.003949088438226615,
+        "bilateral_frames": 60,
+        "first_bilateral_epoch_s": 1795017942.8662677,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 64,
+          "target/link9": 64,
+          "target/link10": 60
+        }
+      },
+      "retreat": {
+        "frames": 118,
+        "duration_sim_s": 1.9666666666666666,
+        "maximum_translation_m": 0.001988655762080405,
+        "maximum_rotation_deg": 0.4560553912341396,
+        "final_translation_m": 0.001969886607849899,
+        "final_height_change_m": 0.0001516337779541299,
+        "width_start_m": 0.003926910679897104,
+        "width_final_m": -3.86227229663236e-08,
+        "bilateral_frames": 17,
+        "first_bilateral_epoch_s": 1795017943.8679667,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 64,
+          "target/link10": 17,
+          "target/link9": 21
+        }
+      }
+    },
+    "hand_position_error_m": 0.0002698235810282127,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 45,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 285,
+        "duration_sim_s": 4.75,
+        "maximum_translation_m": 5.913423283508244e-05,
+        "maximum_rotation_deg": 0.08132435968581733,
+        "final_translation_m": 5.913423283508244e-05,
+        "final_height_change_m": -1.900653713304834e-07,
+        "width_start_m": 0.07999779505961496,
+        "width_final_m": 0.07999928727919936,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 210,
+        "duration_sim_s": 3.5,
+        "maximum_translation_m": 7.082067910989539e-06,
+        "maximum_rotation_deg": 0.010217682924745808,
+        "final_translation_m": 7.082067910989539e-06,
+        "final_height_change_m": -1.9939605522267811e-13,
+        "width_start_m": 0.07999927420750294,
+        "width_final_m": 0.07999983337248992,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 61,
+        "duration_sim_s": 1.0166666666666666,
+        "maximum_translation_m": 0.002540242617932216,
+        "maximum_rotation_deg": 1.3058147871104735,
+        "final_translation_m": 0.0025276906494171984,
+        "final_height_change_m": 0.0003598677708024911,
+        "width_start_m": 0.07666622485632568,
+        "width_final_m": 0.062142359463254804,
+        "bilateral_frames": 56,
+        "first_bilateral_epoch_s": 1795017966.1000896,
+        "contact_frames_by_body_link": {
+          "target/link10": 58,
+          "target/link9": 56
+        }
+      },
+      "retreat": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 0.049940584947835064,
+        "maximum_rotation_deg": 0.019719835840268134,
+        "final_translation_m": 0.049940584947835064,
+        "final_height_change_m": 0.04994056584005668,
+        "width_start_m": 0.062142364106625825,
+        "width_final_m": 0.06213976643811199,
+        "bilateral_frames": 84,
+        "first_bilateral_epoch_s": 1795017967.0684001,
+        "contact_frames_by_body_link": {
+          "target/link10": 84,
+          "target/link9": 84
+        }
+      }
+    },
+    "hand_position_error_m": 1.2918705518381025e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 46,
+    "ablation_arm": "restored",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 153,
+        "duration_sim_s": 2.55,
+        "maximum_translation_m": 3.767439301271759e-05,
+        "maximum_rotation_deg": 0.05053350510076102,
+        "final_translation_m": 3.73385762291434e-05,
+        "final_height_change_m": -1.2623502176900558e-07,
+        "width_start_m": 0.07999676123918154,
+        "width_final_m": 0.07999990194651671,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 90,
+        "duration_sim_s": 1.5,
+        "maximum_translation_m": 9.261018895004507e-06,
+        "maximum_rotation_deg": 0.013613364334258594,
+        "final_translation_m": 9.261018895004507e-06,
+        "final_height_change_m": 1.2155413453562858e-08,
+        "width_start_m": 0.07999630020189324,
+        "width_final_m": 0.07999611461888691,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.002724039353661889,
+        "maximum_rotation_deg": 1.4979044421414893,
+        "final_translation_m": 0.0027101690243579867,
+        "final_height_change_m": 0.00022477396593539867,
+        "width_start_m": 0.07666305522296402,
+        "width_final_m": 0.04676100764689227,
+        "bilateral_frames": 55,
+        "first_bilateral_epoch_s": 1795017984.0525286,
+        "contact_frames_by_body_link": {
+          "target/link10": 57,
+          "target/link9": 55
+        }
+      },
+      "retreat": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 0.04989677155233324,
+        "maximum_rotation_deg": 0.016348873467319915,
+        "final_translation_m": 0.04989677155233324,
+        "final_height_change_m": 0.04989675121603704,
+        "width_start_m": 0.046761029742209484,
+        "width_final_m": 0.04675923471587511,
+        "bilateral_frames": 78,
+        "first_bilateral_epoch_s": 1795017985.0004091,
+        "contact_frames_by_body_link": {
+          "target/link10": 78,
+          "target/link9": 78
+        }
+      }
+    },
+    "hand_position_error_m": 3.1022394710718456e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 47,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 154,
+        "duration_sim_s": 2.566666666666667,
+        "maximum_translation_m": 3.527586501570806e-05,
+        "maximum_rotation_deg": 0.04707559746062549,
+        "final_translation_m": 3.494314667488622e-05,
+        "final_height_change_m": -1.284312530769327e-07,
+        "width_start_m": 0.07999673771177909,
+        "width_final_m": 0.07999985539457827,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 5.194309433460866e-06,
+        "maximum_rotation_deg": 0.007728093441069883,
+        "final_translation_m": 5.194309433460866e-06,
+        "final_height_change_m": 1.2523776571349288e-08,
+        "width_start_m": 0.0799965685935077,
+        "width_final_m": 0.07999693059902696,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.001447254497983971,
+        "maximum_rotation_deg": 0.5089819414297395,
+        "final_translation_m": 0.001390708258847876,
+        "final_height_change_m": 0.00016200376288777463,
+        "width_start_m": 0.07666341681420308,
+        "width_final_m": 0.04856270326413718,
+        "bilateral_frames": 55,
+        "first_bilateral_epoch_s": 1795018002.1527803,
+        "contact_frames_by_body_link": {
+          "target/link9": 56,
+          "target/link10": 55
+        }
+      },
+      "retreat": {
+        "frames": 81,
+        "duration_sim_s": 1.35,
+        "maximum_translation_m": 0.04947395720760583,
+        "maximum_rotation_deg": 0.7029955728563204,
+        "final_translation_m": 0.04947395720760583,
+        "final_height_change_m": 0.04946940977229658,
+        "width_start_m": 0.048562570540539265,
+        "width_final_m": 0.0480015202355033,
+        "bilateral_frames": 81,
+        "first_bilateral_epoch_s": 1795018003.0682135,
+        "contact_frames_by_body_link": {
+          "target/link10": 81,
+          "target/link9": 81
+        }
+      }
+    },
+    "hand_position_error_m": 9.464750400925929e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 48,
+    "ablation_arm": "full_motion",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 158,
+        "duration_sim_s": 2.6333333333333333,
+        "maximum_translation_m": 3.612342671497277e-05,
+        "maximum_rotation_deg": 0.048222515035249935,
+        "final_translation_m": 3.5785100309320824e-05,
+        "final_height_change_m": -1.2668063631426918e-07,
+        "width_start_m": 0.07999673640447828,
+        "width_final_m": 0.07999996475584442,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 86,
+        "duration_sim_s": 1.4333333333333333,
+        "maximum_translation_m": 5.0213634227930045e-06,
+        "maximum_rotation_deg": 0.007472958166084333,
+        "final_translation_m": 5.0213634227930045e-06,
+        "final_height_change_m": 1.268171451185296e-08,
+        "width_start_m": 0.07999644317636179,
+        "width_final_m": 0.07999697325803148,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 62,
+        "duration_sim_s": 1.0333333333333334,
+        "maximum_translation_m": 0.0015386571465456872,
+        "maximum_rotation_deg": 0.9103979938914435,
+        "final_translation_m": 0.001481390597785418,
+        "final_height_change_m": 0.0002614957230174242,
+        "width_start_m": 0.076663330996187,
+        "width_final_m": 0.04790399429138302,
+        "bilateral_frames": 53,
+        "first_bilateral_epoch_s": 1795018020.0847173,
+        "contact_frames_by_body_link": {
+          "target/link9": 54,
+          "target/link10": 53
+        }
+      },
+      "retreat": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 0.04888203133883142,
+        "maximum_rotation_deg": 1.8431534141111767,
+        "final_translation_m": 0.04888203133883142,
+        "final_height_change_m": 0.048838613250704155,
+        "width_start_m": 0.04790399243037781,
+        "width_final_m": 0.04731615752967405,
+        "bilateral_frames": 80,
+        "first_bilateral_epoch_s": 1795018021.0012012,
+        "contact_frames_by_body_link": {
+          "target/link10": 80,
+          "target/link9": 80
+        }
+      }
+    },
+    "hand_position_error_m": 9.72502442440413e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 49,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 249,
+        "duration_sim_s": 4.15,
+        "maximum_translation_m": 1.1019894644828273e-06,
+        "maximum_rotation_deg": 0.000840812307937954,
+        "final_translation_m": 8.77355920125447e-07,
+        "final_height_change_m": -1.4769344230947112e-07,
+        "width_start_m": 0.07999993971268066,
+        "width_final_m": 0.07999906012150595,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 104,
+        "duration_sim_s": 1.7333333333333334,
+        "maximum_translation_m": 8.864790156901944e-07,
+        "maximum_rotation_deg": 0.00048629136185180316,
+        "final_translation_m": 8.825068491030803e-07,
+        "final_height_change_m": 1.1554412387981827e-07,
+        "width_start_m": 0.07999904193834306,
+        "width_final_m": 0.0799988686676785,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0021302789104436174,
+        "maximum_rotation_deg": 1.415088242549472,
+        "final_translation_m": 0.002103321003178152,
+        "final_height_change_m": 0.00028225245569679647,
+        "width_start_m": 0.0766643020072929,
+        "width_final_m": 0.058738255825860744,
+        "bilateral_frames": 58,
+        "first_bilateral_epoch_s": 1795018040.5022402,
+        "contact_frames_by_body_link": {
+          "target/link10": 60,
+          "target/link9": 58
+        }
+      },
+      "retreat": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 0.0496555545523838,
+        "maximum_rotation_deg": 0.022648424690201303,
+        "final_translation_m": 0.0496555545523838,
+        "final_height_change_m": 0.04965484771902784,
+        "width_start_m": 0.0587382535387696,
+        "width_final_m": 0.05859589559290855,
+        "bilateral_frames": 92,
+        "first_bilateral_epoch_s": 1795018041.4682622,
+        "contact_frames_by_body_link": {
+          "target/link10": 92,
+          "target/link9": 92
+        }
+      }
+    },
+    "hand_position_error_m": 0.00011164702514907635,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 50,
+    "ablation_arm": "full_motion",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 267,
+        "duration_sim_s": 4.45,
+        "maximum_translation_m": 1.0836087929350338e-06,
+        "maximum_rotation_deg": 0.000857367300393979,
+        "final_translation_m": 9.099579150549013e-07,
+        "final_height_change_m": -1.5427096294873266e-07,
+        "width_start_m": 0.07999654164300561,
+        "width_final_m": 0.07999905867318297,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 106,
+        "duration_sim_s": 1.7666666666666666,
+        "maximum_translation_m": 9.341336961908301e-07,
+        "maximum_rotation_deg": 0.0005146860259406462,
+        "final_translation_m": 8.877114302595733e-07,
+        "final_height_change_m": 1.1086008439020745e-07,
+        "width_start_m": 0.07999904342166904,
+        "width_final_m": 0.07999857301765093,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0021044860065660967,
+        "maximum_rotation_deg": 1.4207989583234255,
+        "final_translation_m": 0.00207413243259,
+        "final_height_change_m": 0.0003212054934511599,
+        "width_start_m": 0.07666392087443674,
+        "width_final_m": 0.058789754982815356,
+        "bilateral_frames": 58,
+        "first_bilateral_epoch_s": 1795018061.0011072,
+        "contact_frames_by_body_link": {
+          "target/link10": 60,
+          "target/link9": 58
+        }
+      },
+      "retreat": {
+        "frames": 88,
+        "duration_sim_s": 1.4666666666666666,
+        "maximum_translation_m": 0.049630328135570244,
+        "maximum_rotation_deg": 0.1353574486016398,
+        "final_translation_m": 0.049630328135570244,
+        "final_height_change_m": 0.04962967859140033,
+        "width_start_m": 0.05878975381512945,
+        "width_final_m": 0.058650091115962824,
+        "bilateral_frames": 88,
+        "first_bilateral_epoch_s": 1795018061.9984791,
+        "contact_frames_by_body_link": {
+          "target/link10": 88,
+          "target/link9": 88
+        }
+      }
+    },
+    "hand_position_error_m": 0.00013122762434516404,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 51,
+    "ablation_arm": "restored",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 220,
+        "duration_sim_s": 3.6666666666666665,
+        "maximum_translation_m": 1.1336056540420363e-06,
+        "maximum_rotation_deg": 0.0008168557163545128,
+        "final_translation_m": 1.035355247479573e-06,
+        "final_height_change_m": -1.6714667322448307e-07,
+        "width_start_m": 0.07999825255764068,
+        "width_final_m": 0.07999887667869746,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 104,
+        "duration_sim_s": 1.7333333333333334,
+        "maximum_translation_m": 1.1906506898933568e-06,
+        "maximum_rotation_deg": 0.0006626339625563275,
+        "final_translation_m": 4.824535054879016e-07,
+        "final_height_change_m": 5.1604582329556337e-08,
+        "width_start_m": 0.07999894683319796,
+        "width_final_m": 0.07999907914159998,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.003831776952522493,
+        "maximum_rotation_deg": 2.0473400047600108,
+        "final_translation_m": 0.003831776952522493,
+        "final_height_change_m": 0.00043902751948415863,
+        "width_start_m": 0.07666540957206046,
+        "width_final_m": 0.06462013811653733,
+        "bilateral_frames": 60,
+        "first_bilateral_epoch_s": 1795018082.2680967,
+        "contact_frames_by_body_link": {
+          "target/link10": 63,
+          "target/link9": 60
+        }
+      },
+      "retreat": {
+        "frames": 88,
+        "duration_sim_s": 1.4666666666666666,
+        "maximum_translation_m": 0.04984179292416757,
+        "maximum_rotation_deg": 0.11959837045625885,
+        "final_translation_m": 0.04984179292416757,
+        "final_height_change_m": 0.04984178646684506,
+        "width_start_m": 0.06462017471798029,
+        "width_final_m": 0.06453698275966405,
+        "bilateral_frames": 88,
+        "first_bilateral_epoch_s": 1795018083.2681248,
+        "contact_frames_by_body_link": {
+          "target/link10": 88,
+          "target/link9": 88
+        }
+      }
+    },
+    "hand_position_error_m": 8.108378202976526e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 52,
+    "ablation_arm": "full_motion",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 147,
+        "duration_sim_s": 2.45,
+        "maximum_translation_m": 1.1042194534391558e-06,
+        "maximum_rotation_deg": 0.0008119454707896946,
+        "final_translation_m": 1.1041234578060882e-06,
+        "final_height_change_m": -1.7698554716227832e-07,
+        "width_start_m": 0.0799966354350195,
+        "width_final_m": 0.0799998260866619,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 90,
+        "duration_sim_s": 1.5,
+        "maximum_translation_m": 3.206052000800529e-07,
+        "maximum_rotation_deg": 0.00017338963574422024,
+        "final_translation_m": 3.201511150564326e-07,
+        "final_height_change_m": 3.5768215556064575e-08,
+        "width_start_m": 0.07999995551389416,
+        "width_final_m": 0.07999988253058526,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 66,
+        "duration_sim_s": 1.1,
+        "maximum_translation_m": 0.0028373347088241642,
+        "maximum_rotation_deg": 1.7496328568764232,
+        "final_translation_m": 0.0027634732786189003,
+        "final_height_change_m": -6.260576133620965e-07,
+        "width_start_m": 0.0766664961351467,
+        "width_final_m": 0.04707125634599331,
+        "bilateral_frames": 57,
+        "first_bilateral_epoch_s": 1795018100.8525715,
+        "contact_frames_by_body_link": {
+          "target/link9": 59,
+          "target/link10": 57
+        }
+      },
+      "retreat": {
+        "frames": 76,
+        "duration_sim_s": 1.2666666666666666,
+        "maximum_translation_m": 0.04973575635148071,
+        "maximum_rotation_deg": 0.6163710330548358,
+        "final_translation_m": 0.04973575635148071,
+        "final_height_change_m": 0.049734419924067685,
+        "width_start_m": 0.04707127641415562,
+        "width_final_m": 0.04709038859998435,
+        "bilateral_frames": 76,
+        "first_bilateral_epoch_s": 1795018101.801236,
+        "contact_frames_by_body_link": {
+          "target/link10": 76,
+          "target/link9": 76
+        }
+      }
+    },
+    "hand_position_error_m": 6.9977856384031664e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 53,
+    "ablation_arm": "restored",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 176,
+        "duration_sim_s": 2.933333333333333,
+        "maximum_translation_m": 1.0750117308940103e-06,
+        "maximum_rotation_deg": 0.0008360061562583855,
+        "final_translation_m": 1.0736802355671478e-06,
+        "final_height_change_m": -1.7698312809732997e-07,
+        "width_start_m": 0.07999678990560394,
+        "width_final_m": 0.07999989183155917,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 86,
+        "duration_sim_s": 1.4333333333333333,
+        "maximum_translation_m": 2.507147843246167e-07,
+        "maximum_rotation_deg": 0.0001361869327313627,
+        "final_translation_m": 2.4530725727301356e-07,
+        "final_height_change_m": 2.5572973072485183e-08,
+        "width_start_m": 0.079999918960737,
+        "width_final_m": 0.07999985935346914,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 0.0010295446121704624,
+        "maximum_rotation_deg": 0.5488351308450573,
+        "final_translation_m": 0.0010295446121704624,
+        "final_height_change_m": 0.00014891045655629487,
+        "width_start_m": 0.07666651955607337,
+        "width_final_m": 0.04568190027582385,
+        "bilateral_frames": 54,
+        "first_bilateral_epoch_s": 1795018119.188539,
+        "contact_frames_by_body_link": {
+          "target/link9": 55,
+          "target/link10": 54
+        }
+      },
+      "retreat": {
+        "frames": 80,
+        "duration_sim_s": 1.3333333333333333,
+        "maximum_translation_m": 0.049754623325954914,
+        "maximum_rotation_deg": 0.11399173911569323,
+        "final_translation_m": 0.049754623325954914,
+        "final_height_change_m": 0.049754610955096146,
+        "width_start_m": 0.045681913150249026,
+        "width_final_m": 0.04566346263354348,
+        "bilateral_frames": 80,
+        "first_bilateral_epoch_s": 1795018120.07093,
+        "contact_frames_by_body_link": {
+          "target/link10": 80,
+          "target/link9": 80
+        }
+      }
+    },
+    "hand_position_error_m": 6.7256362939421936e-06,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 54,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 152,
+        "duration_sim_s": 2.533333333333333,
+        "maximum_translation_m": 1.1102223181854452e-06,
+        "maximum_rotation_deg": 0.000809296358129132,
+        "final_translation_m": 1.0942805845837403e-06,
+        "final_height_change_m": -1.7469331575759028e-07,
+        "width_start_m": 0.07999994037512695,
+        "width_final_m": 0.07999989764967286,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 86,
+        "duration_sim_s": 1.4333333333333333,
+        "maximum_translation_m": 4.0623041159160356e-07,
+        "maximum_rotation_deg": 0.00021961076340708632,
+        "final_translation_m": 5.7519901472298226e-08,
+        "final_height_change_m": -8.87148354777878e-09,
+        "width_start_m": 0.07999995108948899,
+        "width_final_m": 0.07998275050127619,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link10": 9
+        }
+      },
+      "closure": {
+        "frames": 68,
+        "duration_sim_s": 1.1333333333333333,
+        "maximum_translation_m": 0.003027858673251482,
+        "maximum_rotation_deg": 1.7470871750243655,
+        "final_translation_m": 0.0030027179375124134,
+        "final_height_change_m": 0.0002380095648982783,
+        "width_start_m": 0.0766466681877931,
+        "width_final_m": 0.048116592107636226,
+        "bilateral_frames": 59,
+        "first_bilateral_epoch_s": 1795018137.6208944,
+        "contact_frames_by_body_link": {
+          "target/link9": 62,
+          "target/link10": 59
+        }
+      },
+      "retreat": {
+        "frames": 76,
+        "duration_sim_s": 1.2666666666666666,
+        "maximum_translation_m": 0.048517134340614686,
+        "maximum_rotation_deg": 2.636692464442002,
+        "final_translation_m": 0.048517134340614686,
+        "final_height_change_m": 0.048443362852136074,
+        "width_start_m": 0.048116606597043,
+        "width_final_m": 0.046911396017974935,
+        "bilateral_frames": 76,
+        "first_bilateral_epoch_s": 1795018138.604056,
+        "contact_frames_by_body_link": {
+          "target/link10": 76,
+          "target/link9": 76
+        }
+      }
+    },
+    "hand_position_error_m": 8.93505606987825e-05,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 55,
+    "ablation_arm": "restored",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 163,
+        "duration_sim_s": 2.716666666666667,
+        "maximum_translation_m": 1.4678631676899997e-05,
+        "maximum_rotation_deg": 0.021203320004930047,
+        "final_translation_m": 1.4678631676899997e-05,
+        "final_height_change_m": -2.25258831393349e-07,
+        "width_start_m": 0.07999684284820952,
+        "width_final_m": 0.08000115215471085,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 75
+        }
+      },
+      "approach": {
+        "frames": 82,
+        "duration_sim_s": 1.3666666666666667,
+        "maximum_translation_m": 1.9035657777667034e-06,
+        "maximum_rotation_deg": 0.007803963585182001,
+        "final_translation_m": 1.8871987496835542e-06,
+        "final_height_change_m": 1.9765409331462536e-07,
+        "width_start_m": 0.08000169082877745,
+        "width_final_m": 0.0800156868522133,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 82,
+          "table/link9": 21,
+          "table/link10": 19
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 8.265893610399864e-08,
+        "maximum_rotation_deg": 0.0005333181668680334,
+        "final_translation_m": 8.265893610399864e-08,
+        "final_height_change_m": -6.661338147750939e-16,
+        "width_start_m": 0.08001189675465756,
+        "width_final_m": 0.08001200942824452,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 64,
+          "table/link10": 64,
+          "table/link9": 64
+        }
+      },
+      "retreat": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 0.03840398445974841,
+        "maximum_rotation_deg": 2.909079249781198,
+        "final_translation_m": 0.03840398445974841,
+        "final_height_change_m": 0.038366509611229754,
+        "width_start_m": 0.08001201133721286,
+        "width_final_m": 0.021773642534207917,
+        "bilateral_frames": 58,
+        "first_bilateral_epoch_s": 1795018166.6384964,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 92,
+          "table/link10": 18,
+          "table/link9": 22,
+          "target/link9": 59,
+          "target/link10": 58
+        }
+      }
+    },
+    "hand_position_error_m": 0.0030245367471970156,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 56,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 181,
+        "duration_sim_s": 3.0166666666666666,
+        "maximum_translation_m": 1.624755510289049e-05,
+        "maximum_rotation_deg": 0.022138476590762672,
+        "final_translation_m": 1.624755510289049e-05,
+        "final_height_change_m": -2.2525936743678088e-07,
+        "width_start_m": 0.08000001543713124,
+        "width_final_m": 0.08000000217606967,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 84,
+        "duration_sim_s": 1.4,
+        "maximum_translation_m": 1.6950431312435185e-06,
+        "maximum_rotation_deg": 0.0077993614701392785,
+        "final_translation_m": 1.6464763620368394e-06,
+        "final_height_change_m": 1.9765057138187991e-07,
+        "width_start_m": 0.08000000138503785,
+        "width_final_m": 0.08025047810516733,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 27,
+          "table/link10": 14
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 8.263228763135324e-08,
+        "maximum_rotation_deg": 0.0005321469157214473,
+        "final_translation_m": 8.263228763135324e-08,
+        "final_height_change_m": -6.38378239159465e-16,
+        "width_start_m": 0.08023154787522484,
+        "width_final_m": 0.08023584829748234,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 64,
+          "table/link9": 64
+        }
+      },
+      "retreat": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 0.03924308339060745,
+        "maximum_rotation_deg": 5.489838162131314,
+        "final_translation_m": 0.03924308339060745,
+        "final_height_change_m": 0.03916803760128568,
+        "width_start_m": 0.08023584829748229,
+        "width_final_m": 0.022667488512057382,
+        "bilateral_frames": 58,
+        "first_bilateral_epoch_s": 1795018199.9920971,
+        "contact_frames_by_body_link": {
+          "table/link10": 16,
+          "table/link9": 26,
+          "occluder/link8": 65,
+          "target/link9": 60,
+          "target/link10": 58
+        }
+      }
+    },
+    "hand_position_error_m": 0.004286522473213433,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 57,
+    "ablation_arm": "full_motion",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 250,
+        "duration_sim_s": 4.166666666666667,
+        "maximum_translation_m": 1.930623813967692e-05,
+        "maximum_rotation_deg": 0.024175047501312292,
+        "final_translation_m": 1.930623813967692e-05,
+        "final_height_change_m": -2.2525368659209732e-07,
+        "width_start_m": 0.08000001516660048,
+        "width_final_m": 0.0800000303749144,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 1.925749689240847e-06,
+        "maximum_rotation_deg": 0.007804987984297843,
+        "final_translation_m": 1.9168944031873806e-06,
+        "final_height_change_m": 1.9768418652033048e-07,
+        "width_start_m": 0.08000003083745472,
+        "width_final_m": 0.08020998625296626,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 30,
+          "table/link10": 12
+        }
+      }
+    },
+    "hand_position_error_m": 0.00819562796286426,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 58,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 235,
+        "duration_sim_s": 3.9166666666666665,
+        "maximum_translation_m": 2.1487295186529814e-05,
+        "maximum_rotation_deg": 0.02577532309929149,
+        "final_translation_m": 2.1487295186529814e-05,
+        "final_height_change_m": -2.2525958010000124e-07,
+        "width_start_m": 0.07999621881120395,
+        "width_final_m": 0.0799964483766441,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 75
+        }
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 1.908744977212596e-06,
+        "maximum_rotation_deg": 0.007804201017152083,
+        "final_translation_m": 1.8800192229162316e-06,
+        "final_height_change_m": 1.9770959031051305e-07,
+        "width_start_m": 0.07999863732799325,
+        "width_final_m": 0.07770025927552802,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link8": 71,
+          "occluder/link5": 40
+        }
+      }
+    },
+    "hand_position_error_m": 0.018892628960185443,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 59,
+    "ablation_arm": "full_motion",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 170,
+        "duration_sim_s": 2.8333333333333335,
+        "maximum_translation_m": 1.3091622534362116e-05,
+        "maximum_rotation_deg": 0.02018227909664208,
+        "final_translation_m": 1.3091622534362116e-05,
+        "final_height_change_m": -2.3098302029400664e-07,
+        "width_start_m": 0.07999522843098217,
+        "width_final_m": 0.0799996035372983,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 1.8453761519456197e-06,
+        "maximum_rotation_deg": 0.007801596716460256,
+        "final_translation_m": 1.8173611370518402e-06,
+        "final_height_change_m": 1.9765028916318705e-07,
+        "width_start_m": 0.07999965014231239,
+        "width_final_m": 0.07200372820895284,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 28
+        }
+      },
+      "closure": {
+        "frames": 64,
+        "duration_sim_s": 1.0666666666666667,
+        "maximum_translation_m": 8.265920785831716e-08,
+        "maximum_rotation_deg": 0.0005333318345085544,
+        "final_translation_m": 8.265920785831716e-08,
+        "final_height_change_m": -6.38378239159465e-16,
+        "width_start_m": 0.071991990430575,
+        "width_final_m": 0.07199108806595997,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 64
+        }
+      },
+      "retreat": {
+        "frames": 96,
+        "duration_sim_s": 1.6,
+        "maximum_translation_m": 0.040111471647692694,
+        "maximum_rotation_deg": 5.512974225787002,
+        "final_translation_m": 0.040111471647692694,
+        "final_height_change_m": 0.040049831411292564,
+        "width_start_m": 0.07199108884307573,
+        "width_final_m": 0.02114748427202695,
+        "bilateral_frames": 62,
+        "first_bilateral_epoch_s": 1795018284.432571,
+        "contact_frames_by_body_link": {
+          "table/link10": 26,
+          "target/link10": 64,
+          "target/link9": 62
+        }
+      }
+    },
+    "hand_position_error_m": 0.0011667592367092688,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 60,
+    "ablation_arm": "restored",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "physical_success": false,
+    "official_result": "retreat_execution_failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 138,
+        "duration_sim_s": 2.3,
+        "maximum_translation_m": 1.2516241007058525e-05,
+        "maximum_rotation_deg": 0.03772213296086059,
+        "final_translation_m": 1.028774786908773e-05,
+        "final_height_change_m": -2.8195861784263698e-08,
+        "width_start_m": 0.07999413934112819,
+        "width_final_m": 0.08000000661504565,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link9": 9
+        }
+      },
+      "approach": {
+        "frames": 118,
+        "duration_sim_s": 1.9666666666666666,
+        "maximum_translation_m": 3.6207665861029935e-06,
+        "maximum_rotation_deg": 0.019827218775063195,
+        "final_translation_m": 3.102555873437517e-06,
+        "final_height_change_m": -2.940959987762781e-07,
+        "width_start_m": 0.07999991283742044,
+        "width_final_m": 0.08060906157140482,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 44
+        }
+      },
+      "closure": {
+        "frames": 66,
+        "duration_sim_s": 1.1,
+        "maximum_translation_m": 5.746812711555892e-07,
+        "maximum_rotation_deg": 0.0005914106748351528,
+        "final_translation_m": 5.746812711555892e-07,
+        "final_height_change_m": -1.1407541578023483e-14,
+        "width_start_m": 0.07912778395993957,
+        "width_final_m": 0.07908058083017447,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 66
+        }
+      },
+      "retreat": {
+        "frames": 32,
+        "duration_sim_s": 0.5333333333333333,
+        "maximum_translation_m": 2.7408034220413976e-07,
+        "maximum_rotation_deg": 0.0002820555955413449,
+        "final_translation_m": 2.7408034220413976e-07,
+        "final_height_change_m": -5.384581669432009e-15,
+        "width_start_m": 0.07908001597346206,
+        "width_final_m": 0.07907803959737854,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 32
+        }
+      }
+    },
+    "hand_position_error_m": 0.003615207428762387,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 61,
+    "ablation_arm": "full_motion",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "physical_success": true,
+    "official_result": "succeeded",
+    "stages": {
+      "pregrasp": {
+        "frames": 126,
+        "duration_sim_s": 2.1,
+        "maximum_translation_m": 4.814926806725947e-06,
+        "maximum_rotation_deg": 0.028930648679172184,
+        "final_translation_m": 3.847079530007036e-06,
+        "final_height_change_m": 7.403741429379274e-07,
+        "width_start_m": 0.07999930562539513,
+        "width_final_m": 0.07999903229280403,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 92,
+        "duration_sim_s": 1.5333333333333334,
+        "maximum_translation_m": 9.352707432305007e-07,
+        "maximum_rotation_deg": 0.005951057829187475,
+        "final_translation_m": 9.352707432305007e-07,
+        "final_height_change_m": 1.7764569770761796e-07,
+        "width_start_m": 0.07999845143040937,
+        "width_final_m": 0.08002429758509884,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link9": 10
+        }
+      },
+      "closure": {
+        "frames": 63,
+        "duration_sim_s": 1.05,
+        "maximum_translation_m": 0.0021309621134197997,
+        "maximum_rotation_deg": 0.09514905039963795,
+        "final_translation_m": 0.00213006362074167,
+        "final_height_change_m": 1.7893154439785341e-06,
+        "width_start_m": 0.07700800041491747,
+        "width_final_m": 0.022353143437215235,
+        "bilateral_frames": 46,
+        "first_bilateral_epoch_s": 1795018331.6995387,
+        "contact_frames_by_body_link": {
+          "table/link9": 63,
+          "target/link10": 47,
+          "target/link9": 46,
+          "table/link10": 35
+        }
+      },
+      "retreat": {
+        "frames": 79,
+        "duration_sim_s": 1.3166666666666667,
+        "maximum_translation_m": 0.04980810119244172,
+        "maximum_rotation_deg": 0.20542800121622806,
+        "final_translation_m": 0.04980810119244172,
+        "final_height_change_m": 0.04980717075095853,
+        "width_start_m": 0.02235307688043248,
+        "width_final_m": 0.0221584253977698,
+        "bilateral_frames": 79,
+        "first_bilateral_epoch_s": 1795018332.4647949,
+        "contact_frames_by_body_link": {
+          "table/link10": 2,
+          "target/link9": 79,
+          "target/link10": 79,
+          "table/link9": 10
+        }
+      }
+    },
+    "hand_position_error_m": 0.0001491878417512365,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 62,
+    "ablation_arm": "restored",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "physical_success": false,
+    "official_result": "retreat_execution_failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 120,
+        "duration_sim_s": 2.0,
+        "maximum_translation_m": 4.909143116720554e-06,
+        "maximum_rotation_deg": 0.028925862501367354,
+        "final_translation_m": 3.828301706658407e-06,
+        "final_height_change_m": 8.111427862167453e-07,
+        "width_start_m": 0.0799993213158634,
+        "width_final_m": 0.07999979495607508,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 97,
+        "duration_sim_s": 1.6166666666666667,
+        "maximum_translation_m": 2.072898429405157e-06,
+        "maximum_rotation_deg": 0.012026487483998212,
+        "final_translation_m": 2.0643526320771446e-06,
+        "final_height_change_m": 3.7075352946058793e-07,
+        "width_start_m": 0.07999635397387367,
+        "width_final_m": 0.06905331829829106,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link4": 38,
+          "occluder/link5": 35
+        }
+      },
+      "closure": {
+        "frames": 62,
+        "duration_sim_s": 1.0333333333333334,
+        "maximum_translation_m": 2.809471960171231e-07,
+        "maximum_rotation_deg": 0.00129497621776921,
+        "final_translation_m": 2.809471960171231e-07,
+        "final_height_change_m": -6.318421427731202e-08,
+        "width_start_m": 0.0666587781860026,
+        "width_final_m": 0.06666654278175949,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 62,
+          "table/link9": 62
+        }
+      },
+      "retreat": {
+        "frames": 31,
+        "duration_sim_s": 0.5166666666666667,
+        "maximum_translation_m": 2.2461332224131914e-08,
+        "maximum_rotation_deg": 1.6643112294063943e-05,
+        "final_translation_m": 2.2461332224131914e-08,
+        "final_height_change_m": -1.6653345369377348e-15,
+        "width_start_m": 0.06666654280758692,
+        "width_final_m": 0.06666654294117469,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 31,
+          "table/link9": 31
+        }
+      }
+    },
+    "hand_position_error_m": 0.0021551874630831675,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 63,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "physical_success": false,
+    "official_result": "retreat_execution_failed",
+    "stages": {
+      "pregrasp": {
+        "frames": 122,
+        "duration_sim_s": 2.033333333333333,
+        "maximum_translation_m": 4.8452753361701066e-06,
+        "maximum_rotation_deg": 0.028599437674580248,
+        "final_translation_m": 3.7249484201689738e-06,
+        "final_height_change_m": 8.104537057296302e-07,
+        "width_start_m": 0.079999304009229,
+        "width_final_m": 0.07999978276354255,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 2.942449017410071e-06,
+        "maximum_rotation_deg": 0.01683660291882118,
+        "final_translation_m": 2.942449017410071e-06,
+        "final_height_change_m": 4.9016042147354e-07,
+        "width_start_m": 0.07999637088330293,
+        "width_final_m": 0.06884381209888332,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link4": 39,
+          "occluder/link5": 35
+        }
+      },
+      "closure": {
+        "frames": 66,
+        "duration_sim_s": 1.1,
+        "maximum_translation_m": 2.837739176592097e-07,
+        "maximum_rotation_deg": 0.0012968020722169426,
+        "final_translation_m": 2.837739176592097e-07,
+        "final_height_change_m": -6.327042334497435e-08,
+        "width_start_m": 0.0669392381614282,
+        "width_final_m": 0.06694822171100837,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 66,
+          "table/link9": 66
+        }
+      },
+      "retreat": {
+        "frames": 31,
+        "duration_sim_s": 0.5166666666666667,
+        "maximum_translation_m": 2.24585278893191e-08,
+        "maximum_rotation_deg": 1.6730478313214994e-05,
+        "final_translation_m": 2.24585278893191e-08,
+        "final_height_change_m": -1.6653345369377348e-15,
+        "width_start_m": 0.06694822172537292,
+        "width_final_m": 0.06694822179943706,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 31,
+          "table/link9": 31
+        }
+      }
+    },
+    "hand_position_error_m": 0.0021182392231729194,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 64,
+    "ablation_arm": "restored",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 132,
+        "duration_sim_s": 2.2,
+        "maximum_translation_m": 5.065444635921129e-06,
+        "maximum_rotation_deg": 0.028928546067660186,
+        "final_translation_m": 2.914077041119466e-06,
+        "final_height_change_m": 5.890365724903202e-07,
+        "width_start_m": 0.0799943097062423,
+        "width_final_m": 0.07999905477827773,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {}
+      },
+      "approach": {
+        "frames": 98,
+        "duration_sim_s": 1.6333333333333333,
+        "maximum_translation_m": 3.922235250179483e-06,
+        "maximum_rotation_deg": 0.021914601248555564,
+        "final_translation_m": 3.438996039510429e-06,
+        "final_height_change_m": 5.670234771715243e-07,
+        "width_start_m": 0.07999708390351348,
+        "width_final_m": 0.07868643487745697,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link6": 60,
+          "occluder/link5": 32,
+          "occluder/link4": 17
+        }
+      }
+    },
+    "hand_position_error_m": 0.011553492745719426,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 65,
+    "ablation_arm": "hand_sweep",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 103,
+        "duration_sim_s": 1.7166666666666666,
+        "maximum_translation_m": 2.6816118277697248e-06,
+        "maximum_rotation_deg": 0.014763116476037591,
+        "final_translation_m": 3.0206086055767843e-07,
+        "final_height_change_m": 1.8677131102817768e-07,
+        "width_start_m": 0.07999445157918791,
+        "width_final_m": 0.07999920310740165,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link6": 3
+        }
+      },
+      "approach": {
+        "frames": 104,
+        "duration_sim_s": 1.7333333333333334,
+        "maximum_translation_m": 3.805633814169482e-06,
+        "maximum_rotation_deg": 0.02124398163860497,
+        "final_translation_m": 2.627656956384757e-06,
+        "final_height_change_m": 4.115947710159329e-07,
+        "width_start_m": 0.07999641140228839,
+        "width_final_m": 0.07401578935853748,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link6": 56,
+          "occluder/link5": 48,
+          "occluder/link4": 39
+        }
+      }
+    },
+    "hand_position_error_m": 0.028575078134498128,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  },
+  {
+    "global_trial": 66,
+    "ablation_arm": "full_motion",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "physical_success": false,
+    "official_result": "grasp_pose_not_reached",
+    "stages": {
+      "pregrasp": {
+        "frames": 151,
+        "duration_sim_s": 2.5166666666666666,
+        "maximum_translation_m": 2.6449034658502153e-06,
+        "maximum_rotation_deg": 0.014770441519476847,
+        "final_translation_m": 1.2070559694797843e-06,
+        "final_height_change_m": 3.472209225141576e-07,
+        "width_start_m": 0.07999614677648346,
+        "width_final_m": 0.0799992570131896,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "occluder/link10": 9
+        }
+      },
+      "approach": {
+        "frames": 78,
+        "duration_sim_s": 1.3,
+        "maximum_translation_m": 3.7315541573018627e-06,
+        "maximum_rotation_deg": 0.02049668128099345,
+        "final_translation_m": 3.6713266936583327e-06,
+        "final_height_change_m": 5.664004571470649e-07,
+        "width_start_m": 0.07999493182934259,
+        "width_final_m": 0.07725311130845494,
+        "bilateral_frames": 0,
+        "first_bilateral_epoch_s": null,
+        "contact_frames_by_body_link": {
+          "table/link10": 26,
+          "occluder/link5": 16,
+          "occluder/link4": 15
+        }
+      }
+    },
+    "hand_position_error_m": 0.00612685447002771,
+    "scope": "Contact frames and movement describe evidence; contact alone is not task failure."
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-19",
+  "scope": "Release entry validation on existing workstation, not a new installation or extra method benchmark",
+  "tests_passed": {
+    "test/test_author_execution.py": 5,
+    "test/test_known_table_github.py": 1,
+    "tests/test_observed_sweep_cost.py": 3,
+    "tests/test_table_candidates.py": 3,
+    "tests/test_contact_success.py": 7,
+    "tests/test_frozen_annotations.py": 2
+  },
+  "test_total": 21,
+  "registered_configuration_matches_tested_rows": 22,
+  "smoke": {
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "combined_surface_preference",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.42226842371747
+  },
+  "smoke_preclosure_motion": {
+    "translation_m": 1.5188781693284748e-05,
+    "horizontal_m": 1.5188766845696646e-05,
+    "rotation_deg": 0.03239831284904013
+  },
+  "smoke_motion_review_status": "below_review_trigger",
+  "videos_in_commit": false,
+  "weights_or_environment_changes": false,
+  "smoke_full_record_sha256": "8aa058623ecbcb3d4781ca829bd22fc9eb0806380d797af16f278f42ca1f62a1"
+}

@@ -1,0 +1,45 @@
+{
+  "rounds": [
+    {
+      "round": "round1",
+      "local_source": "outputs/observed_motion_20261118/paired_66",
+      "trials": 66,
+      "full_records_sha256": "d4aa4a7c1e36ad9347ad1f66ca3338623c927a0a1965c3629d8b9bab9b705a0a",
+      "source_snapshot_sha256": "d71f417589e477c7fe3bc91b62ef8c3c824c995324e5376277afc0147bf6fa87"
+    },
+    {
+      "round": "round2",
+      "local_source": "outputs/table_candidate_repair_20261119/paired_44",
+      "trials": 44,
+      "full_records_sha256": "9f9d78e34dce04e7da70454f91d910dc678a8ea114779f8f40cb1fd14de2dbc6",
+      "source_snapshot_sha256": "22ddb0b0b331ffbc077ebda1d15f9ea798c765d55375044d710988398b9b5170"
+    },
+    {
+      "round": "round3",
+      "local_source": "outputs/combined_grasp_repair_20261119/paired_44",
+      "trials": 44,
+      "full_records_sha256": "39da2b0cdaa737115550fedf2982c62d398fcbacca42d2a9f9dbf41259bb3809",
+      "source_snapshot_sha256": "33a96ad6b28bd419798174688c7402f4336497c90a643534658d280699297095"
+    }
+  ],
+  "compact_record_fields": [
+    "global_trial",
+    "ablation_arm",
+    "object_id",
+    "object_name",
+    "scene_id",
+    "part_task",
+    "part_task_name",
+    "allowed_parts",
+    "repeat",
+    "backend_seed",
+    "physical_success",
+    "primary_part_success",
+    "total_task_s",
+    "vgn_calls",
+    "official",
+    "primary_contact_audit",
+    "failure_reason"
+  ],
+  "note": "Original registered plans/protocols retain workstation paths as historical provenance. Re-register via the documented prepare scripts to run on another checkout; do not execute archived absolute paths. Raw RGB-D and physics recordings stay in local outputs. Compact records are projections, not new outcomes."
+}

@@ -1,0 +1,2423 @@
+{
+  "scope": "Post-hoc diagnostics. Frozen success labels unchanged. Nearest visual labels are an offline mapping of collision-model contacts, not direct semantic force sensors.",
+  "categories": {
+    "gg_contact_support_best_fast_nomap": {
+      "part_success": 33,
+      "pickup_but_part_audit_failed": 4,
+      "grasp_motion_not_completed": 19,
+      "no_stable_lift_after_search_or_execution": 3
+    },
+    "gg_focus_support_best_fast_nomap": {
+      "part_success": 36,
+      "pickup_but_part_audit_failed": 3,
+      "grasp_motion_not_completed": 16,
+      "no_stable_lift_after_search_or_execution": 5
+    }
+  },
+  "records": [
+    {
+      "trial": 1,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 2,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 3,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 4,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 5,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 6,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 7,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 8,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 9,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 10,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 11,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 12,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 13,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 14,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 15,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 16,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 17,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 18,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 19,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 20,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 21,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 22,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 23,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 24,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 25,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 27,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 28,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 29,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 30,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 31,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 32,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 33,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 34,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 35,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 36,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 37,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 38,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 39,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 40,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 41,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 42,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 43,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 44,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 45,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 46,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 47,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "retreat_execution_failed"
+    },
+    {
+      "trial": 48,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 49,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 50,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 51,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 52,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 53,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 54,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 55,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 56,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 57,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 58,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 59,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 60,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 61,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 62,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 63,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 64,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 65,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 66,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 67,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 68,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 69,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 70,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 71,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 72,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "025_mug",
+      "task": "body_inner",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 73,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 74,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 75,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 76,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 77,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 78,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 79,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 80,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "043_phillips_screwdriver",
+      "task": "metal",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 81,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 82,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 83,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 84,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 85,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 86,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 87,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 88,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "048_hammer",
+      "task": "head",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 89,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 90,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 91,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 92,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 93,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 94,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "approach_execution_failed"
+    },
+    {
+      "trial": 95,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 96,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 97,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "retreat_execution_failed"
+    },
+    {
+      "trial": 98,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "paddle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 99,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 100,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "033_spatula",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 101,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 102,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 103,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 104,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 105,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 106,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 107,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "retreat_execution_failed"
+    },
+    {
+      "trial": 108,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 109,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 110,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "bowl",
+      "category": "grasp_motion_not_completed",
+      "evidence": [],
+      "official_result": "grasp_pose_not_reached"
+    },
+    {
+      "trial": 111,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 112,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "polyhaven_wooden_spoon",
+      "task": "handle_stem",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 113,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 114,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "pickup_but_part_audit_failed",
+      "evidence": [
+        "mapped_nonrequested_contact_exceeds_20_percent"
+      ],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 115,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 116,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 117,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "no_stable_lift_after_search_or_execution",
+      "evidence": [],
+      "official_result": "failed"
+    },
+    {
+      "trial": 118,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "body",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 119,
+      "method": "gg_focus_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    },
+    {
+      "trial": 120,
+      "method": "gg_contact_support_best_fast_nomap",
+      "object": "006_mustard_bottle",
+      "task": "cap",
+      "category": "part_success",
+      "evidence": [],
+      "official_result": "succeeded"
+    }
+  ],
+  "cup_outer_wall_distance_diagnostic": [
+    {
+      "trial": 3,
+      "method": "gg_focus_support_best_fast_nomap",
+      "primary_success": false,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "3": 0.9999999999999997
+          },
+          "target_distance_mm": [
+            4.657883929497636,
+            5.163591317408694
+          ],
+          "other_distance_mm": [
+            3.4007915046916155,
+            4.273454901395955
+          ],
+          "target_minus_other_mm": [
+            0.8651907981681705,
+            1.2570924248060202
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.8258930892527234
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0000000000000002
+          },
+          "target_distance_mm": [
+            2.0243534034949024,
+            2.0811070513413696
+          ],
+          "other_distance_mm": [
+            6.563888961396393,
+            6.912033861685544
+          ],
+          "target_minus_other_mm": [
+            -4.83092681063368,
+            -4.539535553867458
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "method": "gg_contact_support_best_fast_nomap",
+      "primary_success": true,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0000000000000002
+          },
+          "target_distance_mm": [
+            1.9460314823511695,
+            1.9966642502721168
+          ],
+          "other_distance_mm": [
+            3.1178257661277744,
+            3.164490935167801
+          ],
+          "target_minus_other_mm": [
+            -1.2184591217663505,
+            -1.1211618627993418
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.9999999999999998
+          },
+          "target_distance_mm": [
+            2.3613700940967335,
+            2.402978248493213
+          ],
+          "other_distance_mm": [
+            2.4083137070837575,
+            2.4455185285777197
+          ],
+          "target_minus_other_mm": [
+            -0.08414841157801173,
+            -0.005336110842047229
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "method": "gg_focus_support_best_fast_nomap",
+      "primary_success": true,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0
+          },
+          "target_distance_mm": [
+            1.9684564623890761,
+            1.9924700021329822
+          ],
+          "other_distance_mm": [
+            3.060749651188916,
+            3.0895712229613728
+          ],
+          "target_minus_other_mm": [
+            -1.121114325587428,
+            -1.0682800489732538
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.9999999999999998
+          },
+          "target_distance_mm": [
+            2.7206803961584245,
+            2.751734481406445
+          ],
+          "other_distance_mm": [
+            2.752937733150014,
+            2.791179995699602
+          ],
+          "target_minus_other_mm": [
+            -0.07049928490059781,
+            -0.001203306881269496
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "method": "gg_contact_support_best_fast_nomap",
+      "primary_success": false,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "3": 0.9999999999999998
+          },
+          "target_distance_mm": [
+            2.469418147664324,
+            3.11865307275514
+          ],
+          "other_distance_mm": [
+            2.382058409657335,
+            2.889731802743804
+          ],
+          "target_minus_other_mm": [
+            0.083658207107558,
+            0.22894619344593098
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.9999999999999998
+          },
+          "target_distance_mm": [
+            1.69905908391308,
+            1.9327281191470747
+          ],
+          "other_distance_mm": [
+            7.394005269990451,
+            7.599962520355343
+          ],
+          "target_minus_other_mm": [
+            -5.900316999066357,
+            -5.461820638254564
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "trial": 63,
+      "method": "gg_focus_support_best_fast_nomap",
+      "primary_success": false,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0000000000000002
+          },
+          "target_distance_mm": [
+            1.8582333648563405,
+            1.8703614300717553
+          ],
+          "other_distance_mm": [
+            2.8056669453378493,
+            3.0874905815812106
+          ],
+          "target_minus_other_mm": [
+            -1.229244383922403,
+            -0.9353207870609594
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.7161045643472387
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "3": 0.29931319749293933,
+            "2": 0.7006868025070608
+          },
+          "target_distance_mm": [
+            2.1466971853667167,
+            2.6754329000189814
+          ],
+          "other_distance_mm": [
+            2.4167477044646186,
+            2.881733520094612
+          ],
+          "target_minus_other_mm": [
+            -0.7350335866459722,
+            0.2586684061719022
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "trial": 64,
+      "method": "gg_contact_support_best_fast_nomap",
+      "primary_success": false,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "3": 1.0
+          },
+          "target_distance_mm": [
+            4.220405750323247,
+            4.848568820467198
+          ],
+          "other_distance_mm": [
+            4.204655765473313,
+            4.342805780988476
+          ],
+          "target_minus_other_mm": [
+            0.01574997641868442,
+            0.5057631665671327
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.9999999999999998
+          },
+          "target_distance_mm": [
+            2.1109122115869874,
+            2.1109144142606597
+          ],
+          "other_distance_mm": [
+            6.724652247181745,
+            6.724653813843547
+          ],
+          "target_minus_other_mm": [
+            -4.613740035594758,
+            -4.6137393995828875
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "trial": 69,
+      "method": "gg_focus_support_best_fast_nomap",
+      "primary_success": true,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.9999999999999999
+          },
+          "target_distance_mm": [
+            2.120219941468069,
+            2.1202213161356855
+          ],
+          "other_distance_mm": [
+            2.796600229438391,
+            2.7966010123398033
+          ],
+          "target_minus_other_mm": [
+            -0.6763802879703223,
+            -0.6763796962041178
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0000000000000002
+          },
+          "target_distance_mm": [
+            1.9084409099882396,
+            1.9084409866972585
+          ],
+          "other_distance_mm": [
+            2.9388901756374426,
+            2.938890246630002
+          ],
+          "target_minus_other_mm": [
+            -1.0304492667592455,
+            -1.0304492599327435
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "trial": 70,
+      "method": "gg_contact_support_best_fast_nomap",
+      "primary_success": false,
+      "fingers": [
+        {
+          "finger": 9,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 0.6181921927134486,
+            "3": 0.3818078072865513
+          },
+          "target_distance_mm": [
+            2.5632794604732827,
+            2.7164596740398976
+          ],
+          "other_distance_mm": [
+            2.5032116620080846,
+            2.8106612626641625
+          ],
+          "target_minus_other_mm": [
+            -0.0942015886242647,
+            0.06006781609802338
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 1.0
+        },
+        {
+          "finger": 10,
+          "aggregate_force_fraction_by_nearest_part": {
+            "2": 1.0
+          },
+          "target_distance_mm": [
+            1.738263662600317,
+            1.738268238051697
+          ],
+          "other_distance_mm": [
+            2.88531830996264,
+            2.8853223760453606
+          ],
+          "target_minus_other_mm": [
+            -1.1470547139628458,
+            -1.1470541379936638
+          ],
+          "ambiguous_distance_gap_under_1mm_force_fraction": 0.0
+        }
+      ]
+    }
+  ],
+  "candidate_to_stable_intervals": [
+    {
+      "trial": 1,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 22,
+      "first_stable_frame": 29,
+      "elapsed_between_s": 3.258623174391687,
+      "primary_success": true
+    },
+    {
+      "trial": 2,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 36,
+      "elapsed_between_s": 7.189597872085869,
+      "primary_success": true
+    },
+    {
+      "trial": 3,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 22,
+      "elapsed_between_s": 7.239286644384265,
+      "primary_success": false
+    },
+    {
+      "trial": 4,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 17,
+      "elapsed_between_s": 5.855995635036379,
+      "primary_success": true
+    },
+    {
+      "trial": 5,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 7.892784098163247,
+      "primary_success": true
+    },
+    {
+      "trial": 6,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 9.580151150003076,
+      "primary_success": true
+    },
+    {
+      "trial": 7,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 9,
+      "first_stable_frame": 26,
+      "elapsed_between_s": 4.1571080619469285,
+      "primary_success": true
+    },
+    {
+      "trial": 8,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 32,
+      "elapsed_between_s": 6.213820789009333,
+      "primary_success": false
+    },
+    {
+      "trial": 9,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 5.588618326932192,
+      "primary_success": true
+    },
+    {
+      "trial": 10,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 15,
+      "elapsed_between_s": 4.9148141872137785,
+      "primary_success": false
+    },
+    {
+      "trial": 11,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 18,
+      "elapsed_between_s": 6.389345942996442,
+      "primary_success": true
+    },
+    {
+      "trial": 12,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 18,
+      "elapsed_between_s": 6.110653401818126,
+      "primary_success": true
+    },
+    {
+      "trial": 13,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.45691737299785,
+      "primary_success": false
+    },
+    {
+      "trial": 14,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 6.191325169056654,
+      "primary_success": true
+    },
+    {
+      "trial": 15,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 2.638402705080807,
+      "primary_success": false
+    },
+    {
+      "trial": 16,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 2.580176035873592,
+      "primary_success": false
+    },
+    {
+      "trial": 17,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 10,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 4.313185496255755,
+      "primary_success": true
+    },
+    {
+      "trial": 18,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 1.4705703053623438,
+      "primary_success": true
+    },
+    {
+      "trial": 19,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 5,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 2.7484616828151047,
+      "primary_success": false
+    },
+    {
+      "trial": 20,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 11,
+      "first_stable_frame": 28,
+      "elapsed_between_s": 6.19083992484957,
+      "primary_success": true
+    },
+    {
+      "trial": 21,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.51779611222446,
+      "primary_success": true
+    },
+    {
+      "trial": 22,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.510421223938465,
+      "primary_success": true
+    },
+    {
+      "trial": 23,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 14,
+      "elapsed_between_s": 6.082169846165925,
+      "primary_success": true
+    },
+    {
+      "trial": 24,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 4,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 3.9904292076826096,
+      "primary_success": true
+    },
+    {
+      "trial": 25,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 13.818120182026178,
+      "primary_success": true
+    },
+    {
+      "trial": 27,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 5,
+      "first_stable_frame": 21,
+      "elapsed_between_s": 7.794625054113567,
+      "primary_success": false
+    },
+    {
+      "trial": 28,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 7,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 5.490728555712849,
+      "primary_success": true
+    },
+    {
+      "trial": 29,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.25026530213654,
+      "primary_success": false
+    },
+    {
+      "trial": 30,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 18,
+      "elapsed_between_s": 7.242738443892449,
+      "primary_success": false
+    },
+    {
+      "trial": 31,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.568553363904357,
+      "primary_success": false
+    },
+    {
+      "trial": 32,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.538165111094713,
+      "primary_success": false
+    },
+    {
+      "trial": 33,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.470728603657335,
+      "primary_success": false
+    },
+    {
+      "trial": 34,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.61239480227232,
+      "primary_success": false
+    },
+    {
+      "trial": 35,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.079379551578313,
+      "primary_success": false
+    },
+    {
+      "trial": 36,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.733880735933781,
+      "primary_success": true
+    },
+    {
+      "trial": 37,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 22,
+      "elapsed_between_s": 8.26832217304036,
+      "primary_success": false
+    },
+    {
+      "trial": 38,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 7.198154392186552,
+      "primary_success": false
+    },
+    {
+      "trial": 39,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.707285315264016,
+      "primary_success": true
+    },
+    {
+      "trial": 40,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.849596596788615,
+      "primary_success": true
+    },
+    {
+      "trial": 41,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.5533865303732455,
+      "primary_success": false
+    },
+    {
+      "trial": 42,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.310691922903061,
+      "primary_success": true
+    },
+    {
+      "trial": 43,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 13,
+      "elapsed_between_s": 5.7021655179560184,
+      "primary_success": false
+    },
+    {
+      "trial": 44,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 13,
+      "elapsed_between_s": 5.716921747662127,
+      "primary_success": false
+    },
+    {
+      "trial": 45,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 13,
+      "elapsed_between_s": 5.520769230090082,
+      "primary_success": false
+    },
+    {
+      "trial": 46,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.657478829380125,
+      "primary_success": true
+    },
+    {
+      "trial": 47,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 14,
+      "elapsed_between_s": 5.640209979843348,
+      "primary_success": false
+    },
+    {
+      "trial": 48,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 17,
+      "elapsed_between_s": 6.964570662938058,
+      "primary_success": true
+    },
+    {
+      "trial": 49,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 10.163021638058126,
+      "primary_success": true
+    },
+    {
+      "trial": 50,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.264622589107603,
+      "primary_success": true
+    },
+    {
+      "trial": 51,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 6.8661161586642265,
+      "primary_success": true
+    },
+    {
+      "trial": 52,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 15,
+      "elapsed_between_s": 6.445187855977565,
+      "primary_success": true
+    },
+    {
+      "trial": 53,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.059669602196664,
+      "primary_success": false
+    },
+    {
+      "trial": 54,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 6.2364113591611385,
+      "primary_success": false
+    },
+    {
+      "trial": 55,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.365747955162078,
+      "primary_success": true
+    },
+    {
+      "trial": 56,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 4.995641525834799,
+      "primary_success": true
+    },
+    {
+      "trial": 57,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.214511934667826,
+      "primary_success": false
+    },
+    {
+      "trial": 58,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.076515648979694,
+      "primary_success": true
+    },
+    {
+      "trial": 59,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.439349313266575,
+      "primary_success": true
+    },
+    {
+      "trial": 60,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.001178880222142,
+      "primary_success": true
+    },
+    {
+      "trial": 61,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 2.668515549041331,
+      "primary_success": true
+    },
+    {
+      "trial": 62,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 28,
+      "elapsed_between_s": 5.170114323031157,
+      "primary_success": true
+    },
+    {
+      "trial": 63,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 7.319100198335946,
+      "primary_success": false
+    },
+    {
+      "trial": 64,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 21,
+      "elapsed_between_s": 6.782719974871725,
+      "primary_success": false
+    },
+    {
+      "trial": 65,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 26,
+      "elapsed_between_s": 8.982067302800715,
+      "primary_success": true
+    },
+    {
+      "trial": 66,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 9.359519175253808,
+      "primary_success": true
+    },
+    {
+      "trial": 67,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 32,
+      "elapsed_between_s": 6.316725880838931,
+      "primary_success": false
+    },
+    {
+      "trial": 68,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 31,
+      "elapsed_between_s": 6.030215312726796,
+      "primary_success": false
+    },
+    {
+      "trial": 69,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 6.593158921226859,
+      "primary_success": true
+    },
+    {
+      "trial": 70,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 6.5115418843925,
+      "primary_success": false
+    },
+    {
+      "trial": 71,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 7.125541883055121,
+      "primary_success": true
+    },
+    {
+      "trial": 72,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 7.032799892127514,
+      "primary_success": false
+    },
+    {
+      "trial": 73,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 14,
+      "elapsed_between_s": 5.439772736746818,
+      "primary_success": true
+    },
+    {
+      "trial": 74,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.440388150047511,
+      "primary_success": true
+    },
+    {
+      "trial": 75,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 12,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 3.0180172258988023,
+      "primary_success": false
+    },
+    {
+      "trial": 76,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 13,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 2.6167773939669132,
+      "primary_success": false
+    },
+    {
+      "trial": 77,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 10,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 4.2777330772951245,
+      "primary_success": true
+    },
+    {
+      "trial": 78,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 10,
+      "first_stable_frame": 22,
+      "elapsed_between_s": 5.304513321723789,
+      "primary_success": false
+    },
+    {
+      "trial": 79,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 10,
+      "first_stable_frame": 19,
+      "elapsed_between_s": 4.423925403971225,
+      "primary_success": true
+    },
+    {
+      "trial": 80,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 7,
+      "first_stable_frame": 28,
+      "elapsed_between_s": 7.172253334894776,
+      "primary_success": true
+    },
+    {
+      "trial": 81,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.718533202074468,
+      "primary_success": true
+    },
+    {
+      "trial": 82,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.985223097726703,
+      "primary_success": true
+    },
+    {
+      "trial": 83,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 3,
+      "first_stable_frame": 13,
+      "elapsed_between_s": 3.374140723608434,
+      "primary_success": true
+    },
+    {
+      "trial": 84,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 3,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 2.5541874580085278,
+      "primary_success": true
+    },
+    {
+      "trial": 85,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 13.592899648938328,
+      "primary_success": true
+    },
+    {
+      "trial": 86,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 13.798449092078954,
+      "primary_success": true
+    },
+    {
+      "trial": 87,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 6,
+      "first_stable_frame": 21,
+      "elapsed_between_s": 7.39248312683776,
+      "primary_success": false
+    },
+    {
+      "trial": 88,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 7,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 5.261406077072024,
+      "primary_success": true
+    },
+    {
+      "trial": 89,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.314069573301822,
+      "primary_success": false
+    },
+    {
+      "trial": 90,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.056031423155218,
+      "primary_success": false
+    },
+    {
+      "trial": 91,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.331560847815126,
+      "primary_success": false
+    },
+    {
+      "trial": 92,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 7.054821772966534,
+      "primary_success": false
+    },
+    {
+      "trial": 93,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.418947923928499,
+      "primary_success": false
+    },
+    {
+      "trial": 94,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.447615040000528,
+      "primary_success": false
+    },
+    {
+      "trial": 95,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.871827977243811,
+      "primary_success": true
+    },
+    {
+      "trial": 96,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.44132095715031,
+      "primary_success": true
+    },
+    {
+      "trial": 97,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 8.146874891594052,
+      "primary_success": false
+    },
+    {
+      "trial": 98,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 28,
+      "elapsed_between_s": 10.273388805799186,
+      "primary_success": false
+    },
+    {
+      "trial": 99,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 5.316491329111159,
+      "primary_success": true
+    },
+    {
+      "trial": 100,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.760708925779909,
+      "primary_success": true
+    },
+    {
+      "trial": 101,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.454589319881052,
+      "primary_success": true
+    },
+    {
+      "trial": 102,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 15,
+      "elapsed_between_s": 5.662594409659505,
+      "primary_success": true
+    },
+    {
+      "trial": 103,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 9.07968412572518,
+      "primary_success": false
+    },
+    {
+      "trial": 104,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 8.97593836672604,
+      "primary_success": true
+    },
+    {
+      "trial": 105,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 13,
+      "elapsed_between_s": 5.999337887391448,
+      "primary_success": false
+    },
+    {
+      "trial": 106,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.685008862987161,
+      "primary_success": true
+    },
+    {
+      "trial": 107,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.4153932561166584,
+      "primary_success": false
+    },
+    {
+      "trial": 108,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 6.464013864751905,
+      "primary_success": true
+    },
+    {
+      "trial": 109,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 12.607997396960855,
+      "primary_success": false
+    },
+    {
+      "trial": 110,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 24,
+      "elapsed_between_s": 12.440956319216639,
+      "primary_success": false
+    },
+    {
+      "trial": 111,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 17,
+      "elapsed_between_s": 8.678320351056755,
+      "primary_success": true
+    },
+    {
+      "trial": 112,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 16,
+      "elapsed_between_s": 6.425856126938015,
+      "primary_success": true
+    },
+    {
+      "trial": 113,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.1721592750400305,
+      "primary_success": true
+    },
+    {
+      "trial": 114,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 3.976300423964858,
+      "primary_success": false
+    },
+    {
+      "trial": 115,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.002856422681361,
+      "primary_success": true
+    },
+    {
+      "trial": 116,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 20,
+      "elapsed_between_s": 5.843234290834516,
+      "primary_success": true
+    },
+    {
+      "trial": 117,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.072704873979092,
+      "primary_success": false
+    },
+    {
+      "trial": 118,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 15,
+      "elapsed_between_s": 5.2594196503050625,
+      "primary_success": true
+    },
+    {
+      "trial": 119,
+      "method": "gg_focus_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.001619081012905,
+      "primary_success": true
+    },
+    {
+      "trial": 120,
+      "method": "gg_contact_support_best_fast_nomap",
+      "first_ik_candidate_frame": 1,
+      "first_stable_frame": 12,
+      "elapsed_between_s": 4.106587584596127,
+      "primary_success": true
+    }
+  ],
+  "stability_interpretation": "This interval includes genuine observation, candidate changes and verification. It is not automatically wasted or fully recoverable time."
+}

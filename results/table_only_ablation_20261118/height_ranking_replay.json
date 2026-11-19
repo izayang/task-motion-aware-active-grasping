@@ -1,0 +1,66 @@
+[
+  {
+    "old_trial": 13,
+    "new_trial": 14,
+    "scene": [
+      "043_phillips_screwdriver_yaw000_external",
+      "handle",
+      1
+    ],
+    "old_success": true,
+    "new_success": false,
+    "height_difference_mm": 0.0028329516942871003,
+    "same_recorded_old_pools": 12,
+    "frames_with_changed_priority_order": 0,
+    "max_priority_difference": 4.2494275414362015e-05,
+    "scope": "Same poses and quality scores; height effect on compatible-pool order only, no IK/physics counterfactual."
+  },
+  {
+    "old_trial": 20,
+    "new_trial": 19,
+    "scene": [
+      "043_phillips_screwdriver_yaw090_external",
+      "metal",
+      1
+    ],
+    "old_success": false,
+    "new_success": true,
+    "height_difference_mm": -0.0013973490176621972,
+    "same_recorded_old_pools": 16,
+    "frames_with_changed_priority_order": 0,
+    "max_priority_difference": 2.096023526498847e-05,
+    "scope": "Same poses and quality scores; height effect on compatible-pool order only, no IK/physics counterfactual."
+  },
+  {
+    "old_trial": 33,
+    "new_trial": 34,
+    "scene": [
+      "polyhaven_wooden_spoon_yaw000_external",
+      "handle",
+      1
+    ],
+    "old_success": true,
+    "new_success": false,
+    "height_difference_mm": -0.003299276674972873,
+    "same_recorded_old_pools": 9,
+    "frames_with_changed_priority_order": 0,
+    "max_priority_difference": 4.9489150124593095e-05,
+    "scope": "Same poses and quality scores; height effect on compatible-pool order only, no IK/physics counterfactual."
+  },
+  {
+    "old_trial": 41,
+    "new_trial": 42,
+    "scene": [
+      "006_mustard_bottle_yaw000_external",
+      "body",
+      1
+    ],
+    "old_success": true,
+    "new_success": false,
+    "height_difference_mm": -0.001010719615668343,
+    "same_recorded_old_pools": 12,
+    "frames_with_changed_priority_order": 0,
+    "max_priority_difference": 0.0,
+    "scope": "Same poses and quality scores; height effect on compatible-pool order only, no IK/physics counterfactual."
+  }
+]

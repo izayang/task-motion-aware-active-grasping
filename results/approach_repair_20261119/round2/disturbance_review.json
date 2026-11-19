@@ -1,0 +1,26 @@
+{
+  "scope": "Manual interpretation of logged pre-closure motion under the user requirement; original pickup/part metrics preserved.",
+  "review_triggers": "10 mm translation or 15 deg rotation nominate review only; not an automatic physical failure threshold.",
+  "cases": [
+    {
+      "global_trial": 19,
+      "decision": "not_accepted_as_undisturbed_task_success",
+      "reason": "Target rotated about 30.35 degrees during pregrasp, before closure command, despite stationary initialization.",
+      "translation_m": 0.0022416014809178617,
+      "rotation_deg": 30.346485843629385
+    },
+    {
+      "global_trial": 39,
+      "decision": "not_accepted_as_undisturbed_task_success",
+      "reason": "Target moved about 19.33 mm and rotated 27.07 degrees before planned closure; finger aperture was forced from 80 mm toward 18 mm during approach.",
+      "translation_m": 0.01933346298226564,
+      "rotation_deg": 27.07046255761966
+    }
+  ],
+  "counts": {
+    "table_proposals_part_pickups": 14,
+    "excluded_due_to_clear_preclosure_disturbance": 2,
+    "no_flagged_disturbance_part_pickups": 12
+  },
+  "limitation": "Does not claim zero microscopic movement in unflagged trials. Normal intentional closing/lifting motion is outside this pre-closure criterion."
+}

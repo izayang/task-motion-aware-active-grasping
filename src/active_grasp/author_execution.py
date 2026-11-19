@@ -141,16 +141,27 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False):
 def execute_prepared_author(controller,prepared):
     author=controller;log=controller.executor_log;group=author.moveit.move_group
     target,pre,approach,retreat=(prepared[k] for k in ('target','pre','approach','retreat'))
+    def mark(stage):
+        log.setdefault('execution_events', []).append(dict(stage=stage,
+            epoch_s=time.time(), ros_s=rospy.Time.now().to_sec()))
+    mark('pregrasp_start')
     if not author.moveit.execute(pre):return 'pregrasp_execution_failed'
+    mark('pregrasp_end')
     rospy.sleep(.5)
+    mark('approach_start')
     if not author.moveit.execute(approach):return 'approach_execution_failed'
+    mark('approach_end')
     rospy.sleep(.5)
     actual=from_pose_msg(group.get_current_pose().pose)
     log['hand_position_error_m']=float(np.linalg.norm(actual.translation-target.translation))
     log['hand_rotation_error_rad']=float((actual.rotation*target.rotation.inv()).magnitude())
     if log['hand_position_error_m']>.005 or log['hand_rotation_error_rad']>np.deg2rad(5):
         return 'grasp_pose_not_reached'
+    mark('closure_start')
     author.gripper.grasp()
+    mark('closure_end')
+    mark('retreat_start')
     if not author.moveit.execute(retreat):return 'retreat_execution_failed'
+    mark('retreat_end')
     rospy.sleep(1.)
     return 'succeeded' if author.gripper.read()>.002 else 'failed'

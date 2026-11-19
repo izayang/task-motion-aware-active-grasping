@@ -1,0 +1,8 @@
+{
+  "unit_tests_passed": 7,
+  "raw_recording_integration": "passed, trial 3; old strict field preserved",
+  "rechecked_old_executions": 104,
+  "new_robot_trials": 0,
+  "five_object_registration": "passed, 104 planned only",
+  "metric": "part_contact_v3_finger_scale_dominant"
+}

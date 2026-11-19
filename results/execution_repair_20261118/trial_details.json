@@ -1,0 +1,2592 @@
+[
+  {
+    "global_trial": 1,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.5196799589321,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 0.4873913354342288,
+      "search_time": 12.665082352235913,
+      "tsdf_integration": 0.022755580488592386,
+      "grasp_prediction": 0.19568881206214428,
+      "grasp_selection": 1.475758770480752,
+      "grasp_time": 7.8545976066961884
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194561293983704,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.0002347135347164908
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.017646351242914637,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1848717401735485
+    }
+  },
+  {
+    "global_trial": 2,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.046541835181415,
+    "vgn_calls": 36,
+    "official": {
+      "result": "succeeded",
+      "view_count": 36,
+      "distance": 0.7528522671941114,
+      "search_time": 15.19698961218819,
+      "tsdf_integration": 0.02503214217722416,
+      "grasp_prediction": 0.12135249469429255,
+      "grasp_selection": 2.3878645515069366,
+      "grasp_time": 7.849552222993225
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194877152452972,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.00023568581291844026,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.018068715890744904,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.4417676739394665
+    }
+  },
+  {
+    "global_trial": 3,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.93405063962564,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 0.5612155602775586,
+      "search_time": 14.988002902362496,
+      "tsdf_integration": 0.019788541831076145,
+      "grasp_prediction": 0.09390888083726168,
+      "grasp_selection": 4.115954860113561,
+      "grasp_time": 8.946047737263143
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195049287969347,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.00023689884812128081,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.01995595870569647,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.3283716840669513
+    }
+  },
+  {
+    "global_trial": 4,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.925424775108695,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.507037651106766,
+      "search_time": 10.374072005040944,
+      "tsdf_integration": 0.017162677366286516,
+      "grasp_prediction": 0.08342361869290471,
+      "grasp_selection": 2.255444339476526,
+      "grasp_time": 8.551352770067751
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195083443818673,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.00023623555300489318
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.01475995670482292,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1681562457233667
+    }
+  },
+  {
+    "global_trial": 5,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.542487658094615,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5338226035013671,
+      "search_time": 10.792264545802027,
+      "tsdf_integration": 0.02024669386446476,
+      "grasp_prediction": 0.08914843341335654,
+      "grasp_selection": 2.7453743047080934,
+      "grasp_time": 9.750223112292588
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195002528254302,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.00023654894098124046
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.015593512194450168,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1318671652115881
+    }
+  },
+  {
+    "global_trial": 6,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 35.51913230679929,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.8839336186384213,
+      "search_time": 27.714819848071784,
+      "tsdf_integration": 0.017365362495183945,
+      "grasp_prediction": 0.08060459047555923,
+      "grasp_selection": 7.6736614825204015,
+      "grasp_time": 7.804312458727509
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195002528254302,
+      "samples": 4381,
+      "median_absolute_deviation_m": 0.00023654894098124046,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.030182016932111373,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "no_motion_plan_found": 2,
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 11.512982830870897
+    }
+  },
+  {
+    "global_trial": 7,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 51.71925561781973,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.3845149700280412,
+      "search_time": 51.71925561781973,
+      "tsdf_integration": 0.06077638128772378,
+      "grasp_prediction": 0.27805295400321484,
+      "grasp_selection": 7.9539059163071215
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019488854438713,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023587259699414664,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 5,
+      "results": {
+        "no_motion_plan_found": 5
+      },
+      "wall_s": 22.217189407907426
+    }
+  },
+  {
+    "global_trial": 8,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 17.57973664952442,
+    "vgn_calls": 33,
+    "official": {
+      "result": "approach_execution_failed",
+      "view_count": 33,
+      "distance": 0.5772993400779431,
+      "search_time": 13.927396918646991,
+      "tsdf_integration": 0.02944660885259509,
+      "grasp_prediction": 0.12251830101013184,
+      "grasp_selection": 1.75698008434847,
+      "grasp_time": 3.6523397308774292
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195084901760796,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023647017522659963
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 7.154700421688499,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1291851312853396
+    }
+  },
+  {
+    "global_trial": 9,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.286290156655014,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.3989707556945044,
+      "search_time": 9.09282800462097,
+      "tsdf_integration": 0.017471352126449347,
+      "grasp_prediction": 0.0726555953733623,
+      "grasp_selection": 1.7527598580345511,
+      "grasp_time": 10.193462152034044
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195235781812,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023792550536677615
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.009222606452558442,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1475945361889899
+    }
+  },
+  {
+    "global_trial": 10,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.13134203897789,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.32293681855103396,
+      "search_time": 8.867537312675267,
+      "tsdf_integration": 0.011378141585737467,
+      "grasp_prediction": 0.05403791693970561,
+      "grasp_selection": 2.0234166588634253,
+      "grasp_time": 10.263804726302624
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195130583055065,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023695551361890832,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_obstacle_1",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.009173571017738613,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.3681488120928407
+    }
+  },
+  {
+    "global_trial": 11,
+    "execution_repair": "observed",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.051753031089902,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.28327686485442805,
+      "search_time": 8.406965324189514,
+      "tsdf_integration": 0.008765568491071463,
+      "grasp_prediction": 0.0426264638081193,
+      "grasp_selection": 2.283362620510161,
+      "grasp_time": 10.644787706900388
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195235781812,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023792550536677615,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.009026485258386119,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.257379261776805
+    }
+  },
+  {
+    "global_trial": 12,
+    "execution_repair": "off",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.687332490924746,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.27640495412421484,
+      "search_time": 8.181379999034107,
+      "tsdf_integration": 0.0130544975399971,
+      "grasp_prediction": 0.059563441667705774,
+      "grasp_selection": 1.7413935037329793,
+      "grasp_time": 9.505952491890639
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195121653994585,
+      "samples": 4368,
+      "median_absolute_deviation_m": 0.00023687312726605736
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.008312869802391725,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1494813789613545
+    }
+  },
+  {
+    "global_trial": 13,
+    "execution_repair": "off",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 19.104376363102347,
+    "vgn_calls": 12,
+    "official": {
+      "result": "failed",
+      "view_count": 12,
+      "distance": 0.2061550358256965,
+      "search_time": 7.452829066198319,
+      "tsdf_integration": 0.00995983462780714,
+      "grasp_prediction": 0.04754105303436518,
+      "grasp_selection": 1.28634646628052,
+      "grasp_time": 11.651547296904027
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": true,
+      "target_occluder": true
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019527146926544,
+      "samples": 4152,
+      "median_absolute_deviation_m": 0.00023581371801068007
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.00947779332134117,
+    "target_displacement_before_closure_mm": 46.4074314024432,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1638870341703296
+    }
+  },
+  {
+    "global_trial": 14,
+    "execution_repair": "observed",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.469881620258093,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.4290439134789484,
+      "search_time": 9.357258263975382,
+      "tsdf_integration": 0.008266239427030087,
+      "grasp_prediction": 0.040258207358419895,
+      "grasp_selection": 3.0686536580324173,
+      "grasp_time": 9.112623356282711
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195341777543147,
+      "samples": 4152,
+      "median_absolute_deviation_m": 0.00023501390144103906,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 22.611363111783174,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.2068473659455776
+    }
+  },
+  {
+    "global_trial": 15,
+    "execution_repair": "observed",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 63.71987370075658,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 4.43220432960289,
+      "search_time": 63.71987370075658,
+      "tsdf_integration": 0.0514678037725389,
+      "grasp_prediction": 0.27853125194087625,
+      "grasp_selection": 18.51866300869733
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019527146926544,
+      "samples": 4152,
+      "median_absolute_deviation_m": 0.00023581371801068007,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 11,
+      "results": {
+        "approach_plan_incomplete": 8,
+        "no_motion_plan_found": 3
+      },
+      "wall_s": 23.31239922437817
+    }
+  },
+  {
+    "global_trial": 16,
+    "execution_repair": "off",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 15.38814203813672,
+    "vgn_calls": 24,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 24,
+      "distance": 0.5212161824111364,
+      "search_time": 9.851739435922354,
+      "tsdf_integration": 0.02008927706629038,
+      "grasp_prediction": 0.09576846985146403,
+      "grasp_selection": 1.229575240984559,
+      "grasp_time": 5.536402602214366
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195341777543147,
+      "samples": 4152,
+      "median_absolute_deviation_m": 0.00023501390144103906
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 4.321658528777258,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1144171836785972
+    }
+  },
+  {
+    "global_trial": 17,
+    "execution_repair": "off",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.784577704034746,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5714436830049185,
+      "search_time": 10.270922704134136,
+      "tsdf_integration": 0.02433435944840312,
+      "grasp_prediction": 0.10017472738400102,
+      "grasp_selection": 1.8483408698812127,
+      "grasp_time": 9.51365499990061
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.201949740937995,
+      "samples": 4044,
+      "median_absolute_deviation_m": 0.00023720551131889422
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.159898981667859,
+    "target_displacement_before_closure_mm": 15.543928495255111,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1214972017332911
+    }
+  },
+  {
+    "global_trial": 18,
+    "execution_repair": "observed",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 59.87274286290631,
+    "vgn_calls": 34,
+    "official": {
+      "result": "succeeded",
+      "view_count": 34,
+      "distance": 1.43032133792938,
+      "search_time": 46.72054171701893,
+      "tsdf_integration": 0.024475168902426958,
+      "grasp_prediction": 0.11899122968316078,
+      "grasp_selection": 12.728621018119156,
+      "grasp_time": 13.152201145887375
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194820557114618,
+      "samples": 4044,
+      "median_absolute_deviation_m": 0.00023503567109006696,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 15.543928495255111,
+    "planning_checks": {
+      "attempts": 6,
+      "results": {
+        "approach_plan_incomplete": 1,
+        "no_motion_plan_found": 4,
+        "ready": 1
+      },
+      "wall_s": 19.50437961751595
+    }
+  },
+  {
+    "global_trial": 19,
+    "execution_repair": "observed",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 96.58970178384334,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 5.021096072403743,
+      "search_time": 96.58970178384334,
+      "tsdf_integration": 0.048038823530077934,
+      "grasp_prediction": 0.28969885827973485,
+      "grasp_selection": 16.57507781032473
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019476990490332,
+      "samples": 4044,
+      "median_absolute_deviation_m": 0.0002364107122965753,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 13,
+      "results": {
+        "no_motion_plan_found": 13
+      },
+      "wall_s": 54.778589985799044
+    }
+  },
+  {
+    "global_trial": 20,
+    "execution_repair": "off",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 21.05186226638034,
+    "vgn_calls": 19,
+    "official": {
+      "result": "failed",
+      "view_count": 19,
+      "distance": 0.39733486330534273,
+      "search_time": 11.339020358398557,
+      "tsdf_integration": 0.020308678038418293,
+      "grasp_prediction": 0.07600155612453818,
+      "grasp_selection": 1.5653037913143635,
+      "grasp_time": 9.712841907981783
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": true
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194955421133282,
+      "samples": 4044,
+      "median_absolute_deviation_m": 0.0002359260147692943
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.020488169932780357,
+    "target_displacement_before_closure_mm": 87.40277732016007,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1838039280846715
+    }
+  },
+  {
+    "global_trial": 21,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 11.900147898122668,
+    "vgn_calls": 12,
+    "official": {
+      "result": "approach_execution_failed",
+      "view_count": 12,
+      "distance": 0.24624680058025084,
+      "search_time": 7.204205884132534,
+      "tsdf_integration": 0.008466203697025776,
+      "grasp_prediction": 0.040598688181489706,
+      "grasp_selection": 1.016030516475439,
+      "grasp_time": 4.695942013990134
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_depth",
+      "reason": "insufficient_table_samples",
+      "samples": 0
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1579577680677176
+    }
+  },
+  {
+    "global_trial": 22,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 38.48570856358856,
+    "vgn_calls": 26,
+    "official": {
+      "result": "succeeded",
+      "view_count": 26,
+      "distance": 1.0252251268401364,
+      "search_time": 28.372431677766144,
+      "tsdf_integration": 0.018848994746804237,
+      "grasp_prediction": 0.08265766967087984,
+      "grasp_selection": 12.394471881445497,
+      "grasp_time": 10.113276885822415
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196494083596528,
+      "samples": 3925,
+      "median_absolute_deviation_m": 0.00023084991929211984,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 7.923638484246569,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "approach_plan_incomplete": 3,
+        "ready": 1
+      },
+      "wall_s": 5.267047422006726
+    }
+  },
+  {
+    "global_trial": 23,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "paddle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 129.36412881873548,
+    "vgn_calls": 70,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 70,
+      "distance": 7.021423738946079,
+      "search_time": 129.36412881873548,
+      "tsdf_integration": 0.04390636971220374,
+      "grasp_prediction": 0.23538586078211665,
+      "grasp_selection": 63.15240663848817
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019662146684016,
+      "samples": 3927,
+      "median_absolute_deviation_m": 0.00023345927841544878,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 13,
+      "results": {
+        "no_motion_plan_found": 7,
+        "approach_plan_incomplete": 6
+      },
+      "wall_s": 38.94470863835886
+    }
+  },
+  {
+    "global_trial": 24,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "paddle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 12.33671649126336,
+    "vgn_calls": 12,
+    "official": {
+      "result": "approach_execution_failed",
+      "view_count": 12,
+      "distance": 0.22229473809498657,
+      "search_time": 7.427028546109796,
+      "tsdf_integration": 0.008769370149821043,
+      "grasp_prediction": 0.03874822845682502,
+      "grasp_selection": 1.9889571201056242,
+      "grasp_time": 4.909687945153564
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_depth",
+      "reason": "insufficient_table_samples",
+      "samples": 0
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1518943631090224
+    }
+  },
+  {
+    "global_trial": 25,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "handle_stem",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 14.124813524074852,
+    "vgn_calls": 12,
+    "official": {
+      "result": "approach_execution_failed",
+      "view_count": 12,
+      "distance": 0.33250560618279,
+      "search_time": 7.852617918048054,
+      "tsdf_integration": 0.009768472984433174,
+      "grasp_prediction": 0.043396278750151396,
+      "grasp_selection": 1.700294439215213,
+      "grasp_time": 6.2721956060267985
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": true,
+      "finger_table": false,
+      "target_nonfinger": true,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_depth",
+      "reason": "insufficient_table_samples",
+      "samples": 0
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1724725612439215
+    }
+  },
+  {
+    "global_trial": 26,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw000_external",
+    "object_id": "033_spatula",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 32.780579001642764,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.42888164780529064,
+      "search_time": 14.236939857713878,
+      "tsdf_integration": 0.008299400564283133,
+      "grasp_prediction": 0.03991323756054044,
+      "grasp_selection": 4.916593924164772,
+      "grasp_time": 18.543639143928885
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196494083596528,
+      "samples": 3925,
+      "median_absolute_deviation_m": 0.00023084991929211984,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 7.923638484246569,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 2.5134949488565326
+    }
+  },
+  {
+    "global_trial": 27,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 60.5442678485997,
+    "vgn_calls": 22,
+    "official": {
+      "result": "succeeded",
+      "view_count": 22,
+      "distance": 0.9234511416266576,
+      "search_time": 47.88749528490007,
+      "tsdf_integration": 0.013963432516902685,
+      "grasp_prediction": 0.07476249104365706,
+      "grasp_selection": 12.594481397420168,
+      "grasp_time": 12.656772563699633
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019478845909014,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.00023605854341013366,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 3.8551643263514626,
+    "planning_checks": {
+      "attempts": 8,
+      "results": {
+        "no_motion_plan_found": 4,
+        "approach_plan_incomplete": 3,
+        "ready": 1
+      },
+      "wall_s": 22.41868728166446
+    }
+  },
+  {
+    "global_trial": 28,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.085605405271053,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.16988407716984225,
+      "search_time": 7.477472491096705,
+      "tsdf_integration": 0.009852173272520304,
+      "grasp_prediction": 0.039816686417907476,
+      "grasp_selection": 1.329779990017414,
+      "grasp_time": 9.608132914174348
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019448951909858,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.00023620705811222553
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 21.74690325932283,
+    "target_displacement_before_closure_mm": 47.224138333641186,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1650762758217752
+    }
+  },
+  {
+    "global_trial": 29,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "paddle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 19.301569565664977,
+    "vgn_calls": 25,
+    "official": {
+      "result": "approach_execution_failed",
+      "view_count": 25,
+      "distance": 0.6005053895836991,
+      "search_time": 12.450846900697798,
+      "tsdf_integration": 0.02119022188708186,
+      "grasp_prediction": 0.08678846433758736,
+      "grasp_selection": 3.9005924444645643,
+      "grasp_time": 6.850722664967179
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": true,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194658744881466,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.00023622903811859608
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1798297888599336
+    }
+  },
+  {
+    "global_trial": 30,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "paddle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 93.5531577928923,
+    "vgn_calls": 70,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 70,
+      "distance": 3.925057835414173,
+      "search_time": 93.5531577928923,
+      "tsdf_integration": 0.048802332021296024,
+      "grasp_prediction": 0.23700355971232057,
+      "grasp_selection": 46.70165963843465
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194575127870862,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.00023742337067234054,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 8,
+      "results": {
+        "approach_plan_incomplete": 6,
+        "no_motion_plan_found": 2
+      },
+      "wall_s": 16.668912631459534
+    }
+  },
+  {
+    "global_trial": 31,
+    "execution_repair": "observed",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "handle_stem",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 179.84552670130506,
+    "vgn_calls": 62,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 62,
+      "distance": 6.490652264007286,
+      "search_time": 179.84552670130506,
+      "tsdf_integration": 0.0379543243907392,
+      "grasp_prediction": 0.22413123026490211,
+      "grasp_selection": 64.94282418815419
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194587987454204,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.00023540800856725053,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 24,
+      "results": {
+        "no_motion_plan_found": 18,
+        "approach_plan_incomplete": 6
+      },
+      "wall_s": 85.36429338529706
+    }
+  },
+  {
+    "global_trial": 32,
+    "execution_repair": "off",
+    "scene_id": "033_spatula_yaw090_external",
+    "object_id": "033_spatula",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.947158238384873,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.24515715259432608,
+      "search_time": 8.329383697360754,
+      "tsdf_integration": 0.009323931764811277,
+      "grasp_prediction": 0.04285686556249857,
+      "grasp_selection": 1.481909821741283,
+      "grasp_time": 9.617774541024119
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019452611761211,
+      "samples": 4109,
+      "median_absolute_deviation_m": 0.0002347630614911722
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 16.767940944504247,
+    "target_displacement_before_closure_mm": 3.8551643263514626,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1492963880300522
+    }
+  },
+  {
+    "global_trial": 33,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 14.736389061901718,
+    "vgn_calls": 13,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 13,
+      "distance": 0.1680742743876211,
+      "search_time": 8.206395489629358,
+      "tsdf_integration": 0.009315888863056898,
+      "grasp_prediction": 0.043634551111608744,
+      "grasp_selection": 1.6369622964411974,
+      "grasp_time": 6.52999357227236
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194287015833146,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.000234553928580572
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 4.945815079811486,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.163044705055654
+    }
+  },
+  {
+    "global_trial": 34,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 68.79752671718597,
+    "vgn_calls": 25,
+    "official": {
+      "result": "succeeded",
+      "view_count": 25,
+      "distance": 0.8807633025527296,
+      "search_time": 29.769738730043173,
+      "tsdf_integration": 0.015111056622117758,
+      "grasp_prediction": 0.08356700278818607,
+      "grasp_selection": 12.364423194900155,
+      "grasp_time": 39.0277879871428
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194287015833146,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.000234553928580572,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.3741272326549756,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "wall_s": 5.481892943382263
+    }
+  },
+  {
+    "global_trial": 35,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 156.80938950181007,
+    "vgn_calls": 62,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 62,
+      "distance": 5.597953046011866,
+      "search_time": 156.80938950181007,
+      "tsdf_integration": 0.04398398660123348,
+      "grasp_prediction": 0.2318559973500669,
+      "grasp_selection": 80.8971419595182
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194567316019796,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.0002360965782858826,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 15,
+      "results": {
+        "approach_plan_incomplete": 6,
+        "no_motion_plan_found": 9
+      },
+      "wall_s": 47.09026392316446
+    }
+  },
+  {
+    "global_trial": 36,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.259337111841887,
+    "vgn_calls": 13,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 13,
+      "distance": 0.28833699709650995,
+      "search_time": 8.768939730711281,
+      "tsdf_integration": 0.012354415375739336,
+      "grasp_prediction": 0.04656565375626087,
+      "grasp_selection": 2.1228631660342216,
+      "grasp_time": 7.490397381130606
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019439944887383,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.00023591020773633398
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1180788869969547
+    }
+  },
+  {
+    "global_trial": 37,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.91953692212701,
+    "vgn_calls": 14,
+    "official": {
+      "result": "succeeded",
+      "view_count": 14,
+      "distance": 0.2773568890199549,
+      "search_time": 8.967905366793275,
+      "tsdf_integration": 0.01106404047459364,
+      "grasp_prediction": 0.049529701471328735,
+      "grasp_selection": 1.9785146401263773,
+      "grasp_time": 11.951631555333734
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194567316019796,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.0002360965782858826
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.35737638386981785,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.188914624042809
+    }
+  },
+  {
+    "global_trial": 38,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 45.95514785312116,
+    "vgn_calls": 23,
+    "official": {
+      "result": "succeeded",
+      "view_count": 23,
+      "distance": 0.8799478210717292,
+      "search_time": 29.055204381234944,
+      "tsdf_integration": 0.016377273947000504,
+      "grasp_prediction": 0.08100661775097251,
+      "grasp_selection": 10.956675615627319,
+      "grasp_time": 16.899943471886218
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019443753942523,
+      "samples": 4222,
+      "median_absolute_deviation_m": 0.0002355665740784163,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.36612184946196985,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "no_motion_plan_found": 1,
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 6.98171245586127
+    }
+  },
+  {
+    "global_trial": 39,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 126.71779996389523,
+    "vgn_calls": 70,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 70,
+      "distance": 4.128572140367115,
+      "search_time": 126.71779996389523,
+      "tsdf_integration": 0.04921407112851739,
+      "grasp_prediction": 0.23417713586241007,
+      "grasp_selection": 43.910087044816464
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019629294472558,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023082019931719433,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_obstacle_1",
+      "execution_obstacle_2",
+      "execution_support"
+    ],
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 21,
+      "results": {
+        "approach_plan_incomplete": 13,
+        "no_motion_plan_found": 8
+      },
+      "wall_s": 52.4002313259989
+    }
+  },
+  {
+    "global_trial": 40,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 14.302874281071126,
+    "vgn_calls": 12,
+    "official": {
+      "result": "retreat_execution_failed",
+      "view_count": 12,
+      "distance": 0.25781057513791505,
+      "search_time": 7.804979468230158,
+      "tsdf_integration": 0.00975262513384223,
+      "grasp_prediction": 0.041888628620654345,
+      "grasp_selection": 1.0049591390416026,
+      "grasp_time": 6.497894812840968
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196162057890965,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023076144816802646
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 6.302557170215827,
+    "target_displacement_before_closure_mm": 0.17918914551293683,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1419161190278828
+    }
+  },
+  {
+    "global_trial": 41,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.852827114984393,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.259397009705672,
+      "search_time": 8.236658934038132,
+      "tsdf_integration": 0.008249131496995687,
+      "grasp_prediction": 0.03960734745487571,
+      "grasp_selection": 2.0143344467505813,
+      "grasp_time": 10.61616818094626
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196415510198817,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023289749619404
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.179633100140487,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1907731569372118
+    }
+  },
+  {
+    "global_trial": 42,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 104.31552202720195,
+    "vgn_calls": 42,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 42,
+      "distance": 2.886737241308047,
+      "search_time": 104.31552202720195,
+      "tsdf_integration": 0.0283963605761528,
+      "grasp_prediction": 0.1379134152084589,
+      "grasp_selection": 66.9009625739418
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196435147462566,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023220087455799732,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 9,
+      "results": {
+        "approach_plan_incomplete": 9
+      },
+      "wall_s": 12.576950270216912
+    }
+  },
+  {
+    "global_trial": 43,
+    "execution_repair": "observed",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 118.59196718782187,
+    "vgn_calls": 58,
+    "official": {
+      "result": "succeeded",
+      "view_count": 58,
+      "distance": 3.9185017791673515,
+      "search_time": 109.93557290174067,
+      "tsdf_integration": 0.037230195477604866,
+      "grasp_prediction": 0.1910213576629758,
+      "grasp_selection": 47.75131107587367,
+      "grasp_time": 8.656394286081195
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196435147462566,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023220087455799732,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.18433400386178683,
+    "planning_checks": {
+      "attempts": 19,
+      "results": {
+        "approach_plan_incomplete": 14,
+        "no_motion_plan_found": 4,
+        "ready": 1
+      },
+      "wall_s": 37.84701259760186
+    }
+  },
+  {
+    "global_trial": 44,
+    "execution_repair": "off",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle_stem",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.1976374280639,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.49240610809997953,
+      "search_time": 9.515570066869259,
+      "tsdf_integration": 0.011443853378295898,
+      "grasp_prediction": 0.050575089175254107,
+      "grasp_selection": 2.3006282704882324,
+      "grasp_time": 9.68206736119464
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20196435147462566,
+      "samples": 4173,
+      "median_absolute_deviation_m": 0.00023220087455799732
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 5.11719897268976,
+    "target_displacement_before_closure_mm": 0.17929992698575295,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1658013360574841
+    }
+  },
+  {
+    "global_trial": 45,
+    "execution_repair": "off",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.11070416495204,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.1970958295845943,
+      "search_time": 7.179279258940369,
+      "tsdf_integration": 0.009814313612878323,
+      "grasp_prediction": 0.042330711148679256,
+      "grasp_selection": 1.1171693610958755,
+      "grasp_time": 10.93142490601167
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194960753705238,
+      "samples": 4317,
+      "median_absolute_deviation_m": 0.00023823137562450913
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 29.92518871289582,
+    "target_displacement_before_closure_mm": 0.19417401061706513,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1612137537449598
+    }
+  },
+  {
+    "global_trial": 46,
+    "execution_repair": "observed",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 123.00061769038439,
+    "vgn_calls": 54,
+    "official": {
+      "result": "maximum_decisions",
+      "view_count": 54,
+      "distance": 4.677744063723206,
+      "search_time": 123.00061769038439,
+      "tsdf_integration": 0.037408384028822184,
+      "grasp_prediction": 0.20744769787415862,
+      "grasp_selection": 60.34043617732823
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194632299957826,
+      "samples": 4317,
+      "median_absolute_deviation_m": 0.00023694302764698527,
+      "attempts": 1
+    },
+    "selected_cartesian_world": null,
+    "executed_grasp": false,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": null,
+    "planning_checks": {
+      "attempts": 9,
+      "results": {
+        "no_motion_plan_found": 9
+      },
+      "wall_s": 39.92518624616787
+    }
+  },
+  {
+    "global_trial": 47,
+    "execution_repair": "observed",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.71692597027868,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.18932990339648412,
+      "search_time": 7.260888128075749,
+      "tsdf_integration": 0.008873619139194489,
+      "grasp_prediction": 0.03952628467231989,
+      "grasp_selection": 1.3015185105614364,
+      "grasp_time": 8.456037842202932
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.2019481991158495,
+      "samples": 4317,
+      "median_absolute_deviation_m": 0.00023762997603760105,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.17996287270987582,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.2602255549281836
+    }
+  },
+  {
+    "global_trial": 48,
+    "execution_repair": "off",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.65885103167966,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.19321870110836842,
+      "search_time": 7.2289575156755745,
+      "tsdf_integration": 0.010206985753029585,
+      "grasp_prediction": 0.041551326401531696,
+      "grasp_selection": 0.8417210006155074,
+      "grasp_time": 8.429893516004086
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194632299957826,
+      "samples": 4317,
+      "median_absolute_deviation_m": 0.00023694302764698527
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.18071547755213346,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1160296280868351
+    }
+  },
+  {
+    "global_trial": 49,
+    "execution_repair": "off",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.426163183525205,
+    "vgn_calls": 13,
+    "official": {
+      "result": "succeeded",
+      "view_count": 13,
+      "distance": 0.1761212885315006,
+      "search_time": 7.675216270145029,
+      "tsdf_integration": 0.009246227331459522,
+      "grasp_prediction": 0.04422370903193951,
+      "grasp_selection": 1.2758099208585918,
+      "grasp_time": 9.750946913380176
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20194920616196577,
+      "samples": 4301,
+      "median_absolute_deviation_m": 0.0002388078236003066
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.3199921313232883,
+    "target_displacement_before_closure_mm": 0.0016767956631266979,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1186896576546133
+    }
+  },
+  {
+    "global_trial": 50,
+    "execution_repair": "observed",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.843572531826794,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.35453058785755476,
+      "search_time": 9.911467738915235,
+      "tsdf_integration": 0.007902026176452637,
+      "grasp_prediction": 0.0373899950645864,
+      "grasp_selection": 3.314795914106071,
+      "grasp_time": 8.93210479291156
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195160338318452,
+      "samples": 4301,
+      "median_absolute_deviation_m": 0.00023925691375337177,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_obstacle_1",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.0015738327852030777,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.2708708248101175
+    }
+  },
+  {
+    "global_trial": 51,
+    "execution_repair": "observed",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.52497225627303,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.4202989166859253,
+      "search_time": 11.695991093292832,
+      "tsdf_integration": 0.01350184204056859,
+      "grasp_prediction": 0.06691812071949244,
+      "grasp_selection": 2.446524625644088,
+      "grasp_time": 8.828981162980199
+    },
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195078360935936,
+      "samples": 4301,
+      "median_absolute_deviation_m": 0.00023769083220681608,
+      "attempts": 1
+    },
+    "selected_cartesian_world": [
+      "execution_obstacle_0",
+      "execution_support"
+    ],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.0,
+    "target_displacement_before_closure_mm": 0.001894929140198448,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 2.8182470495812595
+    }
+  },
+  {
+    "global_trial": 52,
+    "execution_repair": "off",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.81586736580357,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.1571397751609963,
+      "search_time": 7.177314934786409,
+      "tsdf_integration": 0.008641215972602367,
+      "grasp_prediction": 0.040172568056732416,
+      "grasp_selection": 0.8099125912413001,
+      "grasp_time": 8.63855243101716
+    },
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": false,
+      "occluder_grasp": true,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false,
+      "target_occluder": false
+    },
+    "table_estimate": {
+      "source": "observed_non_target_depth",
+      "assumption": "dominant horizontal planar table",
+      "height_m": 0.20195067777987585,
+      "samples": 4301,
+      "median_absolute_deviation_m": 0.0002381146154477598
+    },
+    "selected_cartesian_world": [],
+    "executed_grasp": true,
+    "max_robot_occluder_penetration_mm": 0.15132397981764742,
+    "target_displacement_before_closure_mm": 0.0013203337974488165,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1103473659604788
+    }
+  }
+]

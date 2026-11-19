@@ -1,0 +1,141 @@
+[
+  {
+    "object": "025_mug",
+    "name": "杯子",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "025_mug",
+    "name": "杯子",
+    "task": "body",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "025_mug",
+    "name": "杯子",
+    "task": "body_inner",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "螺丝刀",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "螺丝刀",
+    "task": "metal",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "048_hammer",
+    "name": "锤子",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "048_hammer",
+    "name": "锤子",
+    "task": "head",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "锅铲",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "锅铲",
+    "task": "paddle",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "锅铲",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "木勺（替换模型）",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "木勺（替换模型）",
+    "task": "bowl",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "木勺（替换模型）",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "瓶子",
+    "task": "body",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "瓶子",
+    "task": "cap",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  }
+]

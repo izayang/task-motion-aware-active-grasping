@@ -1,0 +1,1168 @@
+[
+  {
+    "trial": 1,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "handle",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.702143425121903,
+    "hand_position_error_mm": 0.2060704714728001,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.32932404657968606,
+      "target:link10": 0.10489483327075373
+    },
+    "table_height_m": 0.20194632299957826,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 2,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "handle",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.223954825196415,
+    "hand_position_error_mm": 0.22882155975234503,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.3337071375392264,
+      "target:link10": 0.21150732886099866
+    },
+    "table_height_m": 0.20195083443818673,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.9990142292437418,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 3,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "body",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 19.481023254338652,
+    "hand_position_error_mm": 0.07910219207427036,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.27678734736358157,
+      "target:link9": 0.3213845370756975
+    },
+    "table_height_m": 0.20195171755808172,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 4,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "body",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.41484591923654,
+    "hand_position_error_mm": 0.029219306359521188,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.1501197098567358,
+      "target:link9": 0.2751733196518682
+    },
+    "table_height_m": 0.20195002528254302,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 5,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "body_inner",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.310599254909903,
+    "hand_position_error_mm": 0.07428136571829329,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.37824391742667607,
+      "target:link9": 0.27300473210166193
+    },
+    "table_height_m": 0.20195083443818673,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 6,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "body_inner",
+    "scene": "025_mug_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 18.633260725531727,
+    "hand_position_error_mm": 0.03407397819880373,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 0.014893715008236955,
+      "occluder:link6": 1.200866603121978,
+      "target:link9": 0.17968879927236295,
+      "target:link10": 0.3358540003109939
+    },
+    "table_height_m": 0.20194920616196577,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 7,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "handle",
+    "scene": "025_mug_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": false,
+    "total_task_s": 20.60057523334399,
+    "hand_position_error_mm": 0.172708924058831,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 12.465061694065128,
+      "other_environment:link10": 17.386457889016715,
+      "target:link8": 0.3040722623385388,
+      "occluder:link8": 0.04728821398429604,
+      "target:link9": 19.695118721279933,
+      "occluder:link6": 1.8012466760787056
+    },
+    "table_height_m": 0.2019476216761752,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.589489024386736
+    }
+  },
+  {
+    "trial": 8,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "handle",
+    "scene": "025_mug_yaw090_external",
+    "result": "approach_execution_failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 17.552230274304748,
+    "hand_position_error_mm": null,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 7.873225606577628
+    },
+    "table_height_m": 0.2019488854438713,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 9,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "body",
+    "scene": "025_mug_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.38176501216367,
+    "hand_position_error_mm": 0.007559219130928138,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.34942714070423525,
+      "target:link10": 0.28688603533146284
+    },
+    "table_height_m": 0.2019488854438713,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 10,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "body",
+    "scene": "025_mug_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 18.069978297222406,
+    "hand_position_error_mm": 0.12482771828593517,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.49397523748361133,
+      "target:link9": 0.2739071213796212
+    },
+    "table_height_m": 0.20195014879608197,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.6171256137828758,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 11,
+    "arm": "support",
+    "object": "025_mug",
+    "task": "body_inner",
+    "scene": "025_mug_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.139105471316725,
+    "hand_position_error_mm": 0.0322417423646036,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.26053193559503374,
+      "target:link10": 0.4077184907401248
+    },
+    "table_height_m": 0.20195084901760796,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 12,
+    "arm": "off",
+    "object": "025_mug",
+    "task": "body_inner",
+    "scene": "025_mug_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.02777681639418,
+    "hand_position_error_mm": 0.03591220971155297,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.303106087451496,
+      "target:link10": 0.31615961364939094
+    },
+    "table_height_m": 0.20195014879608197,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 13,
+    "arm": "off",
+    "object": "043_phillips_screwdriver",
+    "task": "handle",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 15.85711904708296,
+    "hand_position_error_mm": 0.09187366281141303,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.17601762836303286,
+      "target:link10": 0.3488672967253394
+    },
+    "table_height_m": 0.20195058482373718,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 14,
+    "arm": "support",
+    "object": "043_phillips_screwdriver",
+    "task": "handle",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 15.368912101257592,
+    "hand_position_error_mm": 47.897366129886194,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link5": 26.360182803921155,
+      "occluder:link6": 6.29450003328189,
+      "occluder:link4": 13.80539902323307,
+      "target:link10": 0.018865403605316206
+    },
+    "table_height_m": 0.20195341777543147,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 15,
+    "arm": "support",
+    "object": "043_phillips_screwdriver",
+    "task": "metal",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 15.135406091809273,
+    "hand_position_error_mm": 9.55730308283919,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link4": 4.050132600428261,
+      "occluder:link5": 3.604829329404517
+    },
+    "table_height_m": 0.2019490073091389,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 16,
+    "arm": "off",
+    "object": "043_phillips_screwdriver",
+    "task": "metal",
+    "scene": "043_phillips_screwdriver_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 16.286885727196932,
+    "hand_position_error_mm": 8.01602771207989,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link5": 3.0100805504771215,
+      "occluder:link4": 2.897000046688554
+    },
+    "table_height_m": 0.20195192517846733,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 17,
+    "arm": "off",
+    "object": "043_phillips_screwdriver",
+    "task": "handle",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 19.198532468173653,
+    "hand_position_error_mm": 0.043067490803027186,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.2033362393048471,
+      "target:link9": 0.33694643406563574
+    },
+    "table_height_m": 0.20194820557114618,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 18,
+    "arm": "support",
+    "object": "043_phillips_screwdriver",
+    "task": "handle",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 20.16808116156608,
+    "hand_position_error_mm": 0.11377733070129559,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.47376790694690185,
+      "target:link9": 0.3308305670107947
+    },
+    "table_height_m": 0.20194844847161908,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 19,
+    "arm": "support",
+    "object": "043_phillips_screwdriver",
+    "task": "metal",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 23.224207744468004,
+    "hand_position_error_mm": 0.006130821463373997,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 0.013695477883229019,
+      "target:link9": 0.16314732506625557,
+      "target:link10": 0.22245219202578023
+    },
+    "table_height_m": 0.20194820557114618,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 20,
+    "arm": "off",
+    "object": "043_phillips_screwdriver",
+    "task": "metal",
+    "scene": "043_phillips_screwdriver_yaw090_external",
+    "result": "failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 21.267314676195383,
+    "hand_position_error_mm": 0.011345735310949972,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 5.162844390269796,
+      "occluder:link10": 0,
+      "other_environment:link9": 0.7341846986708978,
+      "other_environment:link10": 0.7356205013667738
+    },
+    "table_height_m": 0.20194960292016384,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 21,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "handle",
+    "scene": "033_spatula_yaw000_external",
+    "result": "approach_execution_failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 13.276331545319408,
+    "hand_position_error_mm": null,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 8.711778325252716,
+      "other_environment:link4": 13.30722919187727,
+      "other_environment:link5": 0.5381543199058667,
+      "other_environment:link6": 11.761220430132544,
+      "target:link9": 3.8381660753613547,
+      "other_environment:link9": 36.07639385498528
+    },
+    "table_height_m": null,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 22,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "handle",
+    "scene": "033_spatula_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 12.485705269966274,
+    "hand_position_error_mm": 6.577799674724733,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link5": 4.965332555268533,
+      "target:link9": 0.6712535901164315,
+      "other_environment:link10": 0.7314654119781,
+      "other_environment:link9": 0
+    },
+    "table_height_m": 0.2019662146684016,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 23,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "paddle",
+    "scene": "033_spatula_yaw000_external",
+    "result": "approach_execution_failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 12.947708007879555,
+    "hand_position_error_mm": null,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 0.24959669800023176
+    },
+    "table_height_m": 0.2019662146684016,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 24,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "paddle",
+    "scene": "033_spatula_yaw000_external",
+    "result": "approach_execution_failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 13.919371623080224,
+    "hand_position_error_mm": null,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 2.0609350305460516,
+      "other_environment:link4": 4.207760526962938
+    },
+    "table_height_m": null,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 25,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "handle_stem",
+    "scene": "033_spatula_yaw000_external",
+    "result": "approach_execution_failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 12.062636786140501,
+    "hand_position_error_mm": null,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link4": 10.489266729908978,
+      "other_environment:link5": 2.2912004903504513,
+      "other_environment:link6": 0.3137282109636373,
+      "other_environment:link8": 10.272956970892215,
+      "other_environment:link9": 27.663980439657443,
+      "other_environment:link10": 24.492185448548447,
+      "other_environment:link3": 0
+    },
+    "table_height_m": null,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 26,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "handle_stem",
+    "scene": "033_spatula_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 13.049720845650882,
+    "hand_position_error_mm": 6.992866116442013,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link5": 4.0861172668407795
+    },
+    "table_height_m": 0.20196572216285114,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 27,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "handle",
+    "scene": "033_spatula_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 16.96385436085984,
+    "hand_position_error_mm": 0.04124131069663451,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 0.47012175020259145,
+      "occluder:link8": 8.449967091232619,
+      "other_environment:link9": 3.8467755599317917,
+      "other_environment:link10": 3.8573205621052766,
+      "target:link9": 0.33271146624455755,
+      "target:link10": 0.2512866922877711
+    },
+    "table_height_m": 0.2019468253607647,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 28,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "handle",
+    "scene": "033_spatula_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.293137602042407,
+    "hand_position_error_mm": 0.1274405473645759,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 16.745457544064458,
+      "occluder:link8": 7.264027433912477,
+      "other_environment:link10": 3.7999435168968034,
+      "other_environment:link9": 3.7888666449178987,
+      "target:link10": 0.341270209833272,
+      "target:link9": 0.343704394056083
+    },
+    "table_height_m": 0.2019448951909858,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 29,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "paddle",
+    "scene": "033_spatula_yaw090_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 16.920659739058465,
+    "hand_position_error_mm": 13.110555514789686,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 0.015719807013703235,
+      "other_environment:link10": 0
+    },
+    "table_height_m": 0.20194575127870862,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 30,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "paddle",
+    "scene": "033_spatula_yaw090_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 16.456869417335838,
+    "hand_position_error_mm": 12.523967328315079,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 3.7406676669052286
+    },
+    "table_height_m": 0.20194922379183033,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 31,
+    "arm": "support",
+    "object": "033_spatula",
+    "task": "handle_stem",
+    "scene": "033_spatula_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 16.97494540689513,
+    "hand_position_error_mm": 0.03882865239996821,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 0.476444720851561,
+      "occluder:link8": 8.587165729565609,
+      "other_environment:link9": 3.8483330384973815,
+      "other_environment:link10": 3.8593837087528007,
+      "target:link9": 0.3697111008319613,
+      "target:link10": 0.2487880258518658
+    },
+    "table_height_m": 0.20194922379183033,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 32,
+    "arm": "off",
+    "object": "033_spatula",
+    "task": "handle_stem",
+    "scene": "033_spatula_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.0070346952416,
+    "hand_position_error_mm": 0.041668936136039725,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 0.48745990495622726,
+      "occluder:link8": 8.333960445170813,
+      "other_environment:link9": 3.852696867469585,
+      "other_environment:link10": 3.863494181837124,
+      "target:link9": 0.3339759985022303,
+      "target:link10": 0.2519923681249516
+    },
+    "table_height_m": 0.2019478845909014,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 33,
+    "arm": "off",
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "scene": "polyhaven_wooden_spoon_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.753305539954454,
+    "hand_position_error_mm": 0.1957673436911011,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 10.705639968602364,
+      "other_environment:link9": 7.609621813794321,
+      "other_environment:link10": 7.581113312463112,
+      "target:link10": 0.6787558116109985,
+      "target:link9": 0.37093032482338284
+    },
+    "table_height_m": 0.20194729376541326,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 34,
+    "arm": "support",
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "scene": "polyhaven_wooden_spoon_yaw000_external",
+    "result": "failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 19.53676747297868,
+    "hand_position_error_mm": 0.09823248365213669,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link8": 12.124925163911628,
+      "other_environment:link10": 7.696818871060579,
+      "other_environment:link9": 7.694716034270771,
+      "target:link9": 0.011760824765788146,
+      "target:link10": 0.007406829769008227
+    },
+    "table_height_m": 0.2019439944887383,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 35,
+    "arm": "support",
+    "object": "polyhaven_wooden_spoon",
+    "task": "bowl",
+    "scene": "polyhaven_wooden_spoon_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 17.905083609744906,
+    "hand_position_error_mm": 68.35783328717223,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 4.418498038411601,
+      "other_environment:link9": 6.836606053430939
+    },
+    "table_height_m": 0.2019480216949362,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 0.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 36,
+    "arm": "off",
+    "object": "polyhaven_wooden_spoon",
+    "task": "bowl",
+    "scene": "polyhaven_wooden_spoon_yaw000_external",
+    "result": "grasp_pose_not_reached",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 16.45535850757733,
+    "hand_position_error_mm": 26.473854486510117,
+    "closure_command_issued": false,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link8": 1.2204559109374458,
+      "other_environment:link9": 1.2992942096960736,
+      "target:link9": 5.875716038249682
+    },
+    "table_height_m": 0.2019439944887383,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 37,
+    "arm": "off",
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "scene": "polyhaven_wooden_spoon_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 19.266696388833225,
+    "hand_position_error_mm": 1.4677764629153391,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link4": 5.222849227445005,
+      "occluder:link5": 2.973319106704453,
+      "other_environment:link10": 3.7146200046818403,
+      "other_environment:link9": 3.882734823699412,
+      "occluder:link-1": 0,
+      "target:link9": 0.34996151404433856,
+      "target:link10": 0.3055585458351471
+    },
+    "table_height_m": 0.20196415510198817,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 38,
+    "arm": "support",
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "scene": "polyhaven_wooden_spoon_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 18.858997696079314,
+    "hand_position_error_mm": 1.0825477265300536,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link4": 3.3519379454282547,
+      "occluder:link5": 1.6746255026822638,
+      "other_environment:link10": 3.900168682899968,
+      "other_environment:link9": 4.064345197297382,
+      "target:link9": 0.23089930203703113,
+      "target:link10": 0.3227121172507313
+    },
+    "table_height_m": 0.20196373048660898,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 39,
+    "arm": "support",
+    "object": "polyhaven_wooden_spoon",
+    "task": "bowl",
+    "scene": "polyhaven_wooden_spoon_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 18.343044390901923,
+    "hand_position_error_mm": 2.7647015194934803,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link10": 2.0359740726519293,
+      "other_environment:link8": 0.187364776017912,
+      "target:link10": 0.3820334319463457,
+      "target:link9": 0.43362795653281333
+    },
+    "table_height_m": 0.20196435147462566,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 40,
+    "arm": "off",
+    "object": "polyhaven_wooden_spoon",
+    "task": "bowl",
+    "scene": "polyhaven_wooden_spoon_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.821430324576795,
+    "hand_position_error_mm": 2.3004471906911172,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "other_environment:link10": 1.965095650805937,
+      "other_environment:link8": 0.1452467374422617,
+      "target:link10": 0.25744664603160367,
+      "target:link9": 0.4775624417148851
+    },
+    "table_height_m": 0.20196373048660898,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 41,
+    "arm": "off",
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "scene": "006_mustard_bottle_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.742274738382548,
+    "hand_position_error_mm": 0.0535745794188305,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link9": 30.501433142720295,
+      "occluder:link8": 0.5236941911981261,
+      "target:link9": 0.16315330967714853,
+      "target:link10": 0.3472621521066946
+    },
+    "table_height_m": 0.20194960753705238,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 42,
+    "arm": "support",
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "scene": "006_mustard_bottle_yaw000_external",
+    "result": "failed",
+    "pickup": false,
+    "part_success": false,
+    "total_task_s": 19.301544960588217,
+    "hand_position_error_mm": 0.22593350531541317,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link9": 32.19955016473549,
+      "occluder:link8": 5.9836142933335426,
+      "target:link9": 6.353793094660397,
+      "target:link10": 0.605972613686946
+    },
+    "table_height_m": 0.2019485968174367,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 0.0
+    }
+  },
+  {
+    "trial": 43,
+    "arm": "support",
+    "object": "006_mustard_bottle",
+    "task": "cap",
+    "scene": "006_mustard_bottle_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 15.093932463787496,
+    "hand_position_error_mm": 0.05372031619754733,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.38557616404652423,
+      "target:link9": 0.3239697883040259
+    },
+    "table_height_m": 0.20194763111310898,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 44,
+    "arm": "off",
+    "object": "006_mustard_bottle",
+    "task": "cap",
+    "scene": "006_mustard_bottle_yaw000_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 15.399531805887818,
+    "hand_position_error_mm": 0.07406749467715697,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link10": 0.45433747579652406,
+      "target:link9": 0.3218177613889685
+    },
+    "table_height_m": 0.2019481642942501,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 45,
+    "arm": "off",
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "scene": "006_mustard_bottle_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 16.578405969310552,
+    "hand_position_error_mm": 0.10760268960262236,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 0.3329787497027144,
+      "occluder:link8": 0.038922934829091434,
+      "target:link9": 0.3443711298166843,
+      "target:link10": 0.3447288451543844
+    },
+    "table_height_m": 0.20194877152452972,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 46,
+    "arm": "support",
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "scene": "006_mustard_bottle_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 17.321730988565832,
+    "hand_position_error_mm": 0.0503953640051419,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "occluder:link10": 8.511276890139028,
+      "occluder:link8": 0.011547850127971496,
+      "target:link10": 0.3498673603676876,
+      "target:link9": 0.35074256007404087
+    },
+    "table_height_m": 0.20195067777987585,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 47,
+    "arm": "support",
+    "object": "006_mustard_bottle",
+    "task": "cap",
+    "scene": "006_mustard_bottle_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 15.590520095545799,
+    "hand_position_error_mm": 0.006948513667208625,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.35970424514252625,
+      "target:link10": 0.34547206453695367
+    },
+    "table_height_m": 0.2019478652502958,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  },
+  {
+    "trial": 48,
+    "arm": "off",
+    "object": "006_mustard_bottle",
+    "task": "cap",
+    "scene": "006_mustard_bottle_yaw090_external",
+    "result": "succeeded",
+    "pickup": true,
+    "part_success": true,
+    "total_task_s": 15.692264401819557,
+    "hand_position_error_mm": 0.00673129133130322,
+    "closure_command_issued": true,
+    "contacts_max_sim_penetration_mm": {
+      "target:link9": 0.3659793141111654,
+      "target:link10": 0.3343322867240252
+    },
+    "table_height_m": 0.20194920616196577,
+    "planned_approach_fraction": 1.0,
+    "criterion_force_fraction_by_finger": {
+      "9": 1.0,
+      "10": 1.0
+    }
+  }
+]

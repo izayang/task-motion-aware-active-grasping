@@ -1,0 +1,25 @@
+{
+  "frozen_before_batch": true,
+  "primary": "stable lift AND each finger at each final audit frame has at least 80% recorded normal contact force on requested parts",
+  "mapping_tolerance_m": 0.005,
+  "minimum_force_fraction": 0.8,
+  "audit_scope": "last 30 physics frames / 0.5 seconds of successful lift",
+  "rationale": "User permits secondary contact; prior geometry audit found 3.3-4.6 mm visual/collision mismatch in valid cup-wall contacts. Same operational rule applies to every arm.",
+  "caveat": "Engineering operational definition, not a calibrated universal manipulation metric. Normal-force fraction is not gravity support fraction.",
+  "separately_report": [
+    "stable pickup",
+    "legacy all-contacts 3 mm metric",
+    "5 mm all-contacts metric",
+    "50% and 90% force-fraction sensitivity",
+    "phase-separated unintended environment contacts"
+  ],
+  "time_metrics": [
+    "all-attempt mean (includes failures)",
+    "matched jointly successful completion time",
+    "success within 20/30/45/60 seconds",
+    "observation frames",
+    "view decisions",
+    "compute and path cost"
+  ],
+  "scope": "All six accepted objects and all fifteen part tasks; paired scoring comparison on identical accelerated backend. Fixed yaw fixtures, not broad scene generalization."
+}

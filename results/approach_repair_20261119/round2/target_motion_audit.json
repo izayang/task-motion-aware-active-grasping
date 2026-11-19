@@ -1,0 +1,2994 @@
+[
+  {
+    "global_trial": 1,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 127,
+    "reference_pose": [
+      [
+        0.5000034014690189,
+        -3.593750990878277e-06,
+        0.24201597839561775
+      ],
+      [
+        -1.8043951811599528e-07,
+        9.172450314503267e-07,
+        9.420927391267965e-05,
+        0.9999999955618694
+      ]
+    ],
+    "closure_step": 934,
+    "closure_epoch_s": 1795018974.5158198,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.2118239775565261e-05,
+      "horizontal_m": 1.2118221190452967e-05,
+      "rotation_deg": 0.026037609175265132
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.1343937673267207e-06,
+      "horizontal_m": 2.134296179344653e-06,
+      "rotation_deg": 0.00447183163878537
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000098698547597,
+        -1.1201928245761624e-05,
+        0.24201597920901102
+      ],
+      [
+        -2.191201006482871e-07,
+        8.970445532158786e-07,
+        0.0002824149140594182,
+        0.999999960120481
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 2,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 121,
+    "reference_pose": [
+      [
+        0.5000033286780918,
+        -3.508571606122849e-06,
+        0.24201597839561917
+      ],
+      [
+        -1.8043791215108012e-07,
+        9.172452751747312e-07,
+        9.208341642196769e-05,
+        0.9999999957598852
+      ]
+    ],
+    "closure_step": 915,
+    "closure_epoch_s": 1795018994.499104,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1899547327065529e-05,
+      "horizontal_m": 1.1899528504919135e-05,
+      "rotation_deg": 0.02560682822471225
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.3008171150229004e-06,
+      "horizontal_m": 2.3007271060307017e-06,
+      "rotation_deg": 0.004828796112122416
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000095535646557,
+        -1.0818018314808417e-05,
+        0.24201597920901963
+      ],
+      [
+        -2.1911301904973068e-07,
+        8.970459318634026e-07,
+        0.0002734138050225784,
+        0.9999999626220186
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 3,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000033529417012,
+        -3.5369647729777186e-06,
+        0.24201597839561867
+      ],
+      [
+        -1.804384475594763e-07,
+        9.172451940489591e-07,
+        9.279203577291743e-05,
+        0.999999995694382
+      ]
+    ],
+    "closure_step": 1231,
+    "closure_epoch_s": 1795019019.7663333,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.6813616298807896e-05,
+      "horizontal_m": 1.681361627907394e-05,
+      "rotation_deg": 0.03577287226067082
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.199912646250609e-06,
+      "horizontal_m": 2.199912646250224e-06,
+      "rotation_deg": 0.004603177918612686
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000127653914274,
+        -1.4715923689993188e-05,
+        0.24201597920893236
+      ],
+      [
+        -2.1918494593442486e-07,
+        8.970319120462542e-07,
+        0.0003648081408253044,
+        0.9999999334570816
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 4,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000033650735182,
+        -3.551161341928037e-06,
+        0.24201597839561845
+      ],
+      [
+        -1.804387152522657e-07,
+        9.172451534614389e-07,
+        9.314634537814101e-05,
+        0.9999999956614422
+      ]
+    ],
+    "closure_step": 985,
+    "closure_epoch_s": 1795019041.3162482,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1890613238214064e-05,
+      "horizontal_m": 1.1890612506738738e-05,
+      "rotation_deg": 0.025534758295721736
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.3845008654430845e-06,
+      "horizontal_m": 2.3844956563728822e-06,
+      "rotation_deg": 0.004957874370488733
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000095292348845,
+        -1.0788486552594405e-05,
+        0.2420159792090203
+      ],
+      [
+        -2.1911247422830358e-07,
+        8.970460378654753e-07,
+        0.0002727214106461609,
+        0.999999962811089
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 5,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000033529417012,
+        -3.5369647729777186e-06,
+        0.24201597839561867
+      ],
+      [
+        -1.804384475594763e-07,
+        9.172451940489591e-07,
+        9.279203577291743e-05,
+        0.999999995694382
+      ]
+    ],
+    "closure_step": 1063,
+    "closure_epoch_s": 1795019063.719021,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.3733818136111637e-05,
+      "horizontal_m": 1.373381811202861e-05,
+      "rotation_deg": 0.02938657674279199
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.047057836164256e-06,
+      "horizontal_m": 2.0470578361642556e-06,
+      "rotation_deg": 0.0042864800856261785
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000109039200009,
+        -1.2456979810859465e-05,
+        0.24201597920898282
+      ],
+      [
+        -2.191432558509276e-07,
+        8.970400440316561e-07,
+        0.0003118413852940229,
+        0.9999999513770477
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 6,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 122,
+    "reference_pose": [
+      [
+        0.5000033408098923,
+        -3.522768194375099e-06,
+        0.24201597839561892
+      ],
+      [
+        -1.8043817987442486e-07,
+        9.172452345908149e-07,
+        9.243772612087431e-05,
+        0.9999999957271964
+      ]
+    ],
+    "closure_step": 1045,
+    "closure_epoch_s": 1795019085.9693475,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.2722618620277126e-05,
+      "horizontal_m": 1.272261764650686e-05,
+      "rotation_deg": 0.02729841806946676
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.222851728899082e-06,
+      "horizontal_m": 2.2228441851910536e-06,
+      "rotation_deg": 0.004656858088964902
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000101374893139,
+        -1.1526770790735205e-05,
+        0.2420159792090037
+      ],
+      [
+        -2.1912609348682392e-07,
+        8.970433869234732e-07,
+        0.0002900312111907698,
+        0.9999999579405211
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 7,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000027842558812,
+        1.7695994315954592e-06,
+        0.2420159913090438
+      ],
+      [
+        -2.537378388725467e-07,
+        2.820646830505347e-07,
+        0.7071527121576904,
+        0.7070608472316076
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1277297387481301e-05,
+      "horizontal_m": 1.1277294164079162e-05,
+      "rotation_deg": 0.025107602233560303
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.156752891712827e-06,
+      "horizontal_m": 2.1567360273817344e-06,
+      "rotation_deg": 0.004828006856481437
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000106342389893,
+        6.413910936238155e-06,
+        0.2420159913066055
+      ],
+      [
+        -2.5378673114712306e-07,
+        2.820473735893428e-07,
+        0.7072778326364139,
+        0.7069356883486594
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 74
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 4
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1207,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019110.802194,
+        "wall_elapsed_s": 20.137115580961108,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 1.1277297387481301e-05,
+        "rotation_deg": 0.025107595381955325
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 8,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000027737042977,
+        1.763359113086833e-06,
+        0.2420159913088187
+      ],
+      [
+        -2.537403727537239e-07,
+        2.820723641549461e-07,
+        0.707152543969451,
+        0.7070610154416588
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.0538791187328878e-05,
+      "horizontal_m": 1.0538791104917804e-05,
+      "rotation_deg": 0.023441736220405844
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.4301077192517981e-06,
+      "horizontal_m": 1.4301071121792847e-06,
+      "rotation_deg": 0.0031894972331587865
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000106131363838,
+        6.401422622506051e-06,
+        0.2420159913085651
+      ],
+      [
+        -2.537958123076474e-07,
+        2.820269708314379e-07,
+        0.707277496317258,
+        0.7069360248304276
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 62
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 9
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1070,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019131.3368132,
+        "wall_elapsed_s": 17.85380981909111,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 1.0525673612324579e-05,
+        "rotation_deg": 0.023441733732776172
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 9,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000027842558812,
+        1.7695994315954592e-06,
+        0.2420159913090438
+      ],
+      [
+        -2.537378388725467e-07,
+        2.820646830505347e-07,
+        0.7071527121576904,
+        0.7070608472316076
+      ]
+    ],
+    "closure_step": 946,
+    "closure_epoch_s": 1795019149.638273,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.79533379494703e-06,
+      "horizontal_m": 6.795333559134336e-06,
+      "rotation_deg": 0.015119945323404488
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.8303760023553406e-06,
+      "horizontal_m": 1.8303751271317009e-06,
+      "rotation_deg": 0.004080799394373285
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000070575685006,
+        4.2974086296934595e-06,
+        0.24201599130879914
+      ],
+      [
+        -2.537695854764437e-07,
+        2.8204325087844875e-07,
+        0.7072208244300195,
+        0.7069927195469409
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 10,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000027737042977,
+        1.763359113086833e-06,
+        0.2420159913088187
+      ],
+      [
+        -2.537403727537239e-07,
+        2.820723641549461e-07,
+        0.707152543969451,
+        0.7070610154416588
+      ]
+    ],
+    "closure_step": 1065,
+    "closure_epoch_s": 1795019172.122741,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 7.698837047450917e-06,
+      "horizontal_m": 7.69883704745091e-06,
+      "rotation_deg": 0.017124227493886483
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.556953142329523e-06,
+      "horizontal_m": 1.5569531423295222e-06,
+      "rotation_deg": 0.003468379543289488
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000080599033973,
+        4.890472338141905e-06,
+        0.24201599130851786
+      ],
+      [
+        -2.537794075731948e-07,
+        2.8204651161566474e-07,
+        0.707236800576509,
+        0.7069767378847479
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 11,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 122,
+    "reference_pose": [
+      [
+        0.5000027631530123,
+        1.7571192426964464e-06,
+        0.2420159913084647
+      ],
+      [
+        -2.537452237515066e-07,
+        2.820829658338376e-07,
+        0.7071523757846171,
+        0.7070611836482241
+      ]
+    ],
+    "closure_step": 1040,
+    "closure_epoch_s": 1795019194.1729963,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 7.702529219577422e-06,
+      "horizontal_m": 7.702529012032361e-06,
+      "rotation_deg": 0.017137151450149022
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.8303766937392575e-06,
+      "horizontal_m": 1.8303758200258746e-06,
+      "rotation_deg": 0.00408093478925444
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000078172345974,
+        4.746884734736878e-06,
+        0.24201599130880155
+      ],
+      [
+        -2.5377454041202285e-07,
+        2.820379280459587e-07,
+        0.7072329327034301,
+        0.706980607159462
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 12,
+    "table_source": "known",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000027842558812,
+        1.7695994315954592e-06,
+        0.2420159913090438
+      ],
+      [
+        -2.537378388725467e-07,
+        2.820646830505347e-07,
+        0.7071527121576904,
+        0.7070608472316076
+      ]
+    ],
+    "closure_step": 948,
+    "closure_epoch_s": 1795019214.7061286,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.825446222538521e-06,
+      "horizontal_m": 6.825445905506436e-06,
+      "rotation_deg": 0.015195943541250537
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.9217907529643892e-06,
+      "horizontal_m": 1.921789626077631e-06,
+      "rotation_deg": 0.0042930747754425175
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000070048144223,
+        4.266197117606982e-06,
+        0.2420159913082006
+      ],
+      [
+        -2.537769868146438e-07,
+        2.8206260788159407e-07,
+        0.7072199835708117,
+        0.7069935606764443
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 13,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.49101712019506993,
+        0.040731506313302974,
+        0.21102231649862782
+      ],
+      [
+        0.7582657465425661,
+        0.4522075017499056,
+        0.010326652342406043,
+        -0.46950483834860873
+      ]
+    ],
+    "closure_step": 973,
+    "closure_epoch_s": 1795019235.6389751,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 4.109462493947491e-06,
+      "horizontal_m": 4.08766591397106e-06,
+      "rotation_deg": 0.03970670735855116
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.6085728241603902e-06,
+      "horizontal_m": 1.5346373900306336e-06,
+      "rotation_deg": 0.010562320841837875
+    },
+    "grasp_reference_pose": [
+      [
+        0.4910144376120364,
+        0.040730722720211734,
+        0.21102231650173137
+      ],
+      [
+        0.7581462621597063,
+        0.45240779393441544,
+        0.010202624756681725,
+        -0.4695075501083404
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 14,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.49101712019506993,
+        0.040731506313302974,
+        0.21102231649862782
+      ],
+      [
+        0.7582657465425661,
+        0.4522075017499056,
+        0.010326652342406043,
+        -0.46950483834860873
+      ]
+    ],
+    "closure_step": 926,
+    "closure_epoch_s": 1795019255.9726489,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 3.976816790242284e-06,
+      "horizontal_m": 3.954295114019446e-06,
+      "rotation_deg": 0.038239253940071265
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.4755661632459704e-06,
+      "horizontal_m": 1.413743583652573e-06,
+      "rotation_deg": 0.009098013720296805
+    },
+    "grasp_reference_pose": [
+      [
+        0.4910144130259314,
+        0.040730715530733826,
+        0.21102231650175982
+      ],
+      [
+        0.7581451666979364,
+        0.4524096297054837,
+        0.010201487892434965,
+        -0.46950757481332056
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 15,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.49101712019506993,
+        0.040731506313302974,
+        0.21102231649862782
+      ],
+      [
+        0.7582657465425661,
+        0.4522075017499056,
+        0.010326652342406043,
+        -0.46950483834860873
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 5.613315009721303e-06,
+      "horizontal_m": 5.597381895742669e-06,
+      "rotation_deg": 0.0563193999913344
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.0360656502633557e-06,
+      "horizontal_m": 1.9917174676607084e-06,
+      "rotation_deg": 0.01604352709801991
+    },
+    "grasp_reference_pose": [
+      [
+        0.49101349063359134,
+        0.040730445702311276,
+        0.21102231650282718
+      ],
+      [
+        0.7581040635117401,
+        0.4524785029843575,
+        0.010158834520223713,
+        -0.46950849971562075
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 72
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 9
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1030,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019278.2404325,
+        "wall_elapsed_s": 17.18045353097841,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 5.43968950510787e-06,
+        "rotation_deg": 0.054418616442737114
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 16,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.49101711406423887,
+        0.04073150452438072,
+        0.2110223164986349
+      ],
+      [
+        0.7582654735634167,
+        0.45220795948311754,
+        0.010326368921867208,
+        -0.46950484458272845
+      ]
+    ],
+    "closure_step": 1086,
+    "closure_epoch_s": 1795019299.0393648,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 5.549546139335442e-06,
+      "horizontal_m": 5.533429408266035e-06,
+      "rotation_deg": 0.05560537841188969
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.1454840167037146e-06,
+      "horizontal_m": 2.1034440711475654e-06,
+      "rotation_deg": 0.017334470954466386
+    },
+    "grasp_reference_pose": [
+      [
+        0.49101366902557475,
+        0.040730497903026255,
+        0.21102231650262074
+      ],
+      [
+        0.7581120136783098,
+        0.4524651826434094,
+        0.010167084023434822,
+        -0.4695083211345085
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 65
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1021,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019297.9562292,
+        "wall_elapsed_s": 17.030349148903042,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 5.392781239682864e-06,
+        "rotation_deg": 0.054057408118953834
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 17,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.4732286491811042,
+        -0.014844605124762983,
+        0.21102203513284978
+      ],
+      [
+        0.6771976104192545,
+        0.5665432164415972,
+        -0.06410266782033082,
+        -0.4651053948566684
+      ]
+    ],
+    "closure_step": 1073,
+    "closure_epoch_s": 1795019322.3224561,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.821318295055602e-06,
+      "horizontal_m": 6.816379476215832e-06,
+      "rotation_deg": 0.09071081040737645
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 9.200803980556687e-06,
+      "horizontal_m": 9.1990662524319e-06,
+      "rotation_deg": 0.13730424796259336
+    },
+    "grasp_reference_pose": [
+      [
+        0.4732260068684656,
+        -0.014849834371673953,
+        0.21102203513569082
+      ],
+      [
+        0.6776062375123106,
+        0.5660544203782462,
+        -0.06376704313615862,
+        -0.4651515282833424
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 18,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.47322865317630874,
+        -0.014844597203877373,
+        0.21102203513284548
+      ],
+      [
+        0.6771969914713925,
+        0.566543956278054,
+        -0.06410317594649513,
+        -0.46510532482490236
+      ]
+    ],
+    "closure_step": 1077,
+    "closure_epoch_s": 1795019345.2071855,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.83523983187642e-06,
+      "horizontal_m": 6.83026076148167e-06,
+      "rotation_deg": 0.0908360014139794
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.9323239778839775e-06,
+      "horizontal_m": 2.9223690126694864e-06,
+      "rotation_deg": 0.04673519698380128
+    },
+    "grasp_reference_pose": [
+      [
+        0.4732259787853413,
+        -0.014849889848821681,
+        0.21102203513572082
+      ],
+      [
+        0.6776105727212361,
+        0.5660492307960753,
+        -0.06376348069257173,
+        -0.46515201663707517
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 19,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "review_required",
+    "reference_step": 122,
+    "reference_pose": [
+      [
+        0.47322865717148815,
+        -0.014844589282998508,
+        0.21102203513284115
+      ],
+      [
+        0.6771963725240951,
+        0.5665446961121955,
+        -0.06410368407145657,
+        -0.465105254792734
+      ]
+    ],
+    "closure_step": 1221,
+    "closure_epoch_s": 1795019370.572865,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.0022426210545895987,
+      "horizontal_m": 0.0022333003605698467,
+      "rotation_deg": 30.252515193494283
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 0.0022416014809178617,
+      "horizontal_m": 0.00223227653004825,
+      "rotation_deg": 30.346485843629385
+    },
+    "grasp_reference_pose": [
+      [
+        0.4732256537340642,
+        -0.014850531821878456,
+        0.2110220351360682
+      ],
+      [
+        0.6776607392177877,
+        0.5659891717223412,
+        -0.06372225389194076,
+        -0.465157666146427
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": true,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 27
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_occluder",
+        "frames": 1
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 994,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019366.789669,
+        "wall_elapsed_s": 16.587245965376496,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 7.134919089098867e-06,
+        "rotation_deg": 0.0950207674814577
+      },
+      {
+        "step": 1021,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019367.239778,
+        "wall_elapsed_s": 17.03735373308882,
+        "kinds": [
+          "target_occluder"
+        ],
+        "translation_m": 0.0007577020607345662,
+        "rotation_deg": 0.7216595022309982
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 20,
+    "table_source": "known",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.4732286491811042,
+        -0.014844605124762983,
+        0.21102203513284978
+      ],
+      [
+        0.6771976104192545,
+        0.5665432164415972,
+        -0.06410266782033082,
+        -0.4651053948566684
+      ]
+    ],
+    "closure_step": 1217,
+    "closure_epoch_s": 1795019396.106961,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.9359847912338417e-05,
+      "horizontal_m": 1.93588162760351e-05,
+      "rotation_deg": 0.17811543385264583
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.265236716130332e-05,
+      "horizontal_m": 2.2651611348529377e-05,
+      "rotation_deg": 0.2685753841757645
+    },
+    "grasp_reference_pose": [
+      [
+        0.47322575808944767,
+        -0.01485032575180367,
+        0.21102203513595671
+      ],
+      [
+        0.6776446360037439,
+        0.5660084515871068,
+        -0.06373548803613016,
+        -0.4651558530128539
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 12
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 990,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019392.3227355,
+        "wall_elapsed_s": 16.511916753835976,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 6.417741861826167e-06,
+        "rotation_deg": 0.0832246968185277
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 21,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.49965221083093125,
+        0.00037822803022860015,
+        0.21217530849763158
+      ],
+      [
+        -0.014288449896877749,
+        -0.014420920371871909,
+        -0.00023119344840685316,
+        0.9997938906618513
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.128275721264853e-06,
+      "horizontal_m": 6.128275721264853e-06,
+      "rotation_deg": 0.005243682845976463
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.4819152994087506e-06,
+      "horizontal_m": 2.4819152994087506e-06,
+      "rotation_deg": 0.002123723460563667
+    },
+    "grasp_reference_pose": [
+      [
+        0.49965584122175594,
+        0.00037788713904364404,
+        0.2121753084976315
+      ],
+      [
+        -0.014288842526917353,
+        -0.014420531338337794,
+        -0.0002584146212413737,
+        0.9997938839966188
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 66
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1087,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019419.3893547,
+        "wall_elapsed_s": 18.13262967998162,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 5.64241103347202e-06,
+        "rotation_deg": 0.004827931668169121
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 22,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.4996522166578255,
+        0.0003782274832642938,
+        0.21217530849763158
+      ],
+      [
+        -0.014288450527049754,
+        -0.014420919747488898,
+        -0.00023123713785827866,
+        0.9997938906517476
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 5.981931313995484e-06,
+      "horizontal_m": 5.981931313995484e-06,
+      "rotation_deg": 0.0051184569622370665
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 3.3306134387186466e-06,
+      "horizontal_m": 3.3306134387186466e-06,
+      "rotation_deg": 0.0028499102430243534
+    },
+    "grasp_reference_pose": [
+      [
+        0.49965485636600787,
+        0.00037797963815689085,
+        0.21217530849763153
+      ],
+      [
+        -0.014288736012421244,
+        -0.014420636879252597,
+        -0.00025102986279143823,
+        0.9997938858780704
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 63
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 15
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1069,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019439.9230886,
+        "wall_elapsed_s": 17.830130521208048,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 5.531191438754848e-06,
+        "rotation_deg": 0.0047327626597526646
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 23,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.49965221083093125,
+        0.00037822803022860015,
+        0.21217530849763158
+      ],
+      [
+        -0.014288449896877749,
+        -0.014420920371871909,
+        -0.00023119344840685316,
+        0.9997938906618513
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 7.638610066652393e-06,
+      "horizontal_m": 7.638610066652393e-06,
+      "rotation_deg": 0.006536085771486968
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.2888843631468793e-06,
+      "horizontal_m": 2.2888843631468793e-06,
+      "rotation_deg": 0.0019586006608984814
+    },
+    "grasp_reference_pose": [
+      [
+        0.4996575371199322,
+        0.00037772781965770815,
+        0.21217530849763147
+      ],
+      [
+        -0.014289025944895672,
+        -0.01442034959321837,
+        -0.0002711313030152245,
+        0.9997938806288884
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 265
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 12
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1123,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019461.2078993,
+        "wall_elapsed_s": 18.732449841685593,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 5.853146444627107e-06,
+        "rotation_deg": 0.0050082560035461235
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 24,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.4996522166578255,
+        0.0003782274832642938,
+        0.21217530849763158
+      ],
+      [
+        -0.014288450527049754,
+        -0.014420919747488898,
+        -0.00023123713785827866,
+        0.9997938906517476
+      ]
+    ],
+    "closure_step": 1709,
+    "closure_epoch_s": 1795019496.105836,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 8.61627677961866e-06,
+      "horizontal_m": 8.61627677961866e-06,
+      "rotation_deg": 0.007519501257222977
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.878772269751824e-06,
+      "horizontal_m": 1.8356265816630657e-06,
+      "rotation_deg": 0.0020352151525992366
+    },
+    "grasp_reference_pose": [
+      [
+        0.4996589825028557,
+        0.0003775919966001884,
+        0.21217530849763144
+      ],
+      [
+        -0.014289182271222955,
+        -0.014420194689008561,
+        -0.0002819698008346365,
+        0.9997938776308756
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 10
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1436,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019491.5564969,
+        "wall_elapsed_s": 23.945028536953032,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 7.679590988519723e-06,
+        "rotation_deg": 0.00657115427104467
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 25,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4996212739989076,
+        -0.0003681263203825442,
+        0.2121758128434545
+      ],
+      [
+        -8.378332736117585e-05,
+        -0.020092049548895312,
+        0.7069575190416215,
+        0.7069705572340297
+      ]
+    ],
+    "closure_step": 1558,
+    "closure_epoch_s": 1795019524.723384,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.4184546892334513e-06,
+      "horizontal_m": 1.4180683410576555e-06,
+      "rotation_deg": 0.001698676594611517
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 4.7529692209101446e-07,
+      "horizontal_m": 4.7357725433432806e-07,
+      "rotation_deg": 0.0013560301666822416
+    },
+    "grasp_reference_pose": [
+      [
+        0.49962126228456155,
+        -0.0003690707788600462,
+        0.21217581554690546
+      ],
+      [
+        -8.412520068010307e-05,
+        -0.02009149319624406,
+        0.706963434961453,
+        0.7069646571446124
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 54
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1487,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019523.5391536,
+        "wall_elapsed_s": 24.791183181572706,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 1.4184546892334513e-06,
+        "rotation_deg": 0.001698676594611517
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 26,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4996212739989076,
+        -0.0003681263203825442,
+        0.2121758128434545
+      ],
+      [
+        -8.378332736117585e-05,
+        -0.020092049548895312,
+        0.7069575190416215,
+        0.7069705572340297
+      ]
+    ],
+    "closure_step": 1143,
+    "closure_epoch_s": 1795019549.0409453,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.092860364105414e-06,
+      "horizontal_m": 1.0922589605056366e-06,
+      "rotation_deg": 0.0014323258454689686
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.367459567485043e-07,
+      "horizontal_m": 5.353305230697653e-07,
+      "rotation_deg": 0.0013419822643535176
+    },
+    "grasp_reference_pose": [
+      [
+        0.49962126732738993,
+        -0.0003686832465731791,
+        0.21217581554690557
+      ],
+      [
+        -8.419269384542862e-05,
+        -0.020091492913505038,
+        0.7069610600584737,
+        0.7069670320355087
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 54
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1076,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019547.9229064,
+        "wall_elapsed_s": 17.944853282067925,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 9.143919487128267e-07,
+        "rotation_deg": 0.0009608971108076174
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 27,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4996212739989076,
+        -0.0003681263203825442,
+        0.2121758128434545
+      ],
+      [
+        -8.378332736117585e-05,
+        -0.020092049548895312,
+        0.7069575190416215,
+        0.7069705572340297
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.002358561581889306,
+      "horizontal_m": 0.0023539172371164056,
+      "rotation_deg": 10.553457477997346
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 0.0023577540428312577,
+      "horizontal_m": 0.0023531061435893624,
+      "rotation_deg": 10.552455012817287
+    },
+    "grasp_reference_pose": [
+      [
+        0.4996212567495643,
+        -0.00036893819759137373,
+        0.21217578166149428
+      ],
+      [
+        -7.780167857496425e-05,
+        -0.020098474779405576,
+        0.7069610203004068,
+        0.7069668740713728
+      ]
+    ],
+    "has_direct_target_contact": true,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_target_finger",
+        "frames": 3
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1181,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019573.9745915,
+        "wall_elapsed_s": 19.69403318874538,
+        "kinds": [
+          "robot_target_finger"
+        ],
+        "translation_m": 0.00012373506963401557,
+        "rotation_deg": 0.4133047027245662
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 28,
+    "table_source": "known",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4996212739989076,
+        -0.0003681263203825442,
+        0.2121758128434545
+      ],
+      [
+        -8.378332736117585e-05,
+        -0.020092049548895312,
+        0.7069575190416215,
+        0.7069705572340297
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.4898134180198753e-06,
+      "horizontal_m": 1.4894870613259828e-06,
+      "rotation_deg": 0.001660064445436143
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.033725605617097e-07,
+      "horizontal_m": 5.022307374354026e-07,
+      "rotation_deg": 0.0013540387067530737
+    },
+    "grasp_reference_pose": [
+      [
+        0.4996212617281229,
+        -0.0003691135380502815,
+        0.21217581554690543
+      ],
+      [
+        -8.411775405040975e-05,
+        -0.020091493227425723,
+        0.7069636969878156,
+        0.7069643951186055
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 29,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "review_required",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5025058209923924,
+        0.0022034360121695835,
+        0.297157418927972
+      ],
+      [
+        -0.011628441940868517,
+        0.012871055634837245,
+        0.000697550960311041,
+        0.9998493029889707
+      ]
+    ],
+    "closure_step": 1056,
+    "closure_epoch_s": 1795019622.9059644,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.14350385188120116,
+      "horizontal_m": 0.13334742014005496,
+      "rotation_deg": 120.24539418179828
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 0.14343010890764996,
+      "horizontal_m": 0.13326782638432424,
+      "rotation_deg": 120.28200955915483
+    },
+    "grasp_reference_pose": [
+      [
+        0.5025082419024868,
+        0.002106950542714195,
+        0.29715741894333
+      ],
+      [
+        -0.011644115850236158,
+        0.012856881690759986,
+        0.0019156553350301196,
+        0.9998477111159946
+      ]
+    ],
+    "has_direct_target_contact": true,
+    "has_target_occluder_contact": true,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_target_nonfinger",
+        "frames": 2
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "target_occluder",
+        "frames": 22
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 774,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019618.205865,
+        "wall_elapsed_s": 12.924256224185228,
+        "kinds": [
+          "robot_target_nonfinger"
+        ],
+        "translation_m": 0.005599117133545805,
+        "rotation_deg": 3.2775672601778227
+      },
+      {
+        "step": 804,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019618.7058475,
+        "wall_elapsed_s": 13.424238956999034,
+        "kinds": [
+          "target_occluder"
+        ],
+        "translation_m": 0.03754689281308959,
+        "rotation_deg": 22.247022646677653
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 30,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5025058209923924,
+        0.0022034360121695835,
+        0.297157418927972
+      ],
+      [
+        -0.011628441940868517,
+        0.012871055634837245,
+        0.000697550960311041,
+        0.9998493029889707
+      ]
+    ],
+    "closure_step": 882,
+    "closure_epoch_s": 1795019643.2402837,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.00018494122203060407,
+      "horizontal_m": 0.00018494112438079358,
+      "rotation_deg": 0.26326002595539766
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 9.478808068297337e-05,
+      "horizontal_m": 9.478789012931086e-05,
+      "rotation_deg": 0.13284054430296627
+    },
+    "grasp_reference_pose": [
+      [
+        0.5025080756791921,
+        0.00211329616149215,
+        0.2971574189423217
+      ],
+      [
+        -0.011643086103767858,
+        0.012857813958177247,
+        0.001835587015997113,
+        0.999847861320163
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 65
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 817,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019642.157067,
+        "wall_elapsed_s": 13.642251919955015,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 0.00018224184920731108,
+        "rotation_deg": 0.2601428394723113
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 31,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5025058209923924,
+        0.0022034360121695835,
+        0.297157418927972
+      ],
+      [
+        -0.011628441940868517,
+        0.012871055634837245,
+        0.000697550960311041,
+        0.9998493029889707
+      ]
+    ],
+    "closure_step": 768,
+    "closure_epoch_s": 1795019661.5055451,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.00014316034970845195,
+      "horizontal_m": 0.0001431602960599942,
+      "rotation_deg": 0.2041568497730268
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 4.640510803698799e-05,
+      "horizontal_m": 4.640494248941512e-05,
+      "rotation_deg": 0.06418294392005619
+    },
+    "grasp_reference_pose": [
+      [
+        0.5025082488499432,
+        0.0021066861377897093,
+        0.297157418943372
+      ],
+      [
+        -0.011644158753687801,
+        0.01285684284542863,
+        0.0019189914345298066,
+        0.9998477047184942
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 32,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5025058273116253,
+        0.002203171729822139,
+        0.2971574189280141
+      ],
+      [
+        -0.011628484921585363,
+        0.012871016814735303,
+        0.0007008893934000025,
+        0.9998493006541743
+      ]
+    ],
+    "closure_step": 776,
+    "closure_epoch_s": 1795019679.4393446,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.00014466486728145547,
+      "horizontal_m": 0.00014466481419097584,
+      "rotation_deg": 0.2063286475641558
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.345875733218924e-05,
+      "horizontal_m": 5.3458613630092663e-05,
+      "rotation_deg": 0.07438169386803785
+    },
+    "grasp_reference_pose": [
+      [
+        0.5025081102273953,
+        0.0021119741733282927,
+        0.29715741894253184
+      ],
+      [
+        -0.011643300644357124,
+        0.012857619739052922,
+        0.0018522682214651234,
+        0.9998478305558235
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 33,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000020551704248,
+        -6.950394608240876e-07,
+        0.29718423857715837
+      ],
+      [
+        7.355985548368861e-06,
+        5.286648082834051e-06,
+        0.7071101817060472,
+        0.7071033805926696
+      ]
+    ],
+    "closure_step": 904,
+    "closure_epoch_s": 1795019699.5055242,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1512349113203915e-06,
+      "horizontal_m": 1.1507741775747388e-06,
+      "rotation_deg": 0.0015252135111482146
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.109819778399989e-06,
+      "horizontal_m": 1.0956165325842234e-06,
+      "rotation_deg": 0.0008876142239773565
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000025295221483,
+        -1.3215909433361175e-06,
+        0.2971842385771565
+      ],
+      [
+        7.355946094335566e-06,
+        5.2867029949009925e-06,
+        0.7071154566403001,
+        0.7070981055683297
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 34,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000020551704248,
+        -6.950394608240876e-07,
+        0.29718423857715837
+      ],
+      [
+        7.355985548368861e-06,
+        5.286648082834051e-06,
+        0.7071101817060472,
+        0.7071033805926696
+      ]
+    ],
+    "closure_step": 925,
+    "closure_epoch_s": 1795019720.1222074,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1973732134790396e-06,
+      "horizontal_m": 1.196930239895985e-06,
+      "rotation_deg": 0.0015713128156093759
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.1025978760438375e-06,
+      "horizontal_m": 1.088300184589202e-06,
+      "rotation_deg": 0.000894971457128188
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000025511993933,
+        -1.3502232890224494e-06,
+        0.2971842385771564
+      ],
+      [
+        7.355944290540779e-06,
+        5.286705503112078e-06,
+        0.7071156976965536,
+        0.707097864506079
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 35,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000020551704248,
+        -6.950394608240876e-07,
+        0.29718423857715837
+      ],
+      [
+        7.355985548368861e-06,
+        5.286648082834051e-06,
+        0.7071101817060472,
+        0.7071033805926696
+      ]
+    ],
+    "closure_step": 839,
+    "closure_epoch_s": 1795019739.3055918,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.1280847622031694e-06,
+      "horizontal_m": 1.1280847622031694e-06,
+      "rotation_deg": 0.0014981915241583077
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.1176450652444258e-06,
+      "horizontal_m": 1.1035398206150977e-06,
+      "rotation_deg": 0.0008165790378700886
+    },
+    "grasp_reference_pose": [
+      [
+        0.50000259072846,
+        -1.402435127106724e-06,
+        0.2971842385771562
+      ],
+      [
+        7.3559410023478015e-06,
+        5.2867100789935265e-06,
+        0.7071161372691427,
+        0.7070974249221305
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 36,
+    "table_source": "known",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000020551704248,
+        -6.950394608240876e-07,
+        0.29718423857715837
+      ],
+      [
+        7.355985548368861e-06,
+        5.286648082834051e-06,
+        0.7071101817060472,
+        0.7071033805926696
+      ]
+    ],
+    "closure_step": 780,
+    "closure_epoch_s": 1795019757.3222883,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 1.0182352427390265e-06,
+      "horizontal_m": 1.0182352427390265e-06,
+      "rotation_deg": 0.001406516354722762
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.0808591552166133e-06,
+      "horizontal_m": 1.064807310248367e-06,
+      "rotation_deg": 0.0008714097508191364
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000024785168248,
+        -1.2542205861820112e-06,
+        0.2971842385771567
+      ],
+      [
+        7.3559503357624104e-06,
+        5.286697089181215e-06,
+        0.7071148894482301,
+        0.7070986727738627
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 37,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4991004521296224,
+        -1.2478661393549008e-05,
+        0.21043974951330013
+      ],
+      [
+        0.0007092082880971523,
+        -0.04167764500847495,
+        -0.00016300965876915363,
+        0.9991308444633279
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.00014377660197240554,
+      "horizontal_m": 0.00014377659946934252,
+      "rotation_deg": 0.14546221346662724
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 1.758850804178696e-05,
+      "horizontal_m": 1.758848761667228e-05,
+      "rotation_deg": 0.02864088087789583
+    },
+    "grasp_reference_pose": [
+      [
+        0.49897533607923283,
+        3.975256401520956e-06,
+        0.21043974948962796
+      ],
+      [
+        0.0006619501435916939,
+        -0.041678426289185645,
+        -0.001295899222116694,
+        0.99913001718959
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [],
+    "contact_events": [],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 38,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.4991004521296224,
+        -1.2478661393549008e-05,
+        0.21043974951330013
+      ],
+      [
+        0.0007092082880971523,
+        -0.04167764500847495,
+        -0.00016300965876915363,
+        0.9991308444633279
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.000174109703992447,
+      "horizontal_m": 0.00017410970192546893,
+      "rotation_deg": 0.17623583682903501
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.4003624874961654e-05,
+      "horizontal_m": 2.400360991361784e-05,
+      "rotation_deg": 0.03222281175626389
+    },
+    "grasp_reference_pose": [
+      [
+        0.49895164527369257,
+        7.2494817775639334e-06,
+        0.2104397494851597
+      ],
+      [
+        0.0006530101619769179,
+        -0.04167856805489328,
+        -0.001510209238114562,
+        0.9991297162084006
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 141
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 23
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 2063,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019828.957222,
+        "wall_elapsed_s": 34.406663017813116,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 0.00017241895768490512,
+        "rotation_deg": 0.17504516819260438
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 39,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "ablation_arm": "table_proposals",
+    "physical_success": true,
+    "status": "review_required",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.4991003606796205,
+        -1.2467150313850464e-05,
+        0.2104397495132828
+      ],
+      [
+        0.0007091737202467999,
+        -0.04167764559955478,
+        -0.0001638383400763398,
+        0.999130844327664
+      ]
+    ],
+    "closure_step": 1412,
+    "closure_epoch_s": 1795019856.5063987,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.019331648016287655,
+      "horizontal_m": 0.008398206568700058,
+      "rotation_deg": 27.047369957446268
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 0.01933346298226564,
+      "horizontal_m": 0.008402383526122678,
+      "rotation_deg": 27.07046255761966
+    },
+    "grasp_reference_pose": [
+      [
+        0.4990228063367269,
+        -2.433544347993924e-06,
+        0.21043974949859487
+      ],
+      [
+        0.0006798717895409946,
+        -0.0416781363172407,
+        -0.0008662775726108917,
+        0.9991304821146427
+      ]
+    ],
+    "has_direct_target_contact": true,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 161
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_target_finger",
+        "frames": 57
+      },
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_target_nonfinger",
+        "frames": 29
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1141,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019851.989505,
+        "wall_elapsed_s": 19.032887826208025,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 9.379500753757764e-05,
+        "rotation_deg": 0.09661137555326399
+      },
+      {
+        "step": 1354,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.5398147,
+        "wall_elapsed_s": 22.583198041189462,
+        "kinds": [
+          "robot_occluder",
+          "robot_target_finger"
+        ],
+        "translation_m": 0.0007788902109959569,
+        "rotation_deg": 0.8487009462153876
+      },
+      {
+        "step": 1357,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.5892162,
+        "wall_elapsed_s": 22.63259979430586,
+        "kinds": [
+          "robot_target_finger"
+        ],
+        "translation_m": 0.0012718678313228676,
+        "rotation_deg": 2.456138259729023
+      },
+      {
+        "step": 1358,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.6059618,
+        "wall_elapsed_s": 22.649345090147108,
+        "kinds": [
+          "robot_occluder",
+          "robot_target_finger"
+        ],
+        "translation_m": 0.0013340691027449168,
+        "rotation_deg": 2.8840149319296233
+      },
+      {
+        "step": 1359,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.6224916,
+        "wall_elapsed_s": 22.665875188075006,
+        "kinds": [
+          "robot_target_finger"
+        ],
+        "translation_m": 0.001392841429699082,
+        "rotation_deg": 3.467176715811771
+      },
+      {
+        "step": 1360,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.6393666,
+        "wall_elapsed_s": 22.682749786414206,
+        "kinds": [
+          "robot_occluder",
+          "robot_target_finger"
+        ],
+        "translation_m": 0.0015077913104431585,
+        "rotation_deg": 4.116883726517579
+      },
+      {
+        "step": 1364,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.706179,
+        "wall_elapsed_s": 22.749562537297606,
+        "kinds": [
+          "robot_target_finger"
+        ],
+        "translation_m": 0.0023950767475116866,
+        "rotation_deg": 7.011544413000669
+      },
+      {
+        "step": 1369,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019855.7893038,
+        "wall_elapsed_s": 22.832687202375382,
+        "kinds": [
+          "robot_occluder",
+          "robot_target_finger"
+        ],
+        "translation_m": 0.004830033644978041,
+        "rotation_deg": 11.126751563936391
+      },
+      {
+        "step": 1383,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019856.0228393,
+        "wall_elapsed_s": 23.066222618333995,
+        "kinds": [
+          "robot_occluder",
+          "robot_target_finger",
+          "robot_target_nonfinger"
+        ],
+        "translation_m": 0.017468550170904835,
+        "rotation_deg": 25.86607670171223
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 40,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 122,
+    "reference_pose": [
+      [
+        0.4991005435796114,
+        -1.249017171654642e-05,
+        0.21043974951331748
+      ],
+      [
+        0.0007092428559789115,
+        -0.04167764441736326,
+        -0.00016218097669933704,
+        0.9991308445983048
+      ]
+    ],
+    "closure_step": 1427,
+    "closure_epoch_s": 1795019885.5733545,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 0.00010404183041777566,
+      "horizontal_m": 0.0001040418286803516,
+      "rotation_deg": 0.10539298347349828
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 2.3353530215286815e-05,
+      "horizontal_m": 2.3353522487257457e-05,
+      "rotation_deg": 0.032043512303684185
+    },
+    "grasp_reference_pose": [
+      [
+        0.4990205198005666,
+        -2.1294961823132527e-06,
+        0.21043974949816255
+      ],
+      [
+        0.000679008297670343,
+        -0.041678150465364834,
+        -0.0008869774634945266,
+        0.9991304639497773
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 155
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1160,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019881.1227498,
+        "wall_elapsed_s": 19.358171715866774,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 9.573275588267475e-05,
+        "rotation_deg": 0.09860547211717113
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 41,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "hand_sweep",
+    "physical_success": true,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000143618760834,
+        -0.0008769580533666409,
+        0.21043872824966464
+      ],
+      [
+        0.029929964670406827,
+        -0.028899085235297366,
+        0.7065030884016286,
+        0.706485970254436
+      ]
+    ],
+    "closure_step": 1082,
+    "closure_epoch_s": 1795019909.105685,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.121241337662582e-06,
+      "horizontal_m": 6.121241337661475e-06,
+      "rotation_deg": 0.03486753362914255
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.653746096252387e-06,
+      "horizontal_m": 5.565573564299278e-06,
+      "rotation_deg": 0.03452040182340543
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000113129760869,
+        -0.0008723140030444233,
+        0.210438728246325
+      ],
+      [
+        0.02993100804299394,
+        -0.028898003335809577,
+        0.7065286095544494,
+        0.7064604476131627
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 21
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1018,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019908.0406907,
+        "wall_elapsed_s": 16.993566934019327,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 3.932332847052064e-06,
+        "rotation_deg": 0.026160984115862776
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 42,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 124,
+    "reference_pose": [
+      [
+        0.5000143573675528,
+        -0.0008769511997195513,
+        0.2104387282496597
+      ],
+      [
+        0.029929966210057952,
+        -0.02889908363884976,
+        0.7065031260618765,
+        0.7064859325933504
+      ]
+    ],
+    "closure_step": 1125,
+    "closure_epoch_s": 1795019933.1224415,
+    "closure_source": "recorded_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 6.459184734621064e-06,
+      "horizontal_m": 6.4591847346198975e-06,
+      "rotation_deg": 0.03491939190670819
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.652988174296788e-06,
+      "horizontal_m": 5.564788594628476e-06,
+      "rotation_deg": 0.03452392018699354
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000111187917964,
+        -0.0008720175827361523,
+        0.2104387282461118
+      ],
+      [
+        0.02993107464627195,
+        -0.0288979342705146,
+        0.7065302386884867,
+        0.7064588183214974
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 55
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 1055,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019931.9571898,
+        "wall_elapsed_s": 17.60404253890738,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 4.1912804187123605e-06,
+        "rotation_deg": 0.025267608458011633
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 43,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "ablation_arm": "table_proposals",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 123,
+    "reference_pose": [
+      [
+        0.5000143618760834,
+        -0.0008769580533666409,
+        0.21043872824966464
+      ],
+      [
+        0.029929964670406827,
+        -0.028899085235297366,
+        0.7065030884016286,
+        0.706485970254436
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 5.462060354543862e-06,
+      "horizontal_m": 5.462060354542875e-06,
+      "rotation_deg": 0.03488425654497686
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 5.889535401263684e-06,
+      "horizontal_m": 5.804935889816452e-06,
+      "rotation_deg": 0.034534604625280324
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000115439435912,
+        -0.0008726664654139665,
+        0.21043872824657853
+      ],
+      [
+        0.0299309288491702,
+        -0.028898085456639844,
+        0.7065266724525935,
+        0.7064623848926652
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 149
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 26
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 894,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019950.822408,
+        "wall_elapsed_s": 14.921855149790645,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 3.508286977651596e-06,
+        "rotation_deg": 0.028891109480564718
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  },
+  {
+    "global_trial": 44,
+    "table_source": "known",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "ablation_arm": "hand_sweep",
+    "physical_success": false,
+    "status": "below_review_trigger",
+    "reference_step": 122,
+    "reference_pose": [
+      [
+        0.5000143663846353,
+        -0.0008769649070057414,
+        0.21043872824966955
+      ],
+      [
+        0.02992996313075597,
+        -0.028899086831740646,
+        0.7065030507414348,
+        0.7064860079154637
+      ]
+    ],
+    "closure_step": null,
+    "closure_epoch_s": null,
+    "closure_source": "recorded_execution_without_closure_command",
+    "preclosure_maximum": {
+      "translation_m": 5.483166445862791e-06,
+      "horizontal_m": 5.4831664458618006e-06,
+      "rotation_deg": 0.03986164313791301
+    },
+    "grasp_approach_maximum": {
+      "translation_m": 6.871754204019629e-06,
+      "horizontal_m": 6.789518692117514e-06,
+      "rotation_deg": 0.039620392008639385
+    },
+    "grasp_reference_pose": [
+      [
+        0.5000115368701099,
+        -0.0008726556742970211,
+        0.21043872824657076
+      ],
+      [
+        0.02993093127315766,
+        -0.028898082943073847,
+        0.7065267317438977,
+        0.706462325596081
+      ]
+    ],
+    "has_direct_target_contact": false,
+    "has_target_occluder_contact": false,
+    "contact_frames": [
+      {
+        "phase": "grasp_execution",
+        "kind": "robot_occluder",
+        "frames": 171
+      },
+      {
+        "phase": "finished",
+        "kind": "robot_occluder",
+        "frames": 25
+      }
+    ],
+    "contact_events": [
+      {
+        "step": 878,
+        "phase": "grasp_execution",
+        "epoch_s": 1795019969.6559749,
+        "wall_elapsed_s": 14.653455145191401,
+        "kinds": [
+          "robot_occluder"
+        ],
+        "translation_m": 3.5087784046096212e-06,
+        "rotation_deg": 0.029079203747444805
+      }
+    ],
+    "automatic_failure": false,
+    "limitation": "Review inferred closure when fingers are already displaced by collision; no causality is inferred from contact counts alone."
+  }
+]

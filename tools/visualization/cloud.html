@@ -1,0 +1,43 @@
+<div id="grasp-observed-cloud">
+  <h3>遮挡中的物体怎样逐帧出现</h3>
+  <div class="viz-controls">
+    <label class="form-label">观测案例<select class="form-select" data-case aria-label="点云案例"></select></label>
+    <label class="form-label">点云范围<select class="form-select" data-mode><option value="memory">累积的真实观测</option><option value="current">只看当前帧</option></select></label>
+  </div>
+  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>播放</button><span class="text-small text-muted">逐帧播放 · 非实时速度</span></div>
+  <label class="form-label"><span class="sr-only">观测帧</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="点云观测帧"></label>
+  <div class="cloud-stage"><canvas data-cloud role="img" aria-label="可旋转的已观测三维点云；无点处未补画隐藏模型"></canvas><div class="sensor"><span class="text-small">本帧深度＋可见部位</span><canvas data-image width="160" height="120" role="img" aria-label="记录的本帧深度与部位标签"></canvas></div></div>
+  <div class="viz-row"><span class="cloud-key"><i></i>指定部位</span><span class="cloud-key other"><i></i>其他已见部位</span><span class="text-small text-muted">拖动旋转 · 滚轮缩放</span><button type="button" class="btn btn-ghost" data-orbit="top">俯视</button><button type="button" class="btn btn-ghost" data-orbit="oblique">斜视</button></div>
+  <div data-detail class="text-small tabular-nums" aria-live="polite"></div>
+  <script type="application/octet-stream" data-payload>__DATA__</script>
+</div>
+<style>
+#grasp-observed-cloud .cloud-stage{position:relative;min-width:0}
+#grasp-observed-cloud [data-cloud]{display:block;touch-action:none;cursor:grab}
+#grasp-observed-cloud .sensor{position:absolute;top:4px;right:4px;display:flex;flex-direction:column;align-items:flex-end;pointer-events:none}
+#grasp-observed-cloud [data-image]{width:128px;height:96px;image-rendering:pixelated}
+#grasp-observed-cloud .cloud-key{display:inline-flex;align-items:center;gap:6px}
+#grasp-observed-cloud .cloud-key i{width:8px;height:8px;background:var(--viz-series-1);border-radius:50%}
+#grasp-observed-cloud .other i{background:var(--viz-series-2)}
+@media(max-width:430px){#grasp-observed-cloud .sensor{position:static;align-items:flex-start}#grasp-observed-cloud [data-image]{width:160px;height:120px}}
+</style>
+<script>
+(async()=>{const root=document.getElementById('grasp-observed-cloud');
+__COMMON__
+const canvas=$('[data-cloud]'),imageCanvas=$('[data-image]');
+function draw(){
+  if(!data)return;
+  const d=data[caseIndex],f=d.frames[frameIndex];
+  view3d(canvas,$('[data-mode]').value==='current'?f.current:f.points,d);
+  const col=palette(),pix=Uint8Array.from(atob(f.image),x=>x.charCodeAt(0)),ctx=imageCanvas.getContext('2d');
+  const temp=document.createElement('canvas');temp.width=1;temp.height=1;const cc=temp.getContext('2d');
+  function rgb(s){cc.fillStyle=s;cc.fillRect(0,0,1,1);return cc.getImageData(0,0,1,1).data;}
+  const a=rgb(col.s1),b=rgb(col.s2),bg=rgb(col.bg),fg=rgb(col.muted),img=ctx.createImageData(160,120);
+  for(let i=0;i<160*120;i++){const label=pix[i*2+1],v=pix[i*2]/200;const color=label?(d.allowed.includes(label)?a:b):bg.map((x,k)=>x*(1-v)+fg[k]*v);
+    img.data[i*4]=color[0];img.data[i*4+1]=color[1];img.data[i*4+2]=color[2];img.data[i*4+3]=255;}
+  ctx.putImageData(img,0,0);
+  $('[data-detail]').textContent=`试验 ${d.trial} · 本帧指定部位 ${f.pixels} 像素 · 累积指定部位 ${f.allowed_count} / 全部 ${f.count} 个 2 mm 单元`;
+}
+$('[data-mode]').addEventListener('change',()=>draw());setupOrbit(canvas);update();
+})().catch(e=>{document.getElementById('grasp-observed-cloud').append('加载失败：'+e.message);});
+</script>

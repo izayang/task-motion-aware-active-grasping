@@ -20,7 +20,7 @@
       "status": "retired_from_active_catalog"
     }
   },
-  "online_integration_completed": false,
+  "online_integration_completed": true,
   "replacement_reviewed": {
     "polyhaven_wooden_spoon": {
       "source": "https://polyhaven.com/a/wooden_spoon",
@@ -34,6 +34,33 @@
       "full_resolution_preview": true,
       "grasp_trials_run": 0,
       "user_accepted": true
+    }
+  },
+  "excluded_from_active_scope": {
+    "048_hammer": {
+      "date": "2026-11-18",
+      "reason": "User requested removing this large object from the current project scope. Keep historical assets and results for provenance.",
+      "replacement": null
+    },
+    "033_spatula": {
+      "date": "2026-11-18",
+      "reason": "User explicitly removed the large spatula and requested a marker replacement. Excluded from current and future main experiments and active review; historical assets/results retained only for provenance.",
+      "replacement": "040_large_marker"
+    }
+  },
+  "annotation_updates": {
+    "polyhaven_wooden_spoon": {
+      "date": "2026-11-18",
+      "revision": 2,
+      "user_request": "Only bowl and handle; every non-bowl face, including the former neck, is handle.",
+      "bowl_boundary_changed": false,
+      "merged_face_count": 185,
+      "part_ids": {
+        "1": "勺柄",
+        "3": "勺头"
+      },
+      "retired_part_id": 2,
+      "retired_task": "handle_stem"
     }
   }
 }

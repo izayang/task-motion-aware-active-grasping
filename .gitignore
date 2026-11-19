@@ -160,3 +160,16 @@ repository-audit.local.json
 
 # Small baseline network retained; large networks are private Release assets.
 !third_party/vgn/assets/models/vgn_conv.pth
+
+# Redundant source archive/formats; retain marker OBJ, MTL, texture and provenance.
+data/contact_regions/candidates/040_large_marker/*.tgz
+data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/*.dae
+data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/nontextured.*
+data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/kinbody.xml
+
+# Current review/demo recordings stay local, per the user's repository scope.
+demos/approach_repair_20261119/
+demos/contact_failure_review_20261118/
+*.mp4
+*.webm
+*.mov

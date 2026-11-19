@@ -2,6 +2,8 @@
 import argparse,hashlib,itertools,json,subprocess,sys,zipfile
 from pathlib import Path
 import numpy as np
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'src/active_grasp'))
+from known_environment import parse_known_table
 
 REPO=Path(__file__).resolve().parents[2];ROOT=REPO
 METHODS={
@@ -41,7 +43,11 @@ def main():
     p.add_argument('--methods',nargs='+',choices=list(METHODS),default=list(METHODS)[:5])
     p.add_argument('--repeats',type=int,default=1);p.add_argument('--seed',type=int,default=2026111801)
     p.add_argument('--finger-contact-guard',action='store_true')
+    p.add_argument('--table-source',choices=['known','github_estimate'],default='known')
+    p.add_argument('--known-table',type=Path,default=ROOT/'cfg/contact_regions/known_table.json')
     a=p.parse_args();out=a.output.resolve()
+    known_table=(parse_known_table(json.loads(a.known_table.read_text()))
+                 if a.table_source=='known' else None)
     subprocess.run([sys.executable,str(Path(__file__).with_name('prepare.py')),'--output',str(out),
         '--objects',*a.objects,'--tasks',*a.tasks,'--yaw',*map(str,a.yaw),
         '--occlusion',*a.occlusion,'--methods','part_nbv'],check=True)
@@ -62,6 +68,7 @@ def main():
                     fast_contacts='_fast_' in str(method),
                     contact_path_samples=str(method).startswith('gg_path_'),
                     author_grasp_map='empty_diagnostic' if str(method).endswith('_nomap') else 'local_hulls')
+                row.update(known_table_prior=known_table,table_source=a.table_source)
                 rows.append(row)
     plan.update(seed=a.seed,trials=rows,planned_trials=len(rows),methods={m:METHODS[m][2] for m in a.methods},
         backend_experiment=True,
@@ -71,6 +78,8 @@ def main():
         success='Offline actual bilateral allowed-part contacts and stable lift; online score alone never counts as success.')
     (out/'experiment_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
     protocol=json.loads((out/'protocol.json').read_text())
+    if known_table is not None:
+        protocol['source_sha256'][str(a.known_table.resolve().relative_to(ROOT))]=hashlib.sha256(a.known_table.read_bytes()).hexdigest()
     for path in list((REPO/'src/active_grasp').glob('*.py'))+list(Path(__file__).parent.glob('*.py')):
         protocol['source_sha256'][str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()
     protocol['plan_sha256']=hashlib.sha256((out/'experiment_plan.json').read_bytes()).hexdigest()

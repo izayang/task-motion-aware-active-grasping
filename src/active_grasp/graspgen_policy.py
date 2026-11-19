@@ -11,6 +11,7 @@ from .task_contact_score import contact_utilities,combine_information
 from .contact_imagination import hypothesize_contacts
 from .finger_contact_geometry import FingerContactGeometry
 from .support_grasp_cost import SupportGraspCost,estimate_support
+from .known_environment import parse_known_table
 
 
 class GraspGenPartPolicy(PartTaskPolicy):
@@ -28,7 +29,19 @@ class GraspGenPartPolicy(PartTaskPolicy):
         self.backend_trace=[];self.last_allowed_count=0
         self.speculative_poses=np.empty((0,4,4));self.speculative_scores=np.empty(0)
         self.support_height=None;self.support_info=None;self.support_cost_cache={}
-        self.support_model=SupportGraspCost() if getattr(self,'support_cost_weight',0)>0 else None
+        self.observed_sweep_cache={}
+        # Supplied table calibration replaces depth estimation. Additional
+        # scoring/proposal experiments have independent, default-off switches.
+        if getattr(self,'known_table_prior',None) is not None:
+            table=parse_known_table(self.known_table_prior,self.base_frame)
+            self.support_height=table['height_m']
+            self.support_info=dict(source='supplied_known_table',height_m=self.support_height,
+                known_table=table,estimator_used=False,unknown_space_marked_free=False)
+        surface_preference=getattr(self,'support_surface_preference',False)
+        if surface_preference and not getattr(self,'known_table_prior',None):
+            raise ValueError('Surface preference requires a supplied known support plane')
+        self.support_model=(SupportGraspCost(palm_tolerance=0.,finger_tolerance=0.) if surface_preference
+            else SupportGraspCost()) if getattr(self,'support_cost_weight',0)>0 else None
         self.memory=CandidateMemory(window=self.T,threshold=.8,capacity=64,
             accelerated=getattr(self,'fast_contacts',False),
             priority_fn=self.candidate_priority if self.support_model is not None else None)
@@ -48,7 +61,8 @@ class GraspGenPartPolicy(PartTaskPolicy):
         key=pose.tobytes()
         if key not in self.support_cost_cache:
             self.support_cost_cache[key]=self.support_model.evaluate(pose,self.support_height)
-        return float(score-self.support_cost_weight*self.support_cost_cache[key][0])
+        return float(score-self.support_cost_weight*self.support_cost_cache[key][0]
+            -getattr(self,'observed_sweep_weight',0.)*self.observed_sweep_cache.get(key,(0.,0))[0])
 
     def filter_grasps(self,out,q):
         if self.backend=='vgn':return super().filter_grasps(out,q)
@@ -62,8 +76,17 @@ class GraspGenPartPolicy(PartTaskPolicy):
             generate=(frame==1 or (frame-1)%4==0 or
                       (allowed_count>=12 and self.last_allowed_count<12))
             old=np.array([r['pose'] for r in self.memory.records]).reshape(-1,4,4)
+            extra={}
+            if getattr(self,'table_refinement',False):
+                # Fixed robot geometry, expressed in GraspGen's hand frame.
+                from scipy.spatial.transform import Rotation
+                rotate=Rotation.from_euler('z',-90,degrees=True).as_matrix()
+                extra=dict(table_refinement=True,table_height=self.support_height,
+                    palm_vertices=self.support_model.palm@rotate.T,
+                    finger_vertices=self.support_model.fingers@rotate.T)
             result=self.worker.predict(points=points,labels=labels,allowed=self.region_task.allowed_parts,
-                old_poses=old,mode=self.backend,generate=generate,seed=self.backend_seed+frame)
+                old_poses=old,mode=self.backend,generate=generate,seed=self.backend_seed+frame,**extra)
+            event['table_refinement_candidates']=sum(s.startswith('table_') for s in result.get('sources',[]))
             evidence_fn=contact_evidence
             if getattr(self,'fast_contacts',False):
                 from .fast_contact import fast_contact_evidence
@@ -83,6 +106,22 @@ class GraspGenPartPolicy(PartTaskPolicy):
                 event.update(old_known_forbidden_finger_contacts=old_rejected,
                              new_known_forbidden_finger_contacts=new_rejected)
             event['finger_guard_s']=time.perf_counter()-guard_start
+            if getattr(self,'observed_sweep_weight',0.)>0:
+                tick=time.perf_counter()
+                if self.support_height is None:
+                    raise ValueError('Observed sweep score requires a table height')
+                cloud=np.asarray(self.world_tsdf.get_scene_cloud().points)+self.world_origin
+                cloud=cloud[cloud[:,2]>self.support_height+.005]
+                relevant=np.asarray([e['compatible'] and s>=.4
+                    for e,s in zip(new_evidence,result['scores'])],dtype=bool)
+                poses=np.concatenate([old,result['poses'][relevant]])
+                costs,counts=self.observed_sweep_model.evaluate(cloud,poses)
+                self.observed_sweep_cache={pose.tobytes():(float(cost),int(n))
+                    for pose,cost,n in zip(poses,costs,counts)}
+                event['observed_sweep']=dict(points=len(cloud),poses=len(poses),
+                    weight=self.observed_sweep_weight,wall_s=time.perf_counter()-tick,
+                    previous_fused_frame=frame-1,no_hard_rejection=True,
+                    poses_with_observed_interference=int(np.count_nonzero(counts)))
             pool_start=time.perf_counter()
             self.memory.update(result['old_scores'],old_evidence,result['poses'],result['scores'],new_evidence)
             event['candidate_pool_s']=time.perf_counter()-pool_start
@@ -132,6 +171,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             best_ik_candidate_priority=max((c['priority'] for c in candidates),default=None),
             tracks=[dict(id=r['id'],score=r['score'],history=r['history'],
                          priority=r['priority'],support_geometry=self.support_cost_cache.get(r['pose'].tobytes(),(0,None))[1],
+                         observed_sweep_points=self.observed_sweep_cache.get(r['pose'].tobytes(),(0.,0))[1],
                          stable=self.memory.stable(r),compatible=r['evidence']['compatible'],
                          pose=r['pose'].tolist(),labels=r['evidence']['labels']) for r in self.memory.records])
         self.backend_trace.append(event)

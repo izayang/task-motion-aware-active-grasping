@@ -4,6 +4,7 @@ from collections import defaultdict
 from pathlib import Path
 import numpy as np
 from audit_contact_tolerance import evaluate
+from contact_success import ContactSuccessEvaluator, describe
 
 REPO=Path(__file__).resolve().parents[2]
 NAMES={
@@ -45,10 +46,12 @@ def main():
         else:conditions[key]=contract
     labels={oid:np.load(REPO/'data/contact_regions/annotations'/f'{oid}.npz')['face_part_ids']
             for oid in {r['object_id'] for r in rows}}
+    evaluator=ContactSuccessEvaluator(metric)
     for row in rows:
         ls=labels[row['object_id']]
         assert evaluate(row,ls,.003)==row['task_success']
-        row['primary_part_success']=evaluate(row,ls,metric['mapping_tolerance_m'],metric['minimum_force_fraction'])
+        row['primary_contact_audit']=evaluator.audit(row)
+        row['primary_part_success']=row['primary_contact_audit']['success']
         row['strict_5mm_success']=evaluate(row,ls,.005)
         row['majority_50_success']=evaluate(row,ls,.005,.5)
         row['majority_90_success']=evaluate(row,ls,.005,.9)
@@ -57,9 +60,11 @@ def main():
             item=forces[(sample['step'],sample['finger'])];item[0]+=sample['force_n']
             if sample['surface_distance_m']<=.005 and int(ls[sample['source_face']]) in row['allowed_parts']:
                 item[1]+=sample['force_n']
-        row['target_force_fraction_min_by_finger']={str(f):min(
+        row['legacy_5mm_target_force_fraction_min_by_finger']={str(f):min(
             (good/total for (step,finger),(total,good) in forces.items() if finger==f and total>0),default=0.)
             for f in (9,10)}
+        row['target_force_fraction_min_by_finger']=row['primary_contact_audit']['target_force_fraction_min_by_finger']
+        row['target_force_fraction_for_criterion_by_finger']=row['primary_contact_audit']['criterion_force_fraction_by_finger']
         trace=json.loads((base/f"backend_trace_{row['global_trial']:02d}.json").read_text())
         row['contact_timing_s']={k:sum(t.get(k,0.) for t in trace)
             for k in ['pad_evidence_s','finger_guard_s','candidate_pool_s','inference_s','wall_s']}
@@ -116,7 +121,7 @@ def main():
     summary=dict(metric=metric,methods=methods,pairs=pairs,registered_hashes_verified=len(checked),
         shared_configuration_keys_verified=shared_keys,matched_conditions=len(conditions),
         postprocessing_sha256={name:hashlib.sha256(Path(__file__).with_name(name).read_bytes()).hexdigest()
-            for name in ('summarize_focused.py','audit_contact_tolerance.py','analyze_graspgen.py')})
+            for name in ('summarize_focused.py','audit_contact_tolerance.py','analyze_graspgen.py','contact_success.py')})
     (out/'optimization_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     report(base,rows,summary)
     plot(out,summary)
@@ -127,7 +132,7 @@ def report(base,rows,s):
     fmt=lambda x:'—' if x is None else f'{x:.2f}'
     lines=['# 针对性视角评分与提速：同期四组闭环结果','',
         '每方法 16 次：两个开发物体，各两种部位任务、两个朝向、两次重复；存在外部遮挡，方向不限。方法顺序按条件随机。四次接口预跑不混入正式统计。','',
-        '主要部位成功：稳定抬升，末段 0.5 秒每帧每指至少 80% 已记录法向力来自指定部位，5 mm 标注映射容差。允许附带接触；这套操作定义在本批开始前冻结，四组相同。旧 3 mm 全接触指标仍单列。未知部位不强行算成正确；法向力比例不是重力支撑比例。','',
+        describe(s['metric'])+' 本批所有组使用同一冻结规则；旧 3 mm 全接触指标单列。','',
         '| 方法 | 稳定拾取 | 主要部位成功 | 旧严格部位成功 | 全部尝试平均秒 | 平均融合帧 | 平均视角决策 |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for m,v in s['methods'].items():lines.append(f"| {NAMES[m]} | {v['pickups']}/{v['n']} | {v['primary_successes']}/{v['n']} | {v['legacy_strict_successes']}/{v['n']} | {fmt(v['mean_all_s'])} | {fmt(v['mean_frames'])} | {fmt(v['mean_view_decisions'])} |")
@@ -148,7 +153,7 @@ def report(base,rows,s):
     lines+=['','| 方法 | 相机路径规划 | 相机运动阶段（含并行感知） | 抓取执行 |','|---|---:|---:|---:|']
     for m,v in s['methods'].items():
         lines.append(f"| {NAMES[m]} | {fmt(v['mean_camera_planning_s'])} | {fmt(v['mean_camera_motion_phase_s'])} | {fmt(v['mean_grasp_execution_s'])} |")
-    lines+=['','## 评价口径敏感性','', '| 方法 | 3 mm 全接触 | 5 mm 全接触 | 5 mm / 50% 主接触 | 5 mm / 80%（主指标） | 5 mm / 90% |','|---|---:|---:|---:|---:|---:|']
+    lines+=['','## 评价口径敏感性','', '| 方法 | 旧 3 mm 全接触 | 旧 5 mm 全接触 | 旧 5 mm / 50% | 本批主指标 | 旧 5 mm / 90% |','|---|---:|---:|---:|---:|---:|']
     for m,v in s['methods'].items():lines.append('| '+NAMES[m]+' | '+' | '.join(str(v[k]) for k in ('legacy_strict_successes','strict_5mm_successes','force_50_successes','primary_successes','force_90_successes'))+' |')
     lines+=['','## 逐次结果','', '| 编号 | 方法 | 物体/部位/朝向 | 重复 | 抓起 | 主要部位 | 秒 | 融合帧 | 视角决策 | 停止原因 |','|---|---|---|---:|---|---|---:|---:|---:|---|']
     for r in rows:lines.append(f"| {r['global_trial']} | {NAMES[r['method']]} | {r['scene_id']}/{r['part_task']} | {r['repeat']} | {r['physical_success']} | {r['primary_part_success']} | {r['total_task_s']:.2f} | {r['vgn_calls']} | {r['view_decisions']} | {r['stop_reason']} |")
@@ -161,8 +166,8 @@ def report(base,rows,s):
         for r in rows:
             if r['primary_part_success']:continue
             if r['physical_success']:
-                f=r['target_force_fraction_min_by_finger']
-                reason=f"抓起成功；末段两指目标部位法向力比例的各自最低值 {f['9']:.1%} / {f['10']:.1%}，未同时达到本轮 80% 指标。"
+                f=r.get('target_force_fraction_for_criterion_by_finger',r['target_force_fraction_min_by_finger'])
+                reason=f"抓起成功；本批规则下两指目标部位接触力比例 {f['9']:.1%} / {f['10']:.1%}，未同时达到本批部位要求。"
                 if r['majority_50_success']:reason+=' 按 50% 主接触定义可通过，属于任务口径敏感案例。'
             else:reason=phases[r['global_trial']]['explanation']
             lines.append(f"| {r['global_trial']} | {NAMES[r['method']]} | {reason} |")
