@@ -1,4 +1,6 @@
-# 相对 GitHub speedup 的本次整理
+# 上一版：相对 GitHub speedup 的执行修复整理
+
+当前代码已更新为[方向候选版本](contact_alternatives_20261119.md)。以下是上一提交 `334d1b9` 的历史记录。
 
 比较起点：`e1bd94aa1b09baca5f74eccd63a4cbaf76058fe6`（`speedup`）。继续使用 `codex/task-motion-active-view` 分支和现有开发仓库；官方 `active_grasp_original` 未改动。
 

@@ -44,6 +44,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             else SupportGraspCost()) if getattr(self,'support_cost_weight',0)>0 else None
         self.memory=CandidateMemory(window=self.T,threshold=.8,capacity=64,
             accelerated=getattr(self,'fast_contacts',False),
+            direction_reserve=8 if getattr(self,'direction_diversity',False) else 0,
             priority_fn=self.candidate_priority if self.support_model is not None else None)
         self.focused_context=None
         self.finger_geometry=(FingerContactGeometry() if getattr(self,'finger_contact_guard',False)
@@ -140,6 +141,10 @@ class GraspGenPartPolicy(PartTaskPolicy):
         ordered=sorted(self.memory.records,key=(
             (lambda r:(-r['priority'],not self.memory.stable(r))) if best_stopping
             else (lambda r:(not self.memory.stable(r),-r['priority']))))
+        if getattr(self,'direction_diversity',False):
+            from .direction_diversity import diverse_order
+            order=diverse_order([r['pose'] for r in ordered],[r['priority'] for r in ordered])
+            ordered=[ordered[i] for i in order]
         considered=0
         for row in ordered:
             if row['score']<.8 or not row['evidence']['compatible']:continue

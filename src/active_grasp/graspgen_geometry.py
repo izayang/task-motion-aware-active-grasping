@@ -72,9 +72,11 @@ class CandidateMemory:
     New near-duplicate samples cannot inherit old evidence for a moved pose.
     Cached poses are re-evaluated on CURRENT accumulated observed geometry.
     """
-    def __init__(self,window=12,threshold=.8,capacity=64,priority_fn=None,accelerated=False):
+    def __init__(self,window=12,threshold=.8,capacity=64,priority_fn=None,accelerated=False,
+                 direction_reserve=0):
         self.window=window;self.threshold=threshold;self.capacity=capacity
         self.accelerated=accelerated
+        self.direction_reserve=direction_reserve
         self.priority_fn=priority_fn or (lambda pose,score:float(score))
         self.records=[];self.next_id=0
 
@@ -87,7 +89,18 @@ class CandidateMemory:
         self.records=[r for r in self.records if any(r['history'][-4:])]
         eligible=[i for i,score in enumerate(new_scores) if score>=.4 and new_evidence[i]['compatible']]
         priorities={i:float(self.priority_fn(new_poses[i],float(new_scores[i]))) for i in eligible}
-        for index in sorted(eligible,key=lambda i:-priorities[i]):
+        ordered=sorted(eligible,key=lambda i:-priorities[i])
+        if self.direction_reserve:
+            from .direction_diversity import diverse_order,approach_group
+            order=diverse_order([new_poses[i] for i in eligible],
+                                [priorities[i] for i in eligible],self.direction_reserve)
+            ordered=[eligible[i] for i in order]
+            # Fixed poses/history do not change during this insertion pass.
+            # Cache them once instead of recomputing 4 x 64 angles per proposal.
+            groups={r['id']:approach_group(r['pose']) for r in self.records}
+            counts={g:sum(v==g for v in groups.values()) for g in range(4)}
+            unstable={r['id'] for r in self.records if not self.stable(r)}
+        for index in ordered:
             score=float(new_scores[index]);pose=new_poses[index];evidence=new_evidence[index]
             if score<.4 or not evidence['compatible']:continue
             if self.accelerated and self.records:
@@ -98,13 +111,31 @@ class CandidateMemory:
                 duplicate=bool(np.any(close & (np.minimum(approach,closing)>=np.cos(np.deg2rad(15)))))
             else:duplicate=any(same_pose(pose,r['pose']) for r in self.records)
             if duplicate:continue
+            if self.direction_reserve:group=approach_group(pose)
             if len(self.records)>=self.capacity:
-                replaceable=[r for r in self.records if not self.stable(r)]
+                replaceable=[r for r in self.records if r['id'] in unstable] if self.direction_reserve else [r for r in self.records if not self.stable(r)]
+                reserved=False
+                if self.direction_reserve:
+                    spare=[r for r in replaceable if groups[r['id']]!=group
+                           and counts[groups[r['id']]]>self.direction_reserve]
+                    if counts[group]<self.direction_reserve and spare:
+                        # A reserved slot must come from a different, plentiful
+                        # family. Replacing its own weaker member adds no slot.
+                        replaceable=spare;reserved=True
+                    else:
+                        replaceable=[r for r in replaceable if groups[r['id']]==group
+                                     or counts[groups[r['id']]]>self.direction_reserve]
                 weakest=min(replaceable,key=lambda r:r['priority'],default=None)
-                if weakest is None or priorities[index]<=weakest['priority']+.05:continue
+                if weakest is None or (not reserved and priorities[index]<=weakest['priority']+.05):continue
                 self.records.remove(weakest)
+                if self.direction_reserve:
+                    counts[groups.pop(weakest['id'])]-=1
+                    unstable.discard(weakest['id'])
             self.records.append(dict(id=self.next_id,pose=pose.copy(),score=score,
                                      priority=priorities[index],history=[score],evidence=evidence))
+            if self.direction_reserve:
+                groups[self.next_id]=group;counts[group]+=1
+                if not self.stable(self.records[-1]):unstable.add(self.next_id)
             self.next_id+=1
 
     def stable(self,row):

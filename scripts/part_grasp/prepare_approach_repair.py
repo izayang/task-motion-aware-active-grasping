@@ -1,4 +1,4 @@
-"""Register the tested repair preset without requiring old output directories."""
+"""Register the current configuration without requiring old output directories."""
 import argparse
 import hashlib
 import json
@@ -29,12 +29,13 @@ def main():
             continue
         assert row['method'] == preset['method']
         row.update(preset['runtime_overrides'])
+        row['backend_seed'] += preset['seed_offset']
         row.update(global_trial=len(rows)+1, ablation_arm=preset['ablation_arm'])
         rows.append(row)
     assert len(rows) == (1 if args.demo else 22)
     plan.update(trials=rows, planned_trials=len(rows), experiment=preset['name'],
-        arm_definition={preset['ablation_arm']: 'Known table, stationary initialization, observed hand/path soft costs and table-aware proposals; continuous table soft penalty.'},
-        controls='One tested configuration, not a new within-run ablation. Same fixtures and second neural sampling seeds as the registered combined repair experiment.',
+        arm_definition={preset['ablation_arm']: 'Existing task NBV and motion costs, with direction-diverse candidate retention and IK shortlist; no contact-margin or extra observation branch.'},
+        controls='The selected directions arm: same fixtures and neural seeds as the corrected 88-trial ablation, 64 candidate tracks, 16 IK attempts and 8 feasible candidates.',
         limitations=preset['limits'], preset=str(preset_path.relative_to(ROOT)))
     (out/'experiment_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2)+'\n')
     protocol = json.loads((out/'protocol.json').read_text())
@@ -45,7 +46,7 @@ def main():
     with zipfile.ZipFile(out/'registered_source.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for name in sorted(names):
             archive.write(ROOT/name, name)
-    print('Registered', len(rows), 'current repair trials:', out)
+    print('Registered', len(rows), 'current trials:', out)
 
 
 if __name__ == '__main__':

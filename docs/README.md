@@ -4,7 +4,8 @@
 
 | 文档 | 用途与状态 |
 |---|---|
-| [本次版本改动](version_changes_20261119.md) | 相对 GitHub speedup 的文件、运行入口、结果和验证清单 |
+| [当前方向候选版本](contact_alternatives_20261119.md) | 当前代码：17/22 合格，20.04 秒；实现与运行配置 |
+| [上一版执行修复](version_changes_20261119.md) | 相对 GitHub speedup 的文件、运行入口、结果和验证清单 |
 | [接近与闭合排查](approach_closure_diagnosis_20261119.md) | 当前 154 次受控试验，直接失败原因与修复结果 |
 | [针对性评分与速度优化](focused_efficiency_20261118.md) | 后续 64 次四组对照：计算提速、接触证据评分和少量沿途信息；含独立效果与局限 |
 | [历史 GraspGen 实验](graspgen_night_experiments_20261118.md) | 历史 224 次闭环实验、当时推荐配置和边界 |
