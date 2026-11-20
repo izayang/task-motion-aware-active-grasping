@@ -36,7 +36,7 @@ def main():
         ET.SubElement(inertial,'inertia',ixx=str(inertia[0]),iyy=str(inertia[1]),izz=str(inertia[2]),ixy='0',ixz='0',iyz='0')
         for kind, filename in [('visual','visual.obj'),('collision','collision.obj')]:
             geom=ET.SubElement(ET.SubElement(link,kind),'geometry')
-            ET.SubElement(geom,'mesh',filename=str(out/filename))
+            ET.SubElement(geom,'mesh',filename=filename)
         contact=ET.SubElement(link,'contact');ET.SubElement(contact,'lateral_friction',value='0.8')
         ET.ElementTree(robot).write(out/'model.urdf',encoding='unicode',xml_declaration=True)
         record=dict(object_id=oid,source_obj=str(source.relative_to(REPO)),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
