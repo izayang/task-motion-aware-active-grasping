@@ -1,0 +1,6 @@
+[submodule "baseline/active_grasp"]
+	path = baseline/active_grasp
+	url = https://github.com/ethz-asl/active_grasp.git
+[submodule "baseline/GCNGrasp-VP"]
+	path = baseline/GCNGrasp-VP
+	url = https://github.com/Instinct323/GCNGrasp-VP.git
