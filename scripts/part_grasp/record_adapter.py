@@ -1,11 +1,22 @@
 """Add visible-only part camera to the existing shared physics recorder."""
 from pathlib import Path
 import runpy
+from active_grasp import simulation
 from active_grasp.simulation import Simulation
 from visible_sensor import VisiblePartRenderer,install_camera_plugin
-from scene_initialization import settle_scene
+from scene_initialization import CachedVisualYamlScene, settle_scene
 
 ROOT=Path(__file__).resolve().parents[2]
+original_get_scene = simulation.get_scene
+
+
+def get_scene(scene_id):
+    if scene_id.endswith('.yaml'):
+        return CachedVisualYamlScene(scene_id)
+    return original_get_scene(scene_id)
+
+
+simulation.get_scene = get_scene
 Simulation.check_for_grasps=lambda self,bbox:True
 # A task names the target object explicitly in this experiment. The same
 # supplied target and AABB are used by every comparison method.
