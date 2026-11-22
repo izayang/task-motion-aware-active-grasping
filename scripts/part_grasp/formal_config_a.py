@@ -15,7 +15,7 @@ from execution_collision_ab import COMMON, load, write_shard
 from execution_time_budget import RESOURCE_LAYOUT
 from prepare_paired_evaluation import ROOT, ARMS, AUTHOR_FILES, digest, write_json
 
-TAG = 'formal-config-a-100-20261122'
+TAG = 'formal-config-a-100-20261122-r1'
 SOURCE = ROOT/'outputs/paired_nbv_full_camera_fix_20261121'
 SETTINGS = dict(COMMON, execution_obstacle_margin_m=0., motion_check_budget_s=1.5,
                 one_validation_revisit=False, revisit_endpoint_window=False, screen_table_crossing=False,

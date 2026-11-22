@@ -10,8 +10,12 @@ uname -a > "$out/kernel.txt"
 lscpu > "$out/cpu.txt"
 nvidia-smi -q > "$out/gpu.txt"
 for env_name in active-grasp-ros graspgen occlusion-demo; do
-  "$CONDA_EXE" list -p "$AG_ENV_ROOT/$env_name" --explicit > "$out/packages-$env_name.txt"
-  "$AG_ENV_ROOT/$env_name/bin/python" -m pip freeze > "$out/python-$env_name.txt"
+  if [[ -d "$AG_ENV_ROOT/$env_name/conda-meta" ]]; then
+    env -u PYTHONPATH CONDA_NO_PLUGINS=true "$CONDA_EXE" list -p "$AG_ENV_ROOT/$env_name" --explicit > "$out/packages-$env_name.txt"
+  else
+    cp "$AG_ENV_ROOT/$env_name/pyvenv.cfg" "$out/venv-$env_name.txt"
+  fi
+  "$AG_ENV_ROOT/$env_name/bin/python" -I -m pip freeze > "$out/python-$env_name.txt"
 done
 mapfile -t masks < <(python -c 'import json,sys; print(*json.load(open(sys.argv[1]))["cpu_affinity"].values(),sep="\n")' "$out/experiment_group.json")
 jobs=()
