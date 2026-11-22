@@ -72,10 +72,6 @@ def main(controller_factory=EfficientFeedbackController, configure_trial=None):
         controller.moveit.move_group.set_planner_id('RRTstarkConfigDefault' if is_original else 'RRTConnect')
         controller.moveit.move_group.set_planning_time(3.)
         events, frames = [], []
-        original_executor = {}
-        if is_original and item.get('record_execution_trajectories'):
-            original_executor = dict(ee_link=controller.moveit.move_group.get_end_effector_link(),
-                                     execution_events=[])
         counts = {'vgn':0}
         durations = {}
         starts = {}
@@ -101,21 +97,6 @@ def main(controller_factory=EfficientFeedbackController, configure_trial=None):
                 phase('observation_motion')
             if is_original and event=='call' and frame.f_code is GraspController.execute_grasp.__code__:
                 phase('grasp_execution')
-            if (original_executor and event == 'call' and frame.f_back is not None
-                    and frame.f_back.f_code is GraspController.execute_grasp.__code__):
-                stage = None
-                if code.co_name == 'execute':
-                    stage = 'pregrasp_start'
-                elif code.co_name == 'gotoL':
-                    if 'target_ee_xyz_m' in original_executor:
-                        stage = 'retreat_start'
-                    else:
-                        stage = 'approach_start'
-                        original_executor['target_ee_xyz_m'] = frame.f_locals['target'].translation.tolist()
-                elif code.co_name == 'grasp':
-                    stage = 'closure_start'
-                if stage:
-                    original_executor['execution_events'].append(dict(stage=stage, epoch_s=time.time()))
         print('START',json.dumps(item),flush=True)
         start=time.monotonic()
         sys.setprofile(profile)
@@ -143,7 +124,7 @@ def main(controller_factory=EfficientFeedbackController, configure_trial=None):
             wall_including_reset_s=time.monotonic()-start,vgn_calls=counts['vgn'],audit=truth,
             phase_events=events,observation_trace=frames if is_original else planned.observation_trace,
             stop_reason='author_stopping' if is_original else planned.stop_reason,
-            executor=original_executor if is_original else planned.executor_log,
+            executor={} if is_original else planned.executor_log,
             path_decisions=[] if is_original else planned.path_decisions,
             pool_trace=[] if is_original else planned.policy.pool_trace,
             validation_trace=[] if is_original else planned.validation_trace,

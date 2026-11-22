@@ -1,29 +1,10 @@
-"""Simulator-only scene loading and passive settling before sensing."""
+"""Simulator-only passive settling before sensing, fusion and task timing."""
 import json
 import os
 from pathlib import Path
 import time
 import numpy as np
 import pybullet as p
-from active_grasp.simulation import YamlScene
-
-
-class CachedVisualYamlScene(YamlScene):
-    """Reload physics bodies while reusing the fixed-scale OpenGL meshes across trials."""
-
-    def add_support(self, pos):
-        self.support_uid = p.loadURDF(str(self.support_urdf), pos, globalScaling=0.3,
-                                     flags=p.URDF_ENABLE_CACHED_GRAPHICS_SHAPES)
-
-    def add_object(self, urdf, ori, pos, scale=1.0):
-        # PyBullet 2.7.9 keys this cache by URDF filename only. The table
-        # already uses its own fixed scale; cache other assets only at 1:1.
-        if scale != 1.0 or urdf.resolve() == self.support_urdf.resolve():
-            return super().add_object(urdf, ori, pos, scale)
-        uid = p.loadURDF(str(urdf), pos, ori.as_quat(), globalScaling=scale,
-                         flags=p.URDF_ENABLE_CACHED_GRAPHICS_SHAPES)
-        self.object_uids.append(uid)
-        return uid
 
 
 def settle_scene(simulation, timeout_sim_s=20., quiet_sim_s=1.):

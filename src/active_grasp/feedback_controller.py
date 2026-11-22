@@ -93,7 +93,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
     def observe(self,phase):
         previous=len(self.policy.views)
         super().observe(phase)
-        if self.stop_reason=='quality_history_stable' and ((self.await_recovery_arrival and (self.validation_revisit is not None or not self.recovery_evidence_event())) or
+        if self.stop_reason=='quality_history_stable' and ((self.await_recovery_arrival and not self.recovery_evidence_event()) or
                 len(self.policy.views)<self.validation_after or not self.eligible_candidates()):
             self.stop_reason=None
         if len(self.policy.views)>=self.policy.max_views:self.stop_reason='maximum_observations'
@@ -167,7 +167,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
             while not rospy.is_shutdown():
                 if self.stop_reason:
                     reason=self.stop_reason
-                    if reason=='revisit_arrived' or (reason in ('quality_history_stable','maximum_observations') and self.eligible_candidates()):
+                    if reason in ('quality_history_stable','maximum_observations') and self.eligible_candidates():
                         prepared=self.validate_candidates()
                         if prepared is not None:
                             self.stop_reason=('stable_grasp_for_author_execution'
@@ -175,20 +175,12 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                                 else 'executable_grasp_found')
                             return prepared
                         if self.validation_terminal_reason:
-                            if (getattr(self,'one_validation_revisit',False) and self.validation_revisit is None
-                                    and reason=='quality_history_stable' and self.recovery and
-                                    self.validation_terminal_reason in ('planning_budget_exhausted','known_geometry_blocked')):
-                                from .validation_revisit import ValidationRevisit
-                                self.validation_revisit=ValidationRevisit(self)
-                                self.validation_terminal_reason=None
-                            else:
-                                self.stop_reason=self.validation_terminal_reason
-                                return None
+                            self.stop_reason=self.validation_terminal_reason
+                            return None
                         if not self.recovery:
                             self.stop_reason='single_candidate_rejected';return None
-                        if self.validation_revisit is None:
-                            self.feedback_trace.append(dict(frame=len(self.policy.views),
-                                action=self.validation_trace[-1]['result']))
+                        self.feedback_trace.append(dict(frame=len(self.policy.views),
+                            action=self.validation_trace[-1]['result']))
                         if reason=='maximum_observations':return None
                         self.validation_after=len(self.policy.views)+8
                         self.stop_reason=None
@@ -201,12 +193,6 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 views=p.generate_views(q)
                 views=[v for v in views if np.linalg.norm(v.translation-pose.translation)>.025
                        or (v.rotation*pose.rotation.inv()).magnitude()>.12]
-                revisit=self.validation_revisit
-                if revisit is not None:
-                    from .validation_revisit import view_separation
-                    history=[*revisit.history,pose.translation]
-                    views=[v for v in views if view_separation(v.translation,history,bbox.center)['distinct']]
-                    revisit.log['distinct_view_options']=len(views)
                 if not views:self.stop_reason='no_distinct_ik_view';return None
                 geometry,task,field=p.gains(views)
                 base_gain=task if p.weighted else geometry
@@ -228,8 +214,6 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                     poses=[v.as_matrix().tolist() for v in views])
                 self.path_decisions.append(row)
                 if chosen is None:self.stop_reason='no_collision_free_view_path';return None
-                if revisit is not None:
-                    revisit.log['planned']=view_separation(views[chosen].translation,history,bbox.center)
                 p.x_d=views[chosen];self.phase_callback('observation_motion')
                 # A rejected but still high-quality candidate must not keep
                 # cancelling the recovery view before its destination. Keep
@@ -240,24 +224,6 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 if not self.stop_reason and not row['execution'].get('success'):
                     self.stop_reason='camera_execution_failed';return None
                 if not self.stop_reason:self.observe('arrival')
-                if revisit is not None:
-                    measured=view_separation(p.views[-1].translation,history,bbox.center)
-                    revisit.log.update(measured=measured, new_frames=len(p.views)-revisit.frame,
-                                       new_tracks_generated=p.memory.next_id-revisit.next_id)
-                    if self.stop_reason in ('maximum_observations','search_wall_limit'):
-                        return None
-                    if not (row['execution'].get('success') and measured['distinct'] and len(p.views)>revisit.frame):
-                        self.stop_reason='revisit_arrival_unconfirmed'
-                        return None
-                    if getattr(self,'revisit_endpoint_window',False):
-                        from .validation_revisit import collect_endpoint_frames
-                        revisit.log['arrival_frames']=revisit.log['new_frames']
-                        if not collect_endpoint_frames(self,revisit):
-                            self.stop_reason=self.stop_reason or 'revisit_dwell_interrupted'
-                            return None
-                        revisit.log.update(new_frames=len(p.views)-revisit.frame,
-                                           new_tracks_generated=p.memory.next_id-revisit.next_id)
-                    self.stop_reason='revisit_arrived'
         finally:
             self.policy.done=True;self.policy.deactivate()
 
@@ -265,7 +231,6 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         self.observation_trace=[];self.path_decisions=[];self.validation_trace=[];self.feedback_trace=[]
         self.executor_log={};self.stop_reason=None;self.blocked_until={};self.validation_after=0
         self.validation_terminal_reason=None
-        self.validation_revisit=None
         self.await_recovery_arrival=False
         self.unknown_points=np.empty((0,3))
         bbox=self.reset();self.switch_to_joint_trajectory_control()

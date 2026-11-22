@@ -78,7 +78,7 @@ class PlannedCameraController(ExpandedMapController):
     def observe(self, phase):
         img, pose, q = self.get_state()
         stamp = self.latest_depth_msg.header.stamp.to_nsec()
-        if stamp == self.last_depth_stamp or (phase=='revisit_dwell' and stamp<self.last_depth_stamp):
+        if stamp == self.last_depth_stamp:
             return
         self.last_depth_stamp = stamp
         self.policy.integrate(img, pose, q)

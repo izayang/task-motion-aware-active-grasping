@@ -31,8 +31,7 @@ class MoveItClient:
         else:
             raise ValueError
 
-        success, plan, _, error = self.move_group.plan()
-        self.last_plan_error_code = getattr(error, 'val', None)
+        success, plan, _, _ = self.move_group.plan()
         return success, plan
 
     def gotoL(self, target, velocity_scaling=0.1, acceleration_scaling=0.1):
