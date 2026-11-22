@@ -69,11 +69,11 @@ ME4670J 课程项目。机器人通过移动手腕相机补充被遮挡的信息
 
 **运动代价主要改善同一任务视角设置下的观测效率。** T1 相对 T0 平均减少 **1.51 帧**观测、**0.186 m** 相机路程、**0.621 rad** 观测关节路径和 **2.74 s** 总耗时，四项配对区间在 100 和 80 场景均排除零。T1 相对原版平均任务耗时增加 **5.73 s**。四个内部组的预设干净抓对率差区间均包含零，现有实验可单独估计视角信息与运动代价的差异，完整系统与原版之间的比较则包含筛选、后端和执行预检等多项改变。二元结果的 p 值未经多重比较校正。
 
-[正式实验归档与五组统计](https://github.com/izayang/task-motion-aware-active-grasping/tree/codex/formal-config-a-results-20261122/results/formal_config_a_100_20261122_r1) · [实验注册与物理审计](scripts/part_grasp/formal_config_a.py) · [100／80 场景汇总与选片](scripts/part_grasp/report_formal_a.py)
+[正式实验归档与五组统计](results/formal_config_a_100_20261122_r1) · [实验注册与物理审计](scripts/part_grasp/formal_config_a.py) · [100／80 场景汇总与选片](scripts/part_grasp/report_formal_a.py)
 
 ### 4. 复算与演示
 
-在 `codex/formal-config-a-results-20261122` 归档分支中，使用安装了 NumPy 的 Python 可以从逐次审计结果重算两套场景统计和演示索引。此步骤无需启动 ROS 或重新运行仿真。
+在仓库根目录，使用安装了 NumPy 的 Python 可以从逐次审计结果重算两套场景统计和演示索引。此步骤无需启动 ROS 或重新运行仿真。
 
 ```bash
 archive=results/formal_config_a_100_20261122_r1
