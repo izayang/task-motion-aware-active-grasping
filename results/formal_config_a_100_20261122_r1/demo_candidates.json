@@ -1,0 +1,266 @@
+[
+  {
+    "case": 5,
+    "object": "025_mug",
+    "task": "body",
+    "original_trial": 10,
+    "full_trial": 7,
+    "original_result": "failed",
+    "shard": "shard-1",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "approach",
+      "body": "target",
+      "bullet_body_id": 2,
+      "robot_link": "panda_leftfinger",
+      "xyz_m": [
+        0.5102895380382406,
+        -0.0003146340129914181,
+        0.28379134896862807
+      ],
+      "physics_step": 1551
+    }
+  },
+  {
+    "case": 6,
+    "object": "025_mug",
+    "task": "body_inner",
+    "original_trial": 9,
+    "full_trial": 7,
+    "original_result": "failed",
+    "shard": "shard-2",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "approach",
+      "body": "target",
+      "bullet_body_id": 2,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.5045701356310283,
+        0.008000161567031757,
+        0.2837278663561698
+      ],
+      "physics_step": 1406
+    }
+  },
+  {
+    "case": 9,
+    "object": "025_mug",
+    "task": "body_inner",
+    "original_trial": 13,
+    "full_trial": 14,
+    "original_result": "failed",
+    "shard": "shard-1",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "approach",
+      "body": "target",
+      "bullet_body_id": 2,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.4675523310234285,
+        0.005151268280897969,
+        0.2837679273706033
+      ],
+      "physics_step": 1171
+    }
+  },
+  {
+    "case": 12,
+    "object": "025_mug",
+    "task": "body_inner",
+    "original_trial": 13,
+    "full_trial": 15,
+    "original_result": "failed",
+    "shard": "shard-4",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "approach",
+      "body": "target",
+      "bullet_body_id": 2,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.5250203721072307,
+        0.021247806999895015,
+        0.28376198009580716
+      ],
+      "physics_step": 1857
+    }
+  },
+  {
+    "case": 20,
+    "object": "025_mug",
+    "task": "body",
+    "original_trial": 21,
+    "full_trial": 25,
+    "original_result": "succeeded",
+    "shard": "shard-4",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "approach",
+      "body": "target",
+      "bullet_body_id": 2,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.5277755834063438,
+        0.05364260656505168,
+        0.283725216704163
+      ],
+      "physics_step": 1479
+    }
+  },
+  {
+    "case": 18,
+    "object": "025_mug",
+    "task": "body_inner",
+    "original_trial": 24,
+    "full_trial": 25,
+    "original_result": "no_motion_plan_found",
+    "shard": "shard-2",
+    "reason": "failed_pickup",
+    "first_original_contact": null
+  },
+  {
+    "case": 73,
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "original_trial": 91,
+    "full_trial": 93,
+    "original_result": "succeeded",
+    "shard": "shard-1",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "pregrasp",
+      "body": "occluder",
+      "bullet_body_id": 3,
+      "robot_link": "panda_hand",
+      "xyz_m": [
+        0.33751760520151763,
+        -0.013576968289854122,
+        0.4999865564954853
+      ],
+      "physics_step": 703
+    }
+  },
+  {
+    "case": 74,
+    "object": "006_mustard_bottle",
+    "task": "cap",
+    "original_trial": 93,
+    "full_trial": 91,
+    "original_result": "succeeded",
+    "shard": "shard-2",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "pregrasp",
+      "body": "occluder",
+      "bullet_body_id": 3,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.4302823463499159,
+        0.07921065065268855,
+        0.49999324677046386
+      ],
+      "physics_step": 629
+    }
+  },
+  {
+    "case": 77,
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "original_trial": 97,
+    "full_trial": 98,
+    "original_result": "failed",
+    "shard": "shard-1",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "pregrasp",
+      "body": "occluder",
+      "bullet_body_id": 3,
+      "robot_link": "panda_rightfinger",
+      "xyz_m": [
+        0.3549649965806667,
+        0.0549222020784358,
+        0.5001623466511705
+      ],
+      "physics_step": 531
+    }
+  },
+  {
+    "case": 92,
+    "object": "040_large_marker",
+    "task": "cap",
+    "original_trial": 115,
+    "full_trial": 112,
+    "original_result": "succeeded",
+    "shard": "shard-4",
+    "reason": "execution_contact",
+    "first_original_contact": {
+      "stage": "pregrasp",
+      "body": "occluder",
+      "bullet_body_id": 3,
+      "robot_link": "panda_leftfinger",
+      "xyz_m": [
+        0.4368810031412011,
+        -0.04234420954350516,
+        0.3799899878734686
+      ],
+      "physics_step": 764
+    }
+  },
+  {
+    "case": 43,
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "original_trial": 52,
+    "full_trial": 51,
+    "original_result": "aborted",
+    "shard": "shard-3",
+    "reason": "failed_pickup",
+    "first_original_contact": null
+  },
+  {
+    "case": 51,
+    "object": "polyhaven_wooden_spoon",
+    "task": "handle",
+    "original_trial": 62,
+    "full_trial": 65,
+    "original_result": "aborted",
+    "shard": "shard-3",
+    "reason": "failed_pickup",
+    "first_original_contact": null
+  },
+  {
+    "case": 61,
+    "object": "006_mustard_bottle",
+    "task": "body",
+    "original_trial": 80,
+    "full_trial": 78,
+    "original_result": "succeeded",
+    "shard": "shard-1",
+    "reason": "task_mismatch",
+    "first_original_contact": null
+  },
+  {
+    "case": 85,
+    "object": "040_large_marker",
+    "task": "body",
+    "original_trial": 109,
+    "full_trial": 106,
+    "original_result": "aborted",
+    "shard": "shard-1",
+    "reason": "failed_pickup",
+    "first_original_contact": null
+  },
+  {
+    "case": 90,
+    "object": "040_large_marker",
+    "task": "cap",
+    "original_trial": 112,
+    "full_trial": 114,
+    "original_result": "aborted",
+    "shard": "shard-2",
+    "reason": "failed_pickup",
+    "first_original_contact": null
+  }
+]

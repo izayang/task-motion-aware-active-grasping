@@ -1,0 +1,33 @@
+center:
+- 0.5
+- 0.0
+- 0.2
+objects:
+- object_id: /home/liizi/task-motion-aware-active-grasping/data/contact_regions/simulation/polyhaven_wooden_spoon
+  rpy:
+  - -1.6375204791613904
+  - -1.6527852821052704
+  - -6.947076538912173
+  scale: 1.0
+  xyz:
+  - 0.017145065609339594
+  - -0.003568561566574951
+  - 0.012175308563239534
+- object_id: /home/liizi/task-motion-aware-active-grasping/cfg/contact_regions/fixtures/occlusion100/occluder
+  rpy:
+  - 1.2253305643444752e-05
+  - 5.6962267193303684e-05
+  - -175.43887612610845
+  scale: 1.0
+  xyz:
+  - -0.10965832354595018
+  - -0.004123016634546002
+  - 0.08998999014389725
+q:
+- 0.0
+- -1.39
+- 0.0
+- -2.36
+- 0.0
+- 1.57
+- 0.79

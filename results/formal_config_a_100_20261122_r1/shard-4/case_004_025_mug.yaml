@@ -1,0 +1,33 @@
+center:
+- 0.5
+- 0.0
+- 0.2
+objects:
+- object_id: /home/liizi/task-motion-aware-active-grasping/data/contact_regions/simulation/025_mug
+  rpy:
+  - 7.347952175496946e-06
+  - 4.549362597938116e-05
+  - -123.11215956546164
+  scale: 1.0
+  xyz:
+  - 0.0002884219664904819
+  - -0.004826300423305281
+  - 0.042015990966334016
+- object_id: /home/liizi/task-motion-aware-active-grasping/cfg/contact_regions/fixtures/occlusion100/occluder
+  rpy:
+  - 0.0006722837334518921
+  - 0.003174019671342215
+  - -169.11370815420972
+  scale: 1.0
+  xyz:
+  - -0.0833737855245808
+  - 0.022569799117037062
+  - 0.08998943576645024
+q:
+- 0.0
+- -1.39
+- 0.0
+- -2.36
+- 0.0
+- 1.57
+- 0.79

@@ -1,0 +1,33 @@
+center:
+- 0.5
+- 0.0
+- 0.2
+objects:
+- object_id: /home/liizi/task-motion-aware-active-grasping/data/contact_regions/simulation/043_phillips_screwdriver
+  rpy:
+  - -163.78311786778866
+  - -13.653604881040978
+  - 85.59554645773832
+  scale: 1.0
+  xyz:
+  - -0.013400836815414263
+  - -0.019595377339313002
+  - 0.011544573197464075
+- object_id: /home/liizi/task-motion-aware-active-grasping/cfg/contact_regions/fixtures/occlusion100/occluder
+  rpy:
+  - 3.9832524629130836e-05
+  - 0.00019007059574502612
+  - 156.9604265507384
+  scale: 1.0
+  xyz:
+  - -0.13215019564083863
+  - -0.010647677893420186
+  - 0.08998996859499936
+q:
+- 0.0
+- -1.39
+- 0.0
+- -2.36
+- 0.0
+- 1.57
+- 0.79

@@ -1,0 +1,33 @@
+panda_arm:
+  planner_configs:
+  - AnytimePathShortening
+  - SBL
+  - EST
+  - LBKPIECE
+  - BKPIECE
+  - KPIECE
+  - RRT
+  - RRTConnect
+  - RRTstar
+  - TRRT
+  - PRM
+  - PRMstar
+  - FMT
+  - BFMT
+  - PDST
+  - STRIDE
+  - BiTRRT
+  - LBTRRT
+  - BiEST
+  - ProjEST
+  - LazyPRM
+  - LazyPRMstar
+  - SPARS
+  - SPARStwo
+  - RRTstarkConfigDefault
+planner_configs:
+  RRTstarkConfigDefault:
+    delay_collision_checking: 1
+    goal_bias: 0.05
+    range: 0.0
+    type: geometric::RRTstar

@@ -1,0 +1,33 @@
+center:
+- 0.5
+- 0.0
+- 0.2
+objects:
+- object_id: /home/liizi/task-motion-aware-active-grasping/data/contact_regions/simulation/006_mustard_bottle
+  rpy:
+  - 0.0005661954139527622
+  - -8.927674203046223e-05
+  - -80.75436974702485
+  scale: 1.0
+  xyz:
+  - -0.010051587507230453
+  - 0.0018705780495143576
+  - 0.09718412938660792
+- object_id: /home/liizi/task-motion-aware-active-grasping/cfg/contact_regions/fixtures/occlusion100/occluder_006_mustard_bottle
+  rpy:
+  - 0.0008872613590870965
+  - 0.0017218484415465586
+  - -173.8338373876332
+  scale: 1.0
+  xyz:
+  - -0.11236834331440676
+  - -0.04956246502689989
+  - 0.14998989018527564
+q:
+- 0.0
+- -1.39
+- 0.0
+- -2.36
+- 0.0
+- 1.57
+- 0.79

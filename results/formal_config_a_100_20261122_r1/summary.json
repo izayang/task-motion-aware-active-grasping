@@ -1,0 +1,1047 @@
+{
+  "completed": 500,
+  "initialization": {
+    "scenes_with_all_five_arms": 100,
+    "max_initial_joint_spread_rad": 0.0,
+    "max_initial_object_spread_m": 2.9916652319056223e-05,
+    "max_initial_object_angle_spread_deg": 0.2626548526808843
+  },
+  "methods": {
+    "original": {
+      "n": 100,
+      "counts": {
+        "part_success": 23,
+        "clean_part_success": 12,
+        "entered_execution": 65,
+        "execution_contact": 32,
+        "execution_table_contact": 3,
+        "execution_obstacle_contact": 20,
+        "any_table_contact": 3
+      },
+      "means": {
+        "view_count": 18.51,
+        "search_s": 15.47757449822997,
+        "task_s": 23.252811967029974,
+        "observation_travel_m": 0.5076390474443117,
+        "observation_joint_path_rad": 2.1527900456929703,
+        "execution_joint_path_rad": 0.9206574170598231
+      },
+      "pre_execution_stops": {
+        "author_stopping": 35
+      }
+    },
+    "G0": {
+      "n": 100,
+      "counts": {
+        "part_success": 38,
+        "clean_part_success": 33,
+        "entered_execution": 42,
+        "execution_contact": 4,
+        "execution_table_contact": 1,
+        "execution_obstacle_contact": 3,
+        "any_table_contact": 1
+      },
+      "means": {
+        "view_count": 18.98,
+        "search_s": 26.374387489609898,
+        "task_s": 30.5924276506799,
+        "observation_travel_m": 0.9646139549162207,
+        "observation_joint_path_rad": 3.9494593899948653,
+        "execution_joint_path_rad": 0.9849570559398112
+      },
+      "pre_execution_stops": {
+        "pool_exhausted": 9,
+        "time_budget_exceeded": 20,
+        "candidate_cap_reached": 19,
+        "camera_execution_failed": 8,
+        "maximum_observations": 1,
+        "maximum_decisions": 1
+      }
+    },
+    "T0": {
+      "n": 100,
+      "counts": {
+        "part_success": 35,
+        "clean_part_success": 33,
+        "entered_execution": 43,
+        "execution_contact": 2,
+        "execution_table_contact": 0,
+        "execution_obstacle_contact": 2,
+        "any_table_contact": 0
+      },
+      "means": {
+        "view_count": 19.59,
+        "search_s": 27.136759159799993,
+        "task_s": 31.719887420680017,
+        "observation_travel_m": 1.0621399214273777,
+        "observation_joint_path_rad": 4.303323660880855,
+        "execution_joint_path_rad": 1.1938306047133658
+      },
+      "pre_execution_stops": {
+        "maximum_observations": 2,
+        "pool_exhausted": 7,
+        "candidate_cap_reached": 20,
+        "time_budget_exceeded": 19,
+        "camera_execution_failed": 8,
+        "maximum_decisions": 1
+      }
+    },
+    "G1": {
+      "n": 100,
+      "counts": {
+        "part_success": 35,
+        "clean_part_success": 34,
+        "entered_execution": 41,
+        "execution_contact": 2,
+        "execution_table_contact": 0,
+        "execution_obstacle_contact": 2,
+        "any_table_contact": 0
+      },
+      "means": {
+        "view_count": 18.67,
+        "search_s": 26.283172966919945,
+        "task_s": 30.665173022689988,
+        "observation_travel_m": 0.9407050151498676,
+        "observation_joint_path_rad": 3.8653519525403444,
+        "execution_joint_path_rad": 1.0653058863905693
+      },
+      "pre_execution_stops": {
+        "pool_exhausted": 14,
+        "time_budget_exceeded": 21,
+        "candidate_cap_reached": 15,
+        "camera_execution_failed": 8,
+        "maximum_decisions": 1
+      }
+    },
+    "T1": {
+      "n": 100,
+      "counts": {
+        "part_success": 32,
+        "clean_part_success": 29,
+        "entered_execution": 41,
+        "execution_contact": 3,
+        "execution_table_contact": 0,
+        "execution_obstacle_contact": 3,
+        "any_table_contact": 0
+      },
+      "means": {
+        "view_count": 18.08,
+        "search_s": 25.129595771750118,
+        "task_s": 28.97961591504014,
+        "observation_travel_m": 0.8760082014198513,
+        "observation_joint_path_rad": 3.681925990563746,
+        "execution_joint_path_rad": 0.9534596410484751
+      },
+      "pre_execution_stops": {
+        "maximum_observations": 1,
+        "pool_exhausted": 12,
+        "candidate_cap_reached": 18,
+        "time_budget_exceeded": 21,
+        "camera_execution_failed": 6,
+        "maximum_decisions": 1
+      }
+    }
+  },
+  "paired": {
+    "original_to_T1": {
+      "part_success": {
+        "n": 100,
+        "gained_cases": [
+          5,
+          9,
+          45,
+          53,
+          57,
+          61,
+          73,
+          77,
+          85,
+          6,
+          18,
+          90,
+          43,
+          51,
+          91,
+          12,
+          28,
+          88
+        ],
+        "lost_cases": [
+          17,
+          29,
+          66,
+          3,
+          11,
+          31,
+          35,
+          39,
+          76
+        ],
+        "old_fail_new_success": 18,
+        "old_success_new_fail": 9,
+        "difference": 0.09,
+        "paired_bootstrap_ci95": [
+          -0.01,
+          0.19
+        ]
+      },
+      "clean_part_success": {
+        "n": 100,
+        "gained_cases": [
+          5,
+          9,
+          45,
+          53,
+          57,
+          61,
+          73,
+          77,
+          85,
+          2,
+          6,
+          18,
+          74,
+          90,
+          23,
+          43,
+          51,
+          12,
+          20,
+          68,
+          92
+        ],
+        "lost_cases": [
+          29,
+          66,
+          31,
+          76
+        ],
+        "old_fail_new_success": 21,
+        "old_success_new_fail": 4,
+        "difference": 0.17,
+        "paired_bootstrap_ci95": [
+          0.08,
+          0.26
+        ]
+      },
+      "entered_execution": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          53,
+          57,
+          85,
+          90,
+          43,
+          51,
+          91,
+          99,
+          88
+        ],
+        "lost_cases": [
+          1,
+          13,
+          17,
+          21,
+          29,
+          33,
+          37,
+          49,
+          10,
+          14,
+          22,
+          26,
+          30,
+          34,
+          38,
+          66,
+          78,
+          82,
+          3,
+          7,
+          11,
+          19,
+          31,
+          39,
+          79,
+          4,
+          16,
+          24,
+          32,
+          36,
+          40,
+          48,
+          72,
+          76
+        ],
+        "old_fail_new_success": 10,
+        "old_success_new_fail": 34,
+        "difference": -0.24,
+        "paired_bootstrap_ci95": [
+          -0.36,
+          -0.12
+        ]
+      },
+      "execution_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28,
+          88
+        ],
+        "lost_cases": [
+          5,
+          9,
+          13,
+          17,
+          33,
+          65,
+          73,
+          77,
+          2,
+          6,
+          10,
+          14,
+          34,
+          74,
+          78,
+          82,
+          3,
+          11,
+          23,
+          35,
+          39,
+          63,
+          71,
+          75,
+          79,
+          95,
+          12,
+          16,
+          20,
+          48,
+          68,
+          92
+        ],
+        "old_fail_new_success": 3,
+        "old_success_new_fail": 32,
+        "difference": -0.29,
+        "paired_bootstrap_ci95": [
+          -0.39,
+          -0.19
+        ]
+      },
+      "execution_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          95,
+          48,
+          92
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 3,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.07,
+          0.0
+        ]
+      },
+      "execution_obstacle_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28,
+          88
+        ],
+        "lost_cases": [
+          33,
+          65,
+          73,
+          77,
+          10,
+          34,
+          74,
+          78,
+          82,
+          23,
+          35,
+          39,
+          63,
+          71,
+          75,
+          79,
+          95,
+          48,
+          68,
+          92
+        ],
+        "old_fail_new_success": 3,
+        "old_success_new_fail": 20,
+        "difference": -0.17,
+        "paired_bootstrap_ci95": [
+          -0.26,
+          -0.08
+        ]
+      },
+      "any_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          95,
+          48,
+          92
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 3,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.07,
+          0.0
+        ]
+      }
+    },
+    "G0_to_T0": {
+      "part_success": {
+        "n": 100,
+        "gained_cases": [
+          73,
+          18,
+          78,
+          79,
+          72,
+          84
+        ],
+        "lost_cases": [
+          17,
+          57,
+          26,
+          62,
+          66,
+          70,
+          67,
+          36,
+          68
+        ],
+        "old_fail_new_success": 6,
+        "old_success_new_fail": 9,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.11,
+          0.04
+        ]
+      },
+      "clean_part_success": {
+        "n": 100,
+        "gained_cases": [
+          73,
+          81,
+          18,
+          78,
+          79,
+          95,
+          72,
+          84,
+          88
+        ],
+        "lost_cases": [
+          17,
+          45,
+          57,
+          77,
+          62,
+          66,
+          70,
+          67,
+          68
+        ],
+        "old_fail_new_success": 9,
+        "old_success_new_fail": 9,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          -0.08,
+          0.08
+        ]
+      },
+      "entered_execution": {
+        "n": 100,
+        "gained_cases": [
+          18,
+          78,
+          71,
+          75,
+          79,
+          83,
+          99,
+          84
+        ],
+        "lost_cases": [
+          17,
+          57,
+          26,
+          66,
+          94,
+          91,
+          36
+        ],
+        "old_fail_new_success": 8,
+        "old_success_new_fail": 7,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.06,
+          0.09
+        ]
+      },
+      "execution_contact": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          77
+        ],
+        "lost_cases": [
+          81,
+          26,
+          36,
+          88
+        ],
+        "old_fail_new_success": 2,
+        "old_success_new_fail": 4,
+        "difference": -0.02,
+        "paired_bootstrap_ci95": [
+          -0.07,
+          0.03
+        ]
+      },
+      "execution_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          26
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 1,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.0
+        ]
+      },
+      "execution_obstacle_contact": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          77
+        ],
+        "lost_cases": [
+          81,
+          36,
+          88
+        ],
+        "old_fail_new_success": 2,
+        "old_success_new_fail": 3,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.05,
+          0.03
+        ]
+      },
+      "any_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          26
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 1,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.0
+        ]
+      }
+    },
+    "G1_to_T1": {
+      "part_success": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          57,
+          73,
+          85,
+          18,
+          43,
+          91,
+          28,
+          92
+        ],
+        "lost_cases": [
+          17,
+          49,
+          65,
+          81,
+          89,
+          97,
+          14,
+          22,
+          66,
+          82,
+          3,
+          35
+        ],
+        "old_fail_new_success": 9,
+        "old_success_new_fail": 12,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.12,
+          0.06
+        ]
+      },
+      "clean_part_success": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          57,
+          73,
+          85,
+          18,
+          43,
+          92
+        ],
+        "lost_cases": [
+          17,
+          49,
+          65,
+          81,
+          89,
+          97,
+          14,
+          22,
+          66,
+          82,
+          3,
+          35
+        ],
+        "old_fail_new_success": 7,
+        "old_success_new_fail": 12,
+        "difference": -0.05,
+        "paired_bootstrap_ci95": [
+          -0.13,
+          0.03
+        ]
+      },
+      "entered_execution": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          57,
+          69,
+          85,
+          18,
+          43,
+          63,
+          91,
+          99,
+          28,
+          92
+        ],
+        "lost_cases": [
+          17,
+          49,
+          81,
+          89,
+          97,
+          14,
+          22,
+          66,
+          82,
+          3,
+          11
+        ],
+        "old_fail_new_success": 11,
+        "old_success_new_fail": 11,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          -0.09,
+          0.09
+        ]
+      },
+      "execution_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28
+        ],
+        "lost_cases": [
+          11
+        ],
+        "old_fail_new_success": 2,
+        "old_success_new_fail": 1,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.02,
+          0.04
+        ]
+      },
+      "execution_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 0,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "execution_obstacle_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28
+        ],
+        "lost_cases": [
+          11
+        ],
+        "old_fail_new_success": 2,
+        "old_success_new_fail": 1,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.02,
+          0.04
+        ]
+      },
+      "any_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 0,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "G0_to_G1": {
+      "part_success": {
+        "n": 100,
+        "gained_cases": [
+          49,
+          97,
+          74,
+          82,
+          35
+        ],
+        "lost_cases": [
+          45,
+          57,
+          69,
+          26,
+          11,
+          67,
+          95,
+          36
+        ],
+        "old_fail_new_success": 5,
+        "old_success_new_fail": 8,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.1,
+          0.04
+        ]
+      },
+      "clean_part_success": {
+        "n": 100,
+        "gained_cases": [
+          49,
+          81,
+          97,
+          74,
+          82,
+          35
+        ],
+        "lost_cases": [
+          45,
+          57,
+          69,
+          11,
+          67
+        ],
+        "old_fail_new_success": 6,
+        "old_success_new_fail": 5,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.05,
+          0.07
+        ]
+      },
+      "entered_execution": {
+        "n": 100,
+        "gained_cases": [
+          49,
+          97,
+          74,
+          82,
+          35,
+          71,
+          75
+        ],
+        "lost_cases": [
+          45,
+          57,
+          69,
+          26,
+          94,
+          91,
+          36,
+          72
+        ],
+        "old_fail_new_success": 7,
+        "old_success_new_fail": 8,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.09,
+          0.06
+        ]
+      },
+      "execution_contact": {
+        "n": 100,
+        "gained_cases": [
+          11
+        ],
+        "lost_cases": [
+          81,
+          26,
+          36
+        ],
+        "old_fail_new_success": 1,
+        "old_success_new_fail": 3,
+        "difference": -0.02,
+        "paired_bootstrap_ci95": [
+          -0.06,
+          0.02
+        ]
+      },
+      "execution_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          26
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 1,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.0
+        ]
+      },
+      "execution_obstacle_contact": {
+        "n": 100,
+        "gained_cases": [
+          11
+        ],
+        "lost_cases": [
+          81,
+          36
+        ],
+        "old_fail_new_success": 1,
+        "old_success_new_fail": 2,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.04,
+          0.02
+        ]
+      },
+      "any_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [
+          26
+        ],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 1,
+        "difference": -0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.0
+        ]
+      }
+    },
+    "T0_to_T1": {
+      "part_success": {
+        "n": 100,
+        "gained_cases": [
+          57,
+          85,
+          62,
+          70,
+          74,
+          43,
+          91,
+          28,
+          68,
+          92
+        ],
+        "lost_cases": [
+          65,
+          69,
+          81,
+          89,
+          14,
+          22,
+          78,
+          3,
+          11,
+          79,
+          95,
+          72,
+          84
+        ],
+        "old_fail_new_success": 10,
+        "old_success_new_fail": 13,
+        "difference": -0.03,
+        "paired_bootstrap_ci95": [
+          -0.12,
+          0.06
+        ]
+      },
+      "clean_part_success": {
+        "n": 100,
+        "gained_cases": [
+          45,
+          57,
+          77,
+          85,
+          62,
+          70,
+          74,
+          43,
+          68,
+          92
+        ],
+        "lost_cases": [
+          65,
+          69,
+          81,
+          89,
+          14,
+          22,
+          78,
+          3,
+          11,
+          79,
+          95,
+          72,
+          84,
+          88
+        ],
+        "old_fail_new_success": 10,
+        "old_success_new_fail": 14,
+        "difference": -0.04,
+        "paired_bootstrap_ci95": [
+          -0.14,
+          0.06
+        ]
+      },
+      "entered_execution": {
+        "n": 100,
+        "gained_cases": [
+          57,
+          85,
+          74,
+          35,
+          43,
+          63,
+          91,
+          28,
+          92
+        ],
+        "lost_cases": [
+          81,
+          89,
+          14,
+          22,
+          78,
+          3,
+          11,
+          79,
+          83,
+          72,
+          84
+        ],
+        "old_fail_new_success": 9,
+        "old_success_new_fail": 11,
+        "difference": -0.02,
+        "paired_bootstrap_ci95": [
+          -0.11,
+          0.07
+        ]
+      },
+      "execution_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28,
+          88
+        ],
+        "lost_cases": [
+          45,
+          77
+        ],
+        "old_fail_new_success": 3,
+        "old_success_new_fail": 2,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.05
+        ]
+      },
+      "execution_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 0,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "execution_obstacle_contact": {
+        "n": 100,
+        "gained_cases": [
+          91,
+          28,
+          88
+        ],
+        "lost_cases": [
+          45,
+          77
+        ],
+        "old_fail_new_success": 3,
+        "old_success_new_fail": 2,
+        "difference": 0.01,
+        "paired_bootstrap_ci95": [
+          -0.03,
+          0.05
+        ]
+      },
+      "any_table_contact": {
+        "n": 100,
+        "gained_cases": [],
+        "lost_cases": [],
+        "old_fail_new_success": 0,
+        "old_success_new_fail": 0,
+        "difference": 0.0,
+        "paired_bootstrap_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
