@@ -23,8 +23,29 @@ def configure(controller,item):
     controller.motion_feasibility=item.get('motion_feasibility',False)
     controller.arm_configurations=item.get('arm_configurations',False)
     controller.candidate_screening=item.get('candidate_screening',False)
+    controller.screen_table_crossing=item.get('screen_table_crossing',False)
+    controller.one_validation_revisit=item.get('one_validation_revisit',False)
+    controller.revisit_endpoint_window=item.get('revisit_endpoint_window',False)
     controller.balanced_search=item.get('balanced_search',False)
-    controller.motion_check_budget_s=1.5
+    controller.motion_check_budget_s=float(item.get('motion_check_budget_s',1.5))
+    if not 0 < controller.motion_check_budget_s < float('inf'):
+        raise ValueError('Motion check budget must be positive and finite')
+    execution_collision=item.get('execution_collision', 'legacy')
+    if execution_collision not in ('legacy', 'observed'):
+        raise ValueError(f'Unknown grasp collision mode: {execution_collision}')
+    controller.observed_execution_collision=execution_collision == 'observed'
+    controller.execution_support_top_padding_m = float(item.get('execution_support_top_padding_m', .003))
+    controller.execution_support_replacement = item.get('execution_support_replacement', 'legacy_p95')
+    controller.execution_obstacle_margin_m = float(item.get('execution_obstacle_margin_m', 0.))
+    if (controller.execution_support_replacement not in ('legacy_p95', 'covered_median')
+            or not 0 <= controller.execution_support_top_padding_m <= .003
+            or not 0 <= controller.execution_obstacle_margin_m <= .005):
+        raise ValueError('Invalid execution support replacement or collision margin')
+    controller.record_execution_trajectories=item.get('record_execution_trajectories', False)
+    controller.planning_scene_recording_dir = None
+    if item.get('record_planning_scenes', False):
+        trial = item['global_trial']
+        controller.planning_scene_recording_dir = Path(os.environ['BASELINE_OUTPUT']) / 'planning_scenes' / f'{trial:03d}'
     controller.policy.known_table_prior=item.get('known_table_prior')
     controller.policy.observed_sweep_weight=item.get('observed_sweep_weight',0.)
     controller.policy.table_refinement=item.get('table_refinement',False)
@@ -36,7 +57,13 @@ def configure(controller,item):
         if not hasattr(controller.policy,'observed_sweep_model'):
             controller.policy.observed_sweep_model=ObservedHandSweepCost()
             controller.policy.observed_sweep_model.warmup()
+    if controller.screen_table_crossing and not (controller.observed_execution_collision and controller.policy.known_table_prior
+            and controller.policy.observed_sweep_weight>0):
+        raise ValueError('The table crossing screen requires observed execution, a calibrated table and hand geometry')
     controller.observed_motion_selection=item.get('observed_motion_selection',False)
+    if controller.observed_execution_collision and not (
+            controller.observed_motion_selection and controller.motion_feasibility):
+        raise ValueError('Observed execution requires the bounded motion candidate selector')
     if controller.observed_motion_selection:
         from active_grasp.observed_motion_selection import ObservedMotionCost
         if not hasattr(controller,'observed_motion_model'):

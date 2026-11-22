@@ -9,6 +9,19 @@ from scipy.spatial import ConvexHull, QhullError
 import trimesh
 
 
+def support_mesh_with_padding(fit, top_padding):
+    """Change only the top surface of the fitted prism."""
+    vertices = np.array(fit['vertices'], dtype=float)
+    plane = np.asarray(fit['plane_z_coefficients'])
+    fitted_z = vertices[:, :2] @ plane[:2] + plane[2]
+    top = np.isclose(vertices[:, 2] - fitted_z, fit['top_padding_m'])
+    vertices[top, 2] = fitted_z[top] + top_padding
+    hull = ConvexHull(vertices)
+    mesh = trimesh.Trimesh(vertices=vertices, faces=hull.simplices, process=False)
+    return mesh, dict(fit, top_padding_m=top_padding, vertices=vertices.tolist(),
+                      hull_equations=hull.equations.tolist())
+
+
 def support_measurement_mask(depth,points,base_z,max_depth=.99):
     """Reject the configured RGB-D camera's 1m far-clipping/no-return pixels."""
     depth=np.asarray(depth).ravel()

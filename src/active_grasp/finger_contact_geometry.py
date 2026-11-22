@@ -61,6 +61,24 @@ class FingerContactGeometry:
             records.append(entry)
         return records
 
+    def bilateral_pad_support(self, points, labels, pose, allowed):
+        """Count observed handle voxels on each pad near first mesh contact."""
+        local = (points - pose[:3, 3]) @ pose[:3, :3]
+        permitted = np.isin(labels, allowed)
+        pad = (np.abs(local[:, 1]) < .010) & (local[:, 2] > .080) & (local[:, 2] < .112)
+        counts = []
+        forbidden = False
+        for sign in (-1, 1):
+            offset = self.inner_offset(sign * local[:, 1], local[:, 2])
+            opening = sign * local[:, 0] - offset
+            possible = (opening > .0015) & (opening < .040)
+            first = possible.copy()
+            if possible.any():
+                first &= opening >= opening[possible].max() - .001
+            forbidden |= bool(np.any(first & ~permitted))
+            counts.append(int(np.count_nonzero(first & pad & permitted)))
+        return dict(pad_voxels=counts, forbidden=forbidden, passed=min(counts) >= 3 and not forbidden)
+
     def veto_known_forbidden(self,points,labels,poses,evidence,allowed):
         """Keep the original bilateral rule; veto only observed contradictions."""
         indices=[i for i,e in enumerate(evidence) if e['compatible']]

@@ -80,6 +80,18 @@ class RobotSelfMask:
         return result
 
 
+def fuse_world_depth(volume, world_origin, rays, img, pose, q, intrinsic, self_mask):
+    points=(rays*img[...,None]).reshape(-1,3)@pose.rotation.as_matrix().T+pose.translation
+    valid=((img.ravel()>0)&np.isfinite(img.ravel())&
+        (points>=world_origin).all(axis=1)&(points<=world_origin+.6).all(axis=1))
+    indices=np.flatnonzero(valid)
+    removed=self_mask.mask(points[indices],q)
+    valid[indices[removed]]=False
+    masked=np.where(valid.reshape(img.shape),img,0).astype(np.float32)
+    volume.integrate(masked,intrinsic,pose.inv()*Transform.from_translation(world_origin))
+    return points,int(removed.sum())
+
+
 class ExpandedMapNBV(NextBestView):
     support_mode='observed_patch'
     def __init__(self):
@@ -101,7 +113,8 @@ class ExpandedMapNBV(NextBestView):
     def integrate(self,img,x,q):
         super().integrate(img,x,q)  # Unmodified author local TSDF/VGN/grasp selection.
         start=time.monotonic()
-        points=(self.rays*img[...,None]).reshape(-1,3)@x.rotation.as_matrix().T+x.translation
+        points,removed=fuse_world_depth(self.world_tsdf,self.world_origin,self.rays,img,x,q,
+                                      self.intrinsic,self.self_mask)
         # The support must not inherit the finite auxiliary TSDF's crop: a
         # target near one edge shifts that crop away from already visible table.
         support_valid=support_measurement_mask(img,points,self.bbox.min[2])
@@ -110,15 +123,7 @@ class ExpandedMapNBV(NextBestView):
             support=support[~self.self_mask.mask(support,q)]
             cloud=o3d.geometry.PointCloud(o3d.utility.Vector3dVector(np.r_[self.support_points,support]))
             self.support_points=np.asarray(cloud.voxel_down_sample(.0075).points).copy()
-        valid=((img.ravel()>0)&np.isfinite(img.ravel())&
-            (points>=self.world_origin).all(axis=1)&(points<=self.world_origin+.6).all(axis=1))
-        indices=np.flatnonzero(valid)
-        removed=self.self_mask.mask(points[indices],q)
-        valid[indices[removed]]=False
-        masked=np.where(valid.reshape(img.shape),img,0).astype(np.float32)
-        self.world_tsdf.integrate(masked,self.intrinsic,
-            x.inv()*Transform.from_translation(self.world_origin))
-        self.map_times.append(time.monotonic()-start);self.self_removed.append(int(removed.sum()))
+        self.map_times.append(time.monotonic()-start);self.self_removed.append(removed)
         self.depth_frames.append(img.copy());self.camera_frames.append(x.as_matrix());self.joint_frames.append(q.copy())
 
     def build_extra_hulls(self):
@@ -159,7 +164,20 @@ class ExpandedMapController(CheckedGraspController):
         super().__init__(policy);self.execution_mode='checked';self.map_mode='local'
 
     def create_collision_scene(self):
-        super().create_collision_scene()
+        try:
+            super().create_collision_scene()
+        except RuntimeError:
+            if len(self.policy.tsdf.get_scene_cloud().points) >= 3:
+                raise
+            # The local TSDF may have no triangulatable support in a heavily
+            # occluded frame. Keep building the wider map from actual depth.
+            self.hulls = []
+            self.executor_log['local_map_status'] = 'too_few_points_for_plane'
+        except ValueError as error:
+            if str(error) != 'zero-size array to reduction operation maximum which has no identity':
+                raise
+            # The support plane was added, but no points remained for DBSCAN.
+            self.executor_log['local_map_status'] = 'support_only'
         self.executor_log['expanded_map']=self.policy.build_extra_hulls()
         self.executor_log['map_mode']=self.map_mode
         if self.map_mode=='extended':

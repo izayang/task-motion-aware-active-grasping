@@ -55,7 +55,9 @@ class ObservedHandSweepCost:
         finger = np.asarray(trimesh.load(root/'finger.obj', process=False).vertices)
         pieces = [palm, finger+[0., .04, .0584],
                   finger*np.array([-1., -1., 1.])+[0., -.04, .0584]]
-        equations = [ConvexHull(p).equations for p in pieces]
+        hulls = [ConvexHull(p) for p in pieces]
+        self.hand_vertices = [p[h.vertices] for p,h in zip(pieces,hulls)]
+        equations = [h.equations for h in hulls]
         self.equations = np.concatenate(equations)
         self.offsets = np.r_[0, np.cumsum([len(e) for e in equations])]
         self.bounds = np.asarray([[p.min(axis=0), p.max(axis=0)] for p in pieces])
@@ -70,6 +72,22 @@ class ObservedHandSweepCost:
         ee_hand[:3,:3] = Rotation.from_euler('xyz', np.fromstring(joint.get('rpy'), sep=' ')).as_matrix()
         ee_hand[:3,3] = np.fromstring(joint.get('xyz'), sep=' ')
         self.grasp_hand = np.linalg.inv(ee_grasp) @ ee_hand
+
+    def strict_table_crossing(self, raw_pose, prior):
+        """Check each convex open-hand piece over the fixed-orientation strict approach."""
+        grasp = author_postprocessed_pose(raw_pose)
+        hand = grasp @ self.grasp_hand
+        for name, mesh in zip(('panda_hand','panda_leftfinger','panda_rightfinger'),self.hand_vertices):
+            world = mesh @ hand[:3,:3].T + hand[:3,3]
+            swept = np.concatenate([world - distance*grasp[:3,2] for distance in (.06,.01)])
+            # With an entire convex piece inside the calibrated XY footprint,
+            # opposite sides of the plane imply a crossing during this sweep.
+            if (np.any(swept[:,:2] < prior['xy_min_m']) or np.any(swept[:,:2] > prior['xy_max_m'])):
+                continue
+            above = swept[:,2] - prior['height_m']
+            if above.min() < -.005 and above.max() > .005:
+                return dict(link=name, below_mm=float(-1000*above.min()), above_mm=float(1000*above.max()))
+        return None
 
     def evaluate(self, points, generator_poses):
         poses = []

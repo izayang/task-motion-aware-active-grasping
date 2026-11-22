@@ -16,6 +16,16 @@ from robot_helpers.spatial import Transform
 from robot_helpers.ros.conversions import to_pose_msg,from_pose_msg
 
 
+def record_trajectory(controller, key, stage, trajectory):
+    if getattr(controller, 'record_execution_trajectories', False):
+        joints = trajectory.joint_trajectory
+        controller.executor_log.setdefault(key, {})[stage] = dict(
+            joint_names=list(joints.joint_names),
+            points=[dict(t=p.time_from_start.to_sec(),q=list(p.positions),
+                         velocity=list(p.velocities), acceleration=list(p.accelerations))
+                    for p in joints.points])
+
+
 def execute_author_grasp(controller, grasp, prepare_only=False, pregrasp_joints=None):
     # Camera planning uses a larger map. Remove it synchronously so that the
     # author's ADD-only construction cannot inherit extra/stale camera hulls.
@@ -111,6 +121,10 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     log['pregrasp_goal_type']='pose' if pregrasp_joints is None else 'verified_joint_configuration'
     success,pre=author.moveit.plan(pregoal,.2,.2)
     if not success:return 'no_motion_plan_found'
+    if getattr(controller,'record_execution_trajectories',False):
+        log['planning_stages']=dict(pregrasp=dict(
+            world_ids=sorted(author.moveit.scene.get_known_object_names()),permitted_pairs=[]))
+        record_trajectory(controller,'planned_trajectories','pregrasp',pre)
     # Synchronous removal matches the author's intended empty Cartesian map.
     scene=PlanningScene(is_diff=True)
     scene.world.collision_objects=[CollisionObject(id=n,operation=CollisionObject.REMOVE)
@@ -128,11 +142,16 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
 
     def linear(goal,start,stage):
         group.set_start_state(start)
+        if getattr(controller,'record_execution_trajectories',False):
+            log['planning_stages'][stage]=dict(
+                world_ids=sorted(author.moveit.scene.get_known_object_names()),permitted_pairs=[])
         trajectory,fraction=group.compute_cartesian_path([to_pose_msg(goal)],.01,avoid_collisions=True)
         log[stage+'_fraction']=float(fraction)
         if fraction<1.-1e-6 or not trajectory.joint_trajectory.points:return None
-        return group.retime_trajectory(start,trajectory,velocity_scaling_factor=.1,
+        trajectory=group.retime_trajectory(start,trajectory,velocity_scaling_factor=.1,
             acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
+        record_trajectory(controller,'planned_trajectories',stage,trajectory)
+        return trajectory
 
     try:
         approach=linear(target,state_after(pre),'approach')
@@ -146,6 +165,14 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
 
 
 def execute_prepared_author(controller,prepared):
+    scene=prepared.get('observed_scene')
+    try:
+        return _with_endpoint_feedback(controller,prepared)
+    finally:
+        if scene is not None:scene.restore()
+
+
+def _with_endpoint_feedback(controller,prepared):
     if getattr(controller,'bounded_execution',False):
         rospy.set_param('/bt_sim/verify_trajectory_goal',True)
         try:
@@ -178,8 +205,12 @@ def accept_measured_endpoint(controller,goal,stage,started_epoch_s):
 def _execute_prepared_author(controller,prepared):
     author=controller;log=controller.executor_log;group=author.moveit.move_group
     target,pre,approach,retreat=(prepared[k] for k in ('target','pre','approach','retreat'))
+    scene=prepared.get('observed_scene')
+    approach_goal=prepared.get('terminal_start',target)
     bounded=getattr(controller,'bounded_execution',False)
     log['bounded_endpoint_feedback']=bounded
+    if getattr(controller,'record_execution_trajectories',False):
+        log.update(target_ee_xyz_m=target.translation.tolist(), ee_link=group.get_end_effector_link())
     def reconcile(trajectory,goal,stage):
         # A stale planned start is never accepted by enlarging MoveIt's tolerance.
         state=author.moveit.robot.get_current_state()
@@ -196,6 +227,7 @@ def _execute_prepared_author(controller,prepared):
             if fraction<1.-1e-6 or not new.joint_trajectory.points:return None
             new=group.retime_trajectory(state,new,velocity_scaling_factor=.1,
                 acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
+            if not new.joint_trajectory.points:return None
             if getattr(controller,'motion_feasibility',False):
                 check=controller.action_feasibility_model.evaluate(
                     controller.motion_check_cloud,{stage:new},controller.policy.known_table_prior)
@@ -209,6 +241,7 @@ def _execute_prepared_author(controller,prepared):
         log.setdefault('execution_events', []).append(dict(stage=stage,
             epoch_s=time.time(), ros_s=rospy.Time.now().to_sec()))
     def execute_segment(trajectory,goal,stage):
+        record_trajectory(controller,'commanded_trajectories',stage,trajectory)
         started=time.time()
         success=author.moveit.execute(trajectory)
         return success or (bounded and accept_measured_endpoint(author,goal,stage,started))
@@ -218,11 +251,25 @@ def _execute_prepared_author(controller,prepared):
     mark('pregrasp_end')
     rospy.sleep(.05 if bounded else .5)
     if bounded:
-        approach=reconcile(approach,target,'approach')
+        approach=reconcile(approach,approach_goal,'approach')
         if approach is None:return 'approach_replan_failed'
     mark('approach_start')
-    if not execute_segment(approach,target,'approach'):return 'approach_execution_failed'
+    if not execute_segment(approach,approach_goal,'approach'):return 'approach_execution_failed'
     mark('approach_end')
+    if scene is not None:
+        entry=from_pose_msg(group.get_current_pose().pose)
+        if (np.linalg.norm(entry.translation-approach_goal.translation)>.005 or
+                (entry.rotation*approach_goal.rotation.inv()).magnitude()>np.deg2rad(5)):
+            return 'terminal_approach_start_not_reached'
+        scene.allow_target_fingers()
+        terminal=reconcile(prepared['approach_terminal'],target,'approach_terminal')
+        if terminal is None:return 'terminal_approach_replan_failed'
+        if getattr(controller, 'planning_scene_recording_dir', None) is not None:
+            scene.record_scene('approach_terminal_execution')
+        mark('approach_terminal_start')
+        if not execute_segment(terminal,target,'approach_terminal'):
+            return 'terminal_approach_execution_failed'
+        mark('approach_terminal_end')
     rospy.sleep(.05 if bounded else .5)
     actual=from_pose_msg(group.get_current_pose().pose)
     log['hand_position_error_m']=float(np.linalg.norm(actual.translation-target.translation))
@@ -232,11 +279,19 @@ def _execute_prepared_author(controller,prepared):
     mark('closure_start')
     author.gripper.grasp()
     mark('closure_end')
-    if bounded:
-        retreat=reconcile(retreat,Transform.t_[0,0,.05]*target,'retreat')
+    retreat_goal=Transform.t_[0,0,.05]*target
+    if scene is not None:
+        if author.gripper.read()<=.002:return 'failed'
+        scene.begin_retreat()
+        state=author.moveit.robot.get_current_state()
+        scene.stage_log('retreat_actual')
+        retreat=controller.cartesian_plan(retreat_goal,state,'retreat_actual')
+        if retreat is None:return 'retreat_recheck_failed'
+    elif bounded:
+        retreat=reconcile(retreat,retreat_goal,'retreat')
         if retreat is None:return 'retreat_replan_failed'
     mark('retreat_start')
-    if not execute_segment(retreat,Transform.t_[0,0,.05]*target,'retreat'):
+    if not execute_segment(retreat,retreat_goal,'retreat'):
         return 'retreat_execution_failed'
     mark('retreat_end')
     rospy.sleep(1.)

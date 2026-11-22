@@ -98,11 +98,22 @@ class CheckedGraspController(GraspController):
         trajectory,fraction=group.compute_cartesian_path([to_pose_msg(target)],.01,
                                                          avoid_collisions=True)
         self.executor_log[stage+'_fraction']=float(fraction)
-        if fraction<1.-1e-6 or not trajectory.joint_trajectory.points:return None
+        joints=trajectory.joint_trajectory
+        if fraction<1.-1e-6 or not joints.points:
+            self.executor_log['cartesian_failure']=dict(stage=stage, cartesian_fraction=float(fraction),
+                reason='incomplete_path' if fraction<1.-1e-6 else 'empty_path')
+            if joints.points:
+                self.executor_log['cartesian_failure']['last_returned_state']=dict(
+                    zip(joints.joint_names,joints.points[-1].positions))
+            return None
         trajectory=group.retime_trajectory(start_state,trajectory,
             velocity_scaling_factor=.1,acceleration_scaling_factor=.1,
             algorithm='time_optimal_trajectory_generation')
-        return trajectory if trajectory.joint_trajectory.points else None
+        if not trajectory.joint_trajectory.points:
+            self.executor_log['cartesian_failure']=dict(stage=stage,
+                cartesian_fraction=float(fraction), reason='empty_retimed_path')
+            return None
+        return trajectory
 
     def _attach(self):
         scene=PlanningScene(is_diff=True);scene.robot_state.is_diff=True
