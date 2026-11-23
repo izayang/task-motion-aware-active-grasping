@@ -24,6 +24,10 @@ def configure(controller,item):
     controller.arm_configurations=item.get('arm_configurations',False)
     controller.candidate_screening=item.get('candidate_screening',False)
     controller.balanced_search=item.get('balanced_search',False)
+    controller.contact_recovery_enabled=item.get('contact_recovery',True)
+    controller.camera_safety_enabled=item.get('camera_safety',True)
+    controller.bounded_candidate_recovery_enabled=item.get('bounded_candidate_recovery',True)
+    controller.policy.contact_readiness_enabled=item.get('contact_readiness',False)
     controller.motion_check_budget_s=1.5
     controller.policy.known_table_prior=item.get('known_table_prior')
     controller.policy.observed_sweep_weight=item.get('observed_sweep_weight',0.)

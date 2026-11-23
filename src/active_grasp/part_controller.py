@@ -13,6 +13,42 @@ from .author_execution import execute_author_grasp
 
 
 class PartGraspController(MotionCostFeedbackController):
+    def camera_safety(self):
+        from .camera_safety import CameraSafety
+        if not hasattr(self,'_camera_safety'):
+            self._camera_safety=CameraSafety(getattr(self,'observed_motion_model',None))
+        return self._camera_safety
+
+    def refresh_observed_scene(self):
+        metadata=super().refresh_observed_scene()
+        if not getattr(self,'camera_safety_enabled',True):return metadata
+        from moveit_msgs.msg import PlanningScene
+        objects,log=self.camera_safety().world_objects(self)
+        scene=PlanningScene(is_diff=True);scene.world.collision_objects=objects
+        self._apply(scene)
+        metadata['camera_surface_map']=log
+        return metadata
+
+    def rank_planned_views(self,gains,paths):
+        scores,chosen,metadata=super().rank_planned_views(gains,paths)
+        if not getattr(self,'camera_safety_enabled',True):return scores,chosen,metadata
+        safety=self.camera_safety();points=safety.surfaces(self.policy);checks=[]
+        while chosen is not None and len(checks)<4:
+            check=safety.check(points,[p['q'] for p in paths[chosen]['points']])
+            checks.append(dict(view=int(chosen),**check))
+            paths[chosen]['camera_safety']=check
+            if not check['blocked']:break
+            paths[chosen]['feasible']=False
+            scores,chosen,metadata=super().rank_planned_views(gains,paths)
+        if chosen is not None and not any(c['view']==chosen and not c['blocked'] for c in checks):
+            chosen=None
+        metadata.update(camera_safety_checks=checks,chosen=chosen)
+        return scores,chosen,metadata
+
+    def check_observation_remainder(self,trajectory):
+        if not getattr(self,'camera_safety_enabled',True):return None
+        return self.camera_safety().remaining(self,trajectory)
+
     def information_for_paths(self,views,paths,gains,geometry,field):
         if not getattr(self,'contact_path_samples',False) or self.policy.focused_context is None:
             return gains,dict(mode='endpoint',additional_scoring_s=0.)

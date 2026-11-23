@@ -180,7 +180,7 @@ def _execute_prepared_author(controller,prepared):
     target,pre,approach,retreat=(prepared[k] for k in ('target','pre','approach','retreat'))
     bounded=getattr(controller,'bounded_execution',False)
     log['bounded_endpoint_feedback']=bounded
-    def reconcile(trajectory,goal,stage):
+    def reconcile(trajectory,goal,stage,force=False):
         # A stale planned start is never accepted by enlarging MoveIt's tolerance.
         state=author.moveit.robot.get_current_state()
         positions=dict(zip(state.joint_state.name,state.joint_state.position))
@@ -188,7 +188,7 @@ def _execute_prepared_author(controller,prepared):
         error=max(abs(positions[n]-v) for n,v in zip(jt.joint_names,jt.points[0].positions))
         entry=dict(stage=stage,start_joint_error_rad=float(error),replanned=False)
         log.setdefault('start_reconciliation',[]).append(entry)
-        if error<=.005:return trajectory
+        if error<=.005 and not force:return trajectory
         tick=time.monotonic();group.set_start_state(state)
         try:
             new,fraction=group.compute_cartesian_path([to_pose_msg(goal)],.01,avoid_collisions=True)
@@ -212,6 +212,11 @@ def _execute_prepared_author(controller,prepared):
         started=time.time()
         success=author.moveit.execute(trajectory)
         return success or (bounded and accept_measured_endpoint(author,goal,stage,started))
+    recovered_pose=None
+    def recover_endpoint():
+        if not bounded or not getattr(controller,'contact_recovery_enabled',True):return None
+        from .contact_recovery import recover_contact_at_actual_pose
+        return recover_contact_at_actual_pose(controller,target)
     mark('pregrasp_start')
     if not execute_segment(pre,target*Transform.t_[0,0,-.06],'pregrasp'):
         return 'pregrasp_execution_failed'
@@ -221,22 +226,32 @@ def _execute_prepared_author(controller,prepared):
         approach=reconcile(approach,target,'approach')
         if approach is None:return 'approach_replan_failed'
     mark('approach_start')
-    if not execute_segment(approach,target,'approach'):return 'approach_execution_failed'
+    if not execute_segment(approach,target,'approach'):
+        endpoint_checks=log.get('measured_endpoint_decisions',[])
+        if not endpoint_checks or endpoint_checks[-1]['stage']!='approach':
+            return 'approach_execution_failed'
+        recovered_pose=recover_endpoint()
+        if recovered_pose is None:return 'approach_execution_failed'
     mark('approach_end')
     rospy.sleep(.05 if bounded else .5)
     actual=from_pose_msg(group.get_current_pose().pose)
     log['hand_position_error_m']=float(np.linalg.norm(actual.translation-target.translation))
     log['hand_rotation_error_rad']=float((actual.rotation*target.rotation.inv()).magnitude())
     if log['hand_position_error_m']>.005 or log['hand_rotation_error_rad']>np.deg2rad(5):
-        return 'grasp_pose_not_reached'
+        if recovered_pose is None:recovered_pose=recover_endpoint()
+        if recovered_pose is None:return 'grasp_pose_not_reached'
     mark('closure_start')
     author.gripper.grasp()
     mark('closure_end')
     if bounded:
-        retreat=reconcile(retreat,Transform.t_[0,0,.05]*target,'retreat')
+        # Lift from the accepted actual hand placement, without first dragging
+        # the held object laterally toward an endpoint that was not reached.
+        lift_target=Transform.t_[0,0,.05]*(recovered_pose if recovered_pose is not None else target)
+        retreat=reconcile(retreat,lift_target,'retreat',force=recovered_pose is not None)
         if retreat is None:return 'retreat_replan_failed'
+    else:lift_target=Transform.t_[0,0,.05]*target
     mark('retreat_start')
-    if not execute_segment(retreat,Transform.t_[0,0,.05]*target,'retreat'):
+    if not execute_segment(retreat,lift_target,'retreat'):
         return 'retreat_execution_failed'
     mark('retreat_end')
     rospy.sleep(1.)

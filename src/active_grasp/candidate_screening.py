@@ -19,8 +19,12 @@ def stable_memory_candidates(controller, existing):
     for row in p.memory.records:
         if row['id'] in candidates or row['score']<.8:
             continue
-        if not row['evidence']['compatible'] or not p.memory.stable(row):
+        ready=(getattr(p,'contact_readiness_enabled',False) and row['id'] in getattr(p,'evidence_ready_ids',set()))
+        if not row['evidence']['compatible'] or not (p.memory.stable(row) or ready):
             continue
+        if getattr(p,'contact_readiness_enabled',False):
+            from .candidate_readiness import nominal_table_conflict
+            if nominal_table_conflict(row['pose'],p.support_model,p.known_table_prior):continue
         pose=Transform.from_matrix(to_vgn_pose(row['pose']))
         angle=np.rad2deg(np.arccos(np.clip(-pose.rotation.as_matrix()[2,2],-1,1)))
         if not p.bbox.is_inside(pose.apply([0,0,.05])) or not p.compatible(angle):
@@ -28,7 +32,7 @@ def stable_memory_candidates(controller, existing):
         key=tuple(np.rint(p.T_task_base.apply(pose.translation)/p.tsdf.voxel_size).astype(int))
         candidate=dict(grasp=ParallelJawGrasp(pose,row['evidence']['width']),
                        quality=row['score'],priority=row['priority'],track_id=row['id'],
-                       voxel_index=key,history_stable=True)
+                       voxel_index=key,history_stable=p.memory.stable(row),evidence_ready=ready)
         if len(p.views)>=controller.blocked_until.get(controller.candidate_key(candidate),0):
             candidates[row['id']]=candidate
     candidates=list(candidates.values())
@@ -79,7 +83,10 @@ def screen_candidates(controller, existing, cloud, deadline):
                      score=float(score),pregrasp_q=qpre.tolist(),goal_q=qgoal.tolist())
         scored.append((score,candidate));seen.add(candidate['track_id'])
     ordered=[c for _,c in sorted(scored,key=lambda x:-x[0])]
-    ordered.extend(c for c in existing if c['track_id'] not in seen)
+    # A short screening deadline or quick-IK miss must not silently delete
+    # rescued stable candidates. Full planning retains its original budget.
+    fallbacks=pool if getattr(controller,'bounded_candidate_recovery_enabled',True) else existing
+    ordered.extend(c for c in fallbacks if c['track_id'] not in seen)
     event.update(wall_s=time.monotonic()-started,
                  ordered_track_ids=[int(c['track_id']) for c in ordered])
     return ordered,event

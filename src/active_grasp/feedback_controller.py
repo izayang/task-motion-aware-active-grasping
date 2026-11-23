@@ -70,8 +70,50 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         return tuple(candidate['voxel_index'])+tuple(np.rint(rot[:,2]/.15).astype(int))+tuple(np.rint(abs(rot[:,1])/.15).astype(int))
 
     def eligible_candidates(self):
+        if getattr(self,'candidate_recovery_deadline',None) is not None and hasattr(self.policy,'memory'):
+            # After an action is rejected, its high priority must not hide a
+            # stable alternative outside the original near-best/top-eight set.
+            from .candidate_screening import stable_memory_candidates
+            return stable_memory_candidates(self,[])
         return [c for c in self.policy.stable_candidates()
                 if len(self.policy.views)>=self.blocked_until.get(self.candidate_key(c),0)]
+
+    def begin_candidate_recovery(self,reason):
+        """One short evidence window, only after existing action plans fail.
+
+        Rejected poses are deferred for this episode, not declared globally
+        impossible. The same quality/history/part checks still apply to backups.
+        """
+        if (not getattr(self,'bounded_candidate_recovery_enabled',True) or not self.recovery
+                or self.validation_terminal_reason!='known_geometry_blocked'
+                or reason!='quality_history_stable'
+                or getattr(self,'candidate_recovery_deadline',None) is not None):
+            return False
+        now=time.monotonic()
+        if self.search_start+self.search_wall_limit-now<1.5:return False
+        event=self.validation_trace[-1]
+        for item in event['candidates']:
+            if item['result']!='known_geometry_blocked':continue
+            rot=np.asarray(item['pose'])[:3,:3]
+            key=tuple(item['voxel'])+tuple(np.rint(rot[:,2]/.15).astype(int))+tuple(np.rint(abs(rot[:,1])/.15).astype(int))
+            self.blocked_until[key]=self.policy.max_views+1
+            item['feedback']='defer_rejected_pose_and_verify_other_candidates'
+        self.candidate_recovery_deadline=min(now+6.,self.search_start+self.search_wall_limit)
+        self.validation_after=len(self.policy.views)+1
+        self.feedback_trace.append(dict(frame=len(self.policy.views),
+            action='bounded_candidate_recovery',observation_budget_s=self.candidate_recovery_deadline-now,
+            trigger=self.validation_terminal_reason,quality_threshold_unchanged=True,
+            history_window_unchanged=True,max_additional_validations=1))
+        self.validation_terminal_reason=None;self.stop_reason=None
+        return True
+
+    def candidate_recovery_stop(self,now):
+        deadline=getattr(self,'candidate_recovery_deadline',None)
+        if deadline is None:return None
+        if len(self.policy.views)>=self.validation_after and self.eligible_candidates():
+            return 'quality_history_stable'
+        if now>=deadline:return 'candidate_recovery_time_limit'
+        return None
 
     def recovery_evidence_event(self):
         """Extension point: default feedback waits for the recovery endpoint."""
@@ -96,6 +138,10 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         if self.stop_reason=='quality_history_stable' and ((self.await_recovery_arrival and not self.recovery_evidence_event()) or
                 len(self.policy.views)<self.validation_after or not self.eligible_candidates()):
             self.stop_reason=None
+        # A new stable alternative may stop the recovery motion immediately;
+        # it need not wait for the camera destination or a rejected near-best pose.
+        recovery_stop=self.candidate_recovery_stop(time.monotonic())
+        if recovery_stop:self.stop_reason=recovery_stop
         if len(self.policy.views)>=self.policy.max_views:self.stop_reason='maximum_observations'
         elif time.monotonic()-self.search_start>=self.search_wall_limit:self.stop_reason='search_wall_limit'
         if len(self.policy.views)>previous:
@@ -175,6 +221,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                                 else 'executable_grasp_found')
                             return prepared
                         if self.validation_terminal_reason:
+                            if self.begin_candidate_recovery(reason):continue
                             self.stop_reason=self.validation_terminal_reason
                             return None
                         if not self.recovery:
@@ -187,6 +234,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                     else:return None
                 if time.monotonic()-self.search_start>=self.search_wall_limit:
                     self.stop_reason='search_wall_limit';return None
+                deadline=getattr(self,'candidate_recovery_deadline',None)
+                if deadline is not None and time.monotonic()>=deadline:
+                    self.stop_reason='candidate_recovery_time_limit';return None
                 if len(self.path_decisions)>=self.max_decisions:
                     self.stop_reason='maximum_decisions';return None
                 _,pose,q=self.get_state();p=self.policy
@@ -203,6 +253,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 self.phase_callback('view_planning')
                 map_log=self.refresh_observed_scene()
                 trajectories,paths=self.plan_ranked_views(views,q,gains)
+                deadline=getattr(self,'candidate_recovery_deadline',None)
+                if deadline is not None and time.monotonic()>=deadline:
+                    self.stop_reason='candidate_recovery_time_limit';return None
                 gains,information_log=self.information_for_paths(views,paths,gains,geometry,field)
                 scores,chosen,objective_log=self.rank_planned_views(gains,paths)
                 row=dict(decision=len(self.path_decisions),frame=len(p.views),geometry_gains=geometry.tolist(),
@@ -221,6 +274,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 self.await_recovery_arrival=bool(self.recovery and self.validation_trace)
                 try:row['execution']=self.execute_observation_path(trajectories[chosen])
                 finally:self.await_recovery_arrival=False
+                if not self.stop_reason and row['execution'].get('replan_observation'):
+                    self.feedback_trace.append(dict(frame=len(p.views),action='new_camera_obstacle_replan'))
+                    continue
                 if not self.stop_reason and not row['execution'].get('success'):
                     self.stop_reason='camera_execution_failed';return None
                 if not self.stop_reason:self.observe('arrival')
@@ -231,6 +287,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         self.observation_trace=[];self.path_decisions=[];self.validation_trace=[];self.feedback_trace=[]
         self.executor_log={};self.stop_reason=None;self.blocked_until={};self.validation_after=0
         self.validation_terminal_reason=None
+        self.candidate_recovery_deadline=None
         self.await_recovery_arrival=False
         self.unknown_points=np.empty((0,3))
         bbox=self.reset();self.switch_to_joint_trajectory_control()

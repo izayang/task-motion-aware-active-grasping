@@ -56,7 +56,10 @@ def main():
         shutil.copy2(source/'asset.json',destination/'asset.json')
         relocated[str(source.relative_to(ROOT))]=str(destination)
     rows=copy.deepcopy(fixture['trials'])
+    defaults=json.loads((ROOT/'cfg/contact_regions/approach_repair.json').read_text())['runtime_overrides']
     for row in rows:
+        for key in ('contact_recovery','camera_safety','bounded_candidate_recovery','contact_readiness'):
+            row.setdefault(key,defaults[key])
         scene=copy.deepcopy(fixture['scenes'][row['scene_id']])
         for obj in scene['objects']:
             name=obj['object_id'];obj['object_id']=relocated.get(name,str(ROOT/name))

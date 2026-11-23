@@ -27,6 +27,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
 
     def activate(self,bbox,view_sphere):
         self.backend_trace=[];self.last_allowed_count=0
+        self.evidence_ready_ids=set()
         self.speculative_poses=np.empty((0,4,4));self.speculative_scores=np.empty(0)
         self.support_height=None;self.support_info=None;self.support_cost_cache={}
         self.observed_sweep_cache={}
@@ -150,7 +151,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             from .direction_diversity import diverse_order
             order=diverse_order([r['pose'] for r in ordered],[r['priority'] for r in ordered])
             ordered=[ordered[i] for i in order]
-        considered=0
+        considered=0;self.evidence_ready_ids=set();readiness=[]
         for row in ordered:
             if row['score']<.8 or not row['evidence']['compatible']:continue
             pose=Transform.from_matrix(to_vgn_pose(row['pose']))
@@ -165,9 +166,22 @@ class GraspGenPartPolicy(PartTaskPolicy):
                 if considered>=16:break
                 continue
             grasp=ParallelJawGrasp(pose,row['evidence']['width'])
+            early_ready=False;endpoint_blocked=False
+            if getattr(self,'contact_readiness_enabled',False):
+                from .candidate_readiness import observed_readiness,nominal_table_conflict
+                endpoint_blocked=nominal_table_conflict(row['pose'],self.support_model,self.known_table_prior)
+                if endpoint_blocked:
+                    readiness.append(dict(track_id=int(row['id']),ready=False,
+                        history_frames=len(row['history']),reason='known_hand_goal_below_table'))
+                elif not self.memory.stable(row):
+                    check=observed_readiness(points,labels,row,self.region_task.allowed_parts,self.finger_geometry)
+                    readiness.append(dict(track_id=int(row['id']),**check))
+                    early_ready=check['ready']
+                    if early_ready:self.evidence_ready_ids.add(row['id'])
             key=tuple(np.rint(self.T_task_base.apply(pose.translation)/self.tsdf.voxel_size).astype(int))
             candidates.append(dict(grasp=grasp,quality=row['score'],voxel_index=key,
-                                   priority=row['priority'],track_id=row['id'],history_stable=self.memory.stable(row)))
+                                   priority=row['priority'],track_id=row['id'],history_stable=self.memory.stable(row),
+                                   evidence_ready=early_ready,known_endpoint_blocked=endpoint_blocked))
             if len(candidates)>=8:break
         self.candidates=candidates;self.candidate_count=len(candidates)
         compatible_scores=[r['score'] for r in self.memory.records if r['evidence']['compatible']]
@@ -176,6 +190,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             compatible_above_author_threshold=None,backend_quality_threshold=.8,
             stable_pose_tracks=sum(self.memory.stable(r) for r in self.memory.records))
         event.update(metadata,wall_s=time.perf_counter()-start,ik_considered=considered,
+            contact_readiness=readiness,
             support_estimate=self.support_info,support_cost_weight=getattr(self,'support_cost_weight',0),
             near_best_stable_gap=.02 if best_stopping else None,
             best_ik_candidate_priority=max((c['priority'] for c in candidates),default=None),
@@ -192,7 +207,8 @@ class GraspGenPartPolicy(PartTaskPolicy):
 
     def stable_candidates(self):
         if self.backend=='vgn':return super().stable_candidates()
-        return stable_near_best(self.candidates,.02 if getattr(self,'support_best_stable',False) else None)
+        return stable_near_best(self.candidates,.02 if getattr(self,'support_best_stable',False) else None,
+            allow_evidence_ready=getattr(self,'contact_readiness_enabled',False))
 
     def gains(self,views):
         geometry,regional,field=super().gains(views)

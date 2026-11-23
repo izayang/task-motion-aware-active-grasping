@@ -1,5 +1,5 @@
 {
-  "name": "Task-aware active grasping with bounded execution and conditional candidate rescue",
+  "name": "Task-aware active grasping with observed contact recovery and bounded candidate rescue",
   "method": "gg_focus_support_best_fast_nomap",
   "ablation_arm": "conditional_candidates",
   "seed_offset": 2000,
@@ -14,26 +14,38 @@
     "motion_feasibility": true,
     "candidate_screening": true,
     "arm_configurations": false,
-    "balanced_search": false
+    "balanced_search": false,
+    "contact_recovery": true,
+    "camera_safety": true,
+    "bounded_candidate_recovery": true,
+    "contact_readiness": false
   },
   "demo": {
     "scene_id": "025_mug_yaw000_external",
     "part_task": "handle"
   },
   "tested_outcomes": {
-    "attempts": 100,
-    "stable_pickups": 81,
-    "part_successes": 81,
-    "successful_pickup_mean_s": 19.006697570134737
+    "attempts_per_run": 50,
+    "stable_pickups_per_run": [
+      42,
+      42
+    ],
+    "successful_pickup_mean_s_per_run": [
+      21.410342160523648,
+      21.841722916323867
+    ],
+    "part_successes": null,
+    "part_success_note": "Physical pickup is the primary metric; no claim of 42 independently verified part-compliant grasps."
   },
-  "evidence": "docs/conditional_candidates_20261119.md",
-  "scope": "Single-version evaluation on the previously registered 100 scenes (33 light, 33 moderate, 34 heavy), five objects. Previous 68/100 result is a historical reference, not a concurrently rerun baseline or a candidate-screening-only ablation.",
+  "evidence": "results/multi50_repeat_20261124.json",
+  "scope": "Two runs of the same saved 50 two/three-occluder scenes, same source, order, merged mug tasks and seeds. This is repeatability evidence, not a component ablation or a direct comparison to the historical single-occluder 100-case result.",
   "limits": [
     "Known finite table plane and accumulated visible-only part labels; no hidden target geometry supplied online.",
-    "Sampled gross table-penetration checks are hard constraints; observed obstacle interference remains a soft score. Physical contacts are enabled.",
-    "At most four full candidate plans and a nominal 1.5 s action-check budget; 16 coarse probes use up to 0.25 s within that budget. A planner call may finish after its deadline.",
-    "The grasp environment map remains empty; sampled checks do not guarantee collision-free execution. No visual target correction during approach.",
-    "Asynchronous perception and planning are not bitwise deterministic."
-  ],
-  "tested_outcomes_annotation_note": "Historical results used revision-2 cup labels and three cup tasks. Current revision 3 has handle/body only; a new run is required for current task success rates."
+    "Observation motion checks measured surfaces against the full arm and open hand; unobserved obstacles and between-sample collisions are not certified.",
+    "Grasp transit and final approach retain the evaluated permissive collision policy; obstacle contact is recorded separately and is not itself a pickup failure.",
+    "At most four full candidate plans per validation and nominal 1.5 s action-check budget. Rejected first choices get one extra validation within a six-second candidate recovery window.",
+    "The nominal endpoint tolerance is unchanged. A nearby actual pose can proceed only after current RGB-D plus observed part memory still support bilateral permitted contacts; lift is replanned from that actual pose.",
+    "Quality threshold 0.8, twelve-frame history and motion-time weight 0.25 remain; current-contact early readiness is disabled.",
+    "Asynchronous perception and planning are not bitwise deterministic. Ten of fifty outcomes changed between the two runs."
+  ]
 }

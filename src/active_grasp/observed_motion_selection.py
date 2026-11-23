@@ -141,7 +141,9 @@ def select_feasible_candidate(controller):
     original=controller.eligible_candidates()
     candidates=list(original)
     for c in getattr(p,'candidates',[]):
-        if c.get('history_stable') and all(c['track_id']!=x['track_id'] for x in candidates):
+        ready=c.get('history_stable') or (getattr(p,'contact_readiness_enabled',False) and c.get('evidence_ready'))
+        if getattr(p,'contact_readiness_enabled',False) and c.get('known_endpoint_blocked'):continue
+        if ready and all(c['track_id']!=x['track_id'] for x in candidates):
             if len(p.views)>=controller.blocked_until.get(controller.candidate_key(c),0):candidates.append(c)
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
     cloud=cloud[cloud[:,2]>p.support_height+.005]

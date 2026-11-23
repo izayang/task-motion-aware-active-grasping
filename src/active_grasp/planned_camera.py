@@ -134,6 +134,9 @@ class PlannedCameraController(ExpandedMapController):
         group.set_start_state_to_current_state()
         return trajectories, logs
 
+    def check_observation_remainder(self, trajectory):
+        return None
+
     def execute_observation_path(self, trajectory):
         """One blocking MoveIt execution in a worker; main thread integrates VGN.
 
@@ -154,6 +157,14 @@ class PlannedCameraController(ExpandedMapController):
         try:
             while worker.is_alive() and not rospy.is_shutdown():
                 self.observe('camera_motion')
+                if not self.stop_reason:
+                    check=self.check_observation_remainder(trajectory)
+                    if check is not None:
+                        outcome.setdefault('online_camera_checks',[]).append(check)
+                        if check['blocked']:
+                            self.moveit.move_group.stop()
+                            outcome['replan_observation']=True
+                            break
                 if self.stop_reason:
                     self.moveit.move_group.stop()
                     cancelled = True
