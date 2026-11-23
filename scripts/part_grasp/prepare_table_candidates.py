@@ -1,4 +1,4 @@
-"""Second seed, paired proposal-only ablation on all 22 registered conditions."""
+"""Second seed, paired proposal-only ablation on all current catalog conditions."""
 import argparse
 import copy
 import hashlib
@@ -29,7 +29,7 @@ def main():
             table_proposals='Identical system plus observed edge/plane-corrected proposals, rescored by same GraspGen'),
         controls='Same objects, scene transforms, physics, known table, labels, GraspGen checkpoints, depth fusion, part NBV, motion weight .25, hand score .2, 12-frame stability, quality .8, planner and execution speeds. Only additional candidate proposals differ. Full-arm motion selection disabled in both rows.',
         proposal_scope='Thin observed regions near the table only. Existing poses can be shifted vertically by <4 cm. Additional top-down anchors cover observed part edges. Robot geometry gives 2 mm palm and 0.5 mm fingertip clearance for NEW proposals; old soft table ranking and allowed light contact are unchanged. No object-specific rules or hidden geometry.',
-        limitations='Independent second neural sampling seed; 22 fixed development conditions, no held-out object claim. All new poses still require the original discriminator threshold, bilateral visible label evidence, forbidden-part guard, fixed-pose stability and complete action planning.')
+        limitations='Independent second neural sampling seed; fixed catalog development conditions, no held-out object claim. All new poses still require the original discriminator threshold, bilateral visible label evidence, forbidden-part guard, fixed-pose stability and complete action planning.')
     (out/'experiment_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
     protocol=json.loads((out/'protocol.json').read_text())
     names=set(protocol['source_sha256'])|{str(Path(__file__).relative_to(ROOT))}

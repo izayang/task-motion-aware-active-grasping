@@ -16,38 +16,25 @@
       "labels_file": "025_mug.npz",
       "parts": {
         "1": "杯柄",
-        "2": "杯身外壁",
-        "3": "杯子内壁",
-        "5": "杯底外侧",
-        "6": "杯底内侧"
+        "2": "杯身"
       },
       "tasks": [
         {
           "id": "handle",
-          "name": "仅杯柄",
+          "name": "杯柄",
           "allowed_parts": [
             1
           ],
-          "note": "两指接触杯柄，杯身不在允许区域内",
+          "note": "两指主要接触杯柄；杯身不属于允许区域，接近方向不限",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "body",
-          "name": "仅杯身外壁",
+          "name": "杯身",
           "allowed_parts": [
             2
           ],
-          "note": "允许外壁及杯口外侧，不包含杯柄和内壁",
-          "contact_rule": "both_finger_contacts_in_allowed_union"
-        },
-        {
-          "id": "body_inner",
-          "name": "杯身外壁＋内壁",
-          "allowed_parts": [
-            2,
-            3
-          ],
-          "note": "包含整个杯口；两指可分别接触内、外壁，不要求每个所选部件都被接触",
+          "note": "允许杯身内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，接近方向不限",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -68,24 +55,18 @@
         ],
         "rim_z_m": 0.0765,
         "inner_surface_method": "connected surface after removing rim and welding UV seams",
-        "annotation_revision": 2,
-        "rim_semantics": "rim faces inherit nearest adjacent upper outer/inner wall label; no separate rim part",
-        "rim_merged_faces": 1836,
-        "note": "User simplified cup rim into inner/outer walls on 2026-11-17; other face labels unchanged"
+        "annotation_revision": 3,
+        "body_semantics": "Every non-handle face: outer/inner walls, rim and outer/inner bottom",
+        "handle_boundary_changed": false,
+        "note": "User requested two cup tasks on 2026-11-23: handle and body. Former parts 2/3/5/6 merge into part 2; body_inner task retired."
       },
       "counts": {
         "1": 1155,
-        "2": 5926,
-        "3": 5725,
-        "5": 1322,
-        "6": 2256
+        "2": 15229
       },
       "area_m2": {
         "1": 0.0029801173699643972,
-        "2": 0.022326225102971314,
-        "3": 0.020062696531966143,
-        "5": 0.005483704621999935,
-        "6": 0.004704192767427558
+        "2": 0.05257681902436495
       },
       "pose_estimation": false,
       "annotation_scope": "offline_full_mesh_only",

@@ -37,7 +37,7 @@ METHODS={
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
     p.add_argument('--objects',nargs='+',default=['025_mug','043_phillips_screwdriver'])
-    p.add_argument('--tasks',nargs='+',default=['handle','body_inner','metal'])
+    p.add_argument('--tasks',nargs='+',default=['handle','body','metal'])
     p.add_argument('--yaw',type=float,nargs='+',default=[0.,90.])
     p.add_argument('--occlusion',nargs='+',default=['external'],choices=['self','external'])
     p.add_argument('--methods',nargs='+',choices=list(METHODS),default=list(METHODS)[:5])

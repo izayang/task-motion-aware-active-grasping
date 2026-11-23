@@ -6,11 +6,13 @@
 
 ## 输入是什么
 
-任务输入为 `PartTask(name, allowed_parts, approach='unconstrained')`。例如杯柄 `[1]`、杯身外壁 `[2]`、杯身外壁＋内壁 `[2,3]`；螺丝刀握柄 `[1]`、金属部分 `[2,3]`。方向可选 `unconstrained`、`top`、`side`；方向仍使用已有候选筛选标准，默认选择不限方向，让方向服务于指定部位。
+任务输入为 `PartTask(name, allowed_parts, approach='unconstrained')`。当前杯子修订 3 为杯柄 `[1]`、杯身 `[2]`（所有非杯柄表面，包含内外壁、杯口和杯底；不要求一内一外）；螺丝刀握柄 `[1]`、金属部分 `[2,3]`。方向可选 `unconstrained`、`top`、`side`；方向仍使用已有候选筛选标准，默认选择不限方向，让方向服务于指定部位。
 
 任务只告诉策略允许的标签编号，**不告诉它隐藏部位在哪里**。仿真器渲染当前相机真正可见的表面标签；每个标签像素对应同一时刻的深度和机器人相机位姿。在线策略可积累历史观察，但没有完整物体网格、隐藏标签或物体真值位姿输入。
 
 这是**理想可见部位标注**设定：仿真渲染端可以使用物体模型和位姿，就像渲染 RGB-D 一样；不能把这个过程描述成已经实现视觉部位识别。此次也不实现物体姿态估计。目标物体身份和目标包围区域沿用现有仿真接口提供，属于公开的实验先验；不是完全无先验的物体发现任务。相机外参由已标定的机器人正运动学给出。
+
+以下方法描述及结果为 2026-11-17 历史记录；当时杯子使用内外壁细分标签。当前运行输入采用上面的两部位定义。
 
 ## 闭环中的实际修改
 
@@ -62,7 +64,7 @@
 ```bash
 .conda/occlusion-demo/bin/python active_grasp_project/scripts/part_grasp/prepare.py \
   --output outputs/part_grasp_example --objects 025_mug 043_phillips_screwdriver \
-  --tasks handle body_inner metal --yaw 0 90 --occlusion external
+  --tasks handle body metal --yaw 0 90 --occlusion external
 bash active_grasp_project/scripts/part_grasp/run.sh "$PWD/outputs/part_grasp_example" 11461
 .conda/occlusion-demo/bin/python active_grasp_project/scripts/part_grasp/analyze.py outputs/part_grasp_example
 source runtime/baseline/env.sh

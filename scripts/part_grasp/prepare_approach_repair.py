@@ -17,7 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--demo', action='store_true', help='Register one mug-handle condition instead of all 22')
+    mode.add_argument('--demo', action='store_true', help='Register one mug-handle condition instead of all catalog tasks')
     mode.add_argument('--evaluation', action='store_true', help='Use the saved 100 occlusion scenes and seeds')
     args = parser.parse_args()
     out = args.output.resolve()
@@ -46,7 +46,9 @@ def main():
             row['backend_seed'] += preset['seed_offset']
         row.update(global_trial=len(rows)+1, ablation_arm=preset['ablation_arm'])
         rows.append(row)
-    assert len(rows) == (100 if fixture else 1 if args.demo else 22)
+    catalog = json.loads((ROOT/'data/contact_regions/catalog.json').read_text())['objects']
+    expected = sum(len(obj['tasks']) for obj in catalog) * 2
+    assert len(rows) == (100 if fixture else 1 if args.demo else expected)
     if fixture:
         plan['seed'] = fixture['seed']
         launch = ET.parse(out/'environment.launch')
@@ -54,7 +56,7 @@ def main():
         launch.write(out/'environment.launch', encoding='utf-8', xml_declaration=True)
     plan.update(trials=rows, planned_trials=len(rows), experiment=preset['name'],
         arm_definition={preset['ablation_arm']: 'Task NBV and motion cost, diverse stable candidates and contact refinement; bounded execution and sampled action checks; rescue/reorder candidates only after the first plan is unavailable or interfered with. Alternate arm configurations disabled.'},
-        controls=('Saved 100 occlusion scenes in original order with original seeds. One current configuration only.' if fixture else 'Existing 22 smoke-test fixtures, not the reported 100-scene evaluation.')+' Four full candidate plans, nominal 1.5 s action-check budget; coarse screening uses up to 16 probes / 0.25 s within that budget.',
+        controls=('Saved 100 scene layouts and seeds with current task annotations; historical cup-wall tasks merged into body. Cup part occlusion must be remeasured before a new balanced benchmark; historical task success numbers do not apply.' if fixture else f'Current {expected} smoke-test conditions, two poses per catalog task; not the historical 100-scene evaluation.')+' Four full candidate plans, nominal 1.5 s action-check budget; coarse screening uses up to 16 probes / 0.25 s within that budget.',
         limitations=preset['limits'], preset=str(preset_path.relative_to(ROOT)))
     (out/'experiment_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2)+'\n')
     protocol = json.loads((out/'protocol.json').read_text())

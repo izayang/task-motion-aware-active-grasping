@@ -32,10 +32,9 @@ SPECS = {
         source="YCB · CC BY 4.0", source_url="https://ycb-benchmarks.s3.amazonaws.com/index.html",
         tasks=[task("body","仅笔身",[1],"夹持白色笔身及其印刷区域，不包含黑色笔帽"),
                task("cap","仅笔帽",[2],"夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽")]),
-    "025_mug": dict(name="杯子", parts={1:"杯柄", 2:"杯身外壁", 3:"杯子内壁", 5:"杯底外侧", 6:"杯底内侧"},
-        tasks=[task("handle", "仅杯柄", [1], "两指接触杯柄，杯身不在允许区域内"),
-               task("body", "仅杯身外壁", [2], "允许外壁及杯口外侧，不包含杯柄和内壁"),
-               task("body_inner", "杯身外壁＋内壁", [2,3], "包含整个杯口；两指可分别接触内、外壁，不要求每个所选部件都被接触")]),
+    "025_mug": dict(name="杯子", parts={1:"杯柄", 2:"杯身"},
+        tasks=[task("handle", "杯柄", [1], "两指主要接触杯柄；杯身不属于允许区域，接近方向不限"),
+               task("body", "杯身", [2], "允许杯身内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，接近方向不限")]),
     "043_phillips_screwdriver": dict(name="螺丝刀", parts={1:"握柄", 2:"金属杆", 3:"十字刀头"},
         tasks=[task("handle", "仅握柄", [1], "夹持塑料／橡胶握柄"),
                task("metal", "握柄以外的金属部分", [2,3], "允许金属长杆与刀头，不包含握柄")]),
@@ -115,10 +114,8 @@ def annotate(mesh, object_id):
         radius = np.linalg.norm(radial, axis=1)
         wall_radius = fit[2]+fit[3]*c[:, 2]
         facing = np.sum(n[:, :2]*radial, axis=1)/np.maximum(radius, 1e-9)
-        labels[:] = 2
-        labels[(c[:, 2]<.004)&(n[:, 2]<.2)] = 5
-        labels[c[:, 2]>.0765] = 4
         # Remove the rim, then separate inner/outer surfaces by connectivity.
+        # This is only used to preserve the existing handle boundary.
         # Welding UV seams is essential: texture islands are not part borders.
         welded = mesh.copy()
         welded.merge_vertices(merge_tex=True, merge_norm=True)
@@ -132,24 +129,14 @@ def annotate(mesh, object_id):
             ids = components == component
             if np.average(facing[ids], weights=mesh.area_faces[ids]) < -.10:
                 interior |= ids
-        labels[interior] = 3
-        labels[interior&(c[:, 2]<.010)&(n[:, 2]>.45)] = 6
         handle = (~interior)&(c[:, 0]>fit[0]+.026)&(radius>wall_radius+.001)&(c[:, 2]<.071)&(c[:, 2]>.011)
-        labels[handle] = 1
-        # User-requested coarse semantic regions: the rim is not a separate
-        # task part. Extend the adjacent inner/outer wall labels across it.
-        rim_ids = np.flatnonzero(labels == 4)
-        outer_ids = np.flatnonzero((labels == 2) & (c[:, 2] > .060))
-        inner_ids = np.flatnonzero((labels == 3) & (c[:, 2] > .060))
-        outer_distance = cKDTree(c[outer_ids]).query(c[rim_ids])[0]
-        inner_distance = cKDTree(c[inner_ids]).query(c[rim_ids])[0]
-        labels[rim_ids] = np.where(outer_distance <= inner_distance, 2, 3)
+        labels[:] = np.where(handle, 1, 2)
         params.update(vessel_fit_cx_cy_radius_slope=fit.tolist(), rim_z_m=.0765,
                       inner_surface_method="connected surface after removing rim and welding UV seams",
-                      annotation_revision=2,
-                      rim_semantics="rim faces inherit nearest adjacent upper outer/inner wall label; no separate rim part",
-                      rim_merged_faces=int(len(rim_ids)),
-                      note="User simplified cup rim into inner/outer walls on 2026-11-17; other face labels unchanged")
+                      annotation_revision=3,
+                      body_semantics="Every non-handle face: outer/inner walls, rim and outer/inner bottom",
+                      handle_boundary_changed=False,
+                      note="User requested two cup tasks on 2026-11-23: handle and body. Former parts 2/3/5/6 merge into part 2; body_inner task retired.")
     return labels, params
 
 
@@ -203,6 +190,7 @@ def main():
     excluded = set(decisions.get('excluded_from_active_scope', {}))
     previews, records = [], []
     if args.objects:
+        previous_order=[x['object_id'] for x in json.loads((DATA/'catalog.json').read_text())['objects']]
         records=[x for x in json.loads((DATA/'catalog.json').read_text())['objects']
                  if x['object_id'] not in args.objects and x['object_id'] not in excluded]
         previews=[x for x in json.loads((DATA/'review/meshes.json').read_text())['objects']
@@ -234,6 +222,10 @@ def main():
         preview['status'] = '标注已检查' if object_id in accepted else '替换模型 · 待检查'
         previews.append(preview)
         print(object_id, record['counts'], flush=True)
+    if args.objects:
+        order={oid:i for i,oid in enumerate(previous_order)}
+        records.sort(key=lambda x: order.get(x['object_id'],len(order)))
+        previews.sort(key=lambda x: order.get(x['id'],len(order)))
     (DATA / "catalog.json").write_text(json.dumps(dict(schema_version=1, objects=records), ensure_ascii=False, indent=2)+"\n")
     (DATA / "review/meshes.json").write_text(json.dumps(dict(objects=previews), ensure_ascii=False, separators=(',', ':')))
 

@@ -55,21 +55,23 @@ bash scripts/part_grasp/demo_approach_repair.sh "$PWD/outputs/my_demo" 11515
 
 权重先加载暖机，之后才开始任务计时。`12` 是连续融合帧的候选稳定窗口，不是要求访问十二个观察角度。
 
-## 运行完整 22 个条件
+## 运行完整 20 个条件
 
 ```bash
 source tools/env.sh
-python scripts/part_grasp/prepare_approach_repair.py --output "$PWD/outputs/grasping_22"
-bash scripts/part_grasp/run.sh "$PWD/outputs/grasping_22" 11636
+python scripts/part_grasp/prepare_approach_repair.py --output "$PWD/outputs/grasping_20"
+bash scripts/part_grasp/run.sh "$PWD/outputs/grasping_20" 11636
 env -u PYTHONPATH -u PYTHONHOME OPENBLAS_NUM_THREADS=1 "$AG_ANALYSIS_PYTHON" \
-  scripts/part_grasp/analyze_graspgen.py "$PWD/outputs/grasping_22"
-python tools/diagnostics/audit_target_motion.py "$PWD/outputs/grasping_22"
-python tools/diagnostics/audit_execution_stages.py "$PWD/outputs/grasping_22"
+  scripts/part_grasp/analyze_graspgen.py "$PWD/outputs/grasping_20"
+python tools/diagnostics/audit_target_motion.py "$PWD/outputs/grasping_20"
+python tools/diagnostics/audit_execution_stages.py "$PWD/outputs/grasping_20"
 ```
 
-配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留、接触姿态修正、条件补选、动作可行性检查及到位反馈；替代 IK 构型保持关闭。上述 22 条件是已有烟雾测试场景，不等同于本次 100 个分级遮挡场景，不能期待复现相同成功计数。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
+配置位于 `cfg/contact_regions/approach_repair.json`，已开启方向候选保留、接触姿态修正、条件补选、动作可行性检查及到位反馈；替代 IK 构型保持关闭。上述 20 条件是已有烟雾测试场景，不等同于本次 100 个分级遮挡场景，不能期待复现相同成功计数。新建输出目录即可运行；异步观测与规划会有波动。位移审查标记提示检查过程，不会仅因碰到遮挡物就判失败。
 
-## 运行本次 100 个分级遮挡场景
+## 复用保存的 100 个分级遮挡布局
+
+杯子任务已合并为杯柄／杯身；这里保留原布局和种子，旧任务成功率不适用于新定义。杯子任务分配目前为杯柄 7 条、杯身 13 条，合并后的杯身部位遮挡率尚未重新标定。该入口可作布局回归测试；正式平衡对照需重新分配任务并测量部位遮挡率。
 
 场景与原始种子已保存在仓库中，不需要重新随机生成，也不依赖旧 `outputs/`。仍使用同一个注册与运行入口；`--evaluation` 只选择数据集，不选择算法版本。
 

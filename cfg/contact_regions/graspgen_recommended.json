@@ -3,7 +3,7 @@
   "method": "gg_contact_support_best_nomap",
   "finger_contact_guard": true,
   "objects": ["025_mug", "043_phillips_screwdriver"],
-  "tasks": ["handle", "body_inner", "metal"],
+  "tasks": ["handle", "body", "metal"],
   "yaw": [0, 90],
   "occlusion": ["external"],
   "repeats": 2,
@@ -28,6 +28,7 @@
     "imagination_enabled": false
   },
   "reference_note": "prepare_graspgen.py resolves method into runtime flags; algorithm_settings_reference documents the tested defaults, not independent runtime overrides.",
+  "tested_outcomes_annotation_note": "Historical 2026-11-18 results used revision-2 cup labels; not measured performance of the current handle/body tasks.",
   "limits": [
     "Two objects and fixed development scenes; not held-out generalization.",
     "Higher success and longer time than paired control; no acceleration claim.",

@@ -61,6 +61,24 @@
       },
       "retired_part_id": 2,
       "retired_task": "handle_stem"
+    },
+    "025_mug": {
+      "date": "2026-11-23",
+      "revision": 3,
+      "user_request": "Only handle and body tasks; no separate outer-wall or inner-plus-outer-wall task.",
+      "handle_boundary_changed": false,
+      "part_ids": {
+        "1": "杯柄",
+        "2": "杯身"
+      },
+      "merged_into_body": [
+        2,
+        3,
+        5,
+        6
+      ],
+      "body_scope": "All non-handle surfaces, including walls, rim and bottom; no requirement to touch both inner and outer walls.",
+      "retired_task": "body_inner"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "description": "Previously registered 100 occlusion scenes, same order, task, physics and neural seed; no selection by outcome.",
+  "description": "Previously registered 100 occlusion scenes, same order, task, physics and neural seed; no selection by outcome. Cup annotations revised on 2026-11-23: handle/body only; saved layouts and seeds unchanged. Historical wall-specific task outcomes and part-occlusion measurements do not describe the merged body task.",
   "bands": {
     "light": [
       0.2,
@@ -271,7 +271,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -312,12 +312,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 20,
-      "calibration_part_occlusion": 0.46288209606986896,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 5,
@@ -1021,11 +1022,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -1064,12 +1064,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 9,
-      "calibration_part_occlusion": 0.2887612797374898,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 15,
@@ -1173,7 +1174,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -1219,7 +1220,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 17,
@@ -1474,7 +1476,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -1515,12 +1517,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 8,
-      "calibration_part_occlusion": 0.5297619047619048,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 21,
@@ -1924,7 +1927,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -1965,12 +1968,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 11,
-      "calibration_part_occlusion": 0.3737517831669044,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 27,
@@ -2223,11 +2227,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -2266,12 +2269,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 15,
-      "calibration_part_occlusion": 0.272125723738627,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 31,
@@ -2300,7 +2304,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -2346,7 +2350,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 32,
@@ -2526,7 +2531,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -2572,7 +2577,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 35,
@@ -2601,7 +2607,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -2647,7 +2653,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 36,
@@ -2901,7 +2908,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -2942,12 +2949,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 14,
-      "calibration_part_occlusion": 0.29811866859623737,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 40,
@@ -3201,7 +3209,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -3247,7 +3255,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 44,
@@ -4330,7 +4339,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -4376,7 +4385,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 59,
@@ -4405,7 +4415,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -4446,12 +4456,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 17,
-      "calibration_part_occlusion": 0.43768115942028984,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 60,
@@ -4555,7 +4566,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -4596,12 +4607,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 2,
-      "calibration_part_occlusion": 0.33333333333333337,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 62,
@@ -4779,11 +4791,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -4822,12 +4833,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 6,
-      "calibration_part_occlusion": 0.5405186385737439,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 65,
@@ -5381,11 +5393,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -5424,12 +5435,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 12,
-      "calibration_part_occlusion": 0.7171888230313294,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 73,
@@ -6132,11 +6144,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -6175,12 +6186,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 18,
-      "calibration_part_occlusion": 0.6975361087510621,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 83,
@@ -6584,7 +6596,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅杯柄",
+      "part_task_name": "杯柄",
       "allowed_parts": [
         1
       ],
@@ -6630,7 +6642,8 @@
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3
     },
     {
       "global_trial": 89,
@@ -6808,11 +6821,10 @@
       },
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
-      "part_task": "body_inner",
-      "part_task_name": "杯身外壁＋内壁",
+      "part_task": "body",
+      "part_task_name": "杯身",
       "allowed_parts": [
-        2,
-        3
+        2
       ],
       "occlusion": "external",
       "backend": "part_obb",
@@ -6851,12 +6863,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 3,
-      "calibration_part_occlusion": 0.2791878172588832,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 92,
@@ -7262,7 +7275,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅杯身外壁",
+      "part_task_name": "杯身",
       "allowed_parts": [
         2
       ],
@@ -7303,12 +7316,13 @@
       "direction_diversity": true,
       "contact_refinement": true,
       "case_id": 5,
-      "calibration_part_occlusion": 0.2506925207756233,
       "bounded_execution": true,
       "motion_feasibility": true,
       "arm_configurations": false,
       "candidate_screening": true,
-      "balanced_search": false
+      "balanced_search": false,
+      "annotation_revision": 3,
+      "part_occlusion_status": "not_recalibrated_after_body_merge"
     },
     {
       "global_trial": 98,

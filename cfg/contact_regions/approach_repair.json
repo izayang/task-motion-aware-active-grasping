@@ -34,5 +34,6 @@
     "At most four full candidate plans and a nominal 1.5 s action-check budget; 16 coarse probes use up to 0.25 s within that budget. A planner call may finish after its deadline.",
     "The grasp environment map remains empty; sampled checks do not guarantee collision-free execution. No visual target correction during approach.",
     "Asynchronous perception and planning are not bitwise deterministic."
-  ]
+  ],
+  "tested_outcomes_annotation_note": "Historical results used revision-2 cup labels and three cup tasks. Current revision 3 has handle/body only; a new run is required for current task success rates."
 }
