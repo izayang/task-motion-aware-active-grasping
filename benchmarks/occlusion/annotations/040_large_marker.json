@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "object_id": "040_large_marker",
+  "name": "粗记号笔",
+  "status": "draft_pending_user_review",
+  "source_obj": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
+  "source": "YCB · CC BY 4.0",
+  "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "source_obj_sha256": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+  "vertex_count": 8549,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "040_large_marker.npz",
+  "parts": {
+    "1": "笔身",
+    "2": "笔帽"
+  },
+  "tasks": [
+    {
+      "id": "body",
+      "name": "仅笔身",
+      "allowed_parts": [
+        1
+      ],
+      "note": "夹持白色笔身及其印刷区域，不包含黑色笔帽",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "cap",
+      "name": "仅笔帽",
+      "allowed_parts": [
+        2
+      ],
+      "note": "夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      -0.035706934884095806,
+      -0.008310396651428211
+    ],
+    "axial_unit_xy": [
+      0.02131274923499671,
+      -0.9997728575631799
+    ],
+    "cap_boundary_y_m": 0.024,
+    "annotation_revision": 1,
+    "note": "Manual offline cut at the visible barrel/cap seam; original geometry and scale retained"
+  },
+  "counts": {
+    "1": 10695,
+    "2": 5689
+  },
+  "area_m2": {
+    "1": 0.005483522737831558,
+    "2": 0.0018399136049309828
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

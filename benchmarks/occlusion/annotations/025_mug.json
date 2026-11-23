@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "object_id": "025_mug",
+  "name": "杯子",
+  "status": "accepted_by_user",
+  "source_obj": "data/contact_regions/raw/025_mug/textured.obj",
+  "source": "YCB · CC BY 4.0",
+  "source_url": "https://ycb-benchmarks.s3.amazonaws.com/index.html",
+  "source_obj_sha256": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+  "vertex_count": 10690,
+  "face_count": 16384,
+  "units": "metres",
+  "labels_file": "025_mug.npz",
+  "parts": {
+    "1": "杯柄",
+    "2": "杯身"
+  },
+  "tasks": [
+    {
+      "id": "handle",
+      "name": "杯柄",
+      "allowed_parts": [
+        1
+      ],
+      "note": "两指主要接触杯柄；杯身不属于允许区域，接近方向不限",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    },
+    {
+      "id": "body",
+      "name": "杯身",
+      "allowed_parts": [
+        2
+      ],
+      "note": "允许杯身内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，接近方向不限",
+      "contact_rule": "both_finger_contacts_in_allowed_union"
+    }
+  ],
+  "annotation_parameters": {
+    "axial_origin_xy": [
+      -0.017752764656412935,
+      0.017166843256972333
+    ],
+    "axial_unit_xy": [
+      0.9987496020625011,
+      -0.04999232321062789
+    ],
+    "vessel_fit_cx_cy_radius_slope": [
+      -0.02086227489408403,
+      0.01737490019150601,
+      0.04045699886153313,
+      0.00731323145675968
+    ],
+    "rim_z_m": 0.0765,
+    "inner_surface_method": "connected surface after removing rim and welding UV seams",
+    "annotation_revision": 3,
+    "body_semantics": "Every non-handle face: outer/inner walls, rim and outer/inner bottom",
+    "handle_boundary_changed": false,
+    "note": "User requested two cup tasks on 2026-11-23: handle and body. Former parts 2/3/5/6 merge into part 2; body_inner task retired."
+  },
+  "counts": {
+    "1": 1155,
+    "2": 15229
+  },
+  "area_m2": {
+    "1": 0.0029801173699643972,
+    "2": 0.05257681902436495
+  },
+  "pose_estimation": false,
+  "annotation_scope": "offline_full_mesh_only",
+  "online_contract": "Renderer exposes first visible surface labels only; occluded labels, full mesh, and object pose are not online policy inputs."
+}

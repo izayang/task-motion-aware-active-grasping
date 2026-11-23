@@ -1,0 +1,20 @@
+{
+  "annotations/006_mustard_bottle.json": "d78da5acc7862701028691b472bd5dc4df37ca6e49eeab888677da3671d9e204",
+  "annotations/006_mustard_bottle.npz": "e620519cd77f1664208bddfe0ce2a01a38d22afce9d6dfa195abc105e5614599",
+  "annotations/025_mug.json": "ad718c1677cc91bdf155beabce3d2010af58eac13f3db98ffe7f879a6f3b5b4e",
+  "annotations/025_mug.npz": "ff44b44627603c40fa49c877d5a7a189ff304d902582a7a644eadf63159bc724",
+  "annotations/040_large_marker.json": "3e3d6ca3e63fea155bce837e0cc6f30e0bf8ecf4547be58c6ebc5c6c08ec4f23",
+  "annotations/040_large_marker.npz": "258c60b109e2d5f2a0c6b7e1a2582fef3ac7daad7e15623e6cf58ec9e679ce22",
+  "annotations/043_phillips_screwdriver.json": "c5983e376618f187c932f51e08c60b0daa57719d6b1136e8f74b713dc4d9ec8d",
+  "annotations/043_phillips_screwdriver.npz": "80404dce5f79f151f1b8fed34994feb6f2308900b862b878d1cace4cd1cbae2e",
+  "annotations/polyhaven_wooden_spoon.json": "8a3ac4891cc80dd3da733e5944cdb7c7d54bd484691a70cbaf72a2d4bb7adf3d",
+  "annotations/polyhaven_wooden_spoon.npz": "2494bce76b5a13a4ab8da0ec58065e030d01e6820685b80f17a2b7e609992420",
+  "assets.json": "79033a05146f6791f2075f71f0b3677ef67b0b6c4144223717466ed11b3e5470",
+  "multi50.json": "17c935ba54a1fad7be546e540479e695ab1eddeb2eb9ccd411d71a445c44adbf",
+  "planner_alias.yaml": "0b9ad57f1ec368bf304b096030ea9e7170e5a967d7e26c4bf6aaaec68456c002",
+  "screens/occluder/model.urdf": "8223cd084a0c3d760368dbb249976dc4ad99fd55181f46275825ff17287e5565",
+  "screens/occluder_006_mustard_bottle/model.urdf": "7eec38f60735be752834a921eb2dec197018ad88566699ad3a9d08732e5ceceb",
+  "screens/screen_18/model.urdf": "df6f6106708e6a5a07c2e8e5b7c1c2fc1530e7cc886bc138d175cd753ad7a37c",
+  "screens/screen_30/model.urdf": "7eec38f60735be752834a921eb2dec197018ad88566699ad3a9d08732e5ceceb",
+  "single100.json": "ed2925f9943783eefcecfb909c2d37239b0478abc99b6b985c7ce5fc528298f5"
+}

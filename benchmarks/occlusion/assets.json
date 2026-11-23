@@ -1,0 +1,31 @@
+{
+  "sha256": {
+    "data/contact_regions/simulation/polyhaven_wooden_spoon/visual.obj": "bffeebb6b6cf59ab532d6b6398fb56ebc4b0d05ee0d75dbbcb747349d089e31a",
+    "data/contact_regions/simulation/polyhaven_wooden_spoon/collision.obj": "01e7f989b215c9c58c0c0e73e7d9c7e6d9b643d921bc58acbe717f02e360da4a",
+    "data/contact_regions/simulation/polyhaven_wooden_spoon/asset.json": "4a5ed7fc3adb1ed9797c8a9768e6c53e7f1e4c8488d0e92dda043a99e8e95c5c",
+    "data/contact_regions/simulation/040_large_marker/visual.obj": "5c181412eb4f9c1265888cd18b60631ad2e5ebb9c2313b874b4b8f6418d54e86",
+    "data/contact_regions/simulation/040_large_marker/collision.obj": "1c946a127ef2f51d43baa7df464ec925bd6c5a828d7fa55c22c4345293774d00",
+    "data/contact_regions/simulation/040_large_marker/asset.json": "b3e3e24904c25eaaa9e377e88ec358bb46372d2016e81248cfc2caccc48e3676",
+    "data/contact_regions/simulation/025_mug/visual.obj": "4395e955d9c5d61ec2b97adeab0f0357b94080ebbd18cdec643be68a026b0876",
+    "data/contact_regions/simulation/025_mug/collision.obj": "d972ed95207eccee59346607f1865129f20c129ced2321ac4d906d531d2bc3a3",
+    "data/contact_regions/simulation/025_mug/asset.json": "3e71f00350c3bb472e529362e9a4c56fa9b11aeb678ed3a4eace5a40fa4bf9f6",
+    "data/contact_regions/simulation/006_mustard_bottle/visual.obj": "4c8543408357dbb0f80ee55a55c63686fff2057a2796aecec9a29802048cc0d1",
+    "data/contact_regions/simulation/006_mustard_bottle/collision.obj": "389585c139b00668db5fed01bfbd1255f0fe6b6f7ea8e7a032a4f4cc8e96e55b",
+    "data/contact_regions/simulation/006_mustard_bottle/asset.json": "09ecea140bfe029b377da137988b8c8fa4fd7f649c488cbd58b8ff6877d49b93",
+    "data/contact_regions/simulation/043_phillips_screwdriver/visual.obj": "4839f276fc59c2735d7a606a45f2dd2b76cffbf2ed8bf23b8c77b54753a12b14",
+    "data/contact_regions/simulation/043_phillips_screwdriver/collision.obj": "e21044ec376a04faa6b7f4b583049d940d8905e158f0e0d16b67068fc163014b",
+    "data/contact_regions/simulation/043_phillips_screwdriver/asset.json": "48556d581b71151b1831b9a43ea637dbc615bca401fcf1711aa5d06dbb96121e",
+    "data/contact_regions/raw/006_mustard_bottle/textured.obj": "aa81d47a5c37431c7c0b602e78982091af97219bff03ad5a63dc0f7e94153b19",
+    "data/contact_regions/raw/025_mug/textured.obj": "2d40b407e9e97402de788bebaa703ff03d682da95318db5ff9bfa1aa083b3a57",
+    "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj": "7297294d2f21a60bf358024fab89eddcfc489301a363490b11b92563b7eaf037",
+    "data/contact_regions/raw/043_phillips_screwdriver/textured.obj": "9cb844f685fe91019e1744db888ac366400556be842f5c9c798c604e0de09314",
+    "data/contact_regions/prepared/polyhaven_wooden_spoon/geometry.obj": "da614486e1c6234f21050e6a3a7c1e0fa6e5ac388d3d9c9eb0b6dbe5b8f3d9b9"
+  },
+  "normalized_urdf": {
+    "data/contact_regions/simulation/polyhaven_wooden_spoon/model.urdf": "<robot name=\"polyhaven_wooden_spoon\"><link name=\"object\"><inertial><mass value=\"0.08\" /><inertia ixx=\"0.0005180795135711153\" iyy=\"5.427109369515335e-05\" izz=\"0.0005639414154121233\" ixy=\"0\" ixz=\"0\" iyz=\"0\" /></inertial><visual><geometry><mesh filename=\"visual.obj\" /></geometry></visual><collision><geometry><mesh filename=\"collision.obj\" /></geometry></collision><contact><lateral_friction value=\"0.8\" /></contact></link></robot>",
+    "data/contact_regions/simulation/040_large_marker/model.urdf": "<robot name=\"040_large_marker\"><link name=\"object\"><inertial><mass value=\"0.025\" /><inertia ixx=\"3.123024997083333e-05\" iyy=\"1.6644698104166668e-06\" izz=\"3.140713217708333e-05\" ixy=\"0\" ixz=\"0\" iyz=\"0\" /></inertial><visual><geometry><mesh filename=\"visual.obj\" /></geometry></visual><collision><geometry><mesh filename=\"collision.obj\" /></geometry></collision><contact><lateral_friction value=\"0.8\" /></contact></link></robot>",
+    "data/contact_regions/simulation/025_mug/model.urdf": "<robot name=\"025_mug\"><link name=\"object\"><inertial><mass value=\"0.12\" /><inertia ixx=\"0.00015283560969999994\" iyy=\"0.00020295434065\" izz=\"0.00022358639416999998\" ixy=\"0\" ixz=\"0\" iyz=\"0\" /></inertial><visual><geometry><mesh filename=\"visual.obj\" /></geometry></visual><collision><geometry><mesh filename=\"collision.obj\" /></geometry></collision><contact><lateral_friction value=\"0.8\" /></contact></link></robot>",
+    "data/contact_regions/simulation/006_mustard_bottle/model.urdf": "<robot name=\"006_mustard_bottle\"><link name=\"object\"><inertial><mass value=\"0.6\" /><inertia ixx=\"0.0020517215121\" iyy=\"0.0023021761902499997\" izz=\"0.0006942904422499998\" ixy=\"0\" ixz=\"0\" iyz=\"0\" /></inertial><visual><geometry><mesh filename=\"visual.obj\" /></geometry></visual><collision><geometry><mesh filename=\"collision.obj\" /></geometry></collision><contact><lateral_friction value=\"0.8\" /></contact></link></robot>",
+    "data/contact_regions/simulation/043_phillips_screwdriver/model.urdf": "<robot name=\"043_phillips_screwdriver\"><link name=\"object\"><inertial><mass value=\"0.1\" /><inertia ixx=\"0.00010586045261666669\" iyy=\"0.00032692462824166667\" izz=\"0.0004117631604416667\" ixy=\"0\" ixz=\"0\" iyz=\"0\" /></inertial><visual><geometry><mesh filename=\"visual.obj\" /></geometry></visual><collision><geometry><mesh filename=\"collision.obj\" /></geometry></collision><contact><lateral_friction value=\"0.8\" /></contact></link></robot>"
+  }
+}

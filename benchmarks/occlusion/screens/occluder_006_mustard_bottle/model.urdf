@@ -1,0 +1,1 @@
+<robot name="occlusion_screen"><link name="screen"><inertial><mass value="5"/><inertia ixx=".01" ixy="0" ixz="0" iyy=".01" iyz="0" izz=".01"/></inertial><visual><geometry><box size=".04 .10 0.3"/></geometry><material name="blue"><color rgba=".15 .35 .7 1"/></material></visual><collision><geometry><box size=".04 .10 0.3"/></geometry></collision></link></robot>
