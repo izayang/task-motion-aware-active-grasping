@@ -64,6 +64,22 @@ def configure(controller,item):
     controller.policy.support_best_stable=item.get('support_best_stable',False)
     controller.policy.fast_contacts=item.get('fast_contacts',False)
     controller.contact_path_samples=item.get('contact_path_samples',False)
+    controller.contact_time_discount=item.get('contact_time_discount',False)
+    controller.policy.view_action_feedback=item.get('view_action_feedback',False)
+    controller.view_action_lookahead=item.get('view_action_lookahead',False)
+    if controller.view_action_lookahead:
+        if (not controller.policy.view_action_feedback or not controller.motion_feasibility
+                or controller.contact_path_samples or controller.contact_time_discount):
+            raise ValueError('Action lookahead requires shared action feedback and feasibility, without path/time ablations')
+    if controller.contact_time_discount:
+        objective=controller.motion_objective
+        if (not controller.contact_path_samples or objective.metric!='trajectory_time'
+                or objective.rule!='discounted_gain' or objective.weight<=0):
+            raise ValueError('Contact time discount requires sampled paths and positive time discount')
+        # This is an equivalent information discount, not a shorter execution
+        # trajectory or a prediction of the actual stopping time.
+        controller.configure_motion_objective(objective,cost_provider=lambda path:
+            path.get('information_equivalent_cost_s',path.get('duration_s')))
     if controller.policy.fast_contacts:
         from active_grasp.fast_contact import warmup_fast_contact
         warmup_fast_contact()

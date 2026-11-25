@@ -48,6 +48,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             direction_reserve=8 if getattr(self,'direction_diversity',False) else 0,
             priority_fn=self.candidate_priority if self.support_model is not None else None)
         self.focused_context=None
+        self.view_rejected_tracks=set();self.view_terminal_cache={}
         self.finger_geometry=(FingerContactGeometry() if getattr(self,'finger_contact_guard',False)
                               and self.backend!='vgn' else None)
         super().activate(bbox,view_sphere)
@@ -247,7 +248,11 @@ class GraspGenPartPolicy(PartTaskPolicy):
     def focused_gains(self,views,geometry,regional,field):
         from .focused_contact import focused_utilities,combine_focused
         tracks=sorted([r for r in self.memory.records if r['evidence']['compatible']],
-                      key=lambda r:-r['priority'])[:12]
+                      key=lambda r:-r['priority'])
+        if getattr(self,'view_action_feedback',False):
+            from .action_view import sensing_tracks
+            tracks,field['action_reference_filter']=sensing_tracks(self,tracks)
+        tracks=tracks[:12]
         if not tracks:
             field['contact_fallback']='no_observed_contact_hypothesis'
             return geometry,regional,field

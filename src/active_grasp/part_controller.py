@@ -31,6 +31,9 @@ class PartGraspController(MotionCostFeedbackController):
 
     def rank_planned_views(self,gains,paths):
         scores,chosen,metadata=super().rank_planned_views(gains,paths)
+        if getattr(self,'view_action_lookahead',False):
+            from .action_view import rank_with_continuations
+            scores,chosen,metadata['action_continuation']=rank_with_continuations(scores,paths)
         if not getattr(self,'camera_safety_enabled',True):return scores,chosen,metadata
         safety=self.camera_safety();points=safety.surfaces(self.policy);checks=[]
         while chosen is not None and len(checks)<4:
@@ -40,6 +43,8 @@ class PartGraspController(MotionCostFeedbackController):
             if not check['blocked']:break
             paths[chosen]['feasible']=False
             scores,chosen,metadata=super().rank_planned_views(gains,paths)
+            if getattr(self,'view_action_lookahead',False):
+                scores,chosen,metadata['action_continuation']=rank_with_continuations(scores,paths)
         if chosen is not None and not any(c['view']==chosen and not c['blocked'] for c in checks):
             chosen=None
         metadata.update(camera_safety_checks=checks,chosen=chosen)
@@ -50,6 +55,12 @@ class PartGraspController(MotionCostFeedbackController):
         return self.camera_safety().remaining(self,trajectory)
 
     def information_for_paths(self,views,paths,gains,geometry,field):
+        if getattr(self,'view_action_lookahead',False):
+            from .action_view import preview_continuations
+            preview=preview_continuations(self,gains,paths)
+            if paths:paths[0]['action_preview']=preview
+            return gains,dict(mode='endpoint_with_action_continuation',action_preview=preview,
+                              additional_scoring_s=preview['wall_s'])
         if not getattr(self,'contact_path_samples',False) or self.policy.focused_context is None:
             return gains,dict(mode='endpoint',additional_scoring_s=0.)
         from .focused_contact import contact_quality,deficit_gain,combine_focused
@@ -58,33 +69,59 @@ class PartGraspController(MotionCostFeedbackController):
         endpoint_scores,endpoint_choice,_=self.rank_planned_views(gains,paths)
         indices=[int(i) for i in np.argsort(-endpoint_scores,kind='stable') if paths[int(i)]['feasible']][:4]
         contacts=np.asarray(field['contact_gains']).copy();details=[]
+        timed=getattr(self,'contact_time_discount',False)
+        time_progress={}
         for i in indices:
             best=c['qualities'][i].copy();samples=sample_path_points(paths[i],3);logged=[]
+            cumulative=c['prior'].copy() if timed else None;progress=[]
             for sample in samples:
                 transforms=p.self_mask.transforms(sample['q'])
                 pose=np.linalg.inv(transforms[p.base_frame])@transforms[p.cam_frame]
                 if sample is paths[i]['points'][-1]:
+                    quality=c['qualities'][i]
                     error=float(np.linalg.norm(pose[:3,3]-views[i].translation))
                     if error>.005:raise ValueError(f'Camera path endpoint FK mismatch {error} m')
                 else:
                     quality=contact_quality(pose,c['points'],c['normals'],c['scene'],c['target'],c['intrinsic'])
                     best=np.maximum(best,quality)
                     logged.append(dict(t=sample['t'],pose=pose.tolist()))
+                if timed:
+                    cumulative=np.maximum(cumulative,quality)
+                    progress.append(dict(t=sample['t'],contact_gain=deficit_gain(cumulative,c['prior'],c['weights'])))
             contacts[i]=deficit_gain(best,c['prior'],c['weights'])
+            if timed:time_progress[i]=progress
             details.append(dict(view=i,intermediate_samples=logged,contact_gain=float(contacts[i])))
         combined=combine_focused(geometry,field['region_gains'],contacts)
+        timing_log={}
+        if timed:
+            from .contact_time import contact_time_costs
+            timing_log=contact_time_costs(combined,field['region_gains'],contacts,
+                time_progress,paths,self.motion_objective)
+            for i,entry in timing_log.items():
+                paths[i]['information_equivalent_cost_s']=entry['equivalent_cost_s']
         _,choice,_=self.rank_planned_views(combined,paths)
-        return combined,dict(mode='shortlisted_contact_path',shortlist_limit=4,
+        without_time=choice
+        if timed:
+            from .motion_cost import rank_motion_views
+            _,without_time,_=rank_motion_views(combined,paths,self.motion_objective)
+        return combined,dict(mode='timed_contact_path' if timed else 'shortlisted_contact_path',shortlist_limit=4,
             intermediate_samples_per_path=2,paths=details,endpoint_choice=endpoint_choice,
             chosen=choice,choice_changed=choice!=endpoint_choice,
             endpoint_contact_gains=field['contact_gains'],path_contact_gains=contacts.tolist(),
+            time_discount=[dict(view=i,**entry) for i,entry in timing_log.items()],
+            choice_without_time_discount=without_time,
+            time_discount_choice_changed=bool(timed and choice!=without_time),
             additional_scoring_s=time.monotonic()-start,
             duplicate_contacts_counted_once=True,full_geometry_raycast_added=False)
 
     def select_author_candidate(self):
         if getattr(self,'observed_motion_selection',False):
             from .observed_motion_selection import select_motion_candidate
-            return select_motion_candidate(self)
+            result=select_motion_candidate(self)
+            if getattr(self.policy,'view_action_feedback',False) and self.validation_trace:
+                from .action_view import remember_action_feedback
+                remember_action_feedback(self.policy,self.validation_trace[-1])
+            return result
         if not getattr(self,'author_planning_feedback',False):return super().select_author_candidate()
         candidates=self.eligible_candidates()[:self.author_candidate_limit]
         event=dict(frame=len(self.policy.views),execution_profile='author_prepared',

@@ -1,5 +1,5 @@
 {
-  "name": "Task-aware active grasping with observed contact recovery and bounded candidate rescue",
+  "name": "Task-aware active grasping with action feedback to sensing references",
   "method": "gg_focus_support_best_fast_nomap",
   "ablation_arm": "conditional_candidates",
   "seed_offset": 2000,
@@ -18,27 +18,25 @@
     "contact_recovery": true,
     "camera_safety": true,
     "bounded_candidate_recovery": true,
-    "contact_readiness": false
+    "contact_readiness": false,
+    "view_action_feedback": true,
+    "view_action_lookahead": false,
+    "contact_path_samples": false,
+    "contact_time_discount": false
   },
   "demo": {
     "scene_id": "025_mug_yaw000_external",
     "part_task": "handle"
   },
   "tested_outcomes": {
-    "attempts_per_run": 50,
-    "stable_pickups_per_run": [
-      42,
-      42
-    ],
-    "successful_pickup_mean_s_per_run": [
-      21.410342160523648,
-      21.841722916323867
-    ],
+    "attempts": 50,
+    "physical_pickups": 43,
+    "successful_pickup_mean_s": 21.5098133462,
     "part_successes": null,
-    "part_success_note": "Physical pickup is the primary metric; no claim of 42 independently verified part-compliant grasps."
+    "part_success_note": "Online part constraints enabled; this batch reports physical pickup, not independently certified contact compliance."
   },
-  "evidence": "results/multi50_repeat_20261124.json",
-  "scope": "Two runs of the same saved 50 two/three-occluder scenes, same source, order, merged mug tasks and seeds. This is repeatability evidence, not a component ablation or a direct comparison to the historical single-occluder 100-case result.",
+  "evidence": "results/action_feedback_freeze_20261125.json",
+  "scope": "One paired 50-scene comparison: original behavior 43/50, feedback 43/50. No established success or timing improvement.",
   "limits": [
     "Known finite table plane and accumulated visible-only part labels; no hidden target geometry supplied online.",
     "Observation motion checks measured surfaces against the full arm and open hand; unobserved obstacles and between-sample collisions are not certified.",

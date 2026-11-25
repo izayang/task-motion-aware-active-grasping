@@ -68,6 +68,29 @@ class MotionCostTests(unittest.TestCase):
         self.assertEqual(chosen,2);self.assertEqual(len(seen),2)
         self.assertEqual(log['cost_source'],'custom_provider')
 
+    def test_information_floor_avoids_cheap_but_uninformative_shortcut(self):
+        paths=[path(duration=10),path(duration=4),path(duration=.01)]
+        config=MotionCostConfig(weight=.25,rule='discounted_gain',exponent=1,
+                                minimum_gain_fraction=.8)
+        _,chosen,log=rank_motion_views([1.,.85,.5],paths,config)
+        self.assertEqual(chosen,1)
+        self.assertEqual(log['exclusion_reasons'][2],'below_information_floor')
+        # An infeasible excellent view must not set an unreachable floor.
+        paths.append(path(feasible=False))
+        self.assertEqual(rank_motion_views([1.,.85,.5,100.],paths,config)[1],1)
+
+    def test_discounted_order_does_not_depend_on_irrelevant_alternatives(self):
+        config=MotionCostConfig(weight=.25,rule='discounted_gain',exponent=1,
+                                minimum_gain_fraction=.8)
+        paths=[path(duration=10),path(duration=4)]
+        self.assertEqual(rank_motion_views([1.,.85],paths,config)[1],1)
+        paths.append(path(duration=1000))
+        self.assertEqual(rank_motion_views([1.,.85,.81],paths,config)[1],1)
+        # All-zero evidence must not cause division by zero or select a failed path.
+        _,chosen,log=rank_motion_views([0.,0.,0.],paths,config)
+        self.assertIsNotNone(chosen)
+        json.dumps(log,allow_nan=False)
+
     def test_new_controller_rejects_mixing_efficiency_ablations(self):
         c=object.__new__(MotionCostFeedbackController)
         for lazy,event in [(True,False),(False,True)]:

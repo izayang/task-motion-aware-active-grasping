@@ -58,7 +58,8 @@ def main():
     rows=copy.deepcopy(fixture['trials'])
     defaults=json.loads((ROOT/'cfg/contact_regions/approach_repair.json').read_text())['runtime_overrides']
     for row in rows:
-        for key in ('contact_recovery','camera_safety','bounded_candidate_recovery','contact_readiness'):
+        for key in ('contact_recovery','camera_safety','bounded_candidate_recovery','contact_readiness',
+                    'view_action_feedback','view_action_lookahead','contact_path_samples','contact_time_discount'):
             row.setdefault(key,defaults[key])
         scene=copy.deepcopy(fixture['scenes'][row['scene_id']])
         for obj in scene['objects']:
