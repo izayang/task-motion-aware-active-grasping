@@ -73,8 +73,12 @@ def screen_candidates(controller, existing, cloud, deadline):
             continue
         qpre,qgoal=np.asarray(qpre),np.asarray(qgoal)
         maximum=0;table=0.
-        for q in (qpre,(qpre+qgoal)/2,qgoal):
-            count,depths=controller.action_feasibility_model.state(cloud,q,p.known_table_prior)
+        for stage,q in enumerate((qpre,(qpre+qgoal)/2,qgoal)):
+            if getattr(controller,'pregrasp_hand_check',False):
+                count,hand,depths=controller.action_feasibility_model.state_components(cloud,q,p.known_table_prior)
+                if stage==0:count+=hand
+            else:
+                count,depths=controller.action_feasibility_model.state(cloud,q,p.known_table_prior)
             maximum=max(maximum,count)
             table=max(table,max((d/(.012 if 'finger' in name else .008)
                                   for name,d in depths.items()),default=0.))

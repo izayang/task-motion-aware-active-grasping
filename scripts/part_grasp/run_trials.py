@@ -21,6 +21,8 @@ def configure(controller,item):
     controller.author_grasp_map=item.get('author_grasp_map','local_hulls')
     controller.bounded_execution=item.get('bounded_execution',False)
     controller.motion_feasibility=item.get('motion_feasibility',False)
+    controller.pregrasp_hand_check=item.get('pregrasp_hand_check',False)
+    controller.pregrasp_route_repair=item.get('pregrasp_route_repair',False)
     controller.arm_configurations=item.get('arm_configurations',False)
     controller.candidate_screening=item.get('candidate_screening',False)
     controller.balanced_search=item.get('balanced_search',False)
@@ -66,7 +68,12 @@ def configure(controller,item):
     controller.contact_path_samples=item.get('contact_path_samples',False)
     controller.contact_time_discount=item.get('contact_time_discount',False)
     controller.policy.view_action_feedback=item.get('view_action_feedback',False)
+    controller.policy.reuse_view_evidence=item.get('reuse_view_evidence',False)
     controller.view_action_lookahead=item.get('view_action_lookahead',False)
+    controller.coupled_observation_action=item.get('coupled_observation_action',False)
+    if controller.coupled_observation_action and (not controller.motion_feasibility or
+            controller.view_action_lookahead or controller.contact_path_samples or controller.contact_time_discount):
+        raise ValueError('Coupled observation uses shared action checking without other lookahead/path-time ablations')
     if controller.view_action_lookahead:
         if (not controller.policy.view_action_feedback or not controller.motion_feasibility
                 or controller.contact_path_samples or controller.contact_time_discount):

@@ -114,5 +114,68 @@ class ScreeningTests(unittest.TestCase):
             result=select_feasible_candidate(c)
         self.assertIs(result['grasp'],original['grasp'])
 
+    def test_observed_hand_blockage_tries_backup_within_existing_plan_limit(self):
+        c,prepared=self.conditional_controller();c.pregrasp_hand_check=True
+        rescue=candidate(9,.90)
+        c.action_feasibility_model.evaluate.side_effect=[
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=97),
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=0)]
+        with patch('active_grasp.observed_motion_selection.execute_author_grasp',return_value=prepared) as plan,patch(
+            'active_grasp.candidate_screening.screen_candidates',return_value=([rescue],{})):
+            result=select_feasible_candidate(c)
+        self.assertEqual(plan.call_count,2);self.assertIs(result['grasp'],rescue['grasp'])
+        first=c.validation_trace[-1]['candidates'][0]
+        self.assertEqual(first['result'],'known_geometry_blocked')
+        self.assertEqual(first['blocked_component'],'pregrasp_hand_path')
+
+    def test_disabled_hand_check_preserves_frozen_action_selection(self):
+        c,prepared=self.conditional_controller();c.pregrasp_hand_check=False
+        c.action_feasibility_model.evaluate.return_value=dict(gross_table_blocked=False,
+            table_severity=0.,deep_arm_points=0,pregrasp_deep_hand_points=97)
+        with patch('active_grasp.observed_motion_selection.execute_author_grasp',return_value=prepared),patch(
+            'active_grasp.candidate_screening.screen_candidates') as screen:
+            result=select_feasible_candidate(c)
+        screen.assert_not_called();self.assertIsNotNone(result)
+
+    def test_observed_route_repair_precedes_discarding_clear_goal(self):
+        c,prepared=self.conditional_controller();c.pregrasp_hand_check=True;c.pregrasp_route_repair=True
+        c.action_feasibility_model.evaluate.side_effect=[
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=97,pregrasp_endpoint_hand_points=0),
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=0,pregrasp_endpoint_hand_points=0)]
+        with patch('active_grasp.observed_motion_selection.execute_author_grasp',return_value=prepared) as plan,patch(
+            'active_grasp.candidate_screening.screen_candidates') as screen:
+            result=select_feasible_candidate(c)
+        self.assertIsNotNone(result);screen.assert_not_called();self.assertEqual(plan.call_count,2)
+        self.assertTrue(plan.call_args_list[1].kwargs['observed_pregrasp_route'])
+        self.assertIn('planning_deadline',plan.call_args_list[1].kwargs)
+        self.assertTrue(c.validation_trace[-1]['candidates'][1]['observed_route_repair'])
+
+    def test_route_repair_does_not_retry_blocked_endpoint(self):
+        c,prepared=self.conditional_controller();c.pregrasp_hand_check=True;c.pregrasp_route_repair=True
+        c.action_feasibility_model.evaluate.return_value=dict(gross_table_blocked=False,
+            table_severity=0.,deep_arm_points=0,pregrasp_deep_hand_points=97,pregrasp_endpoint_hand_points=20)
+        with patch('active_grasp.observed_motion_selection.execute_author_grasp',return_value=prepared) as plan,patch(
+            'active_grasp.candidate_screening.screen_candidates',return_value=([],{})):
+            result=select_feasible_candidate(c)
+        self.assertIsNone(result);self.assertEqual(plan.call_count,1)
+
+    def test_failed_route_repair_keeps_backup_and_one_shared_plan_limit(self):
+        c,prepared=self.conditional_controller();c.pregrasp_hand_check=True;c.pregrasp_route_repair=True
+        c.author_candidate_limit=3;backup=candidate(9)
+        c.action_feasibility_model.evaluate.side_effect=[
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=97,pregrasp_endpoint_hand_points=0),
+            dict(gross_table_blocked=False,table_severity=0.,deep_arm_points=0,
+                 pregrasp_deep_hand_points=0,pregrasp_endpoint_hand_points=0)]
+        with patch('active_grasp.observed_motion_selection.execute_author_grasp',side_effect=[prepared,'no_motion_plan_found',prepared]) as plan,patch(
+            'active_grasp.candidate_screening.screen_candidates',return_value=([backup],{})):
+            result=select_feasible_candidate(c)
+        self.assertIs(result['grasp'],backup['grasp']);self.assertEqual(plan.call_count,3)
+        self.assertEqual(sum(bool(call.kwargs.get('observed_pregrasp_route')) for call in plan.call_args_list),1)
+
 
 if __name__=='__main__':unittest.main()

@@ -1,5 +1,5 @@
 {
-  "name": "Task-aware active grasping with action feedback to sensing references",
+  "name": "Task- and motion-aware active grasping with coupled observation and execution",
   "method": "gg_focus_support_best_fast_nomap",
   "ablation_arm": "conditional_candidates",
   "seed_offset": 2000,
@@ -19,24 +19,28 @@
     "camera_safety": true,
     "bounded_candidate_recovery": true,
     "contact_readiness": false,
-    "view_action_feedback": true,
+    "view_action_feedback": false,
     "view_action_lookahead": false,
     "contact_path_samples": false,
-    "contact_time_discount": false
+    "contact_time_discount": false,
+    "reuse_view_evidence": true,
+    "coupled_observation_action": true,
+    "pregrasp_hand_check": false,
+    "pregrasp_route_repair": false
   },
   "demo": {
     "scene_id": "025_mug_yaw000_external",
     "part_task": "handle"
   },
   "tested_outcomes": {
-    "attempts": 50,
-    "physical_pickups": 43,
-    "successful_pickup_mean_s": 21.5098133462,
+    "attempts": 400,
+    "physical_pickups": 299,
+    "successful_pickup_mean_s": 18.71023416812734,
     "part_successes": null,
     "part_success_note": "Online part constraints enabled; this batch reports physical pickup, not independently certified contact compliance."
   },
-  "evidence": "results/action_feedback_freeze_20261125.json",
-  "scope": "One paired 50-scene comparison: original behavior 43/50, feedback 43/50. No established success or timing improvement.",
+  "evidence": "results/coupled400_20261126.json",
+  "scope": "Same 400 scenes: geometry 305/400, region 288/400, frozen 300/400, coupled 299/400. Coupled is a full-system comparison; paired efficiency improves, success improvement is not established.",
   "limits": [
     "Known finite table plane and accumulated visible-only part labels; no hidden target geometry supplied online.",
     "Observation motion checks measured surfaces against the full arm and open hand; unobserved obstacles and between-sample collisions are not certified.",
@@ -44,6 +48,7 @@
     "At most four full candidate plans per validation and nominal 1.5 s action-check budget. Rejected first choices get one extra validation within a six-second candidate recovery window.",
     "The nominal endpoint tolerance is unchanged. A nearby actual pose can proceed only after current RGB-D plus observed part memory still support bilateral permitted contacts; lift is replanned from that actual pose.",
     "Quality threshold 0.8, twelve-frame history and motion-time weight 0.25 remain; current-contact early readiness is disabled.",
-    "Asynchronous perception and planning are not bitwise deterministic. Ten of fifty outcomes changed between the two runs."
+    "Asynchronous perception, simulation and planning are not bitwise deterministic; 400 scenes are not repeated-run stability evidence.",
+    "Observation-action preview uses up to three paths, three grasp references and two path samples under a nominal 0.25 s budget. Continuation cost is an IK/velocity and sampled-risk proxy; full action checks still run from the actual stopped state."
   ]
 }

@@ -259,7 +259,8 @@ class GraspGenPartPolicy(PartTaskPolicy):
         cloud=np.asarray(self.world_tsdf.get_scene_cloud().voxel_down_sample(.01).points)+self.world_origin
         intr={k:getattr(self.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
         gain,metadata,self.focused_context=focused_utilities(tracks,[v.as_matrix() for v in views],
-            cloud,self.part_map.points,self.camera_frames,self.depth_frames,intr)
+            cloud,self.part_map.points,self.camera_frames,self.depth_frames,intr,
+            reuse_view_evidence=getattr(self,'reuse_view_evidence',False))
         combined=combine_focused(geometry,field['region_gains'],gain)
         field.update(method='observed_scale_and_weak_contact_evidence',contact_gains=gain.tolist(),
             contact_field=metadata,contact_fraction_of_task=.5,combined_scores=combined.tolist(),

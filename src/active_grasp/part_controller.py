@@ -13,6 +13,34 @@ from .author_execution import execute_author_grasp
 
 
 class PartGraspController(MotionCostFeedbackController):
+    def run(self):
+        self.active_observation_action=None
+        return super().run()
+
+    def eligible_candidates(self):
+        candidates=super().eligible_candidates()
+        if not getattr(self,'coupled_observation_action',False):return candidates
+        from .observation_action import prefer_reference
+        return prefer_reference(candidates,getattr(self,'active_observation_action',None))
+
+    def execute_observation_path(self,trajectory):
+        if not getattr(self,'coupled_observation_action',False):
+            return super().execute_observation_path(trajectory)
+        decision=self.path_decisions[-1]
+        paired=decision['view_objective'].get('paired_observation_action',{})
+        self.active_observation_action=paired.get('selected_pair') if paired.get('applied') else None
+        outcome=super().execute_observation_path(trajectory)
+        if self.active_observation_action is not None:
+            q,_=self.arm.get_state();p=self.policy;tf=p.self_mask.transforms(q)
+            actual=np.linalg.inv(tf[p.base_frame])@tf[p.cam_frame]
+            predicted=np.asarray(self.active_observation_action['predicted_stop_pose'])
+            outcome['paired_stop']=dict(track_id=self.active_observation_action['track_id'],
+                predicted_stop_s=self.active_observation_action['predicted_stop_s'],
+                actual_stopped_q=np.asarray(q).tolist(),actual_stopped_pose=actual.tolist(),
+                camera_translation_error_m=float(np.linalg.norm(actual[:3,3]-predicted[:3,3])),
+                stop_reason=self.stop_reason,frame=len(p.views))
+        return outcome
+
     def camera_safety(self):
         from .camera_safety import CameraSafety
         if not hasattr(self,'_camera_safety'):
@@ -34,6 +62,9 @@ class PartGraspController(MotionCostFeedbackController):
         if getattr(self,'view_action_lookahead',False):
             from .action_view import rank_with_continuations
             scores,chosen,metadata['action_continuation']=rank_with_continuations(scores,paths)
+        if getattr(self,'coupled_observation_action',False):
+            from .observation_action import rank_observation_actions
+            scores,chosen,metadata['paired_observation_action']=rank_observation_actions(scores,paths,self.motion_objective.weight)
         if not getattr(self,'camera_safety_enabled',True):return scores,chosen,metadata
         safety=self.camera_safety();points=safety.surfaces(self.policy);checks=[]
         while chosen is not None and len(checks)<4:
@@ -45,6 +76,8 @@ class PartGraspController(MotionCostFeedbackController):
             scores,chosen,metadata=super().rank_planned_views(gains,paths)
             if getattr(self,'view_action_lookahead',False):
                 scores,chosen,metadata['action_continuation']=rank_with_continuations(scores,paths)
+            if getattr(self,'coupled_observation_action',False):
+                scores,chosen,metadata['paired_observation_action']=rank_observation_actions(scores,paths,self.motion_objective.weight)
         if chosen is not None and not any(c['view']==chosen and not c['blocked'] for c in checks):
             chosen=None
         metadata.update(camera_safety_checks=checks,chosen=chosen)
@@ -55,6 +88,12 @@ class PartGraspController(MotionCostFeedbackController):
         return self.camera_safety().remaining(self,trajectory)
 
     def information_for_paths(self,views,paths,gains,geometry,field):
+        if getattr(self,'coupled_observation_action',False):
+            from .observation_action import preview_observation_actions
+            preview=preview_observation_actions(self,gains,paths,geometry,field)
+            if paths:paths[0]['observation_action']=preview
+            return gains,dict(mode='paired_observation_prefix_and_grasp',paired_preview=preview,
+                              additional_scoring_s=preview['wall_s'])
         if getattr(self,'view_action_lookahead',False):
             from .action_view import preview_continuations
             preview=preview_continuations(self,gains,paths)
@@ -118,6 +157,20 @@ class PartGraspController(MotionCostFeedbackController):
         if getattr(self,'observed_motion_selection',False):
             from .observed_motion_selection import select_motion_candidate
             result=select_motion_candidate(self)
+            reference=getattr(self,'active_observation_action',None)
+            if getattr(self,'coupled_observation_action',False) and reference is not None and self.validation_trace:
+                event=self.validation_trace[-1];selected=next((c for c in event['candidates']
+                    if c['rank']==event.get('selected_rank')),None)
+                from .task_contact_score import observed_quality
+                p=self.policy;intr={k:getattr(p.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
+                measured=observed_quality(np.asarray(reference['contact_points']),np.asarray(reference['contact_normals']),
+                    p.camera_frames,p.depth_frames,intr,tolerance=.004)
+                event['observation_action_pair']=dict(reference_track_id=reference['track_id'],
+                    selected_track_id=selected.get('track_id') if selected else None,
+                    reference_executed=bool(selected and selected.get('track_id')==reference['track_id']),
+                    predicted_contact_quality=reference['predicted_contact_quality'],measured_contact_quality=measured.tolist(),
+                    predicted_stop_s=reference['predicted_stop_s'],
+                    full_action_checked_at_actual_stop=True,forced_wait=False,quality_or_part_gates_changed=False)
             if getattr(self.policy,'view_action_feedback',False) and self.validation_trace:
                 from .action_view import remember_action_feedback
                 remember_action_feedback(self.policy,self.validation_trace[-1])

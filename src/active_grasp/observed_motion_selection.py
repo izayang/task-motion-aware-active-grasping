@@ -164,13 +164,14 @@ def select_feasible_candidate(controller):
         quota=primary_plan_quota(len(candidates),controller.author_candidate_limit)
         event['primary_plan_quota']=quota
     ready=[];blocked=0;repairable=[]
-    def attempt(candidate,grasp_rank,configuration=None,reference_duration=None):
+    def attempt(candidate,grasp_rank,configuration=None,reference_duration=None,observed_route=False):
         nonlocal blocked
         remaining=budget-(time.monotonic()-started)
         if remaining<.15 or len(event['candidates'])>=controller.author_candidate_limit:
             return None
         controller.grasp_planning_time_s=min(.5,remaining)
         kwargs={} if configuration is None else dict(pregrasp_joints=configuration['q'])
+        if observed_route:kwargs.update(observed_pregrasp_route=True,planning_deadline=started+budget)
         prepared=execute_author_grasp(controller,candidate['grasp'],prepare_only=True,**kwargs)
         rank=len(event['candidates'])
         check=dict(rank=rank,grasp_rank=grasp_rank,
@@ -179,6 +180,7 @@ def select_feasible_candidate(controller):
                        pose=candidate['grasp'].pose.as_matrix().tolist(),
                        result='ready' if isinstance(prepared,dict) else prepared,
                        executor=copy.deepcopy(controller.executor_log),attempts=[])
+        if observed_route:check['observed_route_repair']=True
         if configuration is not None:
             check['alternative_configuration']={k:(v.tolist() if isinstance(v,np.ndarray) else v)
                                                 for k,v in configuration.items()}
@@ -193,14 +195,17 @@ def select_feasible_candidate(controller):
         geometry=controller.action_feasibility_model.evaluate(cloud,
                 {k:prepared[k] for k in ('pre','approach')},p.known_table_prior)
         check['geometry']=geometry
-        if geometry['gross_table_blocked']:
+        hand_points=geometry.get('pregrasp_deep_hand_points',0) if getattr(controller,'pregrasp_hand_check',False) else 0
+        hand_blocked=hand_points>=8
+        if geometry['gross_table_blocked'] or hand_blocked:
             check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
+            check['blocked_component']='pregrasp_hand_path' if hand_blocked else 'known_table'
             blocked+=1
         else:
-            score=candidate.get('priority',candidate['quality'])-.15*geometry['table_severity']-.015*geometry['deep_arm_points']
+            score=candidate.get('priority',candidate['quality'])-.15*geometry['table_severity']-.015*(geometry['deep_arm_points']+hand_points)
             check['selection_score']=float(score)
             ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
-        clear=geometry['deep_arm_points']<=2 and geometry['table_severity']<=.25
+        clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25
         return prepared,clear,duration,check
     def try_alternatives(candidate,grasp_rank,primary):
         prepared,clear,duration,check=primary
@@ -232,7 +237,7 @@ def select_feasible_candidate(controller):
             if result is not None and result[1]:return True
         return False
     try:
-        clear=False;queue=list(candidates);checked_ids=set();primary_count=0
+        clear=False;queue=list(candidates);checked_ids=set();primary_count=0;route_repair_tried=False
         primary_limit=quota if balanced else controller.author_candidate_limit
         while queue and primary_count<primary_limit:
             candidate=queue.pop(0)
@@ -242,6 +247,19 @@ def select_feasible_candidate(controller):
             if primary is not None and primary[1]:
                 clear=True
                 break
+            if (primary is not None and getattr(controller,'pregrasp_route_repair',False)
+                    and not route_repair_tried):
+                geometry=primary[3]['geometry']
+                if (primary[3].get('blocked_component')=='pregrasp_hand_path'
+                        and not geometry['gross_table_blocked']
+                        and geometry.get('pregrasp_endpoint_hand_points',8)<8):
+                    # A blocked route is not a blocked grasp. Try the measured
+                    # obstacle map once; count it among the same four plans.
+                    route_repair_tried=True
+                    repaired=attempt(candidate,grasp_rank,observed_route=True)
+                    if repaired is not None and repaired[1]:
+                        clear=True
+                        break
             if screen_pending:
                 # Preserve an already good first action. Rescue is conditional
                 # on a failed/obstructed full plan, and never deletes that plan.

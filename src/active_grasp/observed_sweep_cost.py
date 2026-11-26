@@ -18,12 +18,27 @@ from .graspgen_geometry import to_vgn_pose, author_postprocessed_pose
 @njit(cache=True)
 def swept_point_counts(points, poses, equations, offsets, bounds, approach_offsets):
     counts = np.zeros(len(poses), dtype=np.int64)
+    # Exact broad phase for the union of the sampled hand positions. Keep the
+    # original convex half-space checks below: this changes neither the sampled
+    # approach nor its collision tolerance. A small outward rounding guard
+    # prevents a boundary point from being lost by this extra rejection step.
+    lo_x = np.min(bounds[:, 0, 0]) - 1e-12
+    hi_x = np.max(bounds[:, 1, 0]) + 1e-12
+    lo_y = np.min(bounds[:, 0, 1]) - 1e-12
+    hi_y = np.max(bounds[:, 1, 1]) + 1e-12
+    lo_z = np.min(bounds[:, 0, 2]) - np.max(approach_offsets) - 1e-12
+    hi_z = np.max(bounds[:, 1, 2]) - np.min(approach_offsets) + 1e-12
     for k in range(len(poses)):
         for p in points:
-            d = p - poses[k, :3, 3]
-            x = d[0]*poses[k, 0, 0] + d[1]*poses[k, 1, 0] + d[2]*poses[k, 2, 0]
-            y = d[0]*poses[k, 0, 1] + d[1]*poses[k, 1, 1] + d[2]*poses[k, 2, 1]
-            z = d[0]*poses[k, 0, 2] + d[1]*poses[k, 1, 2] + d[2]*poses[k, 2, 2]
+            # Avoid allocating a three-element array for every point/pose pair.
+            dx = p[0] - poses[k, 0, 3]
+            dy = p[1] - poses[k, 1, 3]
+            dz = p[2] - poses[k, 2, 3]
+            x = dx*poses[k, 0, 0] + dy*poses[k, 1, 0] + dz*poses[k, 2, 0]
+            y = dx*poses[k, 0, 1] + dy*poses[k, 1, 1] + dz*poses[k, 2, 1]
+            z = dx*poses[k, 0, 2] + dy*poses[k, 1, 2] + dz*poses[k, 2, 2]
+            if x < lo_x or x > hi_x or y < lo_y or y > hi_y or z < lo_z or z > hi_z:
+                continue
             hit = False
             for shift in approach_offsets:
                 if hit:

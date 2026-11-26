@@ -46,7 +46,28 @@ def contact_quality(pose, points, normals, scene, target, intrinsic):
     return alignment(pose[:3, 3], points, normals) * visible
 
 
-def focused_utilities(tracks, views, scene, target, camera_frames, depth_frames, intrinsic):
+def observed_view_matches(views, camera_frames, translation_m=.005, angle_rad=np.deg2rad(1.)):
+    """Match near-identical acquired camera poses in a static search scene.
+
+    The raw old depth is already reprojected for today's contact hypotheses by
+    observed_quality. Returning to the same measured pose must not regain
+    fictitious contact utility merely because the coarse ray model disagrees
+    with that depth. This is evidence reuse, not a camera reachability veto.
+    """
+    past=np.asarray(camera_frames)
+    if not len(past):return [[] for _ in views]
+    matches=[]
+    for view in views:
+        nearby=np.flatnonzero(np.linalg.norm(past[:,:3,3]-view[:3,3],axis=1)<=translation_m)
+        if len(nearby):
+            traces=np.einsum('nij,ij->n',past[nearby,:3,:3],view[:3,:3])
+            nearby=nearby[np.arccos(np.clip((traces-1.)/2.,-1.,1.))<=angle_rad]
+        matches.append(nearby.tolist())
+    return matches
+
+
+def focused_utilities(tracks, views, scene, target, camera_frames, depth_frames, intrinsic,
+                      reuse_view_evidence=False):
     points = np.concatenate([r['evidence']['points'] for r in tracks])
     normals = np.concatenate([np.stack([-r['pose'][:3, 0], r['pose'][:3, 0]]) for r in tracks])
     weights = np.maximum([r['priority'] for r in tracks], 0.) ** 2
@@ -56,11 +77,25 @@ def focused_utilities(tracks, views, scene, target, camera_frames, depth_frames,
     prior = observed_quality(points, normals, camera_frames, depth_frames, intrinsic, tolerance=.004)
     qualities = np.array([contact_quality(v, points, normals, scene, target, intrinsic) for v in views])
     gains = np.array([deficit_gain(q, prior, weights) for q in qualities])
+    raw_gains=gains.copy()
+    matches=observed_view_matches(views,camera_frames) if reuse_view_evidence else [[] for _ in views]
+    for i,seen in enumerate(matches):
+        if seen:
+            # All confirmed old-depth evidence is already included in prior,
+            # including evidence for newly generated candidate contact points.
+            # Preserve geometry/region scores and all execution checks.
+            qualities[i]=np.minimum(qualities[i],prior)
+            gains[i]=deficit_gain(qualities[i],prior,weights)
     meta = dict(track_ids=[r['id'] for r in tracks], points=points.tolist(), normals=normals.tolist(),
         grasp_weights=weights.tolist(), best_observed_quality=prior.tolist(),
         predicted_qualities=qualities.tolist(), contact_gains=gains.tolist(),
         depth_confirmation_tolerance_m=.004, weak_finger_weight=.75,
         fine_visibility_radius_m=.003, fine_visibility_endpoint_margin_m=.004)
+    if reuse_view_evidence:
+        meta['observed_view_reuse']=dict(raw_contact_gains=raw_gains.tolist(),
+            matched_frames=[[j+1 for j in ids] for ids in matches],
+            translation_m=.005,angle_deg=1.,static_search_scene_assumption=True,
+            candidate_or_view_rejected=False)
     context = dict(points=points, normals=normals, weights=weights, prior=prior,
                    qualities=qualities, scene=scene, target=target, intrinsic=intrinsic)
     return gains, meta, context

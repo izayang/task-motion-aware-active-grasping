@@ -16,7 +16,8 @@ from robot_helpers.spatial import Transform
 from robot_helpers.ros.conversions import to_pose_msg,from_pose_msg
 
 
-def execute_author_grasp(controller, grasp, prepare_only=False, pregrasp_joints=None):
+def execute_author_grasp(controller, grasp, prepare_only=False, pregrasp_joints=None,
+                         observed_pregrasp_route=False, planning_deadline=None):
     # Camera planning uses a larger map. Remove it synchronously so that the
     # author's ADD-only construction cannot inherit extra/stale camera hulls.
     previous = sorted(controller.moveit.scene.get_known_object_names())
@@ -51,7 +52,8 @@ def execute_author_grasp(controller, grasp, prepare_only=False, pregrasp_joints=
     )
     # Author postprocess mutates the pose; retain the selected prediction for
     # audit and avoid a second offset if a caller reuses it.
-    result = (_execute_complete_approach(author,controller,copy.deepcopy(grasp),prepare_only,pregrasp_joints)
+    result = (_execute_complete_approach(author,controller,copy.deepcopy(grasp),prepare_only,pregrasp_joints,
+                                        observed_pregrasp_route,planning_deadline)
               if getattr(controller,'author_complete_approach',False)
               else GraspController.execute_grasp(author, copy.deepcopy(grasp)))
     controller.executor_log.update(
@@ -86,7 +88,8 @@ def execute_author_candidates(controller, prepared):
     return result
 
 
-def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregrasp_joints=None):
+def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregrasp_joints=None,
+                               observed_pregrasp_route=False,planning_deadline=None):
     """Check path completion under the SAME author map-clearing semantics.
 
     This does not claim scene collision avoidance during closure. It prevents
@@ -96,9 +99,15 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     log.update(execution_profile='author_complete_approach',checks_cartesian_fraction=True,
                implementation=inspect.getfile(_execute_complete_approach),
                collision_map_policy='local hulls or explicit empty diagnostic; cleared Cartesian map')
-    map_policy=getattr(controller,'author_grasp_map','local_hulls')
+    map_policy=('observed_pregrasp_route' if observed_pregrasp_route else
+                getattr(controller,'author_grasp_map','local_hulls'))
     log['grasp_map_policy']=map_policy
-    if map_policy=='local_hulls':author.create_collision_scene()
+    if map_policy=='observed_pregrasp_route':
+        objects,map_log=controller.camera_safety().world_objects(controller)
+        scene=PlanningScene(is_diff=True);scene.world.collision_objects=objects
+        controller._apply(scene)
+        log['observed_pregrasp_map']=map_log
+    elif map_policy=='local_hulls':author.create_collision_scene()
     elif map_policy!='empty_diagnostic':raise ValueError(map_policy)
     target=author.postprocess(grasp.pose)*author.T_grasp_ee
     pregrasp=target*Transform.t_[0,0,-.06]
@@ -109,13 +118,22 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     # would let the planner silently choose the original branch again.
     pregoal=pregrasp if pregrasp_joints is None else np.asarray(pregrasp_joints)
     log['pregrasp_goal_type']='pose' if pregrasp_joints is None else 'verified_joint_configuration'
-    success,pre=author.moveit.plan(pregoal,.2,.2)
-    if not success:return 'no_motion_plan_found'
-    # Synchronous removal matches the author's intended empty Cartesian map.
-    scene=PlanningScene(is_diff=True)
-    scene.world.collision_objects=[CollisionObject(id=n,operation=CollisionObject.REMOVE)
-        for n in author.moveit.scene.get_known_object_names()]
-    controller._apply(scene)
+    try:
+        if planning_deadline is not None:
+            # Map preparation consumes the same budget as the planner, rather
+            # than granting the repair a second independent time allowance.
+            remaining=planning_deadline-time.monotonic()
+            if remaining<.15:return 'pregrasp_repair_budget_exhausted'
+            group.set_planning_time(min(getattr(controller,'grasp_planning_time_s',.5),remaining))
+        success,pre=author.moveit.plan(pregoal,.2,.2)
+        if not success:return 'no_motion_plan_found'
+    finally:
+        # The transit map must not leak into the contact phase or the next
+        # camera command, including when the bounded repair fails.
+        scene=PlanningScene(is_diff=True)
+        scene.world.collision_objects=[CollisionObject(id=n,operation=CollisionObject.REMOVE)
+            for n in author.moveit.scene.get_known_object_names()]
+        controller._apply(scene)
 
     def state_after(trajectory):
         state=author.moveit.robot.get_current_state()

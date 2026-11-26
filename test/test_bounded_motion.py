@@ -3,12 +3,23 @@ from types import SimpleNamespace
 from unittest.mock import Mock,patch
 import numpy as np
 from active_grasp.trajectory_feedback import install_endpoint_feedback
-from active_grasp.action_feasibility import plane_penetrations
+from active_grasp.action_feasibility import plane_penetrations,ActionFeasibility
 from active_grasp.author_execution import accept_measured_endpoint
 from robot_helpers.spatial import Transform
 
 
 class BoundedMotionTests(unittest.TestCase):
+    def test_hand_blockage_is_limited_to_pregrasp_not_intended_approach_contact(self):
+        model=ActionFeasibility.__new__(ActionFeasibility)
+        trajectory=SimpleNamespace(joint_trajectory=SimpleNamespace(points=[
+            SimpleNamespace(positions=np.zeros(7))]))
+        with patch.object(model,'state_components',return_value=(0,97,{})):
+            approach=model.evaluate(np.empty((0,3)),dict(approach=trajectory),{})
+            pre=model.evaluate(np.empty((0,3)),dict(pre=trajectory),{})
+        self.assertFalse(approach['pregrasp_hand_blocked'])
+        self.assertTrue(pre['pregrasp_hand_blocked'])
+        self.assertEqual(pre['pregrasp_deep_hand_points'],97)
+
     def controller(self,q,dq=None):
         class Adapter:
             def action_goal_cb(self):

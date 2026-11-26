@@ -35,7 +35,7 @@ def check_assets():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--suite',choices=['single100','multi50'],required=True)
+    parser.add_argument('--suite',choices=['single100','multi50','multi400'],required=True)
     parser.add_argument('--output',type=Path)
     parser.add_argument('--check-only',action='store_true')
     args=parser.parse_args()
@@ -56,18 +56,19 @@ def main():
         shutil.copy2(source/'asset.json',destination/'asset.json')
         relocated[str(source.relative_to(ROOT))]=str(destination)
     rows=copy.deepcopy(fixture['trials'])
-    defaults=json.loads((ROOT/'cfg/contact_regions/approach_repair.json').read_text())['runtime_overrides']
+    preset=json.loads((ROOT/'cfg/contact_regions/approach_repair.json').read_text())
+    defaults=preset['runtime_overrides']
     for row in rows:
-        for key in ('contact_recovery','camera_safety','bounded_candidate_recovery','contact_readiness',
-                    'view_action_feedback','view_action_lookahead','contact_path_samples','contact_time_discount'):
-            row.setdefault(key,defaults[key])
+        # Saved geometry, tasks, order and seeds stay fixed; the existing entry
+        # point runs the current published configuration, not stale switches.
+        row.update(defaults)
         scene=copy.deepcopy(fixture['scenes'][row['scene_id']])
         for obj in scene['objects']:
             name=obj['object_id'];obj['object_id']=relocated.get(name,str(ROOT/name))
         path=out/row['config'];path.write_text(yaml.safe_dump(scene))
         row['config']=str(path)
     plan={k:v for k,v in fixture.items() if k not in ('scenes','trials')}
-    plan.update(trials=rows,planned_trials=len(rows),experiment='Frozen '+args.suite,
+    plan.update(trials=rows,planned_trials=len(rows),experiment=preset['name']+' / '+args.suite,
         algorithm_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         algorithm_note='Runs the checked-out implementation with the saved trial parameters; does not switch Git versions.',
         case_execution_order=[r['case_id'] for r in rows])
