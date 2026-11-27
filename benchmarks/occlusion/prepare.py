@@ -36,6 +36,8 @@ def check_assets():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--suite',choices=['single100','multi50','multi400'],required=True)
+    parser.add_argument('--method',choices=['geometry','region','focused','coupled'],
+                        help='Override only the view policy; keep the current shared backend')
     parser.add_argument('--output',type=Path)
     parser.add_argument('--check-only',action='store_true')
     args=parser.parse_args()
@@ -62,6 +64,10 @@ def main():
         # Saved geometry, tasks, order and seeds stay fixed; the existing entry
         # point runs the current published configuration, not stale switches.
         row.update(defaults)
+        if args.method:
+            row.update(method=args.method,
+                       information='focused' if args.method=='coupled' else args.method,
+                       coupled_observation_action=args.method=='coupled')
         scene=copy.deepcopy(fixture['scenes'][row['scene_id']])
         for obj in scene['objects']:
             name=obj['object_id'];obj['object_id']=relocated.get(name,str(ROOT/name))
@@ -71,6 +77,7 @@ def main():
     plan.update(trials=rows,planned_trials=len(rows),experiment=preset['name']+' / '+args.suite,
         algorithm_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         algorithm_note='Runs the checked-out implementation with the saved trial parameters; does not switch Git versions.',
+        view_policy=args.method or defaults.get('method'),
         case_execution_order=[r['case_id'] for r in rows])
     (out/'experiment_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
     launch=ET.parse(ROOT/'launch/env.launch')

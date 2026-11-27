@@ -86,5 +86,54 @@ class AuthorExecutionTests(unittest.TestCase):
         author.moveit.execute.assert_not_called();author.gripper.grasp.assert_not_called()
         author.moveit.move_group.set_start_state_to_current_state.assert_called_once()
 
+    def test_obstacles_present_during_transit_but_cleared_for_contact_approach(self):
+        from moveit_msgs.msg import CollisionObject,AllowedCollisionMatrix
+        world={};cartesian_worlds=[]
+        author=SimpleNamespace(postprocess=lambda p:p,T_grasp_ee=Transform.identity(),
+            gripper=Mock(),moveit=Mock())
+        trajectory=SimpleNamespace(joint_trajectory=SimpleNamespace(joint_names=['joint'],
+            points=[SimpleNamespace(positions=[.1])]))
+        obj=CollisionObject(id='transit_obstacle_0',operation=CollisionObject.ADD)
+        def apply(scene):
+            for o in scene.world.collision_objects:
+                if o.operation==CollisionObject.ADD:world[o.id]=o
+                else:world.pop(o.id,None)
+        planned_worlds=[]
+        def plan(*args):
+            planned_worlds.append(list(world))
+            return True,trajectory
+        def cartesian(*args,**kwargs):
+            cartesian_worlds.append(list(world))
+            self.assertEqual(bool(world),len(cartesian_worlds)%2==0)
+            self.assertTrue(kwargs['avoid_collisions'])  # Self-collision remains checked.
+            return trajectory,1.
+        author.moveit.plan.side_effect=plan
+        author.moveit.scene.get_known_object_names.side_effect=lambda:list(world)
+        author.moveit.scene.get_objects.side_effect=lambda:dict(world)
+        author.moveit.robot.get_current_state.return_value=SimpleNamespace(
+            joint_state=SimpleNamespace(name=['joint'],position=[0.],header=SimpleNamespace(stamp=None)))
+        author.moveit.move_group.compute_cartesian_path.side_effect=cartesian
+        author.moveit.move_group.retime_trajectory.return_value=trajectory
+        guard=Mock();guard.check.return_value={'blocked':False}
+        controller=SimpleNamespace(executor_log={},_apply=apply,author_grasp_map='observed_obstacles',
+                                   policy=SimpleNamespace(solve_ee_ik=lambda q,t:None),
+                                   moveit=author.moveit,camera_safety=lambda:guard,
+                                   get_scene=lambda _:SimpleNamespace(scene=SimpleNamespace(allowed_collision_matrix=AllowedCollisionMatrix())))
+        obstacles=SimpleNamespace(world_objects=lambda c:([obj],{}),contact_tolerance=.005,
+                                  surfaces=lambda p:np.array([[1.,2.,3.]]))
+        with patch('active_grasp.observed_obstacles.obstacle_map',return_value=obstacles):
+            result=_execute_complete_approach(author,controller,SimpleNamespace(pose=Transform.identity()),True)
+            self.assertIsInstance(result,dict)
+            self.assertFalse(world)
+            self.assertEqual(planned_worlds,[['transit_obstacle_0']])
+            self.assertEqual(cartesian_worlds,[[],['transit_obstacle_0']])
+            self.assertIn('retreat_obstacle_planning',controller.executor_log)
+            guard.check.return_value={'blocked':True}
+            self.assertEqual(_execute_complete_approach(author,controller,
+                SimpleNamespace(pose=Transform.identity()),True),'pregrasp_obstacle_path_blocked')
+            self.assertFalse(world)
+            self.assertEqual(planned_worlds[-2:],[['transit_obstacle_0'],[]])
+        author.moveit.execute.assert_not_called();author.gripper.grasp.assert_not_called()
+
 
 if __name__=='__main__':unittest.main()

@@ -55,7 +55,7 @@ def main():
         launch.getroot().find("param[@name='/bt_sim/scene']").set('value', rows[0]['config'])
         launch.write(out/'environment.launch', encoding='utf-8', xml_declaration=True)
     plan.update(trials=rows, planned_trials=len(rows), experiment=preset['name'],
-        arm_definition={preset['ablation_arm']: 'Task NBV with paired observation-prefix and grasp-continuation scoring, observed-view evidence reuse, diverse stable candidates and contact refinement; bounded execution and sampled action checks. Alternate arm configurations and optional pregrasp hand/route repair are disabled.'},
+        arm_definition={preset['ablation_arm']: 'Focused task-region and missing-contact information with observed-view evidence reuse; registered observed-obstacle transit/lift backend, alternate arm configurations and balanced candidate search. Observation-action coupling and optional pregrasp hand/route repair are disabled.'},
         controls=('Saved 100 scene layouts and seeds with current task annotations; historical cup-wall tasks merged into body. Cup part occlusion must be remeasured before a new balanced benchmark; historical task success numbers do not apply.' if fixture else f'Current {expected} smoke-test conditions, two poses per catalog task; not the historical 100-scene evaluation.')+' Four full candidate plans, nominal 1.5 s action-check budget; coarse screening uses up to 16 probes / 0.25 s within that budget.',
         limitations=preset['limits'], preset=str(preset_path.relative_to(ROOT)))
     (out/'experiment_plan.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2)+'\n')

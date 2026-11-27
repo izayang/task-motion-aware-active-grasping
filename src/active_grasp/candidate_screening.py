@@ -55,6 +55,10 @@ def screen_candidates(controller, existing, cloud, deadline):
                max_probes=16,budget_s=.25,scope='pregrasp_midpoint_goal_only',
                changes_observation_stop=False,hard_geometry_rejection=False)
     q0=controller.moveit.move_group.get_current_joint_values()
+    transit=getattr(controller,'author_grasp_map',None)=='observed_obstacles'
+    if transit:
+        from .observed_obstacles import obstacle_map
+        obstacles=obstacle_map(controller).surfaces(p)
     scored=[];seen=set()
     for candidate in pool[:16]:
         if deadline-time.monotonic()<.015:
@@ -72,18 +76,31 @@ def screen_candidates(controller, existing, cloud, deadline):
             entry['result']='quick_ik_unavailable'
             continue
         qpre,qgoal=np.asarray(qpre),np.asarray(qgoal)
-        maximum=0;table=0.
+        maximum=0;hand_maximum=0;table=0.
         for stage,q in enumerate((qpre,(qpre+qgoal)/2,qgoal)):
-            if getattr(controller,'pregrasp_hand_check',False):
+            if getattr(controller,'pregrasp_hand_check',False) or getattr(controller,'continuation_hand_cost',False):
                 count,hand,depths=controller.action_feasibility_model.state_components(cloud,q,p.known_table_prior)
-                if stage==0:count+=hand
+                if stage==0:
+                    hand_maximum=hand
+                    if not getattr(controller,'continuation_hand_cost',False):count+=hand
             else:
                 count,depths=controller.action_feasibility_model.state(cloud,q,p.known_table_prior)
             maximum=max(maximum,count)
             table=max(table,max((d/(.012 if 'finger' in name else .008)
                                   for name,d in depths.items()),default=0.))
-        score=entry['priority']-.15*table-.015*maximum
+        from .observed_motion_selection import hand_interference_cost
+        hand_cost=hand_interference_cost(hand_maximum) if getattr(controller,'continuation_hand_cost',False) else 0.
+        score=entry['priority']-.15*table-.015*maximum-hand_cost
+        if transit:
+            from .observed_obstacles import check_transit
+            endpoint=check_transit(controller,[qpre])
+            # Local gripper contact alone does not prove the action fails.
+            # Prefer lower exposure without deleting all usable alternatives.
+            score-=.3*endpoint.get('soft_contact_cost',0.)
+            entry.update(transit_endpoint_check=endpoint,
+                         fixed_pregrasp_hand_blocked=False)
         entry.update(result='ranked_only',deep_arm_points=maximum,table_severity=float(table),
+                     pregrasp_hand_points=hand_maximum,pregrasp_hand_soft_cost=hand_cost,
                      score=float(score),pregrasp_q=qpre.tolist(),goal_q=qgoal.tolist())
         scored.append((score,candidate));seen.add(candidate['track_id'])
     ordered=[c for _,c in sorted(scored,key=lambda x:-x[0])]
@@ -99,3 +116,13 @@ def screen_candidates(controller, existing, cloud, deadline):
 def primary_plan_quota(candidate_count,plan_limit):
     """Reserve breadth before using remaining slots to repair one arm branch."""
     return min(candidate_count,max(1,plan_limit-1))
+
+
+def transit_recovery_candidates(controller,candidates):
+    """Keep stable alternatives; full validation ranks gripper exposure.
+
+    A collision at one hypothetical open-hand endpoint is insufficient to
+    blacklist that grasp for the rest of the episode or force another view.
+    Existing route cooldowns are already applied by stable_memory_candidates.
+    """
+    return candidates

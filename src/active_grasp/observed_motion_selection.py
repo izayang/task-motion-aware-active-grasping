@@ -13,6 +13,27 @@ from .author_execution import execute_author_grasp
 from robot_helpers.spatial import Transform
 
 
+def hand_interference_cost(points):
+    """Bounded soft preference, not a new contact rejection threshold.
+
+    Deep samples are already inset 5 mm by ActionFeasibility. A large overlap
+    should cause a comparison with backups, without deleting a usable action
+    when every candidate has some overlap in the partial surface map.
+    """
+    return .015 * min(max(float(points), 0.), 20.)
+
+
+def action_selection_score(priority, table_severity, arm_points, hand_points=0,
+                           transit_cost=0., soft_hand=True):
+    """One quality/interference objective for previews and actual actions.
+
+    This is a preference among candidates, not a probability of physical hold.
+    Preview inputs can be coarse; execution still requires complete plans.
+    """
+    hand_cost=hand_interference_cost(hand_points) if soft_hand else .015*hand_points
+    return float(priority-.15*table_severity-.015*arm_points-hand_cost-.3*transit_cost)
+
+
 @njit(cache=True)
 def occupied_counts(points, matrices, equations, offsets, bounds):
     counts = np.zeros(len(matrices), dtype=np.int64)
@@ -163,14 +184,15 @@ def select_feasible_candidate(controller):
         from .candidate_screening import primary_plan_quota
         quota=primary_plan_quota(len(candidates),controller.author_candidate_limit)
         event['primary_plan_quota']=quota
-    ready=[];blocked=0;repairable=[]
+    ready=[];blocked=0;repairable=[];unplanned=[]
     def attempt(candidate,grasp_rank,configuration=None,reference_duration=None,observed_route=False):
         nonlocal blocked
         remaining=budget-(time.monotonic()-started)
         if remaining<.15 or len(event['candidates'])>=controller.author_candidate_limit:
             return None
         controller.grasp_planning_time_s=min(.5,remaining)
-        kwargs={} if configuration is None else dict(pregrasp_joints=configuration['q'])
+        kwargs=dict(planning_deadline=started+budget)
+        if configuration is not None:kwargs['pregrasp_joints']=configuration['q']
         if observed_route:kwargs.update(observed_pregrasp_route=True,planning_deadline=started+budget)
         prepared=execute_author_grasp(controller,candidate['grasp'],prepare_only=True,**kwargs)
         rank=len(event['candidates'])
@@ -195,17 +217,24 @@ def select_feasible_candidate(controller):
         geometry=controller.action_feasibility_model.evaluate(cloud,
                 {k:prepared[k] for k in ('pre','approach')},p.known_table_prior)
         check['geometry']=geometry
-        hand_points=geometry.get('pregrasp_deep_hand_points',0) if getattr(controller,'pregrasp_hand_check',False) else 0
-        hand_blocked=hand_points>=8
+        soft_hand=getattr(controller,'continuation_hand_cost',False)
+        hand_points=geometry.get('pregrasp_deep_hand_points',0) if (soft_hand or getattr(controller,'pregrasp_hand_check',False)) else 0
+        hand_blocked=getattr(controller,'pregrasp_hand_check',False) and hand_points>=8
         if geometry['gross_table_blocked'] or hand_blocked:
             check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
             check['blocked_component']='pregrasp_hand_path' if hand_blocked else 'known_table'
             blocked+=1
         else:
-            score=candidate.get('priority',candidate['quality'])-.15*geometry['table_severity']-.015*(geometry['deep_arm_points']+hand_points)
+            hand_cost=hand_interference_cost(hand_points) if soft_hand else .015*hand_points
+            transit_cost=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
+            score=action_selection_score(candidate.get('priority',candidate['quality']),
+                geometry['table_severity'],geometry['deep_arm_points'],hand_points,transit_cost,soft_hand)
+            check['transit_contact_soft_cost']=transit_cost
+            check['pregrasp_hand_soft_cost']=hand_cost
             check['selection_score']=float(score)
             ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
-        clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25
+        transit_contact=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
+        clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25 and transit_contact==0.
         return prepared,clear,duration,check
     def try_alternatives(candidate,grasp_rank,primary):
         prepared,clear,duration,check=primary
@@ -239,6 +268,8 @@ def select_feasible_candidate(controller):
     try:
         clear=False;queue=list(candidates);checked_ids=set();primary_count=0;route_repair_tried=False
         primary_limit=quota if balanced else controller.author_candidate_limit
+        if alternatives and getattr(controller,'author_grasp_map',None)=='observed_obstacles':
+            primary_limit=min(primary_limit,2)  # Reserve a slot for another elbow branch.
         while queue and primary_count<primary_limit:
             candidate=queue.pop(0)
             if candidate['track_id'] in checked_ids:continue
@@ -271,13 +302,34 @@ def select_feasible_candidate(controller):
                 if balanced:
                     primary_limit=primary_plan_quota(primary_count+len(queue),controller.author_candidate_limit)
                     event['primary_plan_quota']=primary_limit
-            if primary is None:continue
+            if primary is None:
+                if (event['candidates'] and event['candidates'][-1]['result'] in
+                        ('no_motion_plan_found','pregrasp_obstacle_path_blocked','approach_plan_incomplete',
+                         'retreat_plan_incomplete','retreat_obstacle_path_blocked')):
+                    unplanned.append((candidate,grasp_rank))
+                continue
             if alternatives and len(event['candidates'])<controller.author_candidate_limit:
                 if balanced:
                     repairable.append((candidate,grasp_rank,primary))
                 elif try_alternatives(candidate,grasp_rank,primary):
                     clear=True
                     break
+        if alternatives and not clear and getattr(controller,'author_grasp_map',None)=='observed_obstacles':
+            # A failed pose-goal plan is not proof that every redundant arm
+            # configuration is blocked. Try at most two other IK branches,
+            # sharing the original four-plan / 1.5-second budget.
+            for candidate,grasp_rank in unplanned:
+                if started+budget-time.monotonic()<.18:break
+                from .graspgen_geometry import author_postprocessed_pose
+                target=Transform.from_matrix(author_postprocessed_pose(candidate['grasp'].pose.as_matrix()))*p.T_grasp_ee
+                pregoal=target*Transform.t_[0,0,-.06]
+                reference=p.solve_ee_ik(controller.moveit.move_group.get_current_joint_values(),pregoal)
+                if reference is None:continue
+                configs=controller.arm_configuration_model.sample(pregoal,reference,started+budget-.15)
+                for config in configs:
+                    result=attempt(candidate,grasp_rank,config)
+                    if result is not None and result[1]:clear=True;break
+                if clear:break
         if balanced and not clear:
             repairable.sort(key=lambda r:r[2][3].get('selection_score',-np.inf),reverse=True)
             for candidate,grasp_rank,primary in repairable:
@@ -297,7 +349,9 @@ def select_feasible_candidate(controller):
         event['wall_s']=time.monotonic()-started
         event['budget_overrun_s']=max(0.,event['wall_s']-budget)
     if not ready:
-        event['result']='known_geometry_blocked' if blocked else 'planning_budget_exhausted'
+        transit=getattr(controller,'author_grasp_map',None)=='observed_obstacles'
+        event['result']=('observed_transit_unresolved' if transit else
+                         'known_geometry_blocked' if blocked else 'planning_budget_exhausted')
         controller.validation_terminal_reason=event['result']
         return None
     score,rank,candidate,prepared,log=max(ready,key=lambda r:r[0])

@@ -55,6 +55,18 @@ def test_new_stable_candidate_interrupts_motion_but_insufficient_history_does_no
     assert c.candidate_recovery_stop(123.) is None
 
 
+def test_transit_failure_reenters_active_observation_without_global_route_blacklist():
+    c=controller_stub();c.validation_terminal_reason='observed_transit_unresolved'
+    items=c.validation_trace[-1]['candidates']
+    items[0]['result']='no_motion_plan_found'
+    items.append(dict(result='pregrasp_endpoint_obstacle_blocked',pose=np.eye(4).tolist(),voxel=[4,5,6]))
+    with patch('active_grasp.feedback_controller.time.monotonic',return_value=120.):
+        assert c.begin_candidate_recovery('quality_history_stable')
+    assert sorted(c.blocked_until.values())==[16,81]
+    assert c.stop_reason is None and c.validation_terminal_reason is None
+    assert c.candidate_recovery_deadline==126.
+
+
 def test_screening_timeout_retains_unscreened_diverse_backups():
     first=dict(track_id=1);backup=dict(track_id=2)
     c=SimpleNamespace(policy=SimpleNamespace(),moveit=SimpleNamespace(

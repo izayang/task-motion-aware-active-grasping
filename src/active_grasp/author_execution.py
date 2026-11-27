@@ -102,7 +102,15 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     map_policy=('observed_pregrasp_route' if observed_pregrasp_route else
                 getattr(controller,'author_grasp_map','local_hulls'))
     log['grasp_map_policy']=map_policy
-    if map_policy=='observed_pregrasp_route':
+    if map_policy=='observed_obstacles':
+        from .observed_obstacles import obstacle_map
+        objects,map_log=obstacle_map(controller).world_objects(controller)
+        scene=PlanningScene(is_diff=True);scene.world.collision_objects=objects
+        controller._apply(scene)
+        log.update(observed_pregrasp_map=map_log,
+            collision_map_policy='observed transit; relaxed final 6 cm; obstacles restored for lift',
+            approach_obstacle_check=False,pregrasp_obstacle_check=True,retreat_obstacle_check=True)
+    elif map_policy=='observed_pregrasp_route':
         objects,map_log=controller.camera_safety().world_objects(controller)
         scene=PlanningScene(is_diff=True);scene.world.collision_objects=objects
         controller._apply(scene)
@@ -119,14 +127,34 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     pregoal=pregrasp if pregrasp_joints is None else np.asarray(pregrasp_joints)
     log['pregrasp_goal_type']='pose' if pregrasp_joints is None else 'verified_joint_configuration'
     try:
+        if map_policy=='observed_obstacles':
+            # Endpoint evidence contributes to risk, not a blanket refusal.
+            # Only the full transit check rejects arm-core overlap; another
+            # IK branch may still reach the same hand placement.
+            q0=group.get_current_joint_values()
+            qpre=(controller.policy.solve_ee_ik(q0,pregrasp) if pregrasp_joints is None
+                  else pregrasp_joints)
+            if qpre is not None:
+                from .observed_obstacles import check_transit
+                goal_check=check_transit(controller,[qpre])
+                log['pregrasp_obstacle_goal_check']=goal_check
         if planning_deadline is not None:
             # Map preparation consumes the same budget as the planner, rather
             # than granting the repair a second independent time allowance.
             remaining=planning_deadline-time.monotonic()
             if remaining<.15:return 'pregrasp_repair_budget_exhausted'
             group.set_planning_time(min(getattr(controller,'grasp_planning_time_s',.5),remaining))
-        success,pre=author.moveit.plan(pregoal,.2,.2)
-        if not success:return 'no_motion_plan_found'
+        if map_policy=='observed_obstacles':
+            from .observed_obstacles import plan_transit
+            deadline=min(planning_deadline or float('inf'),
+                         time.monotonic()+getattr(controller,'grasp_planning_time_s',.5))
+            pre,transit_log=plan_transit(controller,pregoal,deadline)
+            log['observed_transit_planning']=transit_log
+            if pre is None:return transit_log['result']
+            log['pregrasp_obstacle_path_check']=transit_log['attempts'][-1]['whole_arm_path_check']
+        else:
+            success,pre=author.moveit.plan(pregoal,.2,.2)
+            if not success:return 'no_motion_plan_found'
     finally:
         # The transit map must not leak into the contact phase or the next
         # camera command, including when the bounded repair fails.
@@ -148,14 +176,24 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
         group.set_start_state(start)
         trajectory,fraction=group.compute_cartesian_path([to_pose_msg(goal)],.01,avoid_collisions=True)
         log[stage+'_fraction']=float(fraction)
-        if fraction<1.-1e-6 or not trajectory.joint_trajectory.points:return None
+        if fraction<1.-1e-6 or not trajectory.joint_trajectory.points:
+            if hasattr(controller,'state_validity'):
+                validity=controller.state_validity(robot_state=start,group_name='panda_arm')
+                log[stage+'_start_validity']=dict(valid=bool(validity.valid),contacts=[dict(
+                    body1=c.contact_body_1,body2=c.contact_body_2,depth_m=float(c.depth)) for c in validity.contacts])
+            return None
         return group.retime_trajectory(start,trajectory,velocity_scaling_factor=.1,
             acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
 
     try:
         approach=linear(target,state_after(pre),'approach')
         if approach is None:return 'approach_plan_incomplete'
-        retreat=linear(Transform.t_[0,0,.05]*target,state_after(approach),'retreat')
+        if map_policy=='observed_obstacles':
+            from .observed_obstacles import plan_observed_lift
+            retreat,lift_log=plan_observed_lift(controller,Transform.t_[0,0,.05]*target,state_after(approach))
+            log['retreat_observed_map']=lift_log['map']
+            log['retreat_obstacle_planning']=lift_log
+        else:retreat=linear(Transform.t_[0,0,.05]*target,state_after(approach),'retreat')
         if retreat is None:return 'retreat_plan_incomplete'
     finally:group.set_start_state_to_current_state()
     prepared=dict(target=target,pre=pre,approach=approach,retreat=retreat)
@@ -209,11 +247,17 @@ def _execute_prepared_author(controller,prepared):
         if error<=.005 and not force:return trajectory
         tick=time.monotonic();group.set_start_state(state)
         try:
-            new,fraction=group.compute_cartesian_path([to_pose_msg(goal)],.01,avoid_collisions=True)
-            entry.update(replanned=True,fraction=float(fraction))
-            if fraction<1.-1e-6 or not new.joint_trajectory.points:return None
-            new=group.retime_trajectory(state,new,velocity_scaling_factor=.1,
-                acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
+            if stage=='retreat' and getattr(controller,'author_grasp_map',None)=='observed_obstacles':
+                from .observed_obstacles import plan_observed_lift
+                new,lift_log=plan_observed_lift(controller,goal,state)
+                entry.update(replanned=True,observed_lift=lift_log)
+                if new is None:return None
+            else:
+                new,fraction=group.compute_cartesian_path([to_pose_msg(goal)],.01,avoid_collisions=True)
+                entry.update(replanned=True,fraction=float(fraction))
+                if fraction<1.-1e-6 or not new.joint_trajectory.points:return None
+                new=group.retime_trajectory(state,new,velocity_scaling_factor=.1,
+                    acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
             if getattr(controller,'motion_feasibility',False):
                 check=controller.action_feasibility_model.evaluate(
                     controller.motion_check_cloud,{stage:new},controller.policy.known_table_prior)
@@ -265,7 +309,14 @@ def _execute_prepared_author(controller,prepared):
         # Lift from the accepted actual hand placement, without first dragging
         # the held object laterally toward an endpoint that was not reached.
         lift_target=Transform.t_[0,0,.05]*(recovered_pose if recovered_pose is not None else target)
-        retreat=reconcile(retreat,lift_target,'retreat',force=recovered_pose is not None)
+        if getattr(controller,'author_grasp_map',None)=='observed_obstacles':
+            from .observed_obstacles import check_lift
+            retreat=reconcile(retreat,lift_target,'retreat',force=recovered_pose is not None)
+            if retreat is not None:
+                check=check_lift(controller,[x.positions for x in retreat.joint_trajectory.points])
+                log['actual_retreat_obstacle_path_check']=check
+                if check['blocked']:return 'retreat_obstacle_path_blocked'
+        else:retreat=reconcile(retreat,lift_target,'retreat',force=recovered_pose is not None)
         if retreat is None:return 'retreat_replan_failed'
     else:lift_target=Transform.t_[0,0,.05]*target
     mark('retreat_start')

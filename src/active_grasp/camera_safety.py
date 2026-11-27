@@ -76,13 +76,14 @@ class CameraSafety:
             target_included=True, padding_m=self.padding, unobserved_space_globally_blocked=False,
             world_tsdf_crop_applied=False, wall_s=time.monotonic()-started)
 
-    def check(self, points, joints):
+    def check(self, points, joints, padding=None, soft_contact_links=()):
         """Sample the full arm and open hand against retained surface evidence.
 
         MoveIt also checks these meshes during planning. This independent check
         catches map-filter omissions and is reused on newly observed surfaces.
         """
         started = time.monotonic()
+        padding = self.padding if padding is None else float(padding)
         qs = np.asarray(joints)
         length = np.r_[0., np.cumsum(np.linalg.norm(np.diff(qs, axis=0), axis=1))]
         count = max(2, int(np.ceil(length[-1]/.035))+1)
@@ -90,21 +91,34 @@ class CameraSafety:
             np.interp(np.linspace(0., length[-1], count), length, qs[:, i]) for i in range(qs.shape[1])], axis=1)
         model = self.model
         equations = model.equations.copy()
-        equations[:, 3] -= self.padding
+        equations[:, 3] -= padding
         bounds = model.bounds.copy()
-        bounds[:, 0] -= self.padding
-        bounds[:, 1] += self.padding
-        hit = {}
+        bounds[:, 0] -= padding
+        bounds[:, 1] += padding
+        soft_contact_links = set(soft_contact_links)
+        soft_mask = np.array([n in soft_contact_links for n in model.names])
+        hit = {}; soft_max = np.zeros(len(model.names), dtype=int)
+        soft_total = 0.; contact_states = 0
         for k, q in enumerate(states):
             tf = model.robot.transforms(q)
             matrices = np.asarray([tf[n] @ offset for n, offset, *_ in model.robot.hulls])
             counts = occupied_counts(np.asarray(points, dtype=np.float64), matrices,
                                      equations, model.offsets, bounds)
-            if counts.any():
-                hit = {name: int(n) for name, n in zip(model.names, counts) if n}
+            soft = np.where(soft_mask, counts, 0)
+            soft_max = np.maximum(soft_max, soft)
+            soft_total += float(soft.sum()); contact_states += bool(soft.any())
+            hard = np.where(soft_mask, 0, counts)
+            if hard.any():
+                hit = {name: int(n) for name, n in zip(model.names, hard) if n}
                 break
+        # Same 7.5 mm surface sampling throughout. Magnitude and persistence
+        # rank transit alternatives; they do not estimate forces or success.
+        exposure = .5*float(soft_max.sum())+.5*soft_total/(k+1)
         return dict(blocked=bool(hit), link_points=hit, checked_states=k+1,
-                    total_states=len(states), padding_m=self.padding,
+                    total_states=len(states), padding_m=padding,
+                    soft_contact_points={n:int(v) for n,v in zip(model.names,soft_max) if v},
+                    soft_contact_states=contact_states,
+                    soft_contact_cost=float(1.-np.exp(-exposure/8.)),
                     wall_s=time.monotonic()-started, continuous_certificate=False)
 
     def remaining(self, controller, trajectory):

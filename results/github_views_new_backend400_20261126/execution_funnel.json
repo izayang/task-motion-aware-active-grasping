@@ -1,0 +1,34 @@
+{
+  "geometry": {
+    "attempts": 400,
+    "entered_execution": 335,
+    "pickups": 303,
+    "failures_before_execution": 65,
+    "failures_after_execution_entry": 32,
+    "physical_success_given_execution": 0.9044776119402985
+  },
+  "region": {
+    "attempts": 400,
+    "entered_execution": 345,
+    "pickups": 297,
+    "failures_before_execution": 55,
+    "failures_after_execution_entry": 48,
+    "physical_success_given_execution": 0.8608695652173913
+  },
+  "focused": {
+    "attempts": 400,
+    "entered_execution": 352,
+    "pickups": 321,
+    "failures_before_execution": 48,
+    "failures_after_execution_entry": 31,
+    "physical_success_given_execution": 0.9119318181818182
+  },
+  "coupled": {
+    "attempts": 400,
+    "entered_execution": 350,
+    "pickups": 301,
+    "failures_before_execution": 50,
+    "failures_after_execution_entry": 49,
+    "physical_success_given_execution": 0.86
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "geometry": {
+    "cases": 400,
+    "all_trial_parameters_match_test": true,
+    "order_and_seeds_match": true,
+    "all_scene_fields_match_after_asset_path_relocation": true
+  },
+  "region": {
+    "cases": 400,
+    "all_trial_parameters_match_test": true,
+    "order_and_seeds_match": true,
+    "all_scene_fields_match_after_asset_path_relocation": true
+  },
+  "focused": {
+    "cases": 400,
+    "all_trial_parameters_match_test": true,
+    "order_and_seeds_match": true,
+    "all_scene_fields_match_after_asset_path_relocation": true
+  },
+  "coupled": {
+    "cases": 400,
+    "all_trial_parameters_match_test": true,
+    "order_and_seeds_match": true,
+    "all_scene_fields_match_after_asset_path_relocation": true
+  },
+  "backend_files_match_registered": true,
+  "view_files_unchanged_from_da3dd2d": true,
+  "fixture_unchanged_from_da3dd2d": true,
+  "fixture_sha256": "64871f04816c76ad3e51deabf04289c012cdf664ba319559de1eded6051caab9",
+  "validation_scope": "Preparation and exact registration comparison only; no simulation rerun",
+  "logic_tests": {
+    "command": "source tools/env.sh; PYTHONPATH=\"$PWD/test:$PWD/tests:${PYTHONPATH:-}\" python -m unittest test_observation_action test_author_execution test_candidate_screening test_observed_obstacles test_planned_camera_shutdown test_candidate_recovery test_focused_efficiency test_observed_view_reuse test_arm_configurations test_motion_cost -q",
+    "passed": 65
+  },
+  "default_400_matches_focused": true,
+  "default_demo_verified": true,
+  "additional_camera_safety_checks": {
+    "file": "tests/test_camera_safety.py",
+    "passed": 3,
+    "runner": "runpy direct invocation (standalone test functions; pytest not installed)"
+  }
+}

@@ -1,9 +1,12 @@
 {
-  "name": "Task- and motion-aware active grasping with coupled observation and execution",
+  "name": "Focused contact-information views with the registered observed-obstacle backend",
   "method": "gg_focus_support_best_fast_nomap",
   "ablation_arm": "conditional_candidates",
   "seed_offset": 2000,
   "runtime_overrides": {
+    "method": "focused",
+    "information": "focused",
+    "author_grasp_map": "observed_obstacles",
     "observed_sweep_weight": 0.2,
     "observed_motion_selection": true,
     "table_refinement": true,
@@ -13,8 +16,8 @@
     "bounded_execution": true,
     "motion_feasibility": true,
     "candidate_screening": true,
-    "arm_configurations": false,
-    "balanced_search": false,
+    "arm_configurations": true,
+    "balanced_search": true,
     "contact_recovery": true,
     "camera_safety": true,
     "bounded_candidate_recovery": true,
@@ -24,7 +27,7 @@
     "contact_path_samples": false,
     "contact_time_discount": false,
     "reuse_view_evidence": true,
-    "coupled_observation_action": true,
+    "coupled_observation_action": false,
     "pregrasp_hand_check": false,
     "pregrasp_route_repair": false
   },
@@ -34,21 +37,21 @@
   },
   "tested_outcomes": {
     "attempts": 400,
-    "physical_pickups": 299,
-    "successful_pickup_mean_s": 18.71023416812734,
+    "physical_pickups": 321,
+    "successful_pickup_mean_s": 19.402748322942674,
     "part_successes": null,
     "part_success_note": "Online part constraints enabled; this batch reports physical pickup, not independently certified contact compliance."
   },
-  "evidence": "results/coupled400_20261126.json",
-  "scope": "Same 400 scenes: geometry 305/400, region 288/400, frozen 300/400, coupled 299/400. Coupled is a full-system comparison; paired efficiency improves, success improvement is not established.",
+  "evidence": "results/github_views_new_backend400_20261126/summary.json",
+  "scope": "Same registered 400 scenes with one shared new backend: geometry 303/400, region 297/400, focused 321/400, coupled 301/400. The default is the tested focused information-only arm, with no observation-action coupling or reference-grasp preference. This is not the later unified-view pilot.",
   "limits": [
     "Known finite table plane and accumulated visible-only part labels; no hidden target geometry supplied online.",
     "Observation motion checks measured surfaces against the full arm and open hand; unobserved obstacles and between-sample collisions are not certified.",
-    "Grasp transit and final approach retain the evaluated permissive collision policy; obstacle contact is recorded separately and is not itself a pickup failure.",
+    "Pregrasp transit and lift use accumulated visible obstacle surfaces. The final 6 cm approach retains the tested relaxed map policy; incidental obstacle contact is recorded separately and is not itself a pickup failure.",
     "At most four full candidate plans per validation and nominal 1.5 s action-check budget. Rejected first choices get one extra validation within a six-second candidate recovery window.",
     "The nominal endpoint tolerance is unchanged. A nearby actual pose can proceed only after current RGB-D plus observed part memory still support bilateral permitted contacts; lift is replanned from that actual pose.",
     "Quality threshold 0.8, twelve-frame history and motion-time weight 0.25 remain; current-contact early readiness is disabled.",
     "Asynchronous perception, simulation and planning are not bitwise deterministic; 400 scenes are not repeated-run stability evidence.",
-    "Observation-action preview uses up to three paths, three grasp references and two path samples under a nominal 0.25 s budget. Continuation cost is an IK/velocity and sampled-risk proxy; full action checks still run from the actual stopped state."
+    "Alternate arm configurations and balanced candidate search use the registered backend's shared planning budget. View scoring, stopping rules and execution thresholds match the tested focused arm; no new unified-view implementation is installed."
   ]
 }

@@ -74,7 +74,11 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
             # After an action is rejected, its high priority must not hide a
             # stable alternative outside the original near-best/top-eight set.
             from .candidate_screening import stable_memory_candidates
-            return stable_memory_candidates(self,[])
+            candidates=stable_memory_candidates(self,[])
+            if getattr(self,'author_grasp_map',None)=='observed_obstacles':
+                from .candidate_screening import transit_recovery_candidates
+                candidates=transit_recovery_candidates(self,candidates)
+            return candidates
         return [c for c in self.policy.stable_candidates()
                 if len(self.policy.views)>=self.blocked_until.get(self.candidate_key(c),0)]
 
@@ -84,8 +88,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         Rejected poses are deferred for this episode, not declared globally
         impossible. The same quality/history/part checks still apply to backups.
         """
+        transit=self.validation_terminal_reason=='observed_transit_unresolved'
         if (not getattr(self,'bounded_candidate_recovery_enabled',True) or not self.recovery
-                or self.validation_terminal_reason!='known_geometry_blocked'
+                or self.validation_terminal_reason not in ('known_geometry_blocked','observed_transit_unresolved')
                 or reason!='quality_history_stable'
                 or getattr(self,'candidate_recovery_deadline',None) is not None):
             return False
@@ -93,11 +98,13 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         if self.search_start+self.search_wall_limit-now<1.5:return False
         event=self.validation_trace[-1]
         for item in event['candidates']:
-            if item['result']!='known_geometry_blocked':continue
+            if not transit and item['result']!='known_geometry_blocked':continue
             rot=np.asarray(item['pose'])[:3,:3]
             key=tuple(item['voxel'])+tuple(np.rint(rot[:,2]/.15).astype(int))+tuple(np.rint(abs(rot[:,1])/.15).astype(int))
-            self.blocked_until[key]=self.policy.max_views+1
-            item['feedback']='defer_rejected_pose_and_verify_other_candidates'
+            fixed=item['result'] in ('known_geometry_blocked','pregrasp_endpoint_obstacle_blocked')
+            self.blocked_until[key]=(self.policy.max_views+1 if fixed else len(self.policy.views)+4)
+            item['feedback']=('defer_fixed_endpoint_and_verify_other_candidates' if fixed
+                              else 'defer_current_route_then_recheck_from_new_observation_state')
         self.candidate_recovery_deadline=min(now+6.,self.search_start+self.search_wall_limit)
         self.validation_after=len(self.policy.views)+1
         self.feedback_trace.append(dict(frame=len(self.policy.views),
@@ -275,7 +282,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 try:row['execution']=self.execute_observation_path(trajectories[chosen])
                 finally:self.await_recovery_arrival=False
                 if not self.stop_reason and row['execution'].get('replan_observation'):
-                    self.feedback_trace.append(dict(frame=len(p.views),action='new_camera_obstacle_replan'))
+                    self.feedback_trace.append(dict(frame=len(p.views),action=row['execution'].get('replan_reason','new_camera_obstacle_replan')))
                     continue
                 if not self.stop_reason and not row['execution'].get('success'):
                     self.stop_reason='camera_execution_failed';return None
