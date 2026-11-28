@@ -67,6 +67,13 @@ class GraspGenPartPolicy(PartTaskPolicy):
         return float(score-self.support_cost_weight*self.support_cost_cache[key][0]
             -getattr(self,'observed_sweep_weight',0.)*self.observed_sweep_cache.get(key,(0.,0))[0])
 
+    def should_generate(self, frame, allowed_count):
+        if getattr(self, 'force_generate_next', False):
+            if allowed_count > self.recovery_start_allowed_count or self.recovery_arrival:
+                self.force_generate_next = False
+            return True
+        return frame == 1 or (frame-1) % 4 == 0 or (allowed_count >= 12 and self.last_allowed_count < 12)
+
     def filter_grasps(self,out,q):
         if self.backend=='vgn':return super().filter_grasps(out,q)
         start=time.perf_counter();self.latest_prediction=out
@@ -76,8 +83,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
         event=dict(frame=frame,backend=self.backend,visible_target_points=len(points),
                    observed_allowed_points=allowed_count,vgn_is_shadow_only=True)
         if len(points)>=32:
-            generate=(frame==1 or (frame-1)%4==0 or
-                      (allowed_count>=12 and self.last_allowed_count<12))
+            generate=self.should_generate(frame, allowed_count)
             old=np.array([r['pose'] for r in self.memory.records]).reshape(-1,4,4)
             extra={}
             if getattr(self,'table_refinement',False) or getattr(self,'contact_refinement',False):
@@ -168,13 +174,13 @@ class GraspGenPartPolicy(PartTaskPolicy):
                 continue
             grasp=ParallelJawGrasp(pose,row['evidence']['width'])
             early_ready=False;endpoint_blocked=False
-            if getattr(self,'contact_readiness_enabled',False):
+            if getattr(self,'contact_readiness_enabled',False) or getattr(self,'voi_early_stop',False):
                 from .candidate_readiness import observed_readiness,nominal_table_conflict
                 endpoint_blocked=nominal_table_conflict(row['pose'],self.support_model,self.known_table_prior)
                 if endpoint_blocked:
                     readiness.append(dict(track_id=int(row['id']),ready=False,
                         history_frames=len(row['history']),reason='known_hand_goal_below_table'))
-                elif not self.memory.stable(row):
+                elif not self.memory.stable(row) and not getattr(self, 'voi_early_stop', False):
                     check=observed_readiness(points,labels,row,self.region_task.allowed_parts,self.finger_geometry)
                     readiness.append(dict(track_id=int(row['id']),**check))
                     early_ready=check['ready']
@@ -184,6 +190,18 @@ class GraspGenPartPolicy(PartTaskPolicy):
                                    priority=row['priority'],track_id=row['id'],history_stable=self.memory.stable(row),
                                    evidence_ready=early_ready,known_endpoint_blocked=endpoint_blocked))
             if len(candidates)>=8:break
+        if getattr(self, 'voi_early_stop', False):
+            from .voi_recovery import voi_readiness
+            records = {row['id']: row for row in ordered}
+            unstable = sorted((c for c in candidates if not c['history_stable'] and c['quality'] >= .84),
+                              key=lambda c: -c['priority'])
+            for candidate in unstable[:3]:
+                track = candidate['track_id']
+                check = voi_readiness(self, records[track], candidate['known_endpoint_blocked'])
+                candidate['voi_ready'] = candidate['evidence_ready'] = check['ready']
+                readiness.append(dict(track_id=track, **check))
+                if check['ready']:
+                    self.evidence_ready_ids.add(track)
         self.candidates=candidates;self.candidate_count=len(candidates)
         compatible_scores=[r['score'] for r in self.memory.records if r['evidence']['compatible']]
         metadata=dict(hypotheses=len(self.memory.records),compatible=len(compatible_scores),
@@ -208,15 +226,20 @@ class GraspGenPartPolicy(PartTaskPolicy):
 
     def stable_candidates(self):
         if self.backend=='vgn':return super().stable_candidates()
-        return stable_near_best(self.candidates,.02 if getattr(self,'support_best_stable',False) else None,
-            allow_evidence_ready=getattr(self,'contact_readiness_enabled',False))
+        voi = getattr(self, 'voi_early_stop', False)
+        stable = stable_near_best(self.candidates,.02 if getattr(self,'support_best_stable',False) else None,
+            allow_evidence_ready=voi or getattr(self,'contact_readiness_enabled',False))
+        if voi:
+            ids = {c['track_id'] for c in stable}
+            return [c for c in self.candidates if c['track_id'] in ids or c.get('voi_ready', False)]
+        return stable
 
-    def gains(self,views):
-        geometry,regional,field=super().gains(views)
+    def gains(self,views,tracks=None,shadow_weights=None):
+        geometry,regional,field=super().gains(views, shadow_weights)
         self.weighted=self.information_mode!='geometry'
         self.focused_context=None
         if self.information_mode=='focused' and self.backend!='vgn':
-            return self.focused_gains(views,geometry,regional,field)
+            return self.focused_gains(views,geometry,regional,field,tracks)
         if self.information_mode=='verify' and self.backend!='vgn':
             return self.verification_gains(views,geometry,regional,field)
         if self.information_mode!='contacts' or self.backend=='vgn':return geometry,regional,field
@@ -245,10 +268,11 @@ class GraspGenPartPolicy(PartTaskPolicy):
                      combined_scores=combined.tolist(),no_imagined_geometry=True)
         return geometry,combined,field
 
-    def focused_gains(self,views,geometry,regional,field):
+    def focused_gains(self,views,geometry,regional,field,tracks=None):
         from .focused_contact import focused_utilities,combine_focused
-        tracks=sorted([r for r in self.memory.records if r['evidence']['compatible']],
-                      key=lambda r:-r['priority'])
+        if tracks is None:
+            tracks = [r for r in self.memory.records if r['evidence']['compatible']]
+        tracks = sorted(tracks, key=lambda r:-r['priority'])
         if getattr(self,'view_action_feedback',False):
             from .action_view import sensing_tracks
             tracks,field['action_reference_filter']=sensing_tracks(self,tracks)

@@ -150,6 +150,25 @@ def select_motion_candidate(controller):
     return dict(prepared,execution_profile='author_prepared',grasp=candidate['grasp'])
 
 
+def approach_occluder_points(model, obstacles, trajectory):
+    if not len(obstacles):
+        return 0
+    hand = [i for i, name in enumerate(model.names)
+            if name in ('panda_hand', 'panda_leftfinger', 'panda_rightfinger')]
+    qs = np.asarray([pt.positions for pt in trajectory.joint_trajectory.points])
+    distances = np.r_[0., np.cumsum(np.linalg.norm(np.diff(qs, axis=0), axis=1))]
+    knots = np.linspace(0., distances[-1], 8) if distances[-1] > 0 else [0.]
+    samples = np.column_stack([np.interp(knots, distances, col) for col in qs.T])
+    return int(max(model.state_counts(obstacles, q)[hand].sum() for q in samples))
+
+
+def distinct_backup(primary, other):
+    from .graspgen_geometry import author_postprocessed_pose
+    a, b = (author_postprocessed_pose(c['grasp'].pose.as_matrix()) for c in (primary, other))
+    separation = np.linalg.norm((a[:3,3] - .06*a[:3,2]) - (b[:3,3] - .06*b[:3,2]))
+    return separation >= .015 or a[:3,2] @ b[:3,2] <= np.cos(np.deg2rad(20))
+
+
 def select_feasible_candidate(controller):
     """Reuse stable proposals; at most four plans under one wall-time budget.
 
@@ -168,6 +187,10 @@ def select_feasible_candidate(controller):
             if len(p.views)>=controller.blocked_until.get(controller.candidate_key(c),0):candidates.append(c)
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
     cloud=cloud[cloud[:,2]>p.support_height+.005]
+    soft_rank = getattr(controller, 'approach_occluder_soft_rank', False)
+    if soft_rank:
+        from .observed_obstacles import obstacle_map
+        obstacles = obstacle_map(controller).surfaces(p)
     controller.motion_check_cloud=cloud
     event=dict(frame=len(p.views),execution_profile='author_prepared',candidates=[],
                result='no_executable_candidate',full_action_preflight=True,
@@ -220,6 +243,10 @@ def select_feasible_candidate(controller):
         soft_hand=getattr(controller,'continuation_hand_cost',False)
         hand_points=geometry.get('pregrasp_deep_hand_points',0) if (soft_hand or getattr(controller,'pregrasp_hand_check',False)) else 0
         hand_blocked=getattr(controller,'pregrasp_hand_check',False) and hand_points>=8
+        approach_points = 0
+        if soft_rank:
+            approach_points = approach_occluder_points(controller.observed_motion_model, obstacles, prepared['approach'])
+            check['approach_occluder_points'] = approach_points
         if geometry['gross_table_blocked'] or hand_blocked:
             check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
             check['blocked_component']='pregrasp_hand_path' if hand_blocked else 'known_table'
@@ -229,13 +256,15 @@ def select_feasible_candidate(controller):
             transit_cost=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
             score=action_selection_score(candidate.get('priority',candidate['quality']),
                 geometry['table_severity'],geometry['deep_arm_points'],hand_points,transit_cost,soft_hand)
+            if soft_rank:
+                score -= .025 * min(approach_points, 20)
             check['transit_contact_soft_cost']=transit_cost
             check['pregrasp_hand_soft_cost']=hand_cost
             check['selection_score']=float(score)
             ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
         transit_contact=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
         clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25 and transit_contact==0.
-        return prepared,clear,duration,check
+        return prepared,clear and approach_points <= 1,duration,check
     def compare_approach_backup(candidate, primary, queue):
         from .observed_obstacles import obstacle_map
         if not queue or not ready or ready[-1][1] != primary[3]['rank']:
@@ -315,7 +344,7 @@ def select_feasible_candidate(controller):
             primary=attempt(candidate,grasp_rank)
             if primary is not None and primary[1]:
                 clear=True
-                if getattr(controller, 'approach_backup', False) and primary_count == 1:
+                if not soft_rank and getattr(controller, 'approach_backup', False) and primary_count == 1:
                     compare_approach_backup(candidate, primary, queue)
                 break
             if (primary is not None and getattr(controller,'pregrasp_route_repair',False)
@@ -342,6 +371,9 @@ def select_feasible_candidate(controller):
                 if balanced:
                     primary_limit=primary_plan_quota(primary_count+len(queue),controller.author_candidate_limit)
                     event['primary_plan_quota']=primary_limit
+            if soft_rank and primary_count == 1 and primary and primary[3].get('approach_occluder_points', 0) >= 2:
+                queue.sort(key=lambda other: not distinct_backup(candidate, other))
+                primary_limit = controller.author_candidate_limit
             if primary is None:
                 if (event['candidates'] and event['candidates'][-1]['result'] in
                         ('no_motion_plan_found','pregrasp_obstacle_path_blocked','approach_plan_incomplete',

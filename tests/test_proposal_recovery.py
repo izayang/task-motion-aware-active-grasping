@@ -41,6 +41,7 @@ class ProposalRecoveryTests(unittest.TestCase):
 
     def test_final_approach_checks_hand_and_arm_on_the_obstacle_only_map(self):
         controller = Mock()
+        controller.camera_safety.return_value.check.return_value = {'blocked': False}
         states = [[0.] * 7, [.05] * 7]
         trajectory = SimpleNamespace(joint_trajectory=SimpleNamespace(points=[
             SimpleNamespace(positions=q) for q in states]))

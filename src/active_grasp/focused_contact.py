@@ -4,7 +4,9 @@ All inputs are accumulated visible points, candidate contacts and past depth.
 No unseen labels or simulator geometry. Viewing utility is a proxy, not entropy.
 """
 import numpy as np
-from .task_contact_score import observed_quality, alignment, project, predicted_visibility
+from numba import njit
+
+from .task_contact_score import observed_quality, alignment, project
 
 
 def observed_part_scale(points, voxel_size=.0075):
@@ -37,13 +39,36 @@ def deficit_gain(quality, prior, grasp_weights):
     return float(np.asarray(grasp_weights) @ progress)
 
 
+@njit(cache=True)
+def visible_segments(camera, points, cloud, radius, margin):
+    """Same finite ray tubes as predicted_visibility, short-circuit at the first hit."""
+    visible = np.ones(len(points), np.bool_)
+    if not len(cloud):
+        return visible
+    for i in range(len(points)):
+        ray = points[i] - camera
+        length = np.linalg.norm(ray)
+        if length < .02:
+            visible[i] = False
+            continue
+        dx, dy, dz = ray / length
+        for j in range(len(cloud)):
+            x = cloud[j,0] - camera[0]
+            y = cloud[j,1] - camera[1]
+            z = cloud[j,2] - camera[2]
+            along = x*dx + y*dy + z*dz
+            if .02 < along < length-margin and x*x + y*y + z*z - along*along < radius*radius:
+                visible[i] = False
+                break
+    return visible
+
+
 def contact_quality(pose, points, normals, scene, target, intrinsic):
-    _, _, inside = project(points, pose, intrinsic)
-    # Coarse observed scene for distant occluders; fine observed target for
-    # small parts. Neither query certifies unknown space as free.
-    visible = inside & predicted_visibility(pose[:3, 3], points, scene)
-    visible &= predicted_visibility(pose[:3, 3], points, target, radius=.003, endpoint_margin=.004)
-    return alignment(pose[:3, 3], points, normals) * visible
+    camera = np.ascontiguousarray(pose[:3,3])
+    inside = project(points, pose, intrinsic)[2]
+    inside &= visible_segments(camera, points, scene, .01, .02)
+    inside &= visible_segments(camera, points, target, .003, .004)
+    return alignment(camera, points, normals) * inside
 
 
 def observed_view_matches(views, camera_frames, translation_m=.005, angle_rad=np.deg2rad(1.)):

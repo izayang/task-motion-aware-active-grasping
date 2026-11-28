@@ -42,7 +42,9 @@ def verify(run,preflight=False):
     snapshots=[replay(p) for p in sorted(run.glob('reject_*.json')) if not p.name.endswith('_state.json')]
     assert len(snapshots)==sum(r['final_checks_blocked']+r['approach_rechecks_blocked'] for r in rows)
     if preflight:
-        assert {r['arm'] for r in rows}==set(['G1','G2','G3','G4','G5'])
+        arms = {r['arm'] for r in rows}
+        assert arms in ({'G1','G2','G3','G4','G5'}, {'voi_g4','random_nbv'},
+                        {'voi_g4_full','random_nbv'})
         assert snapshots and any(r['force_shares'] is not None for r in rows)
     data=dict(rows=rows,snapshots=snapshots,reset_count=len(checks))
     (run/'strict_results.json').write_text(json.dumps(data,indent=2)+'\n')

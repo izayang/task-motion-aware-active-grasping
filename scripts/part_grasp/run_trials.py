@@ -12,6 +12,11 @@ from active_grasp.motion_cost import MotionCostConfig
 shared.AuditedTaskPolicy=GraspGenPartPolicy
 
 def configure(controller,item):
+    controller.policy.voi_early_stop = item.get('voi_early_stop', False)
+    controller.approach_occluder_soft_rank = item.get('approach_occluder_soft_rank', False)
+    if controller.policy.voi_early_stop:
+        from active_grasp.observed_obstacles import obstacle_map
+        controller.policy.voi_obstacles = obstacle_map(controller)
     controller.approach_backup = item.get('approach_backup', False)
     controller.observation_protocol = item.get('observation_protocol')
     if controller.observation_protocol == 'random_nbv':
@@ -41,7 +46,7 @@ def configure(controller,item):
     controller.contact_recovery_enabled=item.get('contact_recovery',True)
     controller.camera_safety_enabled=item.get('camera_safety',True)
     controller.bounded_candidate_recovery_enabled=item.get('bounded_candidate_recovery',True)
-    controller.policy.contact_readiness_enabled=item.get('contact_readiness',False)
+    controller.policy.contact_readiness_enabled=item.get('contact_readiness',False) or controller.policy.voi_early_stop
     controller.motion_check_budget_s=1.5
     controller.policy.known_table_prior=item.get('known_table_prior')
     controller.policy.observed_sweep_weight=item.get('observed_sweep_weight',0.)

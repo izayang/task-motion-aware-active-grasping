@@ -26,7 +26,12 @@ def plan_random_view(controller, views, q, ordered=None, objective=None):
     if recovery_limit is not None:
         deadline = min(deadline, recovery_limit)
     plan_wall_s = 0.
-    for index in order:
+    if objective is not None and objective.get('method') == 'voi_g4':
+        # Count unsuccessful MoveIt plans against the v3 decision budget as well.
+        order_to_check = order[:4]
+    else:
+        order_to_check = order
+    for index in order_to_check:
         if time.monotonic() >= deadline or len(checks) >= 4:
             break
         plan_start = time.perf_counter()

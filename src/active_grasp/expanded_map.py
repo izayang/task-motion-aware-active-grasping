@@ -99,6 +99,10 @@ class ExpandedMapNBV(NextBestView):
             (v-self.intrinsic.cy)/self.intrinsic.fy,np.ones_like(u)],axis=-1)
 
     def integrate(self,img,x,q):
+        early = getattr(self, 'voi_early_stop', False)
+        if early:
+            # filter_grasps needs this synchronized exposure for corridor verification.
+            self.store_exposure(img, x, q)
         super().integrate(img,x,q)  # Unmodified author local TSDF/VGN/grasp selection.
         start=time.monotonic()
         points=(self.rays*img[...,None]).reshape(-1,3)@x.rotation.as_matrix().T+x.translation
@@ -119,7 +123,13 @@ class ExpandedMapNBV(NextBestView):
         self.world_tsdf.integrate(masked,self.intrinsic,
             x.inv()*Transform.from_translation(self.world_origin))
         self.map_times.append(time.monotonic()-start);self.self_removed.append(int(removed.sum()))
-        self.depth_frames.append(img.copy());self.camera_frames.append(x.as_matrix());self.joint_frames.append(q.copy())
+        if not early:
+            self.store_exposure(img, x, q)
+
+    def store_exposure(self, img, x, q):
+        self.depth_frames.append(img.copy())
+        self.camera_frames.append(x.as_matrix())
+        self.joint_frames.append(q.copy())
 
     def build_extra_hulls(self):
         start=time.monotonic()

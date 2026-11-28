@@ -15,6 +15,7 @@ from robot_helpers.spatial import Transform
 from . import observation_protocol
 from .controller import ViewHalfSphere
 from .planned_camera import PlannedCameraController
+from .graspgen_geometry import pose_key
 from .grasp_validation import GraspValidation
 from .corridor_observation import corridor_view_gains,seen_free
 from .view_objective import rank_views
@@ -68,7 +69,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
     @staticmethod
     def candidate_key(candidate):
         rot=candidate['grasp'].pose.rotation.as_matrix()
-        return tuple(candidate['voxel_index'])+tuple(np.rint(rot[:,2]/.15).astype(int))+tuple(np.rint(abs(rot[:,1])/.15).astype(int))
+        return pose_key(candidate['voxel_index'], rot)
 
     def eligible_candidates(self):
         if getattr(self,'candidate_recovery_deadline',None) is not None and hasattr(self.policy,'memory'):
@@ -89,6 +90,23 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         Rejected poses are deferred for this episode, not declared globally
         impossible. The same quality/history/part checks still apply to backups.
         """
+        if getattr(self, 'observation_protocol', None) == 'voi_g4':
+            now = time.monotonic()
+            remaining = self.search_start + self.search_wall_limit - now
+            if (reason != 'quality_history_stable' or not self.recovery
+                    or not getattr(self, 'bounded_candidate_recovery_enabled', True)
+                    or self.voi_recovery_cycles >= 3 or len(self.path_decisions) >= self.max_decisions
+                    or len(self.policy.views) >= self.policy.max_views or remaining < 2.5):
+                return False
+            self.voi_recovery_cycles += 1
+            self.candidate_recovery_deadline = now + min(6., remaining)
+            self.validation_after = len(self.policy.views) + 2
+            self.policy.force_generate_next = True
+            self.policy.recovery_start_allowed_count = self.policy.last_allowed_count
+            self.feedback_trace.append(dict(action='voi_candidate_recovery', cycle=self.voi_recovery_cycles,
+                frame=len(self.policy.views), trigger=self.validation_terminal_reason))
+            self.validation_terminal_reason = self.stop_reason = None
+            return True
         transit=self.validation_terminal_reason=='observed_transit_unresolved'
         if (not getattr(self,'bounded_candidate_recovery_enabled',True) or not self.recovery
                 or self.validation_terminal_reason not in ('known_geometry_blocked','observed_transit_unresolved')
@@ -101,7 +119,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         for item in event['candidates']:
             if not transit and item['result']!='known_geometry_blocked':continue
             rot=np.asarray(item['pose'])[:3,:3]
-            key=tuple(item['voxel'])+tuple(np.rint(rot[:,2]/.15).astype(int))+tuple(np.rint(abs(rot[:,1])/.15).astype(int))
+            key=pose_key(item['voxel'], rot)
             fixed=item['result'] in ('known_geometry_blocked','pregrasp_endpoint_obstacle_blocked')
             self.blocked_until[key]=(self.policy.max_views+1 if fixed else len(self.policy.views)+4)
             item['feedback']=('defer_fixed_endpoint_and_verify_other_candidates' if fixed
@@ -142,6 +160,8 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
 
     def observe(self,phase):
         previous=len(self.policy.views)
+        if getattr(self, 'observation_protocol', None) == 'voi_g4':
+            self.policy.recovery_arrival = phase == 'arrival'
         super().observe(phase)
         if self.stop_reason=='quality_history_stable' and ((self.await_recovery_arrival and not self.recovery_evidence_event()) or
                 len(self.policy.views)<self.validation_after or not self.eligible_candidates()):
@@ -160,7 +180,11 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
 
     def validate_candidates(self):
         if self.grasp_execution_profile=='activegrasp':
-            return self.select_author_candidate()
+            result = self.select_author_candidate()
+            if result is None and getattr(self, 'observation_protocol', None) == 'voi_g4':
+                from .voi_recovery import record_rejections
+                record_rejections(self)
+            return result
         self.phase_callback('grasp_validation')
         start=time.monotonic()
         map_log=self.refresh_observed_scene()
@@ -259,9 +283,13 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 views=[v for v in views if np.linalg.norm(v.translation-pose.translation)>.025
                        or (v.rotation*pose.rotation.inv()).magnitude()>.12]
                 if not views:self.stop_reason='no_distinct_ik_view';return None
-                if getattr(self, 'observation_protocol', None) in ('random_nbv', 'lazy_g4'):
+                if getattr(self, 'observation_protocol', None) in ('random_nbv', 'lazy_g4', 'voi_g4'):
                     from .random_nbv import plan_random_view
-                    if self.observation_protocol == 'lazy_g4':
+                    if self.observation_protocol == 'voi_g4':
+                        from .voi_view_selector import voi_view_order
+                        order, objective = voi_view_order(self, views, q)
+                        trajectories, row = plan_random_view(self, views, q, order, objective)
+                    elif self.observation_protocol == 'lazy_g4':
                         from .lazy_contact_view import cheap_view_order
                         scoring_start = time.perf_counter()
                         geometry, task, _ = p.gains(views)
@@ -342,6 +370,11 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         self.candidate_recovery_deadline=None
         self.await_recovery_arrival=False
         self.unknown_points=np.empty((0,3))
+        if getattr(self, 'observation_protocol', None) == 'voi_g4':
+            self.voi_blocked_tracks = set()
+            self.voi_blocked_approaches = []
+            self.voi_recovery_cycles = 0
+        self.policy.force_generate_next = False
         bbox=self.reset();self.switch_to_joint_trajectory_control()
         with Timer('search_time'):prepared=self.search_prepared_grasp(bbox)
         result=self.stop_reason or 'aborted'

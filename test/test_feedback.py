@@ -46,7 +46,7 @@ class FeedbackTests(unittest.TestCase):
 
     def test_simulator_cancellation_holds_state_and_acknowledges(self):
         import runpy
-        adapter=runpy.run_path(str(Path(__file__).resolve().parents[2]/'runtime/feedback/sim_entry.py'))
+        adapter=runpy.run_path(str(Path(__file__).resolve().parents[1]/'runtime/feedback/sim_entry.py'))
         calls=[]
         server=SimpleNamespace(is_active=lambda:True,is_preempt_requested=lambda:True,
             set_preempted=lambda:calls.append('preempted'))

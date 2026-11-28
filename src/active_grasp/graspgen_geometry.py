@@ -3,6 +3,11 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
+def pose_key(voxel, rotation):
+    return (*voxel, *np.rint(rotation[:, 2]/.15).astype(int),
+            *np.rint(abs(rotation[:, 1])/.15).astype(int))
+
+
 def to_vgn_pose(pose):
     """GraspGen hand/closing-X -> author raw grasp/closing-Y.
 
