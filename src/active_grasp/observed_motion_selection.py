@@ -236,6 +236,44 @@ def select_feasible_candidate(controller):
         transit_contact=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
         clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25 and transit_contact==0.
         return prepared,clear,duration,check
+    def compare_approach_backup(candidate, primary, queue):
+        from .observed_obstacles import obstacle_map
+        if not queue or not ready or ready[-1][1] != primary[3]['rank']:
+            return
+        sides = obstacle_map(controller).surfaces(p)
+        checker = controller.camera_safety()
+        def risky(prepared):
+            joints = [point.positions for point in prepared['approach'].joint_trajectory.points]
+            return checker.check(sides, joints, padding=0.)['blocked']
+        status = dict(triggered=False, switched=False)
+        event['approach_backup'] = status
+        if not risky(primary[0]):
+            return
+        status['triggered'] = True
+        if started + budget - time.monotonic() < .15:
+            status['reason'] = 'insufficient_time'
+            return
+        def prepoint(c):
+            pose = c['grasp'].pose.as_matrix()
+            return pose[:3, 3] - .06 * pose[:3, 2]
+        start = prepoint(candidate)
+        backup = max(queue, key=lambda c: np.linalg.norm(prepoint(c) - start))
+        distance = float(np.linalg.norm(prepoint(backup) - start))
+        status['pregrasp_separation_m'] = distance
+        if distance < .015:
+            status['reason'] = 'similar_corridors'
+            return
+        old_length = len(ready)
+        other = attempt(backup, next(i for i, c in enumerate(candidates) if c is backup))
+        if len(ready) == old_length:
+            status['reason'] = 'no_valid_backup'
+            return
+        if other[1] and not risky(other[0]) and time.monotonic() <= started + budget:
+            status['switched'] = True
+            status['preferred_rank'] = other[3]['rank']
+        else:
+            status['reason'] = 'keep_primary'
+
     def try_alternatives(candidate,grasp_rank,primary):
         prepared,clear,duration,check=primary
         _,terminal_plane=controller.action_feasibility_model.state(
@@ -277,6 +315,8 @@ def select_feasible_candidate(controller):
             primary=attempt(candidate,grasp_rank)
             if primary is not None and primary[1]:
                 clear=True
+                if getattr(controller, 'approach_backup', False) and primary_count == 1:
+                    compare_approach_backup(candidate, primary, queue)
                 break
             if (primary is not None and getattr(controller,'pregrasp_route_repair',False)
                     and not route_repair_tried):
@@ -354,7 +394,12 @@ def select_feasible_candidate(controller):
                          'known_geometry_blocked' if blocked else 'planning_budget_exhausted')
         controller.validation_terminal_reason=event['result']
         return None
-    score,rank,candidate,prepared,log=max(ready,key=lambda r:r[0])
+    backup_log = event.get('approach_backup', {})
+    if backup_log.get('triggered') and len(ready) > 1:
+        selected = backup_log.get('preferred_rank', ready[0][1])
+        score,rank,candidate,prepared,log=next(r for r in ready if r[1] == selected)
+    else:
+        score,rank,candidate,prepared,log=max(ready,key=lambda r:r[0])
     controller.executor_log=log;p.best_grasp=candidate['grasp']
     event.update(result='ready',selected_rank=rank,selected_score=float(score),ready_comparisons=len(ready))
     return dict(prepared,execution_profile='author_prepared',grasp=candidate['grasp'])

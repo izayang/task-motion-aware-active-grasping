@@ -1,0 +1,831 @@
+{
+  "source_registration_sha256": "a78797463d047dfdf0566fb74803d38bddb8328b7830767db15bef4cb5cac04a",
+  "status": "planned",
+  "primary": [
+    "focused",
+    "fixed_early",
+    "task_success"
+  ],
+  "ordered_arm_ids": [
+    "stationary",
+    "fixed_early",
+    "fixed_full",
+    "focused",
+    "geometry",
+    "region"
+  ],
+  "core_arms": [
+    "stationary",
+    "fixed_early",
+    "fixed_full",
+    "focused"
+  ],
+  "shared_limits": {
+    "max_decisions": 8,
+    "max_observations": 80,
+    "search_wall_s": 180
+  },
+  "fixed_route": {
+    "radius": "0.30 m + half target AABB height",
+    "start": "round(initial relative azimuth / 45 deg) * 45 deg",
+    "polar_deg": [
+      30,
+      60,
+      60
+    ],
+    "signed_azimuth_offsets_deg": [
+      0,
+      45,
+      90
+    ],
+    "unreachable": "consume one waypoint decision and advance",
+    "motion_request": "count only when trajectory sent"
+  },
+  "method_order_rng_seed": 271128,
+  "batches": {
+    "1": [
+      {
+        "case": 284,
+        "seed": 270295,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "focused",
+          "region",
+          "stationary",
+          "fixed_early",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 357,
+        "seed": 270368,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "stationary",
+          "fixed_early",
+          "fixed_full",
+          "geometry",
+          "focused"
+        ]
+      },
+      {
+        "case": 162,
+        "seed": 270173,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "fixed_full",
+          "focused",
+          "stationary",
+          "region",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 143,
+        "seed": 270154,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_full",
+          "stationary",
+          "fixed_early",
+          "focused",
+          "geometry",
+          "region"
+        ]
+      },
+      {
+        "case": 188,
+        "seed": 270199,
+        "arc_sign": -1,
+        "methods": [
+          "region",
+          "fixed_full",
+          "fixed_early",
+          "geometry",
+          "stationary",
+          "focused"
+        ]
+      },
+      {
+        "case": 318,
+        "seed": 270329,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "region",
+          "fixed_early",
+          "fixed_full",
+          "geometry",
+          "stationary"
+        ]
+      },
+      {
+        "case": 323,
+        "seed": 270334,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_full",
+          "geometry",
+          "region",
+          "fixed_early",
+          "stationary",
+          "focused"
+        ]
+      },
+      {
+        "case": 234,
+        "seed": 270245,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "geometry",
+          "fixed_early",
+          "fixed_full",
+          "stationary",
+          "region"
+        ]
+      },
+      {
+        "case": 280,
+        "seed": 270291,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "fixed_early",
+          "fixed_full",
+          "focused",
+          "stationary",
+          "geometry"
+        ]
+      },
+      {
+        "case": 266,
+        "seed": 270277,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_early",
+          "stationary",
+          "region",
+          "geometry",
+          "focused",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 300,
+        "seed": 270311,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "geometry",
+          "region",
+          "fixed_full",
+          "fixed_early",
+          "stationary"
+        ]
+      },
+      {
+        "case": 158,
+        "seed": 270169,
+        "arc_sign": 1,
+        "methods": [
+          "stationary",
+          "geometry",
+          "focused",
+          "fixed_early",
+          "fixed_full",
+          "region"
+        ]
+      },
+      {
+        "case": 336,
+        "seed": 270347,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_early",
+          "stationary",
+          "region",
+          "geometry",
+          "focused",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 218,
+        "seed": 270229,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_early",
+          "focused",
+          "fixed_full",
+          "stationary",
+          "geometry",
+          "region"
+        ]
+      },
+      {
+        "case": 383,
+        "seed": 270394,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "region",
+          "fixed_early",
+          "stationary",
+          "focused",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 306,
+        "seed": 270317,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "focused",
+          "stationary",
+          "fixed_early",
+          "fixed_full",
+          "region"
+        ]
+      },
+      {
+        "case": 244,
+        "seed": 270255,
+        "arc_sign": -1,
+        "methods": [
+          "focused",
+          "region",
+          "fixed_early",
+          "geometry",
+          "fixed_full",
+          "stationary"
+        ]
+      },
+      {
+        "case": 122,
+        "seed": 270133,
+        "arc_sign": -1,
+        "methods": [
+          "region",
+          "fixed_early",
+          "geometry",
+          "focused",
+          "stationary",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 171,
+        "seed": 270182,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "fixed_full",
+          "fixed_early",
+          "stationary",
+          "geometry",
+          "focused"
+        ]
+      },
+      {
+        "case": 194,
+        "seed": 270205,
+        "arc_sign": 1,
+        "methods": [
+          "stationary",
+          "geometry",
+          "focused",
+          "fixed_full",
+          "fixed_early",
+          "region"
+        ]
+      },
+      {
+        "case": 223,
+        "seed": 270234,
+        "arc_sign": -1,
+        "methods": [
+          "stationary",
+          "fixed_full",
+          "focused",
+          "geometry",
+          "fixed_early",
+          "region"
+        ]
+      },
+      {
+        "case": 111,
+        "seed": 270122,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "fixed_full",
+          "focused",
+          "geometry",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 391,
+        "seed": 270402,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "region",
+          "fixed_early",
+          "geometry",
+          "fixed_full",
+          "stationary"
+        ]
+      },
+      {
+        "case": 362,
+        "seed": 270373,
+        "arc_sign": -1,
+        "methods": [
+          "focused",
+          "fixed_early",
+          "region",
+          "geometry",
+          "stationary",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 210,
+        "seed": 270221,
+        "arc_sign": -1,
+        "methods": [
+          "stationary",
+          "region",
+          "focused",
+          "fixed_full",
+          "geometry",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 252,
+        "seed": 270263,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "region",
+          "geometry",
+          "fixed_full",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 343,
+        "seed": 270354,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_full",
+          "geometry",
+          "fixed_early",
+          "focused",
+          "stationary",
+          "region"
+        ]
+      },
+      {
+        "case": 379,
+        "seed": 270390,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "fixed_early",
+          "region",
+          "stationary",
+          "fixed_full",
+          "geometry"
+        ]
+      },
+      {
+        "case": 135,
+        "seed": 270146,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "stationary",
+          "fixed_full",
+          "focused",
+          "geometry",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 102,
+        "seed": 270113,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "stationary",
+          "fixed_full",
+          "fixed_early",
+          "focused",
+          "region"
+        ]
+      }
+    ],
+    "2": [
+      {
+        "case": 266,
+        "seed": 270295,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "stationary",
+          "geometry",
+          "focused",
+          "fixed_full",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 323,
+        "seed": 270352,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "fixed_full",
+          "fixed_early",
+          "stationary",
+          "geometry",
+          "focused"
+        ]
+      },
+      {
+        "case": 280,
+        "seed": 270309,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_full",
+          "focused",
+          "region",
+          "geometry",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 284,
+        "seed": 270313,
+        "arc_sign": 1,
+        "methods": [
+          "geometry",
+          "stationary",
+          "focused",
+          "fixed_early",
+          "fixed_full",
+          "region"
+        ]
+      },
+      {
+        "case": 391,
+        "seed": 270420,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "focused",
+          "region",
+          "fixed_full",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 122,
+        "seed": 270151,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "stationary",
+          "fixed_early",
+          "fixed_full",
+          "geometry",
+          "region"
+        ]
+      },
+      {
+        "case": 223,
+        "seed": 270252,
+        "arc_sign": 1,
+        "methods": [
+          "geometry",
+          "region",
+          "focused",
+          "fixed_early",
+          "stationary",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 318,
+        "seed": 270347,
+        "arc_sign": -1,
+        "methods": [
+          "region",
+          "geometry",
+          "fixed_full",
+          "focused",
+          "fixed_early",
+          "stationary"
+        ]
+      },
+      {
+        "case": 336,
+        "seed": 270365,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "focused",
+          "fixed_full",
+          "stationary",
+          "region",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 158,
+        "seed": 270187,
+        "arc_sign": -1,
+        "methods": [
+          "stationary",
+          "region",
+          "fixed_early",
+          "geometry",
+          "focused",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 379,
+        "seed": 270408,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_early",
+          "fixed_full",
+          "geometry",
+          "stationary",
+          "focused",
+          "region"
+        ]
+      },
+      {
+        "case": 102,
+        "seed": 270131,
+        "arc_sign": 1,
+        "methods": [
+          "region",
+          "stationary",
+          "geometry",
+          "fixed_full",
+          "fixed_early",
+          "focused"
+        ]
+      },
+      {
+        "case": 135,
+        "seed": 270164,
+        "arc_sign": -1,
+        "methods": [
+          "region",
+          "geometry",
+          "fixed_full",
+          "fixed_early",
+          "focused",
+          "stationary"
+        ]
+      },
+      {
+        "case": 143,
+        "seed": 270172,
+        "arc_sign": 1,
+        "methods": [
+          "stationary",
+          "fixed_full",
+          "focused",
+          "region",
+          "geometry",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 357,
+        "seed": 270386,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "region",
+          "stationary",
+          "fixed_full",
+          "fixed_early",
+          "focused"
+        ]
+      },
+      {
+        "case": 162,
+        "seed": 270191,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_early",
+          "focused",
+          "stationary",
+          "geometry",
+          "fixed_full",
+          "region"
+        ]
+      },
+      {
+        "case": 383,
+        "seed": 270412,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_early",
+          "stationary",
+          "fixed_full",
+          "geometry",
+          "focused",
+          "region"
+        ]
+      },
+      {
+        "case": 234,
+        "seed": 270263,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_early",
+          "geometry",
+          "region",
+          "stationary",
+          "focused",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 111,
+        "seed": 270140,
+        "arc_sign": -1,
+        "methods": [
+          "stationary",
+          "focused",
+          "fixed_full",
+          "region",
+          "geometry",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 343,
+        "seed": 270372,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_full",
+          "focused",
+          "stationary",
+          "region",
+          "fixed_early",
+          "geometry"
+        ]
+      },
+      {
+        "case": 210,
+        "seed": 270239,
+        "arc_sign": 1,
+        "methods": [
+          "fixed_early",
+          "region",
+          "geometry",
+          "fixed_full",
+          "stationary",
+          "focused"
+        ]
+      },
+      {
+        "case": 188,
+        "seed": 270217,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "geometry",
+          "stationary",
+          "fixed_early",
+          "region",
+          "fixed_full"
+        ]
+      },
+      {
+        "case": 362,
+        "seed": 270391,
+        "arc_sign": 1,
+        "methods": [
+          "geometry",
+          "stationary",
+          "region",
+          "fixed_early",
+          "fixed_full",
+          "focused"
+        ]
+      },
+      {
+        "case": 244,
+        "seed": 270273,
+        "arc_sign": 1,
+        "methods": [
+          "focused",
+          "geometry",
+          "fixed_early",
+          "fixed_full",
+          "region",
+          "stationary"
+        ]
+      },
+      {
+        "case": 252,
+        "seed": 270281,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "focused",
+          "region",
+          "fixed_full",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 306,
+        "seed": 270335,
+        "arc_sign": 1,
+        "methods": [
+          "geometry",
+          "region",
+          "focused",
+          "fixed_full",
+          "stationary",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 194,
+        "seed": 270223,
+        "arc_sign": -1,
+        "methods": [
+          "focused",
+          "fixed_full",
+          "region",
+          "stationary",
+          "geometry",
+          "fixed_early"
+        ]
+      },
+      {
+        "case": 171,
+        "seed": 270200,
+        "arc_sign": -1,
+        "methods": [
+          "region",
+          "geometry",
+          "fixed_early",
+          "stationary",
+          "fixed_full",
+          "focused"
+        ]
+      },
+      {
+        "case": 218,
+        "seed": 270247,
+        "arc_sign": -1,
+        "methods": [
+          "geometry",
+          "fixed_early",
+          "stationary",
+          "fixed_full",
+          "focused",
+          "region"
+        ]
+      },
+      {
+        "case": 300,
+        "seed": 270329,
+        "arc_sign": -1,
+        "methods": [
+          "fixed_full",
+          "region",
+          "geometry",
+          "fixed_early",
+          "stationary",
+          "focused"
+        ]
+      }
+    ]
+  }
+}

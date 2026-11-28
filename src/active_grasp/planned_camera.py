@@ -127,7 +127,7 @@ class PlannedCameraController(ExpandedMapController):
             points = trajectory.joint_trajectory.points if trajectory is not None else []
             success = bool(success and points)
             trajectories.append(trajectory if success else None)
-            logs.append(dict(feasible=success, planning_s=time.monotonic()-start,
+            logs.append(dict(feasible=success, ik_solved=target_q is not None, planning_s=time.monotonic()-start,
                 joint_path_rad=joint_path_length([p.positions for p in points]) if success else None,
                 duration_s=points[-1].time_from_start.to_sec() if success else None,
                 points=[dict(t=p.time_from_start.to_sec(), q=list(p.positions)) for p in points]))

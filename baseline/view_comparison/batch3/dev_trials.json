@@ -1,0 +1,376 @@
+[
+  {
+    "stage": "dev",
+    "case_id": 203,
+    "seed": 270214,
+    "arm": "random_nbv",
+    "band": "unmeasured",
+    "direction": "unconstrained",
+    "object_id": "025_mug",
+    "part": "handle",
+    "steps": [
+      {
+        "pool": 25,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 1,
+        "moveit_calls": 1,
+        "clearance_checks": 1,
+        "dispatched": 1
+      },
+      {
+        "pool": 23,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 1,
+        "moveit_calls": 1,
+        "clearance_checks": 1,
+        "dispatched": 1
+      }
+    ],
+    "decisions": 2,
+    "requests": 2,
+    "drop_proxy": [],
+    "peak_N": 2637.9893249517418,
+    "max_screen_mm": 4.328137208804728,
+    "trial": 1,
+    "physical": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "part_success": false,
+    "observation_m": 0.6160130651850014,
+    "view_frames": 32,
+    "task_s": 15.563739544944838,
+    "result": "pregrasp_execution_failed",
+    "stop_reason": "executable_grasp_found",
+    "peak_normal_force_N": {
+      "occluder": 2637.9893249517418
+    },
+    "contact_seconds": {
+      "occluder": 0.7833333333333333
+    },
+    "physics_file": "physics_trial_01.jsonl",
+    "physics_sha256": "a475708225c5267025babbafa02f2e58871b6c8782643c46fee8ee9bbc154694",
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 47
+      }
+    },
+    "initial_q": [
+      9.655622549620528e-07,
+      -1.3899964072863766,
+      9.65753912555626e-07,
+      -2.36,
+      -5.834233759116583e-06,
+      1.5699807930934242,
+      0.790001504704065
+    ],
+    "initial_objects": [
+      {
+        "uid": 2,
+        "pose": [
+          [
+            0.5150117095964657,
+            -0.004708614303375648,
+            0.24201603755649664
+          ],
+          [
+            -8.983848307029991e-07,
+            6.91777025896968e-06,
+            0.5927802061851539,
+            0.8053642822390523
+          ]
+        ],
+        "name": "025_mug"
+      },
+      {
+        "uid": 3,
+        "pose": [
+          [
+            0.42030877586770715,
+            0.02986666122816938,
+            0.28998949122079515
+          ],
+          [
+            -2.400815870056669e-05,
+            1.1280596476599162e-05,
+            0.9723700195757562,
+            0.233444949242
+          ]
+        ],
+        "name": "occlusion_screen"
+      },
+      {
+        "uid": 4,
+        "pose": [
+          [
+            0.43648272856241555,
+            -0.10618986508435503,
+            0.2899894896485225
+          ],
+          [
+            2.5070546598553886e-05,
+            8.913934667246136e-06,
+            -0.8551072238715012,
+            0.5184511886135318
+          ]
+        ],
+        "name": "occlusion_screen"
+      }
+    ]
+  },
+  {
+    "stage": "dev",
+    "case_id": 11,
+    "seed": 270022,
+    "arm": "random_nbv",
+    "band": "light",
+    "direction": "unconstrained",
+    "object_id": "043_phillips_screwdriver",
+    "part": "handle",
+    "steps": [
+      {
+        "pool": 23,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 1,
+        "moveit_calls": 1,
+        "clearance_checks": 1,
+        "dispatched": 1
+      }
+    ],
+    "decisions": 1,
+    "requests": 1,
+    "drop_proxy": [],
+    "peak_N": 1649.924900507734,
+    "max_screen_mm": 16.63402065175182,
+    "trial": 2,
+    "physical": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "part_success": true,
+    "observation_m": 0.32750636667413535,
+    "view_frames": 12,
+    "task_s": 14.328332381963264,
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "peak_normal_force_N": {
+      "occluder": 1649.924900507734,
+      "table": 16.884332462383774
+    },
+    "contact_seconds": {
+      "occluder": 4.25,
+      "table": 0.21666666666666667
+    },
+    "physics_file": "physics_trial_02.jsonl",
+    "physics_sha256": "8cf8429edb1ae660ee11f38744941798d0df92abe68675db89f31cc2f87f05e9",
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 255,
+        "table": 13
+      }
+    },
+    "initial_q": [
+      9.655622549620528e-07,
+      -1.3899964072863766,
+      9.65753912555626e-07,
+      -2.36,
+      -5.834233759116583e-06,
+      1.5699807930934242,
+      0.790001504704065
+    ],
+    "initial_objects": [
+      {
+        "uid": 3,
+        "pose": [
+          [
+            0.4990122644429198,
+            0.021900573921089277,
+            0.21102207078113924
+          ],
+          [
+            0.7418415128430278,
+            0.47879299836425293,
+            -0.0063107312952792125,
+            -0.4694556520169454
+          ]
+        ],
+        "name": "043_phillips_screwdriver"
+      },
+      {
+        "uid": 2,
+        "pose": [
+          [
+            0.3939069394229779,
+            0.06734399797029514,
+            0.2899899049509463
+          ],
+          [
+            -4.749380645339976e-06,
+            3.126448422103634e-07,
+            0.9900314253533687,
+            -0.14084664280742681
+          ]
+        ],
+        "name": "occlusion_screen"
+      },
+      {
+        "uid": 1,
+        "pose": [
+          [
+            0.6389705912805765,
+            0.031274058326570146,
+            0.28998990585137663
+          ],
+          [
+            1.0905946622092918e-06,
+            4.5747169743762795e-06,
+            -0.02463948056493452,
+            0.9996964019017838
+          ]
+        ],
+        "name": "occlusion_screen"
+      },
+      {
+        "uid": 5,
+        "pose": [
+          [
+            0.5297679481800588,
+            0.1559510943524059,
+            0.28998990598662416
+          ],
+          [
+            -2.494668392311627e-06,
+            3.974264702746121e-06,
+            0.6963715974728909,
+            0.7176814043926705
+          ]
+        ],
+        "name": "occlusion_screen"
+      }
+    ]
+  },
+  {
+    "stage": "dev",
+    "case_id": 352,
+    "seed": 20261479,
+    "arm": "random_nbv",
+    "band": "unmeasured",
+    "direction": "unconstrained",
+    "object_id": "polyhaven_wooden_spoon",
+    "part": "bowl",
+    "steps": [
+      {
+        "pool": 26,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 2,
+        "moveit_calls": 2,
+        "clearance_checks": 1,
+        "dispatched": 1
+      },
+      {
+        "pool": 25,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 1,
+        "moveit_calls": 1,
+        "clearance_checks": 1,
+        "dispatched": 1
+      },
+      {
+        "pool": 25,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 2,
+        "moveit_calls": 2,
+        "clearance_checks": 1,
+        "dispatched": 1
+      },
+      {
+        "pool": 26,
+        "endpoint_ik_probes": 32,
+        "path_ik_probes": 1,
+        "moveit_calls": 1,
+        "clearance_checks": 1,
+        "dispatched": 1
+      }
+    ],
+    "decisions": 4,
+    "requests": 4,
+    "drop_proxy": [],
+    "peak_N": 0.0,
+    "max_screen_mm": 0.0013114461021758834,
+    "trial": 3,
+    "physical": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "part_success": false,
+    "observation_m": 0.8857206389081838,
+    "view_frames": 29,
+    "task_s": 18.450357271998655,
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "peak_normal_force_N": {},
+    "contact_seconds": {},
+    "physics_file": "physics_trial_03.jsonl",
+    "physics_sha256": "3767b6b7efd55420cff7113fed316699c784ce89ff24edf0e33eecc52adc3f79",
+    "phase_contact_frames": {},
+    "initial_q": [
+      9.655622549620528e-07,
+      -1.3899964072863766,
+      9.65753912555626e-07,
+      -2.36,
+      -5.834233759116583e-06,
+      1.5699807930934242,
+      0.790001504704065
+    ],
+    "initial_objects": [
+      {
+        "uid": 1,
+        "pose": [
+          [
+            0.5151800309532139,
+            0.02282989624048244,
+            0.21217571063284416
+          ],
+          [
+            0.01106388289038289,
+            -0.01702826102442994,
+            0.9768716328214903,
+            0.2128601461301467
+          ]
+        ],
+        "name": "polyhaven_wooden_spoon"
+      },
+      {
+        "uid": 2,
+        "pose": [
+          [
+            0.4163301004411776,
+            0.032948940306259535,
+            0.28998999017668714
+          ],
+          [
+            -5.030071082530591e-07,
+            1.2018221352077435e-07,
+            0.9995501045437822,
+            0.029993140986673848
+          ]
+        ],
+        "name": "occlusion_screen"
+      },
+      {
+        "uid": 3,
+        "pose": [
+          [
+            0.49480524186049085,
+            -0.12367612275356386,
+            0.289989990137295
+          ],
+          [
+            4.1512849569273195e-07,
+            2.9381288269567047e-07,
+            -0.6763863423558474,
+            0.7365470221745655
+          ]
+        ],
+        "name": "occlusion_screen"
+      }
+    ]
+  }
+]

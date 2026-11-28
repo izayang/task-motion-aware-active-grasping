@@ -1,0 +1,17 @@
+{
+  "reason": "controller process received SIGTERM (143), underlying cause unknown",
+  "stage": "2",
+  "kept_count": 4,
+  "unscored_incomplete_trial": 5,
+  "interrupted_plan_sha256": "8ad8b2bc03da590a0c7c7b579e8c28252b3cb2b59fc28918a38f4f75a3977add",
+  "resume_plan_sha256": "ac2e6f146d1670f3b012203a81e823a18e72e4897cbf08b68890c293e022be17",
+  "resume_protocol_sha256": "e77ce0f2188631304f6696d01618ed58b253852d4a7434446cf0021f5331a61f",
+  "process_seed": 270295,
+  "prefix_sha256": "3f34a0aad711c1a92db0c44e69bcb6a0c017e7701bdd60282d50e2e5c4d0dc58",
+  "retained_physics_sha256": [
+    "36f3d8be3ee8a461544df47517fc6e93bc5e715a9fcb61e1552ba9aaa2e88b45",
+    "cb0893327f1c97b0bc2bca55cefa54c5b99427e18c910185a2bb2238a4a123f5",
+    "06c9aea304f34caf98f4310ed7772a5b8ec382cbde7f39ac142582bbf739496b",
+    "2c425cf9859d3f6fed1fc7b6f974b0305edf3f81a6f2a04e06d4c7a10bd2ce23"
+  ]
+}

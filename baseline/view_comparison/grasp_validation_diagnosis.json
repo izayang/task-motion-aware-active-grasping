@@ -1,0 +1,1205 @@
+{
+  "source": "Frozen Batch 3 G4 only; ready events, one per trial. pool=near_best_count + stable_backup_count before memory rescue. sent counts full preparation attempts, not individual OMPL calls. first_contact.last_marker is the most recent executor timestamp at first recorded extra contact in grasp_execution.",
+  "events": [
+    {
+      "case": 284,
+      "seed": 270295,
+      "frame": 12,
+      "pool": 7,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.36261690396349877,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 127
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 1,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 162,
+      "seed": 270173,
+      "frame": 28,
+      "pool": 3,
+      "sent": 3,
+      "ids": 3,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.4512319309869781,
+      "phase": {
+        "grasp_execution": {
+          "table": 105,
+          "occluder": 255
+        }
+      },
+      "detail": [
+        "ready",
+        "pregrasp_obstacle_path_blocked",
+        "no_motion_plan_found"
+      ],
+      "segment": "1",
+      "trial": 5,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "table"
+        ]
+      }
+    },
+    {
+      "case": 143,
+      "seed": 270154,
+      "frame": 13,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.35020445799455047,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 7,
+      "first_contact": null
+    },
+    {
+      "case": 188,
+      "seed": 270199,
+      "frame": 16,
+      "pool": 1,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.29293870204128325,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 9,
+      "first_contact": null
+    },
+    {
+      "case": 318,
+      "seed": 270329,
+      "frame": 20,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.427053753985092,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 277
+        }
+      },
+      "detail": [
+        "retreat_plan_incomplete",
+        "ready",
+        "pregrasp_repair_budget_exhausted"
+      ],
+      "segment": "1",
+      "trial": 11,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 323,
+      "seed": 270334,
+      "frame": 24,
+      "pool": 6,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.4180775699787773,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 138
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 14,
+      "first_contact": null
+    },
+    {
+      "case": 234,
+      "seed": 270245,
+      "frame": 12,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.6026119659654796,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 200
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "1",
+      "trial": 16,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 266,
+      "seed": 270277,
+      "frame": 21,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.3009893689886667,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 20,
+      "first_contact": null
+    },
+    {
+      "case": 300,
+      "seed": 270311,
+      "frame": 12,
+      "pool": 6,
+      "sent": 2,
+      "ids": 2,
+      "ready": 2,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": true,
+      "wall": 1.0210055279894732,
+      "phase": {},
+      "detail": [
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 22,
+      "first_contact": null
+    },
+    {
+      "case": 158,
+      "seed": 270169,
+      "frame": 24,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.5066085379803553,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 24,
+      "first_contact": null
+    },
+    {
+      "case": 336,
+      "seed": 270347,
+      "frame": 20,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.4830407460103743,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 4
+        }
+      },
+      "detail": [
+        "retreat_plan_incomplete",
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "1",
+      "trial": 25,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 218,
+      "seed": 270229,
+      "frame": 39,
+      "pool": 1,
+      "sent": 3,
+      "ids": 1,
+      "ready": 2,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.6298370870063081,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 397
+        }
+      },
+      "detail": [
+        "ready",
+        "pregrasp_obstacle_path_blocked",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 28,
+      "first_contact": null
+    },
+    {
+      "case": 383,
+      "seed": 270394,
+      "frame": 20,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.5837562140077353,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 137
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 29,
+      "first_contact": null
+    },
+    {
+      "case": 306,
+      "seed": 270317,
+      "frame": 24,
+      "pool": 5,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.2969541989732534,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 321
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 32,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 244,
+      "seed": 270255,
+      "frame": 24,
+      "pool": 1,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.3896006800350733,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 146
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 33,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 122,
+      "seed": 270133,
+      "frame": 20,
+      "pool": 3,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.4963453190284781,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 265
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 35,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 171,
+      "seed": 270182,
+      "frame": 12,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.29408452002098784,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 38,
+      "first_contact": null
+    },
+    {
+      "case": 194,
+      "seed": 270205,
+      "frame": 41,
+      "pool": 1,
+      "sent": 3,
+      "ids": 1,
+      "ready": 3,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.4656787419808097,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 53
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 39,
+      "first_contact": null
+    },
+    {
+      "case": 223,
+      "seed": 270234,
+      "frame": 12,
+      "pool": 5,
+      "sent": 2,
+      "ids": 2,
+      "ready": 2,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": true,
+      "wall": 0.7267333539784886,
+      "phase": {},
+      "detail": [
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 41,
+      "first_contact": null
+    },
+    {
+      "case": 362,
+      "seed": 270373,
+      "frame": 16,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.4559161940123886,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 230
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 48,
+      "first_contact": null
+    },
+    {
+      "case": 252,
+      "seed": 270263,
+      "frame": 27,
+      "pool": 2,
+      "sent": 3,
+      "ids": 3,
+      "ready": 2,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.6365474870544858,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 302
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "1",
+      "trial": 52,
+      "first_contact": null
+    },
+    {
+      "case": 343,
+      "seed": 270354,
+      "frame": 16,
+      "pool": 3,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.071291022002697,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 435
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 53,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 379,
+      "seed": 270390,
+      "frame": 20,
+      "pool": 6,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.4516189350397326,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 117
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 56,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 135,
+      "seed": 270146,
+      "frame": 18,
+      "pool": 1,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.3551038849982433,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "1",
+      "trial": 58,
+      "first_contact": null
+    },
+    {
+      "case": 266,
+      "seed": 270295,
+      "frame": 20,
+      "pool": 6,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.3166369359823875,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2",
+      "trial": 1,
+      "first_contact": null
+    },
+    {
+      "case": 323,
+      "seed": 270352,
+      "frame": 23,
+      "pool": 3,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.616738814045675,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 83
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "2",
+      "trial": 3,
+      "first_contact": null
+    },
+    {
+      "case": 284,
+      "seed": 270313,
+      "frame": 12,
+      "pool": 5,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.38773531100014225,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 199
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 4,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 223,
+      "seed": 270252,
+      "frame": 12,
+      "pool": 6,
+      "sent": 2,
+      "ids": 2,
+      "ready": 2,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": true,
+      "wall": 0.7770682129776105,
+      "phase": {},
+      "detail": [
+        "ready",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 10,
+      "first_contact": null
+    },
+    {
+      "case": 318,
+      "seed": 270347,
+      "frame": 20,
+      "pool": 4,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.3564509649877436,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 80
+        }
+      },
+      "detail": [
+        "retreat_plan_incomplete",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 12,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 336,
+      "seed": 270365,
+      "frame": 20,
+      "pool": 3,
+      "sent": 3,
+      "ids": 3,
+      "ready": 2,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.5974154680152424,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 17
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "2_resume",
+      "trial": 14,
+      "first_contact": null
+    },
+    {
+      "case": 158,
+      "seed": 270187,
+      "frame": 28,
+      "pool": 8,
+      "sent": 2,
+      "ids": 2,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.482143203029409,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 264
+        }
+      },
+      "detail": [
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "2_resume",
+      "trial": 15,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 379,
+      "seed": 270408,
+      "frame": 20,
+      "pool": 6,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.5151717310072854,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 114
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 17,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 135,
+      "seed": 270164,
+      "frame": 15,
+      "pool": 3,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.26515649497741833,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 21,
+      "first_contact": null
+    },
+    {
+      "case": 143,
+      "seed": 270172,
+      "frame": 14,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.4087464759941213,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 24,
+      "first_contact": null
+    },
+    {
+      "case": 162,
+      "seed": 270191,
+      "frame": 56,
+      "pool": 1,
+      "sent": 3,
+      "ids": 1,
+      "ready": 2,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 0.9384029930224642,
+      "phase": {
+        "grasp_execution": {
+          "table": 54
+        }
+      },
+      "detail": [
+        "ready",
+        "no_motion_plan_found",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 28,
+      "first_contact": null
+    },
+    {
+      "case": 383,
+      "seed": 270412,
+      "frame": 20,
+      "pool": 4,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": true,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 1.6649304389720783,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 123
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 30,
+      "first_contact": null
+    },
+    {
+      "case": 234,
+      "seed": 270263,
+      "frame": 12,
+      "pool": 3,
+      "sent": 3,
+      "ids": 3,
+      "ready": 1,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.5852769219782203,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 367,
+          "table": 105
+        }
+      },
+      "detail": [
+        "pregrasp_obstacle_path_blocked",
+        "ready",
+        "no_motion_plan_found"
+      ],
+      "segment": "2_resume",
+      "trial": 31,
+      "first_contact": {
+        "last_marker": "pregrasp_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 343,
+      "seed": 270372,
+      "frame": 16,
+      "pool": 2,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.5170651919906959,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 322
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 36,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 188,
+      "seed": 270217,
+      "frame": 12,
+      "pool": 1,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.2786386219668202,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 40,
+      "first_contact": null
+    },
+    {
+      "case": 362,
+      "seed": 270391,
+      "frame": 16,
+      "pool": 3,
+      "sent": 3,
+      "ids": 3,
+      "ready": 3,
+      "clear": false,
+      "prescreen": true,
+      "task": false,
+      "clean": false,
+      "wall": 1.7078703349689022,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 46
+        }
+      },
+      "detail": [
+        "ready",
+        "ready",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 41,
+      "first_contact": null
+    },
+    {
+      "case": 252,
+      "seed": 270281,
+      "frame": 37,
+      "pool": 7,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.4748980180011131,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 45,
+      "first_contact": null
+    },
+    {
+      "case": 306,
+      "seed": 270335,
+      "frame": 24,
+      "pool": 2,
+      "sent": 2,
+      "ids": 2,
+      "ready": 2,
+      "clear": false,
+      "prescreen": true,
+      "task": true,
+      "clean": false,
+      "wall": 0.8724179459968582,
+      "phase": {
+        "grasp_execution": {
+          "table": 140,
+          "occluder": 247
+        }
+      },
+      "detail": [
+        "ready",
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 47,
+      "first_contact": null
+    },
+    {
+      "case": 171,
+      "seed": 270200,
+      "frame": 12,
+      "pool": 1,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": true,
+      "wall": 0.36606097099138424,
+      "phase": {},
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 51,
+      "first_contact": null
+    },
+    {
+      "case": 218,
+      "seed": 270247,
+      "frame": 32,
+      "pool": 1,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.7465501560363919,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 199
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 53,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    },
+    {
+      "case": 300,
+      "seed": 270329,
+      "frame": 12,
+      "pool": 5,
+      "sent": 1,
+      "ids": 1,
+      "ready": 1,
+      "clear": true,
+      "prescreen": false,
+      "task": true,
+      "clean": false,
+      "wall": 0.361974478000775,
+      "phase": {
+        "grasp_execution": {
+          "occluder": 103
+        }
+      },
+      "detail": [
+        "ready"
+      ],
+      "segment": "2_resume",
+      "trial": 55,
+      "first_contact": {
+        "last_marker": "approach_start",
+        "kind": [
+          "occluder"
+        ]
+      }
+    }
+  ]
+}

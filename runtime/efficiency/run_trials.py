@@ -97,6 +97,10 @@ def main(controller_factory=EfficientFeedbackController, configure_trial=None):
                 phase('observation_motion')
             if is_original and event=='call' and frame.f_code is GraspController.execute_grasp.__code__:
                 phase('grasp_execution')
+        restore_activation = None
+        if item.get('strict_audit'):
+            from active_grasp.strict_recording import arm_trial
+            restore_activation=arm_trial(controller,planned,item,out)
         print('START',json.dumps(item),flush=True)
         start=time.monotonic()
         sys.setprofile(profile)
@@ -110,6 +114,7 @@ def main(controller_factory=EfficientFeedbackController, configure_trial=None):
             raise
         finally:
             sys.setprofile(None)
+            if restore_activation:restore_activation()
         phase('finished')
         truth=json.loads(audit().message)
         assert truth['trial']==len(rows)

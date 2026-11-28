@@ -1,0 +1,98 @@
+{
+  "cases": {
+    "341": {
+      "reasoned_recovery": {
+        "trial": 1,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "known_geometry_blocked": 2,
+          "retreat_plan_incomplete": 1,
+          "no_motion_plan_found": 3
+        },
+        "recovery": [
+          "observe_approach"
+        ]
+      },
+      "focused_025": {
+        "trial": 2,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "known_geometry_blocked": 5,
+          "no_motion_plan_found": 1
+        },
+        "recovery": []
+      }
+    },
+    "354": {
+      "focused_025": {
+        "trial": 3,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "known_geometry_blocked": 1,
+          "pregrasp_obstacle_path_blocked": 6
+        },
+        "recovery": []
+      },
+      "reasoned_recovery": {
+        "trial": 4,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "pregrasp_obstacle_path_blocked": 1,
+          "known_geometry_blocked": 4,
+          "no_motion_plan_found": 1
+        },
+        "recovery": [
+          "validate_alternative_now"
+        ]
+      }
+    },
+    "361": {
+      "focused_025": {
+        "trial": 5,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "known_geometry_blocked": 8
+        },
+        "recovery": []
+      },
+      "reasoned_recovery": {
+        "trial": 6,
+        "result": "observed_transit_unresolved",
+        "physical": false,
+        "task_success": false,
+        "clean_task_success": false,
+        "validation": {
+          "known_geometry_blocked": 6,
+          "no_motion_plan_found": 1
+        },
+        "recovery": [
+          "validate_alternative_now"
+        ]
+      }
+    }
+  },
+  "plan_sha256": "e87b48c733e9ac015d634556128c0d1bb4dd0757a92662730cb66b82d63a3dec",
+  "design": "First new-seeded historical spoon bowl planning failure by case ID per source band, excluding pilot parents. Original layouts and inference seeds. Fixed focused score; recovery toggle only.",
+  "public_cases_sha256": "0b2a67b13ff00acea2e0b6037ef5369d63dd15d73cf04a3a7d6f7124145367c2",
+  "source_entries_verified": 192,
+  "max_pairwise_reset_error": {
+    "object_m": 2.3639846383514777e-06,
+    "object_deg": 0.0014096198485906326,
+    "joint_rad": 0.0
+  }
+}

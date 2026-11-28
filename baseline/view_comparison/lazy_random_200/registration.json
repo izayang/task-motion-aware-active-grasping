@@ -1,0 +1,53 @@
+{
+  "stages": [
+    {
+      "name": "to_002",
+      "n": 4,
+      "protocol_sha256": "07c0ea3d00f1c9e00731792fe795f23960c897aef9a6ec4d37532aaa8830ac83",
+      "plan_sha256": "1dfc0d2f2a10bd4821d74ffd6cb8b689a6fd4692036156b047687a75428a14df"
+    },
+    {
+      "name": "to_050",
+      "n": 96,
+      "protocol_sha256": "92c59fb5216a8944b064f544eddd8db5ad3062552bb9fe7f803ab68c1a607dcc",
+      "plan_sha256": "dda173404ff7e8999219023142adc273e74be9de5d1181d7801d4b6ed26369a8"
+    },
+    {
+      "name": "to_100",
+      "n": 100,
+      "protocol_sha256": "3d8d10af92051fb4bdbd858cf8dffc5fc63030c308a2f88f24f08927d6bc7d6d",
+      "plan_sha256": "5e592dd32878825d36cafc0605e4644d090f435c1d00861e537472d639063a72"
+    },
+    {
+      "name": "to_150",
+      "n": 100,
+      "protocol_sha256": "95fe56a423689ff0a81ea798dda3ce0e812f1ab94333f19edefd0adb6a22a635",
+      "plan_sha256": "7bfdb9213dad695e404d5456884c52da482b80f2e22d1405740ad69fc62349a9"
+    },
+    {
+      "name": "to_200",
+      "n": 100,
+      "protocol_sha256": "0591280aaa2b26e61d9340c7a5f8c53c3e6d53301613a804e0f1a73729f9749f",
+      "plan_sha256": "cfff903d649e7487f9d57a96cbbd5f3648ca79086dcfbd4330e8d919f99dbd3c"
+    }
+  ],
+  "geometry_sha256": "6d3a5b2e6972f3a28213bb9f016e9550f0b812855adbb29815a2d8b38f88d3bb",
+  "primary": "paired strict task success difference, lazy minus random",
+  "bootstrap_seed": 271202,
+  "bootstrap_replicates": 40000,
+  "directions": {
+    "top": 27,
+    "side": 26,
+    "unconstrained": 147
+  },
+  "secondary": [
+    "clean success",
+    "wall time",
+    "motion",
+    "contact",
+    "planning calls"
+  ],
+  "source_clusters": 91,
+  "process_seed": 270295,
+  "protocol_sha256": "76113496bb63e9577ebdddc6d1e80172953d0da7efd3cf4e707248dc38966534"
+}

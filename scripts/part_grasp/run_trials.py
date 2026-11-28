@@ -12,6 +12,16 @@ from active_grasp.motion_cost import MotionCostConfig
 shared.AuditedTaskPolicy=GraspGenPartPolicy
 
 def configure(controller,item):
+    controller.approach_backup = item.get('approach_backup', False)
+    controller.observation_protocol = item.get('observation_protocol')
+    if controller.observation_protocol == 'random_nbv':
+        controller.random_view_key = (item['case_id'], item['backend_seed'])
+    if controller.observation_protocol == 'gcn':
+        from active_grasp.gcn_ranker import GCNRanker
+        if not hasattr(controller, 'gcn_ranker'):
+            controller.gcn_ranker = GCNRanker()
+        controller.gcn_ranker.seed = item['run_seed']
+    controller.arc_sign = item.get('arc_sign', 1)
     controller.configure_motion_objective(MotionCostConfig(**item['motion_objective']))
     controller.configure_collision_profile('observed_geometry_only')
     controller.configure_grasp_execution('activegrasp')
@@ -23,6 +33,8 @@ def configure(controller,item):
     controller.motion_feasibility=item.get('motion_feasibility',False)
     controller.pregrasp_hand_check=item.get('pregrasp_hand_check',False)
     controller.pregrasp_route_repair=item.get('pregrasp_route_repair',False)
+    controller.check_final_approach=item.get('check_final_approach',False)
+    controller.reasoned_recovery=item.get('reasoned_recovery',False)
     controller.arm_configurations=item.get('arm_configurations',False)
     controller.candidate_screening=item.get('candidate_screening',False)
     controller.balanced_search=item.get('balanced_search',False)

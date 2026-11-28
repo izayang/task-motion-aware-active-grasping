@@ -1,0 +1,341 @@
+{
+  "pairs": 60,
+  "layouts": 30,
+  "arms": {
+    "combined": {
+      "task": 39,
+      "clean": 17,
+      "seconds": 20.0800224433362,
+      "meters": 0.7430273783948386,
+      "view_planning_s": 0.4914448300997416,
+      "view_ik_solved_paths": 121,
+      "triggered": 5,
+      "switched": 1
+    },
+    "focused": {
+      "task": 38,
+      "clean": 19,
+      "seconds": 22.807084216961325,
+      "meters": 0.7548115850676674,
+      "view_planning_s": 3.5403822898864745,
+      "view_ik_solved_paths": 2670,
+      "triggered": 0,
+      "switched": 0
+    },
+    "lazy": {
+      "task": 43,
+      "clean": 12,
+      "seconds": 20.69269831099858,
+      "meters": 0.7269889248870692,
+      "view_planning_s": 0.4946536382039388,
+      "view_ik_solved_paths": 124,
+      "triggered": 0,
+      "switched": 0
+    },
+    "random_nbv": {
+      "task": 37,
+      "clean": 15,
+      "seconds": 19.090442147728755,
+      "meters": 0.6836680564997126,
+      "view_planning_s": 0.5066342075665792,
+      "view_ik_solved_paths": 135,
+      "triggered": 0,
+      "switched": 0
+    }
+  },
+  "contrasts": {
+    "lazy minus focused": {
+      "task": {
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.0,
+          0.18333333333333332
+        ]
+      },
+      "clean": {
+        "delta": -0.11666666666666667,
+        "ci95": [
+          -0.23333333333333334,
+          -0.016666666666666666
+        ]
+      },
+      "seconds": {
+        "delta": -2.114385905962748,
+        "ci95": [
+          -3.2099737996946107,
+          -1.174461552545545
+        ]
+      },
+      "meters": {
+        "delta": -0.02782266018059816,
+        "ci95": [
+          -0.13473106374026034,
+          0.06617387909831371
+        ]
+      },
+      "view_planning_s": {
+        "delta": -3.045728651682536,
+        "ci95": [
+          -3.85113360285759,
+          -2.4191313053170838
+        ]
+      },
+      "view_ik_solved_paths": {
+        "delta": -42.43333333333333,
+        "ci95": [
+          -52.666666666666664,
+          -34.199583333333344
+        ]
+      },
+      "triggered": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "switched": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "combined minus lazy": {
+      "task": {
+        "delta": -0.06666666666666667,
+        "ci95": [
+          -0.18333333333333332,
+          0.03333333333333333
+        ]
+      },
+      "clean": {
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.016666666666666666,
+          0.15
+        ]
+      },
+      "seconds": {
+        "delta": -0.612675867662377,
+        "ci95": [
+          -1.4622465738174892,
+          0.4224099544199996
+        ]
+      },
+      "meters": {
+        "delta": 0.01603845350776917,
+        "ci95": [
+          -0.0613496471367518,
+          0.0912310795080869
+        ]
+      },
+      "view_planning_s": {
+        "delta": -0.0032088081041971844,
+        "ci95": [
+          -0.04425086309512456,
+          0.04280323068300878
+        ]
+      },
+      "view_ik_solved_paths": {
+        "delta": -0.05,
+        "ci95": [
+          -0.23333333333333334,
+          0.13333333333333333
+        ]
+      },
+      "triggered": {
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.016666666666666666,
+          0.15
+        ]
+      },
+      "switched": {
+        "delta": 0.016666666666666666,
+        "ci95": [
+          0.0,
+          0.05
+        ]
+      }
+    },
+    "combined minus focused": {
+      "task": {
+        "delta": 0.016666666666666666,
+        "ci95": [
+          -0.05,
+          0.08333333333333333
+        ]
+      },
+      "clean": {
+        "delta": -0.03333333333333333,
+        "ci95": [
+          -0.13333333333333333,
+          0.05
+        ]
+      },
+      "seconds": {
+        "delta": -2.727061773625125,
+        "ci95": [
+          -4.046305804629568,
+          -1.3813129521666756
+        ]
+      },
+      "meters": {
+        "delta": -0.011784206672828978,
+        "ci95": [
+          -0.09253784221398097,
+          0.06900420642246331
+        ]
+      },
+      "view_planning_s": {
+        "delta": -3.048937459786733,
+        "ci95": [
+          -3.8693628522753714,
+          -2.416944477657477
+        ]
+      },
+      "view_ik_solved_paths": {
+        "delta": -42.483333333333334,
+        "ci95": [
+          -52.817083333333336,
+          -34.18333333333333
+        ]
+      },
+      "triggered": {
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.016666666666666666,
+          0.15
+        ]
+      },
+      "switched": {
+        "delta": 0.016666666666666666,
+        "ci95": [
+          0.0,
+          0.05
+        ]
+      }
+    },
+    "combined minus random_nbv": {
+      "task": {
+        "delta": 0.03333333333333333,
+        "ci95": [
+          -0.08333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "clean": {
+        "delta": 0.03333333333333333,
+        "ci95": [
+          -0.08333333333333333,
+          0.15
+        ]
+      },
+      "seconds": {
+        "delta": 0.9895802956074476,
+        "ci95": [
+          -0.5249316093656428,
+          2.679628297081216
+        ]
+      },
+      "meters": {
+        "delta": 0.059359321895125834,
+        "ci95": [
+          -0.022840294137096873,
+          0.16040165831874967
+        ]
+      },
+      "view_planning_s": {
+        "delta": -0.015189377466837566,
+        "ci95": [
+          -0.0754517012834549,
+          0.04547479321559269
+        ]
+      },
+      "view_ik_solved_paths": {
+        "delta": -0.23333333333333334,
+        "ci95": [
+          -0.5,
+          0.03333333333333333
+        ]
+      },
+      "triggered": {
+        "delta": 0.08333333333333333,
+        "ci95": [
+          0.016666666666666666,
+          0.15
+        ]
+      },
+      "switched": {
+        "delta": 0.016666666666666666,
+        "ci95": [
+          0.0,
+          0.05
+        ]
+      }
+    }
+  },
+  "g4_anchor_vs_batch3": {
+    "both_pass": 32,
+    "both_fail": 15,
+    "left_only": 6,
+    "right_only": 7
+  },
+  "transitions": {
+    "focused": {
+      "task_success": {
+        "both_pass": 33,
+        "both_fail": 16,
+        "left_only": 6,
+        "right_only": 5
+      },
+      "clean_task_success": {
+        "both_pass": 15,
+        "both_fail": 39,
+        "left_only": 2,
+        "right_only": 4
+      }
+    },
+    "lazy": {
+      "task_success": {
+        "both_pass": 35,
+        "both_fail": 13,
+        "left_only": 4,
+        "right_only": 8
+      },
+      "clean_task_success": {
+        "both_pass": 11,
+        "both_fail": 42,
+        "left_only": 6,
+        "right_only": 1
+      }
+    },
+    "random_nbv": {
+      "task_success": {
+        "both_pass": 31,
+        "both_fail": 15,
+        "left_only": 8,
+        "right_only": 6
+      },
+      "clean_task_success": {
+        "both_pass": 10,
+        "both_fail": 38,
+        "left_only": 7,
+        "right_only": 5
+      }
+    }
+  },
+  "promotion_gates": {
+    "lazy_saves_at_least_one_second": true,
+    "lazy_reduces_planner_calls": true,
+    "net_clean_gain_vs_lazy_at_least_two": true,
+    "net_clean_gain_vs_g4_at_least_two": false,
+    "task_loss_vs_g4_at_most_one": true,
+    "task_loss_vs_random_at_most_one": true,
+    "within_one_second_of_random": true,
+    "backup_used": true
+  },
+  "promote": false
+}

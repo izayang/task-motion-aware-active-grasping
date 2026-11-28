@@ -1,0 +1,74 @@
+{
+  "G4": {
+    "n": 60,
+    "original": 38,
+    "repeat": 44,
+    "max_joint_rad": 0.0,
+    "max_position_mm": 0.058795001833301906,
+    "both_success": 33,
+    "both_fail": 11,
+    "new_only": 11,
+    "old_only": 5,
+    "old_failures_resolved": {
+      "pregrasp_execution_failed": 2,
+      "observed_transit_unresolved": 5,
+      "approach_execution_failed": 3,
+      "candidate_recovery_time_limit": 1
+    }
+  },
+  "G2": {
+    "n": 60,
+    "original": 38,
+    "repeat": 43,
+    "max_joint_rad": 0.0,
+    "max_position_mm": 0.044725263250353336,
+    "both_success": 35,
+    "both_fail": 14,
+    "new_only": 8,
+    "old_only": 3,
+    "old_failures_resolved": {
+      "failed": 3,
+      "retreat_replan_failed": 1,
+      "observed_transit_unresolved": 3,
+      "succeeded": 1
+    }
+  },
+  "nonclean_correct": {
+    "n": 29,
+    "objects": {
+      "occluder": 27,
+      "table": 6
+    },
+    "median_peak_N": 33.19778094318793,
+    "median_mm": 7.769696167165996,
+    "falls": [
+      {
+        "case": 244,
+        "stage": "1",
+        "trial": 97,
+        "objects": [
+          "occluder",
+          "table"
+        ],
+        "peak": 18191.410158044095,
+        "mm": 66240.96514917581,
+        "drop": [
+          1
+        ]
+      },
+      {
+        "case": 362,
+        "stage": "2",
+        "trial": 138,
+        "objects": [
+          "occluder"
+        ],
+        "peak": 7796.216780761155,
+        "mm": 38582.672150235456,
+        "drop": [
+          2
+        ]
+      }
+    ]
+  }
+}

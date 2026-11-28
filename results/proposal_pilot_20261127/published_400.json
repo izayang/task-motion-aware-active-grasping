@@ -1,0 +1,56 @@
+{
+  "methods": {
+    "geometry": {
+      "trials": 400,
+      "pickups": 303,
+      "pickups_without_obstacle_contact": 137,
+      "part_success": null
+    },
+    "region": {
+      "trials": 400,
+      "pickups": 297,
+      "pickups_without_obstacle_contact": 128,
+      "part_success": null
+    },
+    "focused": {
+      "trials": 400,
+      "pickups": 321,
+      "pickups_without_obstacle_contact": 141,
+      "part_success": null
+    },
+    "coupled": {
+      "trials": 400,
+      "pickups": 301,
+      "pickups_without_obstacle_contact": 134,
+      "part_success": null
+    }
+  },
+  "focused_minus_geometry": {
+    "pickups": {
+      "n": 400,
+      "first_only": 39,
+      "second_only": 21,
+      "both": 282,
+      "neither": 58,
+      "difference": 0.045,
+      "paired_bootstrap95": [
+        0.0075,
+        0.0825
+      ]
+    },
+    "pickups_without_obstacle_contact": {
+      "n": 400,
+      "first_only": 37,
+      "second_only": 33,
+      "both": 104,
+      "neither": 226,
+      "difference": 0.01,
+      "paired_bootstrap95": [
+        -0.03,
+        0.05
+      ]
+    }
+  },
+  "cases_sha256": "0b2a67b13ff00acea2e0b6037ef5369d63dd15d73cf04a3a7d6f7124145367c2",
+  "reason_for_missing_part_outcome": "Published per-case data omit target-face and per-finger force histories."
+}

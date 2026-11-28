@@ -1,0 +1,418 @@
+{
+  "total": 52,
+  "cohorts": {
+    "instruction": 6,
+    "repeat": 4,
+    "paired": 42
+  },
+  "paired_arms": {
+    "final_approach": {
+      "n": 6,
+      "physical": 3,
+      "part_success": 3,
+      "task_success": 3,
+      "clean_task_success": 3,
+      "final_checks": 18,
+      "final_checks_blocked": 4,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 0,
+      "mean_task_s": 31.469322680311354,
+      "mean_observation_m": 1.3653046603292445,
+      "mean_joint_rad": 7.470135933660891,
+      "views_mean": 41.333333333333336,
+      "recovery_decisions": {}
+    },
+    "focused_0": {
+      "n": 6,
+      "physical": 3,
+      "part_success": 3,
+      "task_success": 3,
+      "clean_task_success": 1,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 2,
+      "mean_task_s": 31.685853878007038,
+      "mean_observation_m": 1.3252757468897554,
+      "mean_joint_rad": 7.285417336967726,
+      "views_mean": 41.833333333333336,
+      "recovery_decisions": {}
+    },
+    "focused_025": {
+      "n": 6,
+      "physical": 3,
+      "part_success": 3,
+      "task_success": 3,
+      "clean_task_success": 0,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 2,
+      "mean_task_s": 30.110724488321768,
+      "mean_observation_m": 1.0977186479290104,
+      "mean_joint_rad": 6.846396081625759,
+      "views_mean": 37.833333333333336,
+      "recovery_decisions": {}
+    },
+    "geometry_0": {
+      "n": 6,
+      "physical": 2,
+      "part_success": 2,
+      "task_success": 2,
+      "clean_task_success": 1,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 1,
+      "mean_task_s": 31.198512613171868,
+      "mean_observation_m": 1.2029232814292166,
+      "mean_joint_rad": 6.090354434513203,
+      "views_mean": 45.666666666666664,
+      "recovery_decisions": {}
+    },
+    "geometry_025": {
+      "n": 6,
+      "physical": 1,
+      "part_success": 1,
+      "task_success": 1,
+      "clean_task_success": 0,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 0,
+      "mean_task_s": 29.056394437667524,
+      "mean_observation_m": 1.135132199465301,
+      "mean_joint_rad": 5.501468267706006,
+      "views_mean": 43.333333333333336,
+      "recovery_decisions": {}
+    },
+    "original": {
+      "n": 6,
+      "physical": 2,
+      "part_success": 0,
+      "task_success": 0,
+      "clean_task_success": 0,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 1,
+      "mean_task_s": 27.509809922174707,
+      "mean_observation_m": 0.8197459035792674,
+      "mean_joint_rad": 3.9660691477445487,
+      "views_mean": 53.833333333333336,
+      "recovery_decisions": {}
+    },
+    "reasoned_recovery": {
+      "n": 6,
+      "physical": 2,
+      "part_success": 2,
+      "task_success": 2,
+      "clean_task_success": 0,
+      "final_checks": 0,
+      "final_checks_blocked": 0,
+      "approach_rechecks": 0,
+      "approach_rechecks_blocked": 0,
+      "obstacle_contact": 3,
+      "mean_task_s": 30.14432048299932,
+      "mean_observation_m": 1.1993859649080407,
+      "mean_joint_rad": 7.041980871006541,
+      "views_mean": 41,
+      "recovery_decisions": {
+        "validate_alternative_now": 1,
+        "seek_alternative_grasp": 1
+      }
+    }
+  },
+  "contrasts": {
+    "focused_025__geometry_025": {
+      "physical": {
+        "n": 6,
+        "first_only": 2,
+        "second_only": 0,
+        "both": 1,
+        "neither": 3,
+        "difference": 0.3333333333333333
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 2,
+        "second_only": 0,
+        "both": 1,
+        "neither": 3,
+        "difference": 0.3333333333333333
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 0,
+        "neither": 6,
+        "difference": 0.0
+      }
+    },
+    "focused_0__geometry_0": {
+      "physical": {
+        "n": 6,
+        "first_only": 1,
+        "second_only": 0,
+        "both": 2,
+        "neither": 3,
+        "difference": 0.16666666666666666
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 1,
+        "second_only": 0,
+        "both": 2,
+        "neither": 3,
+        "difference": 0.16666666666666666
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 1,
+        "second_only": 1,
+        "both": 0,
+        "neither": 4,
+        "difference": 0.0
+      }
+    },
+    "focused_025__focused_0": {
+      "physical": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 3,
+        "neither": 3,
+        "difference": 0.0
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 3,
+        "neither": 3,
+        "difference": 0.0
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 0,
+        "neither": 5,
+        "difference": -0.16666666666666666
+      }
+    },
+    "geometry_025__geometry_0": {
+      "physical": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 1,
+        "neither": 4,
+        "difference": -0.16666666666666666
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 1,
+        "neither": 4,
+        "difference": -0.16666666666666666
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 0,
+        "neither": 5,
+        "difference": -0.16666666666666666
+      }
+    },
+    "focused_025__original": {
+      "physical": {
+        "n": 6,
+        "first_only": 1,
+        "second_only": 0,
+        "both": 2,
+        "neither": 3,
+        "difference": 0.16666666666666666
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 3,
+        "second_only": 0,
+        "both": 0,
+        "neither": 3,
+        "difference": 0.5
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 0,
+        "neither": 6,
+        "difference": 0.0
+      }
+    },
+    "reasoned_recovery__focused_025": {
+      "physical": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 2,
+        "neither": 3,
+        "difference": -0.16666666666666666
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 1,
+        "both": 2,
+        "neither": 3,
+        "difference": -0.16666666666666666
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 0,
+        "neither": 6,
+        "difference": 0.0
+      }
+    },
+    "final_approach__focused_025": {
+      "physical": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 3,
+        "neither": 3,
+        "difference": 0.0
+      },
+      "task_success": {
+        "n": 6,
+        "first_only": 0,
+        "second_only": 0,
+        "both": 3,
+        "neither": 3,
+        "difference": 0.0
+      },
+      "clean_task_success": {
+        "n": 6,
+        "first_only": 3,
+        "second_only": 0,
+        "both": 0,
+        "neither": 3,
+        "difference": 0.5
+      }
+    }
+  },
+  "max_pairwise_reset_error": {
+    "object_m": 7.982403167859765e-06,
+    "object_deg": 0.015778265439998527,
+    "joint_rad": 0.0
+  },
+  "plan_sha256": "1be4c814b0f86d10dda9d30ac3d8bf63f396e8461547f2f1df6557f336c6eb09",
+  "evaluation_protocol": "part_contact_v3_finger_scale_dominant",
+  "project_base_commit": "3bc7cfcd273dab02629aeff19af9e4326e5ee7fd",
+  "seed": 20261127,
+  "repeats": [
+    {
+      "case": 191,
+      "arm": "reasoned_recovery",
+      "paired_trial": 14,
+      "repeat_trial": 4,
+      "same_physical": true,
+      "same_task": true,
+      "task_s_difference": -0.6819619269808754
+    },
+    {
+      "case": 191,
+      "arm": "focused_025",
+      "paired_trial": 15,
+      "repeat_trial": 9,
+      "same_physical": true,
+      "same_task": true,
+      "task_s_difference": -0.5494684979785234
+    },
+    {
+      "case": 349,
+      "arm": "focused_025",
+      "paired_trial": 30,
+      "repeat_trial": 31,
+      "same_physical": true,
+      "same_task": true,
+      "task_s_difference": 0.3303756529930979
+    },
+    {
+      "case": 349,
+      "arm": "reasoned_recovery",
+      "paired_trial": 35,
+      "repeat_trial": 38,
+      "same_physical": true,
+      "same_task": true,
+      "task_s_difference": 1.6681845159619115
+    }
+  ],
+  "validation": {
+    "source_entries_verified": 194,
+    "upstream_activegrasp_commit": "f48c5e76f16951f92881fa23b4fa94867afaf664",
+    "raw_physics_rate_hz": 60,
+    "completed_trials": 52,
+    "physics_frames": 96928,
+    "compute": {
+      "torch": "2.7.1+cu128",
+      "cuda_available": true
+    }
+  },
+  "layout_visibility": {
+    "pilot_191_025_mug": {
+      "visible_pixels": 640,
+      "reference_pixels": 1301,
+      "occlusion": 0.5080707148347425,
+      "source_trial": 1,
+      "parent_band": "light"
+    },
+    "pilot_203_025_mug": {
+      "visible_pixels": 787,
+      "reference_pixels": 1356,
+      "occlusion": 0.4196165191740413,
+      "source_trial": 16,
+      "parent_band": "moderate"
+    },
+    "pilot_219_025_mug": {
+      "visible_pixels": 761,
+      "reference_pixels": 1317,
+      "occlusion": 0.422171602126044,
+      "source_trial": 23,
+      "parent_band": "heavy"
+    },
+    "pilot_349_polyhaven_wooden_spoon": {
+      "visible_pixels": 980,
+      "reference_pixels": 1198,
+      "occlusion": 0.1819699499165276,
+      "source_trial": 30,
+      "parent_band": "light"
+    },
+    "pilot_352_polyhaven_wooden_spoon": {
+      "visible_pixels": 611,
+      "reference_pixels": 1153,
+      "occlusion": 0.4700780572419775,
+      "source_trial": 39,
+      "parent_band": "moderate"
+    },
+    "pilot_366_polyhaven_wooden_spoon": {
+      "visible_pixels": 274,
+      "reference_pixels": 1311,
+      "occlusion": 0.7909992372234935,
+      "source_trial": 46,
+      "parent_band": "heavy"
+    }
+  }
+}

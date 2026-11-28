@@ -125,6 +125,17 @@ def check_transit(controller, joints):
     return check
 
 
+def check_final_approach(controller, trajectory):
+    """Check all links against measured non-target surfaces along the approach."""
+    points = obstacle_map(controller).surfaces(controller.policy)
+    joints = [point.positions for point in trajectory.joint_trajectory.points]
+    check=controller.camera_safety().check(points, joints, padding=0.)
+    if check['blocked'] and getattr(controller,'strict_rejection_dir',None) is not None:
+        from .strict_recording import store_rejection
+        check['snapshot']=store_rejection(controller,trajectory,points,check)
+    return check
+
+
 def plan_observed_lift(controller, goal, start):
     """Use the SAME contact tolerance for lifting as for pregrasp transit.
 

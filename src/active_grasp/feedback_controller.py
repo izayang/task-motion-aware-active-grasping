@@ -12,6 +12,7 @@ import trimesh
 from moveit_msgs.srv import GetStateValidity,GetPositionFK
 from robot_helpers.ros.moveit import create_collision_object_from_mesh
 from robot_helpers.spatial import Transform
+from . import observation_protocol
 from .controller import ViewHalfSphere
 from .planned_camera import PlannedCameraController
 from .grasp_validation import GraspValidation
@@ -151,6 +152,8 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         if recovery_stop:self.stop_reason=recovery_stop
         if len(self.policy.views)>=self.policy.max_views:self.stop_reason='maximum_observations'
         elif time.monotonic()-self.search_start>=self.search_wall_limit:self.stop_reason='search_wall_limit'
+        if getattr(self, 'defer_grasp', False) and self.stop_reason == 'quality_history_stable':
+            self.stop_reason = None
         if len(self.policy.views)>previous:
             self.observation_trace[-1].update(stable_candidates=len(self.policy.stable_candidates()),
                 validation_eligible=bool(self.eligible_candidates()),feedback_cooldown_until=self.validation_after)
@@ -213,6 +216,8 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
     def search_prepared_grasp(self,bbox):
         self.view_sphere=ViewHalfSphere(bbox,self.min_z_dist)
         self.policy.activate(bbox,self.view_sphere)
+        self.fixed_route = None
+        self.defer_grasp = getattr(self, 'observation_protocol', None) == 'fixed_full'
         self.search_start=time.monotonic();self.last_depth_stamp=None
         self.phase_callback('observation')
         try:
@@ -244,6 +249,9 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 deadline=getattr(self,'candidate_recovery_deadline',None)
                 if deadline is not None and time.monotonic()>=deadline:
                     self.stop_reason='candidate_recovery_time_limit';return None
+                if getattr(self, 'observation_protocol', None) in ('stationary', 'fixed_full', 'fixed_early'):
+                    observation_protocol.step(self)
+                    continue
                 if len(self.path_decisions)>=self.max_decisions:
                     self.stop_reason='maximum_decisions';return None
                 _,pose,q=self.get_state();p=self.policy
@@ -251,27 +259,64 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 views=[v for v in views if np.linalg.norm(v.translation-pose.translation)>.025
                        or (v.rotation*pose.rotation.inv()).magnitude()>.12]
                 if not views:self.stop_reason='no_distinct_ik_view';return None
-                geometry,task,field=p.gains(views)
-                base_gain=task if p.weighted else geometry
-                corridor=corridor_view_gains(p,views,self.unknown_points) if self.recovery else np.zeros(len(views))
-                gains=np.asarray(base_gain,float)
-                if corridor.sum()>0:
-                    gains=.5*gains/max(gains.sum(),1e-12)+.5*corridor/corridor.sum()
-                self.phase_callback('view_planning')
-                map_log=self.refresh_observed_scene()
-                trajectories,paths=self.plan_ranked_views(views,q,gains)
-                deadline=getattr(self,'candidate_recovery_deadline',None)
-                if deadline is not None and time.monotonic()>=deadline:
-                    self.stop_reason='candidate_recovery_time_limit';return None
-                gains,information_log=self.information_for_paths(views,paths,gains,geometry,field)
-                scores,chosen,objective_log=self.rank_planned_views(gains,paths)
-                row=dict(decision=len(self.path_decisions),frame=len(p.views),geometry_gains=geometry.tolist(),
-                    task_gains=task.tolist(),field=field,paths=paths,chosen=chosen,map=map_log,
-                    view_objective=objective_log,
-                    path_information=information_log,
-                    scores=[float(x) if np.isfinite(x) else None for x in scores],
-                    corridor_gains=corridor.tolist(),corridor_recovery_weight=.5 if corridor.sum()>0 else 0.,
-                    poses=[v.as_matrix().tolist() for v in views])
+                if getattr(self, 'observation_protocol', None) in ('random_nbv', 'lazy_g4'):
+                    from .random_nbv import plan_random_view
+                    if self.observation_protocol == 'lazy_g4':
+                        from .lazy_contact_view import cheap_view_order
+                        scoring_start = time.perf_counter()
+                        geometry, task, _ = p.gains(views)
+                        gain = task if p.weighted else geometry
+                        corridor = corridor_view_gains(p, views, self.unknown_points) if self.recovery else None
+                        order, objective = cheap_view_order(pose.translation, [v.translation for v in views], gain, corridor)
+                        objective['order_wall_s'] = time.perf_counter() - scoring_start
+                        trajectories, row = plan_random_view(self, views, q, order, objective)
+                    else:
+                        trajectories, row = plan_random_view(self, views, q)
+                    chosen = row['chosen']
+                    now = time.monotonic()
+                    if now >= self.search_start + self.search_wall_limit:
+                        self.path_decisions.append(row)
+                        self.stop_reason = 'search_wall_limit'
+                        return None
+                    if deadline is not None and now >= deadline:
+                        self.path_decisions.append(row)
+                        self.stop_reason = 'candidate_recovery_time_limit'
+                        return None
+                else:
+                    external = getattr(self, 'observation_protocol', None) == 'gcn'
+                    if external:
+                        gains, field = self.gcn_ranker.score(p, views)
+                        if gains is None:
+                            self.feedback_trace.append(dict(frame=len(p.views), gcn=field))
+                            self.stop_reason = 'gcn_no_rankable_field'
+                            return None
+                        geometry = corridor = np.zeros(len(views))
+                        task = gains
+                    else:
+                        geometry,task,field=p.gains(views)
+                        base_gain=task if p.weighted else geometry
+                        corridor=corridor_view_gains(p,views,self.unknown_points) if self.recovery else np.zeros(len(views))
+                        gains=np.asarray(base_gain,float)
+                        if corridor.sum()>0:
+                            gains=.5*gains/max(gains.sum(),1e-12)+.5*corridor/corridor.sum()
+                    self.phase_callback('view_planning')
+                    map_log=self.refresh_observed_scene()
+                    trajectories,paths=self.plan_ranked_views(views,q,gains)
+                    deadline=getattr(self,'candidate_recovery_deadline',None)
+                    if deadline is not None and time.monotonic()>=deadline:
+                        self.stop_reason='candidate_recovery_time_limit';return None
+                    if external:
+                        information_log = dict(method='gcngrasp_vp_shared_views')
+                    else:
+                        gains,information_log=self.information_for_paths(views,paths,gains,geometry,field)
+                    scores,chosen,objective_log=self.rank_planned_views(gains,paths)
+                    row=dict(decision=len(self.path_decisions),frame=len(p.views),geometry_gains=geometry.tolist(),
+                        task_gains=task.tolist(),field=field,paths=paths,chosen=chosen,map=map_log,
+                        view_objective=objective_log,
+                        path_information=information_log,
+                        scores=[float(x) if np.isfinite(x) else None for x in scores],
+                        corridor_gains=corridor.tolist(),corridor_recovery_weight=.5 if corridor.sum()>0 else 0.,
+                        poses=[v.as_matrix().tolist() for v in views])
                 self.path_decisions.append(row)
                 if chosen is None:self.stop_reason='no_collision_free_view_path';return None
                 p.x_d=views[chosen];self.phase_callback('observation_motion')

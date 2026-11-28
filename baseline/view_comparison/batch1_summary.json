@@ -1,0 +1,354 @@
+{
+  "reset_deviation_from_first_arm": {
+    "max_joint_rad": 0.0,
+    "max_object_m": 5.8795001833301904e-05,
+    "max_object_deg": 0.07946287463647685
+  },
+  "arms": {
+    "stationary": {
+      "n": 30,
+      "physical": 11,
+      "part_success": 11,
+      "task_success": 11,
+      "clean_task_success": 6,
+      "observation_m": 0.0016047071890312086,
+      "task_s": 23.412655824927302,
+      "requests": 0.0,
+      "view_frames": 35.43333333333333,
+      "frames_at_cap": 9,
+      "stops": {
+        "succeeded": 11,
+        "candidate_recovery_time_limit": 1,
+        "failed": 2,
+        "maximum_observations": 9,
+        "approach_execution_failed": 4,
+        "observed_transit_unresolved": 3
+      }
+    },
+    "fixed_early": {
+      "n": 30,
+      "physical": 18,
+      "part_success": 17,
+      "task_success": 17,
+      "clean_task_success": 7,
+      "observation_m": 0.5266556889311599,
+      "task_s": 21.658856422927542,
+      "requests": 2.466666666666667,
+      "view_frames": 28.0,
+      "frames_at_cap": 3,
+      "stops": {
+        "succeeded": 18,
+        "observed_transit_unresolved": 6,
+        "failed": 3,
+        "maximum_observations": 3
+      },
+      "waypoints": {
+        "completed": 43,
+        "skipped": 5,
+        "interrupted": 31,
+        "unattempted": 11
+      },
+      "waypoint_skip_causes": {
+        "no_plan": 5
+      }
+    },
+    "fixed_full": {
+      "n": 30,
+      "physical": 20,
+      "part_success": 20,
+      "task_success": 20,
+      "clean_task_success": 9,
+      "observation_m": 0.9456973926322327,
+      "task_s": 29.540294480504237,
+      "requests": 2.8333333333333335,
+      "view_frames": 45.266666666666666,
+      "frames_at_cap": 4,
+      "stops": {
+        "succeeded": 20,
+        "failed": 2,
+        "observed_transit_unresolved": 3,
+        "maximum_observations": 4,
+        "pregrasp_execution_failed": 1
+      },
+      "waypoints": {
+        "completed": 85,
+        "skipped": 5,
+        "interrupted": 0,
+        "unattempted": 0
+      },
+      "waypoint_skip_causes": {
+        "no_plan": 5
+      }
+    },
+    "focused": {
+      "n": 30,
+      "physical": 22,
+      "part_success": 21,
+      "task_success": 21,
+      "clean_task_success": 9,
+      "observation_m": 0.7046751181348943,
+      "task_s": 23.175651167602823,
+      "requests": 1.9666666666666666,
+      "view_frames": 26.466666666666665,
+      "frames_at_cap": 2,
+      "stops": {
+        "succeeded": 22,
+        "observed_transit_unresolved": 4,
+        "maximum_observations": 2,
+        "pregrasp_execution_failed": 1,
+        "candidate_recovery_time_limit": 1
+      }
+    },
+    "geometry": {
+      "n": 30,
+      "physical": 22,
+      "part_success": 22,
+      "task_success": 22,
+      "clean_task_success": 12,
+      "observation_m": 0.7157294004669531,
+      "task_s": 22.849301104433835,
+      "requests": 1.9,
+      "view_frames": 23.733333333333334,
+      "frames_at_cap": 1,
+      "stops": {
+        "succeeded": 22,
+        "observed_transit_unresolved": 3,
+        "pregrasp_execution_failed": 2,
+        "failed": 1,
+        "candidate_recovery_time_limit": 1,
+        "maximum_observations": 1
+      }
+    },
+    "region": {
+      "n": 30,
+      "physical": 20,
+      "part_success": 20,
+      "task_success": 20,
+      "clean_task_success": 7,
+      "observation_m": 0.7769481760270913,
+      "task_s": 23.42637507993301,
+      "requests": 2.1333333333333333,
+      "view_frames": 25.433333333333334,
+      "frames_at_cap": 2,
+      "stops": {
+        "succeeded": 20,
+        "candidate_recovery_time_limit": 1,
+        "pregrasp_execution_failed": 1,
+        "observed_transit_unresolved": 6,
+        "maximum_observations": 2
+      }
+    }
+  },
+  "pairs": {
+    "focused-stationary": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 11,
+      "losses": 1,
+      "ties": 18,
+      "task_success": {
+        "difference": 0.3333333333333333,
+        "layout_bootstrap_ci95": [
+          0.13333333333333333,
+          0.5333333333333333
+        ]
+      },
+      "observation_m": {
+        "difference": 0.7030704109458631,
+        "layout_bootstrap_ci95": [
+          0.560692999346266,
+          0.8715455300044311
+        ]
+      },
+      "requests": {
+        "difference": 1.9666666666666666,
+        "layout_bootstrap_ci95": [
+          1.5666666666666667,
+          2.4
+        ]
+      },
+      "task_s": {
+        "difference": -0.23700465732448114,
+        "layout_bootstrap_ci95": [
+          -3.690357663505662,
+          3.297323073524749
+        ]
+      }
+    },
+    "fixed_early-fixed_full": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 1,
+      "losses": 4,
+      "ties": 25,
+      "task_success": {
+        "difference": -0.1,
+        "layout_bootstrap_ci95": [
+          -0.23333333333333334,
+          0.03333333333333333
+        ]
+      },
+      "observation_m": {
+        "difference": -0.4190417037010729,
+        "layout_bootstrap_ci95": [
+          -0.569841766479661,
+          -0.28754978209666354
+        ]
+      },
+      "requests": {
+        "difference": -0.36666666666666664,
+        "layout_bootstrap_ci95": [
+          -0.5333333333333333,
+          -0.2
+        ]
+      },
+      "task_s": {
+        "difference": -7.881438057576694,
+        "layout_bootstrap_ci95": [
+          -10.336491226002739,
+          -5.523539645865431
+        ]
+      }
+    },
+    "focused-fixed_early": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 5,
+      "losses": 1,
+      "ties": 24,
+      "task_success": {
+        "difference": 0.13333333333333333,
+        "layout_bootstrap_ci95": [
+          0.0,
+          0.3
+        ]
+      },
+      "observation_m": {
+        "difference": 0.1780194292037346,
+        "layout_bootstrap_ci95": [
+          0.031194210926806586,
+          0.34517506379655827
+        ]
+      },
+      "requests": {
+        "difference": -0.5,
+        "layout_bootstrap_ci95": [
+          -0.8666666666666667,
+          -0.1
+        ]
+      },
+      "task_s": {
+        "difference": 1.5167947446752805,
+        "layout_bootstrap_ci95": [
+          -2.0276385044154206,
+          4.791055947852582
+        ]
+      }
+    },
+    "focused-geometry": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 1,
+      "losses": 2,
+      "ties": 27,
+      "task_success": {
+        "difference": -0.03333333333333333,
+        "layout_bootstrap_ci95": [
+          -0.13333333333333333,
+          0.06666666666666667
+        ]
+      },
+      "observation_m": {
+        "difference": -0.011054282332058714,
+        "layout_bootstrap_ci95": [
+          -0.15855774335355,
+          0.13239867651575113
+        ]
+      },
+      "requests": {
+        "difference": 0.06666666666666667,
+        "layout_bootstrap_ci95": [
+          -0.23333333333333334,
+          0.4
+        ]
+      },
+      "task_s": {
+        "difference": 0.326350063168987,
+        "layout_bootstrap_ci95": [
+          -2.0728800267941554,
+          2.7233899135673227
+        ]
+      }
+    },
+    "focused-region": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 3,
+      "losses": 2,
+      "ties": 25,
+      "task_success": {
+        "difference": 0.03333333333333333,
+        "layout_bootstrap_ci95": [
+          -0.1,
+          0.16666666666666666
+        ]
+      },
+      "observation_m": {
+        "difference": -0.07227305789219678,
+        "layout_bootstrap_ci95": [
+          -0.3111782661350591,
+          0.11070695182683796
+        ]
+      },
+      "requests": {
+        "difference": -0.16666666666666666,
+        "layout_bootstrap_ci95": [
+          -0.6333333333333333,
+          0.23333333333333334
+        ]
+      },
+      "task_s": {
+        "difference": -0.2507239123301891,
+        "layout_bootstrap_ci95": [
+          -4.17932937166348,
+          2.9141474580823465
+        ]
+      }
+    },
+    "focused-fixed_full": {
+      "n": 30,
+      "layouts": 30,
+      "wins": 4,
+      "losses": 3,
+      "ties": 23,
+      "task_success": {
+        "difference": 0.03333333333333333,
+        "layout_bootstrap_ci95": [
+          -0.13333333333333333,
+          0.2
+        ]
+      },
+      "observation_m": {
+        "difference": -0.2410222744973383,
+        "layout_bootstrap_ci95": [
+          -0.4681576459347854,
+          -0.007444891495078628
+        ]
+      },
+      "requests": {
+        "difference": -0.8666666666666667,
+        "layout_bootstrap_ci95": [
+          -1.2666666666666666,
+          -0.43333333333333335
+        ]
+      },
+      "task_s": {
+        "difference": -6.364643312901413,
+        "layout_bootstrap_ci95": [
+          -9.469417890862145,
+          -3.4645109991954777
+        ]
+      }
+    }
+  }
+}

@@ -63,6 +63,18 @@ def capture_physics(self):
                camera_link_xyz=p.getLinkState(self.arm.uid,11,computeForwardKinematics=1)[4],
                joints=[x[0] for x in p.getJointStates(self.arm.uid,range(p.getNumJoints(self.arm.uid)))],
                objects=[p.getBasePositionAndOrientation(u) for u in self.scene.object_uids],contacts=contacts)
+    if PLAN['trials'][trial].get('strict_audit') and (OUT/'capture.request').exists():
+        key=(OUT/'capture.request').read_text()
+        joints=p.getJointStates(self.arm.uid,range(p.getNumJoints(self.arm.uid)))
+        bodies=[self.arm.uid,self.scene.support_uid,*self.scene.object_uids]
+        state=dict(frame=frame,trial=trial+1,config=self.scene.scene,body_ids=bodies,
+                   poses=[p.getBasePositionAndOrientation(u) for u in bodies],
+                   velocities=[p.getBaseVelocity(u) for u in bodies],joint_velocities=[j[1] for j in joints],
+                   joint_names=[p.getJointInfo(self.arm.uid,j)[1].decode() for j in range(len(joints))])
+        p.saveBullet(str(OUT/(key+'.bullet')))
+        tmp=OUT/(key+'_state.tmp');tmp.write_text(json.dumps(state))
+        (OUT/'capture.request').unlink()
+        tmp.replace(OUT/(key+'_state.json'))
     physics_handle.write(json.dumps(frame,separators=(',',':'))+'\n')
     metadata[-1]['physics_frames']+=1
 

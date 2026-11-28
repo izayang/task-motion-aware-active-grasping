@@ -46,7 +46,12 @@ def main():
     if args.check_only:
         print('Verified',args.suite,len(fixture['trials']),'saved scenes and original assets');return
     if args.output is None:parser.error('--output is required unless --check-only')
-    out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    materialize(fixture, assets, args.output.resolve(), args.suite, args.method)
+
+
+def materialize(fixture, assets, out, suite, method=None, trial_overrides=None, gui=True):
+    """Register the actual scenes, sources and trial settings before running."""
+    out.mkdir(parents=True,exist_ok=False)
     # Relocate URDF mesh references without mutating the installed object models.
     relocated={}
     for name,xml in assets['normalized_urdf'].items():
@@ -60,30 +65,31 @@ def main():
     rows=copy.deepcopy(fixture['trials'])
     preset=json.loads((ROOT/'cfg/contact_regions/approach_repair.json').read_text())
     defaults=preset['runtime_overrides']
-    for row in rows:
+    for index, row in enumerate(rows):
         # Saved geometry, tasks, order and seeds stay fixed; the existing entry
         # point runs the current published configuration, not stale switches.
         row.update(defaults)
-        if args.method:
-            row.update(method=args.method,
-                       information='focused' if args.method=='coupled' else args.method,
-                       coupled_observation_action=args.method=='coupled')
+        if method:
+            row.update(method=method, information='focused' if method=='coupled' else method,
+                       coupled_observation_action=method=='coupled')
+        if trial_overrides is not None:
+            row.update(trial_overrides[index])
         scene=copy.deepcopy(fixture['scenes'][row['scene_id']])
         for obj in scene['objects']:
             name=obj['object_id'];obj['object_id']=relocated.get(name,str(ROOT/name))
         path=out/row['config'];path.write_text(yaml.safe_dump(scene))
         row['config']=str(path)
     plan={k:v for k,v in fixture.items() if k not in ('scenes','trials')}
-    plan.update(trials=rows,planned_trials=len(rows),experiment=preset['name']+' / '+args.suite,
+    plan.update(trials=rows,planned_trials=len(rows),experiment=preset['name']+' / '+suite,
         algorithm_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         algorithm_note='Runs the checked-out implementation with the saved trial parameters; does not switch Git versions.',
-        view_policy=args.method or defaults.get('method'),
+        view_policy='per_trial' if trial_overrides is not None else method or defaults.get('method'),
         case_execution_order=[r['case_id'] for r in rows])
     (out/'experiment_plan.json').write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
     launch=ET.parse(ROOT/'launch/env.launch')
     node=next(n for n in launch.iter('node') if n.get('name')=='bt_sim')
     node.set('launch-prefix',f'python {HERE}/record_adapter.py')
-    ET.SubElement(node,'param',name='gui',value='true',type='bool')
+    ET.SubElement(node,'param',name='gui',value=str(gui).lower(),type='bool')
     for param in list(launch.getroot()):
         if param.tag=='param' and param.get('name')=='/bt_sim/scene':launch.getroot().remove(param)
     ET.SubElement(launch.getroot(),'rosparam',command='load',file=str(HERE/'planner_alias.yaml'),ns='/move_group/planning_pipelines/ompl')
@@ -92,6 +98,8 @@ def main():
     # Capture the actual implementation used, including dirty source, so a run
     # cannot be mistaken for the historical reference merely by its Git HEAD.
     paths=set()
+    if trial_overrides is not None:
+        shutil.copyfile(ROOT/'cfg/contact_regions/evaluation.json',out/'evaluation_protocol.json')
     for directory in ['src/active_grasp','runtime','scripts/part_grasp','benchmarks/occlusion','cfg']:
         paths.update(p for p in (ROOT/directory).rglob('*') if p.is_file() and p.suffix in ('.py','.sh','.json','.npz','.yaml','.urdf'))
     paths.update(ROOT/name for name in assets['sha256'])
@@ -99,6 +107,8 @@ def main():
     hashes={os.path.relpath(p,ROOT):sha(p) for p in sorted(paths)}
     protocol=dict(source_sha256=hashes,plan_sha256=sha(out/'experiment_plan.json'),
         frozen_annotation_directory=str(HERE/'annotations'),reference_algorithm_commit=fixture['reference_algorithm_commit'])
+    if trial_overrides is not None:
+        protocol['evaluation_protocol_sha256']=sha(out/'evaluation_protocol.json')
     (out/'protocol.json').write_text(json.dumps(protocol,indent=2)+'\n')
     with zipfile.ZipFile(out/'registered_source.zip','w',zipfile.ZIP_DEFLATED) as archive:
         for name in hashes:archive.write(ROOT/name,name)

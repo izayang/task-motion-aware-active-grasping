@@ -1,0 +1,128 @@
+[
+  {
+    "mode": "stationary",
+    "case_id": 203,
+    "source": "outputs/baseline_preflight_20261127/trial_records.json",
+    "source_sha256": "283765028b1e339716b3e2243299e5a43a41469dd581a0b4351f4b80ee3d5947",
+    "frames": 80,
+    "unique_observation_stamps": 80,
+    "latest_depth_hash_count": 65,
+    "max_camera_displacement_m": 0.0020457292207200703,
+    "first_eligible_frame": 30,
+    "first_eligible_s": 7.354896783013828,
+    "max_observed_allowed_points": 64,
+    "stop_reason": "maximum_observations",
+    "route": []
+  },
+  {
+    "mode": "arc",
+    "case_id": 203,
+    "source": "outputs/baseline_preflight_20261127/trial_records.json",
+    "source_sha256": "283765028b1e339716b3e2243299e5a43a41469dd581a0b4351f4b80ee3d5947",
+    "frames": 80,
+    "unique_observation_stamps": 80,
+    "latest_depth_hash_count": 69,
+    "max_camera_displacement_m": 0.4110117791986744,
+    "first_eligible_frame": null,
+    "first_eligible_s": null,
+    "max_observed_allowed_points": 636,
+    "stop_reason": "maximum_observations",
+    "route": [
+      {
+        "phi": 225,
+        "feasible": true,
+        "frame": 1,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 180,
+        "feasible": true,
+        "frame": 18,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 135,
+        "feasible": true,
+        "frame": 50,
+        "success": false,
+        "blocked": false
+      }
+    ]
+  },
+  {
+    "mode": "arc_negative",
+    "case_id": 203,
+    "source": "outputs/baseline_preflight_20261127/short_arc/trial_records.json",
+    "source_sha256": "ec538b8f837865ce0bfff4c215aa4fbf7d13edf94f1a44635291cb55e6a5344c",
+    "frames": 43,
+    "unique_observation_stamps": 43,
+    "latest_depth_hash_count": 37,
+    "max_camera_displacement_m": 0.5608873427768009,
+    "first_eligible_frame": 28,
+    "first_eligible_s": 8.587498976034112,
+    "max_observed_allowed_points": 757,
+    "stop_reason": "development_route_complete",
+    "route": [
+      {
+        "phi": 180,
+        "feasible": true,
+        "frame": 1,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 135,
+        "feasible": true,
+        "frame": 13,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 90,
+        "feasible": true,
+        "frame": 27,
+        "success": true,
+        "blocked": false
+      }
+    ]
+  },
+  {
+    "mode": "arc_positive",
+    "case_id": 203,
+    "source": "outputs/baseline_preflight_20261127/short_arc/trial_records.json",
+    "source_sha256": "ec538b8f837865ce0bfff4c215aa4fbf7d13edf94f1a44635291cb55e6a5344c",
+    "frames": 44,
+    "unique_observation_stamps": 44,
+    "latest_depth_hash_count": 37,
+    "max_camera_displacement_m": 0.56462731821433,
+    "first_eligible_frame": 21,
+    "first_eligible_s": 6.1859755119658075,
+    "max_observed_allowed_points": 329,
+    "stop_reason": "development_route_complete",
+    "route": [
+      {
+        "phi": 180,
+        "feasible": true,
+        "frame": 1,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 225,
+        "feasible": true,
+        "frame": 11,
+        "success": true,
+        "blocked": false
+      },
+      {
+        "phi": 270,
+        "feasible": true,
+        "frame": 26,
+        "success": true,
+        "blocked": false
+      }
+    ]
+  }
+]

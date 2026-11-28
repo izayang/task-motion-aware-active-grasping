@@ -1,0 +1,3546 @@
+[
+  {
+    "trial": 1,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_025",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "unconstrained",
+    "angle_deg": 37.38040023094027,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 12,
+    "task_s": 19.104757433058694,
+    "observation_m": 0.3228140742703951,
+    "total_joint_rad": 4.730264994845583,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 12,
+      "first_ready_frame": 12,
+      "max_visible_part_pixels": 1993,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9658759236335754,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6528882849961519,
+      "first_candidate_s": 0.6528882849961519,
+      "first_eligible_s": 6.679044783988502,
+      "execution_entry_s": 7.273913145065308
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 12,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 25,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_01.jsonl",
+    "physics_sha256": "53a778f31786a06c4772e6fee64571ba5f6cc555abcdcfdfe8696335c45f34d9"
+  },
+  {
+    "trial": 2,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "original",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "top",
+    "angle_deg": 6.862078189669387,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 81,
+    "task_s": 33.18759242503438,
+    "observation_m": 0.9155158667376619,
+    "total_joint_rad": 4.288221120556687,
+    "milestones": {},
+    "result": "succeeded",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_02.jsonl",
+    "physics_sha256": "08356360b20ff396c4b50342b9b0db8c704bf4dfc41f028b298d2e0eab8b7e70"
+  },
+  {
+    "trial": 3,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "original",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 81,
+    "task_s": 21.72492848499678,
+    "observation_m": 0.9868994336732563,
+    "total_joint_rad": 3.894463940083652,
+    "milestones": {},
+    "result": "aborted",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_03.jsonl",
+    "physics_sha256": "a6fef49daecc8b8d4325284d19a72c618d5a15d74fa291fa904781c5f317ab25"
+  },
+  {
+    "trial": 4,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "reasoned_recovery",
+    "cohort": "repeat",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 34.30031569197308,
+    "observation_m": 2.103694974501491,
+    "total_joint_rad": 9.089430005984918,
+    "milestones": {
+      "first_visible_frame": 11,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 510,
+      "max_compatible_hypotheses": 4,
+      "max_compatible_quality": 0.5481482744216919,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.614685476000886,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_04.jsonl",
+    "physics_sha256": "283ae3b0be29e046f60f5ff9742f6999ff556e02ac476421509c0e9e95581ca5"
+  },
+  {
+    "trial": 5,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_025",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "side",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 21,
+    "task_s": 20.8440379560343,
+    "observation_m": 0.7506612439820155,
+    "total_joint_rad": 3.170457304401052,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 20,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 4516,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.973602294921875,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6031078440137208,
+      "first_candidate_s": 0.6031078440137208,
+      "first_eligible_s": 12.82091617200058,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "retreat_plan_incomplete": 2,
+      "no_motion_plan_found": 1,
+      "pregrasp_obstacle_path_blocked": 1
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 91,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 2,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 88,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 67,
+            "result": "pregrasp_obstacle_path_blocked",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_05.jsonl",
+    "physics_sha256": "6aaec54de2cf6ddea27b3fe90a220ef80224b23bdb177b3e6642d51d1f5c6a44"
+  },
+  {
+    "trial": 6,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 33.749871359963436,
+    "observation_m": 2.13228211886007,
+    "total_joint_rad": 7.989614175134082,
+    "milestones": {
+      "first_visible_frame": 10,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 568,
+      "max_compatible_hypotheses": 44,
+      "max_compatible_quality": 0.732625424861908,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.823528644046746,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_06.jsonl",
+    "physics_sha256": "3866a3b22fe6f00cdcdbf26e51c6e7770b4877f6ed54ac827045bc07ae1bd5ca"
+  },
+  {
+    "trial": 7,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "original",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "side",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 81,
+    "task_s": 21.714546737028286,
+    "observation_m": 0.9357641683773301,
+    "total_joint_rad": 4.131650568845184,
+    "milestones": {},
+    "result": "aborted",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_07.jsonl",
+    "physics_sha256": "6c2e6c5eea2bdff7e950da07c841df0fabbfc2aba1640785bff97bf91cd5d43d"
+  },
+  {
+    "trial": 8,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 81,
+    "task_s": 21.715085314004682,
+    "observation_m": 0.959100906651623,
+    "total_joint_rad": 3.4777004950971397,
+    "milestones": {},
+    "result": "aborted",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_08.jsonl",
+    "physics_sha256": "78975ee03ea7249e0dddd21790d38f90fad50af123bb0a6ca13304a2ec7a9535"
+  },
+  {
+    "trial": 9,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_025",
+    "cohort": "repeat",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 34.151735302992165,
+    "observation_m": 2.2140423656004415,
+    "total_joint_rad": 8.184412864168985,
+    "milestones": {
+      "first_visible_frame": 11,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 562,
+      "max_compatible_hypotheses": 3,
+      "max_compatible_quality": 0.54306560754776,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.557970957015641,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_09.jsonl",
+    "physics_sha256": "a2fe635fd8450887ec7d72abb66aad2d07bd4a5e69f20a022802e2f9ac514d81"
+  },
+  {
+    "trial": 10,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 39.344980582012795,
+    "observation_m": 1.6479724140294232,
+    "total_joint_rad": 9.923729816952894,
+    "milestones": {
+      "first_visible_frame": 10,
+      "first_candidate_frame": 77,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 901,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.800001323223114,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.886837403988466,
+      "first_candidate_s": 34.75750414002687,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_10.jsonl",
+    "physics_sha256": "89eafc0973b03c5cee912f8a04fea066a90e126bca9a0c0d0196cbdba8edee9e"
+  },
+  {
+    "trial": 11,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 39.528143770003226,
+    "observation_m": 1.6531970560436626,
+    "total_joint_rad": 7.702510313783574,
+    "milestones": {
+      "first_visible_frame": 10,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 373,
+      "max_compatible_hypotheses": 20,
+      "max_compatible_quality": 0.6258009076118469,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.377276341023389,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_11.jsonl",
+    "physics_sha256": "fb28b4baa4c5e9f0452643866f3263ba0db899fdb27f01b3eb610f249a1645d9"
+  },
+  {
+    "trial": 12,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_025",
+    "cohort": "instruction",
+    "part": "body",
+    "direction": "top",
+    "angle_deg": 16.7092177098346,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 16,
+    "task_s": 20.43476378696505,
+    "observation_m": 0.5289662926082034,
+    "total_joint_rad": 4.974239267370037,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 16,
+      "first_ready_frame": 16,
+      "max_visible_part_pixels": 3417,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9729540944099426,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6490790499956347,
+      "first_candidate_s": 0.6490790499956347,
+      "first_eligible_s": 8.560465576010756,
+      "execution_entry_s": 10.106282472610474
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 2
+    },
+    "validations": [
+      {
+        "frame": 16,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 68,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 42,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_12.jsonl",
+    "physics_sha256": "0ef97f74c4031c9ad4ce6c1c7072cbc8a82574162144d2b2c7b0cfb99a4c30db"
+  },
+  {
+    "trial": 13,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 37.180115765018854,
+    "observation_m": 1.9606901686089193,
+    "total_joint_rad": 9.087073439871704,
+    "milestones": {
+      "first_visible_frame": 11,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 721,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.7947044968605042,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.517315334000159,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_13.jsonl",
+    "physics_sha256": "2344f7ac773a896f6817614074d9342e1c976c21440da939a68b32db18a15291"
+  },
+  {
+    "trial": 14,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 34.98227761895396,
+    "observation_m": 2.2679204927796155,
+    "total_joint_rad": 8.424182798885454,
+    "milestones": {
+      "first_visible_frame": 10,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 549,
+      "max_compatible_hypotheses": 27,
+      "max_compatible_quality": 0.6642674207687378,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.741974563978147,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_14.jsonl",
+    "physics_sha256": "6b75c065b8ce1e927c63df2bbd77cbb692286487f4bdbf9093cfae6bdc9ba94d"
+  },
+  {
+    "trial": 15,
+    "case_id": 191,
+    "scene": "pilot_191_025_mug",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 34.70120380097069,
+    "observation_m": 2.18557267179219,
+    "total_joint_rad": 8.919822792095989,
+    "milestones": {
+      "first_visible_frame": 10,
+      "first_candidate_frame": null,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 559,
+      "max_compatible_hypotheses": 1,
+      "max_compatible_quality": 0.4880141615867615,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 4.736018454015721,
+      "first_candidate_s": null,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_15.jsonl",
+    "physics_sha256": "67c0a5c28a5a02be1beef32537af661823863b623ba52b5016e5c61fec61496d"
+  },
+  {
+    "trial": 16,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 13.657337805862376,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 97,
+        "nonfinger_target": 108
+      }
+    },
+    "view_frames": 53,
+    "task_s": 38.035496168013196,
+    "observation_m": 1.5730183949911187,
+    "total_joint_rad": 9.0951090059881,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 6,
+      "first_eligible_frame": 53,
+      "first_ready_frame": 53,
+      "max_visible_part_pixels": 340,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8513227105140686,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.37283593002939597,
+      "first_candidate_s": 3.6908825620193966,
+      "first_eligible_s": 23.497551053995267,
+      "execution_entry_s": 25.992122888565063
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 2
+    },
+    "validations": [
+      {
+        "frame": 53,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 107,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 107,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_16.jsonl",
+    "physics_sha256": "f446b5b7ba02287b83df7709c194ddc350113c4a3f606270ad8ad941773fafb3"
+  },
+  {
+    "trial": 17,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 14.502498652018494,
+    "physical": true,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 0.0,
+      "10": 0.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 58,
+    "task_s": 27.27181460999418,
+    "observation_m": 0.7096147216751547,
+    "total_joint_rad": 3.9620509636357504,
+    "milestones": {},
+    "result": "succeeded",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_17.jsonl",
+    "physics_sha256": "1d550f1a19ef83afff67061926ce39a1d4a07c37d771604104c34557e79660dd"
+  },
+  {
+    "trial": 18,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 0.0004768262755428677,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 59,
+    "task_s": 35.61769949097652,
+    "observation_m": 1.3544297345418104,
+    "total_joint_rad": 7.38672837135689,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 6,
+      "first_eligible_frame": 59,
+      "first_ready_frame": 59,
+      "max_visible_part_pixels": 420,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8726058602333069,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.3063538280548528,
+      "first_candidate_s": 3.8288688490283675,
+      "first_eligible_s": 23.382771279022563,
+      "execution_entry_s": 25.432368993759155
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 59,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 85,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_18.jsonl",
+    "physics_sha256": "195a10781995bb93c78ec4937d09e190dd6d708fd7f01a11771bb0696468f2b2"
+  },
+  {
+    "trial": 19,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 87.38571186419462,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "table": 217
+      }
+    },
+    "view_frames": 37,
+    "task_s": 28.422506681992672,
+    "observation_m": 0.9829344231666935,
+    "total_joint_rad": 5.4844355323244836,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 10,
+      "first_eligible_frame": 37,
+      "first_ready_frame": 37,
+      "max_visible_part_pixels": 665,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8631036281585693,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.362964230007492,
+      "first_candidate_s": 4.709603097988293,
+      "first_eligible_s": 17.037797318014782,
+      "execution_entry_s": 18.383726358413696
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 37,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 29,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_19.jsonl",
+    "physics_sha256": "78e8901b14c79807c33144f1d302182d19e758845694caadd2fe981eb48d99a0"
+  },
+  {
+    "trial": 20,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 56,
+        "nonfinger_target": 9
+      }
+    },
+    "view_frames": 53,
+    "task_s": 36.05225650098873,
+    "observation_m": 1.2495665531074285,
+    "total_joint_rad": 9.919964800675618,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 27,
+      "first_eligible_frame": 53,
+      "first_ready_frame": 53,
+      "max_visible_part_pixels": 661,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8631601333618164,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.37578283000038937,
+      "first_candidate_s": 11.895360495953355,
+      "first_eligible_s": 23.69582627096679,
+      "execution_entry_s": 26.272867679595947
+    },
+    "result": "failed",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 2
+    },
+    "validations": [
+      {
+        "frame": 53,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 99,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 99,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_20.jsonl",
+    "physics_sha256": "43e0710e14b49e9e579172cd0f52824418a1413e9c821791ed5add4602f828d6"
+  },
+  {
+    "trial": 21,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 0.0004658710387604452,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 39,
+    "task_s": 29.472471948945895,
+    "observation_m": 1.2074862088598048,
+    "total_joint_rad": 7.730732839298417,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 15,
+      "first_eligible_frame": 39,
+      "first_ready_frame": 39,
+      "max_visible_part_pixels": 290,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8539409041404724,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.3524630069732666,
+      "first_candidate_s": 5.988176429993473,
+      "first_eligible_s": 15.971788301016204,
+      "execution_entry_s": 17.498651266098022
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 39,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 101,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 1,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_21.jsonl",
+    "physics_sha256": "420359bba26fe0a9081d97b57db65982d6a61e159af7da57514c56251d545774"
+  },
+  {
+    "trial": 22,
+    "case_id": 203,
+    "scene": "pilot_203_025_mug",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 14.99374584162342,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 306
+      }
+    },
+    "view_frames": 33,
+    "task_s": 25.935729366960004,
+    "observation_m": 0.6918635951521079,
+    "total_joint_rad": 5.984710619791269,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 7,
+      "first_eligible_frame": 33,
+      "first_ready_frame": 33,
+      "max_visible_part_pixels": 878,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9036301374435425,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.3083457459579222,
+      "first_candidate_s": 3.885873688966967,
+      "first_eligible_s": 13.670780266984366,
+      "execution_entry_s": 15.405299425125122
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "known_geometry_blocked": 1,
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 33,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 73,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 91,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_22.jsonl",
+    "physics_sha256": "6693f15036673cfc56f0a4944b62dfa2ea5ab9b01efc495d4c5b3000a9eb8d7f"
+  },
+  {
+    "trial": 23,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 4.676905351640692,
+    "physical": true,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 0.0,
+      "10": 0.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 306
+      }
+    },
+    "view_frames": 35,
+    "task_s": 23.143895419023465,
+    "observation_m": 0.47045617082601376,
+    "total_joint_rad": 3.5085627665845314,
+    "milestones": {},
+    "result": "succeeded",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_23.jsonl",
+    "physics_sha256": "368dd4be5ff527ef12b1c06e5edbf4f7f27591d20fa1c83b3e9e24918c1bdb46"
+  },
+  {
+    "trial": 24,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 0.005683878256574822,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 355
+      }
+    },
+    "view_frames": 51,
+    "task_s": 39.336305820033886,
+    "observation_m": 1.4349996369797258,
+    "total_joint_rad": 9.132578158620626,
+    "milestones": {
+      "first_visible_frame": 6,
+      "first_candidate_frame": 38,
+      "first_eligible_frame": 51,
+      "first_ready_frame": 51,
+      "max_visible_part_pixels": 709,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8656697869300842,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.543564777006395,
+      "first_candidate_s": 18.989566098025534,
+      "first_eligible_s": 26.42294156400021,
+      "execution_entry_s": 29.00545597076416
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1,
+      "no_motion_plan_found": 1
+    },
+    "validations": [
+      {
+        "frame": 51,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 80,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 89,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_24.jsonl",
+    "physics_sha256": "178abd2c088eddf1f4f2a19d6a209b9fc9d9477c11bd8f4da17b09e06ec498a8"
+  },
+  {
+    "trial": 25,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 2.2105931999879544,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 0.8671282778654273
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 279
+      }
+    },
+    "view_frames": 51,
+    "task_s": 38.6771529840189,
+    "observation_m": 1.4323655118920668,
+    "total_joint_rad": 9.135813983180123,
+    "milestones": {
+      "first_visible_frame": 6,
+      "first_candidate_frame": 37,
+      "first_eligible_frame": 51,
+      "first_ready_frame": 51,
+      "max_visible_part_pixels": 710,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8693168759346008,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.7242209290270694,
+      "first_candidate_s": 16.184660085011274,
+      "first_eligible_s": 25.805884320056066,
+      "execution_entry_s": 28.62934947013855
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 2
+    },
+    "validations": [
+      {
+        "frame": 51,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 87,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 87,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_25.jsonl",
+    "physics_sha256": "2acd2026b1357015e4d8c2ca3df8e9a35f68989ccf6d7ae2a27f1fd3586fcc25"
+  },
+  {
+    "trial": 26,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 21.091113419041008,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 58,
+    "task_s": 40.165739343035966,
+    "observation_m": 1.6764120774103273,
+    "total_joint_rad": 9.22240355846121,
+    "milestones": {
+      "first_visible_frame": 7,
+      "first_candidate_frame": 24,
+      "first_eligible_frame": 57,
+      "first_ready_frame": 58,
+      "max_visible_part_pixels": 646,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8528576493263245,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.5399134710314684,
+      "first_candidate_s": 8.602780461020302,
+      "first_eligible_s": 25.492602256999817,
+      "execution_entry_s": 31.15146493911743
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "approach_obstacle_path_blocked": 1,
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 57,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 32,
+            "result": "approach_obstacle_path_blocked",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 58,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 74,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 2,
+    "final_checks_blocked": 1,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_26.jsonl",
+    "physics_sha256": "5e1395295e5d8b75c78266100fa91746c0ddfde341a125cef2c7a23e6a8c4a31"
+  },
+  {
+    "trial": 27,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 0.0005294856083102172,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 307
+      }
+    },
+    "view_frames": 56,
+    "task_s": 36.954002181999385,
+    "observation_m": 1.369102432601614,
+    "total_joint_rad": 9.942312662602177,
+    "milestones": {
+      "first_visible_frame": 7,
+      "first_candidate_frame": 48,
+      "first_eligible_frame": 56,
+      "first_ready_frame": 56,
+      "max_visible_part_pixels": 710,
+      "max_compatible_hypotheses": 63,
+      "max_compatible_quality": 0.8600137233734131,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.7315187479835004,
+      "first_candidate_s": 19.294504499004688,
+      "first_eligible_s": 24.29126071999781,
+      "execution_entry_s": 26.406795024871826
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 56,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 45,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_27.jsonl",
+    "physics_sha256": "ea4fb5b2f3874d04bfdd774a0dda015af7522041eaeac8ea25a166c70d451e35"
+  },
+  {
+    "trial": 28,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 80,
+    "task_s": 45.81761117698625,
+    "observation_m": 1.9875240560654046,
+    "total_joint_rad": 7.9770272465904295,
+    "milestones": {
+      "first_visible_frame": 6,
+      "first_candidate_frame": 58,
+      "first_eligible_frame": null,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 439,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.8141539096832275,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.794760484015569,
+      "first_candidate_s": 26.6875603729859,
+      "first_eligible_s": null,
+      "execution_entry_s": null
+    },
+    "result": "maximum_observations",
+    "stop_reason": "maximum_observations",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_28.jsonl",
+    "physics_sha256": "ffb3445d54e262eebdd6acb3fe229dc43d4d7a9a4730aa5784dc0b104166f9f3"
+  },
+  {
+    "trial": 29,
+    "case_id": 219,
+    "scene": "pilot_219_025_mug",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "handle",
+    "direction": "unconstrained",
+    "angle_deg": 15.000035812390808,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 106
+      }
+    },
+    "view_frames": 44,
+    "task_s": 33.172509418975096,
+    "observation_m": 1.285853979395642,
+    "total_joint_rad": 8.001719555612926,
+    "milestones": {
+      "first_visible_frame": 6,
+      "first_candidate_frame": 36,
+      "first_eligible_frame": 44,
+      "first_ready_frame": 44,
+      "max_visible_part_pixels": 709,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.875249445438385,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 3.547960299998522,
+      "first_candidate_s": 15.473947359016165,
+      "first_eligible_s": 21.02333253400866,
+      "execution_entry_s": 23.718090772628784
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 2
+    },
+    "validations": [
+      {
+        "frame": 44,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 62,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 62,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 2,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_29.jsonl",
+    "physics_sha256": "c931f7139f0f0458799af0c3956c03151ada8b9e679246592366e9b07053db3c"
+  },
+  {
+    "trial": 30,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 25.430539930093776,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "table": 38
+      }
+    },
+    "view_frames": 17,
+    "task_s": 30.52433009899687,
+    "observation_m": 0.7367054901595164,
+    "total_joint_rad": 9.814453874094982,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 17,
+      "first_ready_frame": 17,
+      "max_visible_part_pixels": 3442,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9406784176826477,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.940570741018746,
+      "first_candidate_s": 0.940570741018746,
+      "first_eligible_s": 11.800685222027823,
+      "execution_entry_s": 13.292972326278687
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 17,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 64,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_30.jsonl",
+    "physics_sha256": "e3cfd54c6439b84a8d091e4b04b8664cf926666c8c633b3bcb2418627d75d772"
+  },
+  {
+    "trial": 31,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "focused_025",
+    "cohort": "repeat",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 30.000002535777075,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 20,
+    "task_s": 30.854705751989968,
+    "observation_m": 0.7631017026256873,
+    "total_joint_rad": 8.311342823183377,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 20,
+      "first_ready_frame": 20,
+      "max_visible_part_pixels": 4809,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9452713131904602,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.7356045159976929,
+      "first_candidate_s": 0.7356045159976929,
+      "first_eligible_s": 15.473676700959913,
+      "execution_entry_s": 16.965554237365723
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 95,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_31.jsonl",
+    "physics_sha256": "a87ef282314442d83999974b122037355ccd47eb6f458e3075dc12d823d2ae27"
+  },
+  {
+    "trial": 32,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 29.99989316405383,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 24,
+    "task_s": 31.983462248987053,
+    "observation_m": 1.1774404659150375,
+    "total_joint_rad": 8.743792966088321,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 24,
+      "first_ready_frame": 24,
+      "max_visible_part_pixels": 4795,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9451236128807068,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.7855381149565801,
+      "first_candidate_s": 0.7855381149565801,
+      "first_eligible_s": 17.57896971894661,
+      "execution_entry_s": 19.096715211868286
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 117,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_32.jsonl",
+    "physics_sha256": "114d127bd0899f6c8f0c10d34bf69d737e51815688d79af2fa1849b725a02c86"
+  },
+  {
+    "trial": 33,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 81,
+    "task_s": 48.8481446330552,
+    "observation_m": 0.9778360702514715,
+    "total_joint_rad": 3.9861468266261544,
+    "milestones": {},
+    "result": "no_motion_plan_found",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_33.jsonl",
+    "physics_sha256": "0acb0ddca34dfccdfae0a062a4d420eddda31e3f187d9e821eb62ec0a58f4178"
+  },
+  {
+    "trial": 34,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 13,
+    "task_s": 16.398051557014696,
+    "observation_m": 0.4890547732701384,
+    "total_joint_rad": 2.2857335252659814,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 12,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 1884,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9536131620407104,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.9047178269829601,
+      "first_candidate_s": 0.9047178269829601,
+      "first_eligible_s": 7.9536215589614585,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 3,
+      "no_motion_plan_found": 3
+    },
+    "validations": [
+      {
+        "frame": 12,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 10,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 23,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 43,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 22,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 12,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 41,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_34.jsonl",
+    "physics_sha256": "73045274c3032edd9511928ccce87ecdfe7725e56fa5da7eee4b2b633e650174"
+  },
+  {
+    "trial": 35,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 23.46192420628742,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "occluder": 2,
+        "table": 107
+      }
+    },
+    "view_frames": 16,
+    "task_s": 24.885168942972086,
+    "observation_m": 0.6959311390832094,
+    "total_joint_rad": 7.373504892785853,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 16,
+      "first_ready_frame": 16,
+      "max_visible_part_pixels": 3814,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.942633330821991,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.774085910001304,
+      "first_candidate_s": 0.774085910001304,
+      "first_eligible_s": 10.416074360953644,
+      "execution_entry_s": 12.61182165145874
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1,
+      "known_geometry_blocked": 2
+    },
+    "validations": [
+      {
+        "frame": 16,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 64,
+            "result": "ready",
+            "table_block": false
+          },
+          {
+            "track": 11,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 22,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 3,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_35.jsonl",
+    "physics_sha256": "9049fbfa1d99a30012e2a2c3f6e086f6c4e86cdcfca88eb46b599d95a8a54a5b"
+  },
+  {
+    "trial": 36,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 30.00008713601129,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": true,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 39.3625113129965,
+    "observation_m": 1.3737282666515325,
+    "total_joint_rad": 12.5719892244119,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 25,
+      "first_ready_frame": 25,
+      "max_visible_part_pixels": 4791,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9505292773246765,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.9183436280000024,
+      "first_candidate_s": 0.9183436280000024,
+      "first_eligible_s": 19.745576718996745,
+      "execution_entry_s": 21.706799745559692
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 25,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 113,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 1,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_36.jsonl",
+    "physics_sha256": "1e23ef7244d54ef0ddf561a1c6ae2db370bfa43800d2fdc25e96d35d88fc5f7c"
+  },
+  {
+    "trial": 37,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 13,
+    "task_s": 16.274704183044378,
+    "observation_m": 0.5886300686867685,
+    "total_joint_rad": 2.213908931400317,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 12,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 1894,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9388522505760193,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.7734058639616705,
+      "first_candidate_s": 0.7734058639616705,
+      "first_eligible_s": 8.120199383993167,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 3,
+      "pregrasp_obstacle_path_blocked": 2,
+      "no_motion_plan_found": 2
+    },
+    "validations": [
+      {
+        "frame": 12,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 10,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 24,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 43,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 36,
+            "result": "pregrasp_obstacle_path_blocked",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 13,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 14,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 15,
+            "result": "pregrasp_obstacle_path_blocked",
+            "table_block": null
+          },
+          {
+            "track": 42,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_37.jsonl",
+    "physics_sha256": "e73737b39a1c041920ad9ccd42f00d811ce3900b2379f41153be70bdc0a1eb62"
+  },
+  {
+    "trial": 38,
+    "case_id": 349,
+    "scene": "pilot_349_polyhaven_wooden_spoon",
+    "arm": "reasoned_recovery",
+    "cohort": "repeat",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": 24.067818882496972,
+    "physical": true,
+    "part_success": true,
+    "task_success": true,
+    "clean_task_success": false,
+    "force_shares": {
+      "9": 1.0,
+      "10": 1.0
+    },
+    "phase_contact_frames": {
+      "grasp_execution": {
+        "table": 108
+      }
+    },
+    "view_frames": 18,
+    "task_s": 26.553353458933998,
+    "observation_m": 0.7366157664292734,
+    "total_joint_rad": 8.150469457750605,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 18,
+      "first_ready_frame": 18,
+      "max_visible_part_pixels": 4732,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9438538551330566,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.7396693759947084,
+      "first_candidate_s": 0.7396693759947084,
+      "first_eligible_s": 11.610652628005482,
+      "execution_entry_s": 13.018854856491089
+    },
+    "result": "succeeded",
+    "stop_reason": "executable_grasp_found",
+    "validation_outcomes": {
+      "ready": 1
+    },
+    "validations": [
+      {
+        "frame": 18,
+        "result": "ready",
+        "candidates": [
+          {
+            "track": 64,
+            "result": "ready",
+            "table_block": false
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 1,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_38.jsonl",
+    "physics_sha256": "0d1e7634e37245ca221b24d9809ac8601c6822f2ca33c7b8b2b9eeda80514f7d"
+  },
+  {
+    "trial": 39,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 24.65754092601128,
+    "observation_m": 1.2198640060723702,
+    "total_joint_rad": 4.5466666435744765,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 24,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 4076,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9645513892173767,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.8463300130097196,
+      "first_candidate_s": 0.8463300130097196,
+      "first_eligible_s": 15.689057188981678,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 5,
+      "no_motion_plan_found": 1
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 118,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 126,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 88,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 131,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 121,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 100,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_39.jsonl",
+    "physics_sha256": "d2d1281141db185b626d2e8a543ea0415aaf2f1ab4fa9c658782755fbcfaee95"
+  },
+  {
+    "trial": 40,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 24.276835402997676,
+    "observation_m": 0.9499189682723602,
+    "total_joint_rad": 3.9911203618787465,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 24,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 6748,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.960090160369873,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6952865089988336,
+      "first_candidate_s": 0.6952865089988336,
+      "first_eligible_s": 15.660750614013523,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 8
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 123,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 81,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 126,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 85,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 93,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 128,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 101,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 108,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_40.jsonl",
+    "physics_sha256": "be5301b98f3afc7398fe4256e0f7807b5c0c566adb188d1dc820104d35b76478"
+  },
+  {
+    "trial": 41,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 24.758068666036706,
+    "observation_m": 0.8903543366697243,
+    "total_joint_rad": 4.20176859385416,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 25,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 4299,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9608542323112488,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6891264020232484,
+      "first_candidate_s": 0.6891264020232484,
+      "first_eligible_s": 19.77133044897346,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 6,
+      "no_motion_plan_found": 1
+    },
+    "validations": [
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 122,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 86,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 128,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 93,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 125,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 101,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 104,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [
+      {
+        "frame": 25,
+        "action": "bounded_candidate_recovery",
+        "observation_budget_s": 6.0,
+        "trigger": "observed_transit_unresolved",
+        "quality_threshold_unchanged": true,
+        "history_window_unchanged": true,
+        "max_additional_validations": 1,
+        "recovery_decision": "validate_alternative_now"
+      }
+    ],
+    "physics_file": "physics_trial_41.jsonl",
+    "physics_sha256": "f7de45deeb01d8e6b096e6951b28eb532f4ed4bc960aedc42e3905b38aa6c012"
+  },
+  {
+    "trial": 42,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 21,
+    "task_s": 19.695630149974022,
+    "observation_m": 0.7321555814069826,
+    "total_joint_rad": 3.2698441230706523,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 20,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 6774,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9622397422790527,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.8199704540311359,
+      "first_candidate_s": 0.8199704540311359,
+      "first_eligible_s": 11.146126509993337,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 8
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 83,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 87,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 96,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 98,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 102,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 104,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 14,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 39,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_42.jsonl",
+    "physics_sha256": "6a95d89d06ad11f29711caaa4434e6ec97b0582c47d2c768cdec637bfe7b1628"
+  },
+  {
+    "trial": 43,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 43,
+    "task_s": 28.900116565986536,
+    "observation_m": 1.2652717862025373,
+    "total_joint_rad": 6.2542449456063824,
+    "milestones": {},
+    "result": "aborted",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_43.jsonl",
+    "physics_sha256": "073758e757308a6595d46753946f6d249c9e32f85e90ccde85a51d860ea2d2ea"
+  },
+  {
+    "trial": 44,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 27.789029976003803,
+    "observation_m": 0.8807332031887154,
+    "total_joint_rad": 4.012727616082678,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 24,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 4230,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9627106189727783,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6696428369614296,
+      "first_candidate_s": 0.6696428369614296,
+      "first_eligible_s": 18.735195491986815,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 5,
+      "no_motion_plan_found": 1
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 119,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 90,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 84,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 112,
+            "result": "no_motion_plan_found",
+            "table_block": null
+          },
+          {
+            "track": 88,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 12,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 3,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_44.jsonl",
+    "physics_sha256": "030afd71af89df0620cf8316666ad602e780b586396ca76f0b0c89d87c53e66c"
+  },
+  {
+    "trial": 45,
+    "case_id": 352,
+    "scene": "pilot_352_polyhaven_wooden_spoon",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 23.883724288956728,
+    "observation_m": 1.1556114198488914,
+    "total_joint_rad": 4.224661868529575,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 1,
+      "first_eligible_frame": 24,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 5917,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9560286998748779,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.6822328509879299,
+      "first_candidate_s": 0.6822328509879299,
+      "first_eligible_s": 15.825665715965442,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "approach_obstacle_path_blocked": 3,
+      "known_geometry_blocked": 5
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 136,
+            "result": "approach_obstacle_path_blocked",
+            "table_block": null
+          },
+          {
+            "track": 64,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 112,
+            "result": "approach_obstacle_path_blocked",
+            "table_block": null
+          },
+          {
+            "track": 97,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 142,
+            "result": "approach_obstacle_path_blocked",
+            "table_block": null
+          },
+          {
+            "track": 100,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 103,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 65,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 8,
+    "final_checks_blocked": 3,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_45.jsonl",
+    "physics_sha256": "53269324945e5bec73fb354e91e81c634b133f1c1a1001ff73f59c5fa1d3beac"
+  },
+  {
+    "trial": 46,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "final_approach",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 21,
+    "task_s": 22.181617827969603,
+    "observation_m": 0.6463078703448412,
+    "total_joint_rad": 3.0814139361301636,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 5,
+      "first_eligible_frame": 20,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 7135,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9574118256568909,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.2832313409890048,
+      "first_candidate_s": 4.183945133991074,
+      "first_eligible_s": 13.273298743995838,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 6,
+      "pregrasp_obstacle_path_blocked": 2
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 88,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 95,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 102,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 89,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 98,
+            "result": "pregrasp_obstacle_path_blocked",
+            "table_block": null
+          },
+          {
+            "track": 93,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 99,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 98,
+            "result": "pregrasp_obstacle_path_blocked",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 6,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_46.jsonl",
+    "physics_sha256": "ad7dad762e6447555572edab5f2f034f1268afd3ec681413fd9e0892aeca4588"
+  },
+  {
+    "trial": 47,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "geometry_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 41,
+    "task_s": 34.539690650010016,
+    "observation_m": 1.3022614284290839,
+    "total_joint_rad": 5.305545966057513,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 9,
+      "first_eligible_frame": 40,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 6303,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9653418064117432,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.2694066860130988,
+      "first_candidate_s": 5.518105973023921,
+      "first_eligible_s": 25.34749939304311,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "known_geometry_blocked": 6
+    },
+    "validations": [
+      {
+        "frame": 40,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 173,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 156,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 41,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 176,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 72,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 161,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 160,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_47.jsonl",
+    "physics_sha256": "c7be0480642e325719e31d4e72d763109432e32c8c677c6c03e175d91bf006ac"
+  },
+  {
+    "trial": 48,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "reasoned_recovery",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 21,
+    "task_s": 21.510998185025528,
+    "observation_m": 0.6601777559161994,
+    "total_joint_rad": 3.196650156658041,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 5,
+      "first_eligible_frame": 20,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 7136,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9664592146873474,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.27227192401187494,
+      "first_candidate_s": 4.19742804201087,
+      "first_eligible_s": 13.00294825603487,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "retreat_plan_incomplete": 1,
+      "known_geometry_blocked": 6,
+      "pregrasp_repair_budget_exhausted": 1
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 64,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 68,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 72,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 64,
+            "result": "pregrasp_repair_budget_exhausted",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 75,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 66,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 73,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 76,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [
+      {
+        "frame": 20,
+        "action": "bounded_candidate_recovery",
+        "observation_budget_s": 6.0,
+        "trigger": "observed_transit_unresolved",
+        "quality_threshold_unchanged": true,
+        "history_window_unchanged": true,
+        "max_additional_validations": 1,
+        "recovery_decision": "seek_alternative_grasp",
+        "reference_track": 64,
+        "unknown_samples": 0,
+        "free_samples": 42,
+        "observed_obstacle_samples": 0
+      }
+    ],
+    "physics_file": "physics_trial_48.jsonl",
+    "physics_sha256": "839f992b43c8ff6ca9d26cf31ab8e6bbcd4b7bfd3748a4f098d58345a061d361"
+  },
+  {
+    "trial": 49,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "focused_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 21,
+    "task_s": 22.377747866965365,
+    "observation_m": 0.6564372903018064,
+    "total_joint_rad": 3.214083429069011,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 5,
+      "first_eligible_frame": 20,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 7094,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9638434648513794,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.27527348697185516,
+      "first_candidate_s": 4.262102859967854,
+      "first_eligible_s": 13.372642419009935,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "retreat_plan_incomplete": 2,
+      "known_geometry_blocked": 4,
+      "pregrasp_repair_budget_exhausted": 1
+    },
+    "validations": [
+      {
+        "frame": 20,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 67,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 68,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 72,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 67,
+            "result": "pregrasp_repair_budget_exhausted",
+            "table_block": null
+          }
+        ]
+      },
+      {
+        "frame": 21,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 75,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 79,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 69,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_49.jsonl",
+    "physics_sha256": "b607db31a680f7c7454d1e9d38f50ddcbcf8fc246644953223384b7b45f57933"
+  },
+  {
+    "trial": 50,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "focused_0",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 25.085998741036747,
+    "observation_m": 0.7347874663554448,
+    "total_joint_rad": 4.238142410670832,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 5,
+      "first_eligible_frame": 24,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 7079,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9660696387290955,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.2707423309911974,
+      "first_candidate_s": 4.0871173269697465,
+      "first_eligible_s": 15.423475147981662,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "retreat_plan_incomplete": 2,
+      "known_geometry_blocked": 4
+    },
+    "validations": [
+      {
+        "frame": 24,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 151,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 107,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 152,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 25,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 110,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 91,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 113,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 3,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_50.jsonl",
+    "physics_sha256": "40671e506c69693a801214ed637c4b22da7991d6d141cb0e49695ed794b630c6"
+  },
+  {
+    "trial": 51,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "original",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 25,
+    "task_s": 15.179802990984172,
+    "observation_m": 0.5361957658688038,
+    "total_joint_rad": 2.6077088889173337,
+    "milestones": {},
+    "result": "aborted",
+    "stop_reason": "author_stopping",
+    "validation_outcomes": {},
+    "validations": [],
+    "corridor_views": [],
+    "max_plans_per_validation": 0,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_51.jsonl",
+    "physics_sha256": "690fc4ee471043e3a84818a5fb77f4c87d6cadcce7f07b12bb5534982aa07f46"
+  },
+  {
+    "trial": 52,
+    "case_id": 366,
+    "scene": "pilot_366_polyhaven_wooden_spoon",
+    "arm": "geometry_025",
+    "cohort": "paired",
+    "part": "bowl",
+    "direction": "unconstrained",
+    "angle_deg": null,
+    "physical": false,
+    "part_success": false,
+    "task_success": false,
+    "clean_task_success": false,
+    "force_shares": null,
+    "phase_contact_frames": {},
+    "view_frames": 29,
+    "task_s": 24.65958647802472,
+    "observation_m": 0.9711519488531639,
+    "total_joint_rad": 4.068039362031591,
+    "milestones": {
+      "first_visible_frame": 1,
+      "first_candidate_frame": 9,
+      "first_eligible_frame": 28,
+      "first_ready_frame": null,
+      "max_visible_part_pixels": 7261,
+      "max_compatible_hypotheses": 64,
+      "max_compatible_quality": 0.9673447012901306,
+      "backend_quality_threshold": 0.8,
+      "first_visible_s": 0.28093441302189603,
+      "first_candidate_s": 5.475521326996386,
+      "first_eligible_s": 16.28235948603833,
+      "execution_entry_s": null
+    },
+    "result": "observed_transit_unresolved",
+    "stop_reason": "observed_transit_unresolved",
+    "validation_outcomes": {
+      "retreat_plan_incomplete": 1,
+      "known_geometry_blocked": 6
+    },
+    "validations": [
+      {
+        "frame": 28,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 126,
+            "result": "retreat_plan_incomplete",
+            "table_block": null
+          },
+          {
+            "track": 75,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 127,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      },
+      {
+        "frame": 29,
+        "result": "observed_transit_unresolved",
+        "candidates": [
+          {
+            "track": 79,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 128,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 149,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          },
+          {
+            "track": 69,
+            "result": "known_geometry_blocked",
+            "table_block": true
+          }
+        ]
+      }
+    ],
+    "corridor_views": [],
+    "max_plans_per_validation": 4,
+    "final_checks": 0,
+    "final_checks_blocked": 0,
+    "approach_rechecks": 0,
+    "approach_rechecks_blocked": 0,
+    "recovery": [],
+    "physics_file": "physics_trial_52.jsonl",
+    "physics_sha256": "8251aed39233c58b180fee524630e736ccb1860397644d37119da7c68600ffc8"
+  }
+]
