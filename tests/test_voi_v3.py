@@ -308,6 +308,11 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
                        grasp=NS(pose=Transform.t_[i*.03,0,.4])) for i in range(len(counts))]
     c = NS(policy=p, eligible_candidates=lambda:candidates, validation_trace=[],motion_check_budget_s=1.5,
            author_candidate_limit=4,phase_callback=lambda _:None,executor_log={},approach_occluder_soft_rank=True)
+    p.voi_mode = True
+    p.candidates = [dict(track_id=12, history_stable=True, known_endpoint_blocked=True),
+                    dict(track_id=13, history_stable=True), dict(track_id=14, history_stable=True)]
+    c.voi_blocked_tracks, c.blocked_until = {13}, {14: 13}
+    c.candidate_key = lambda candidate: candidate['track_id']
     c._transit_obstacles = NS(surfaces=lambda _:np.ones((10,3)))
     c.action_feasibility_model = NS(evaluate=lambda *_:dict(gross_table_blocked=False,deep_arm_points=0,table_severity=0.))
     c.observed_motion_model = NS(names=['panda_link1','panda_hand','panda_leftfinger','panda_rightfinger'],
@@ -321,6 +326,7 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
     monkeypatch.setattr(motion, 'execute_author_grasp', planner)
     assert motion.select_feasible_candidate(c)['grasp'] is candidates[expected]['grasp']
     event = c.validation_trace[0]
+    assert event['stable_backup_count'] == 0
     assert planner.call_count == calls and event['ready_comparisons'] == calls
     assert [x['approach_occluder_points'] for x in event['candidates']] == counts[:calls]
     assert event['candidates'][0]['selection_score'] == pytest.approx(.9-.025*counts[0])

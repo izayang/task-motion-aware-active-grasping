@@ -182,7 +182,12 @@ def select_feasible_candidate(controller):
     candidates=list(original)
     for c in getattr(p,'candidates',[]):
         ready=c.get('history_stable') or (getattr(p,'contact_readiness_enabled',False) and c.get('evidence_ready'))
-        if getattr(p,'contact_readiness_enabled',False) and c.get('known_endpoint_blocked'):continue
+        if getattr(p, 'voi_mode', False):
+            from .voi_recovery import unblocked_candidate
+            if not unblocked_candidate(controller, c):
+                continue
+        elif getattr(p,'contact_readiness_enabled',False) and c.get('known_endpoint_blocked'):
+            continue
         if ready and all(c['track_id']!=x['track_id'] for x in candidates):
             if len(p.views)>=controller.blocked_until.get(controller.candidate_key(c),0):candidates.append(c)
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
