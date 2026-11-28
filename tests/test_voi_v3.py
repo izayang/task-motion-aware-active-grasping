@@ -242,6 +242,7 @@ def test_rejections_filter_obstacles_and_free_rays_and_limit_recovery(monkeypatc
             monkeypatch.setattr(feedback.time, 'monotonic', lambda:276.)
         c.validation_terminal_reason = 'observed_transit_unresolved'
         assert c.begin_candidate_recovery('quality_history_stable')
+        assert not c.voi_moved_since_rejection
         assert c.voi_recovery_cycles == cycle and c.candidate_recovery_deadline == (270 if cycle == 1 else 280)
         assert c.validation_after == 14 and p.force_generate_next
     assert not c.begin_candidate_recovery('quality_history_stable')
@@ -352,6 +353,9 @@ def test_stay_confirmation_and_recovery_arrival(monkeypatch):
     monkeypatch.setattr(recovery, 'observed_readiness', check)
     monkeypatch.setattr(recovery, 'free_samples', lambda _,pts:np.arange(len(pts)) < 18)
     stay = lambda: recovery.should_stay_and_confirm(c)
+    c.path_decisions = []
+    assert not stay()
+    c.path_decisions.append(dict(chosen=0))
     assert len(recovery.approach_probes(p, row)) == 30 and stay()
     for field in ('quality', 'priority'):
         candidate[field] -= .001
@@ -368,6 +372,9 @@ def test_stay_confirmation_and_recovery_arrival(monkeypatch):
     c.voi_recovery_cycles = 1
     candidate.update(quality=.82, priority=.60)
     row['history'] = [.80]
+    c.voi_moved_since_rejection = False
+    assert not stay()
+    c.voi_moved_since_rejection = True
     assert stay()
     c.voi_blocked_tracks.add(1)
     assert not stay()
@@ -381,9 +388,9 @@ def test_stay_confirmation_and_recovery_arrival(monkeypatch):
     c._transit_obstacles.surfaces = lambda _:recovery.approach_probes(p,row)[:1]
     assert not stay()
     c._transit_obstacles.surfaces = lambda _:np.empty((0,3))
-    c.voi_stay_frames = 14
+    c.voi_stay_frames = 8
     assert not stay()
-    c.voi_stay_frames = 13
+    c.voi_stay_frames = 7
     assert stay()
     p.support_height = None
     assert not stay()
@@ -443,6 +450,40 @@ def test_filter_grasps_uses_ik_and_caps_expensive_readiness_checks(monkeypatch):
     assert [args.args[1]['id'] for args in checked.call_args_list] == [1,2,3]
     assert set(p.evidence_ready_ids) == {1,2,3}
     assert [c['track_id'] for c in p.stable_candidates()] == [1,2,3]
+
+
+def test_view_only_filters_table_conflicts_without_shortening_history(monkeypatch):
+    from active_grasp import candidate_readiness
+    from active_grasp.feedback_controller import FeedbackGraspController
+    from active_grasp.graspgen_geometry import CandidateMemory
+
+    p, _ = scene()
+    p.voi_mode = p.support_best_stable = True
+    p.support_model, p.known_table_prior, p.finger_geometry = None, None, None
+    p.part_map.points, p.part_map.labels = np.empty((0, 3)), np.empty(0, int)
+    p.backend_trace, p.pool_trace, p.semantic_trace = [], [], [{}]
+    p.support_info, p.support_cost_cache, p.observed_sweep_cache = None, {}, {}
+    p.T_grasp_ee = Transform.identity()
+    p.solve_ee_ik = lambda q, pose: q
+    p.memory = CandidateMemory()
+    for i, (score, frames) in enumerate([(.99, 12), (.90, 12), (.91, 11), (.89, 12), (.88, 12)]):
+        pose = Transform.from_translation(p.bbox.center + [.003*i, 0., -.105]).as_matrix()
+        p.memory.records.append(dict(id=i, pose=pose, score=score, priority=score, history=[score]*frames,
+                                     evidence=dict(compatible=True, width=.035, labels=[1, 1])))
+    monkeypatch.setattr(candidate_readiness, 'nominal_table_conflict',
+                        lambda pose, model, prior: pose is p.memory.records[0]['pose'])
+    monkeypatch.setattr(candidate_readiness, 'observed_readiness', Mock(side_effect=AssertionError))
+    p.filter_grasps(NS(qual=np.ones((40, 40, 40))), np.zeros(7))
+    assert [c['track_id'] for c in p.candidates if c['known_endpoint_blocked']] == [0]
+    assert not p.evidence_ready_ids
+    assert [c['track_id'] for c in p.stable_candidates()] == [1, 3]
+
+    c = object.__new__(FeedbackGraspController)
+    c.policy, c.observation_protocol = p, 'voi_g4'
+    c.candidate_recovery_deadline = time.monotonic() + 10
+    c.candidate_key = lambda candidate: candidate['track_id']
+    c.blocked_until, c.voi_blocked_tracks = {4: len(p.views) + 1}, {3}
+    assert [candidate['track_id'] for candidate in c.eligible_candidates()] == [1]
 
 
 def test_finite_ray_tubes_match_focused_visibility_oracle():

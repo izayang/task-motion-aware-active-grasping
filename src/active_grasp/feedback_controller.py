@@ -106,6 +106,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                     or len(self.policy.views) >= self.policy.max_views or remaining < 2.5):
                 return False
             self.voi_recovery_cycles += 1
+            self.voi_moved_since_rejection = False
             self.candidate_recovery_deadline = now + min(10., remaining)
             self.validation_after = len(self.policy.views) + 2
             self.policy.force_generate_next = True
@@ -368,10 +369,11 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 # cancelling the recovery view before its destination. Keep
                 # integrating online; observation/time caps can still stop it.
                 self.await_recovery_arrival=bool(self.recovery and self.validation_trace)
-                if getattr(self, 'observation_protocol', None) == 'voi_g4':
-                    self.voi_stay_frames = 0
                 try:row['execution']=self.execute_observation_path(trajectories[chosen])
                 finally:self.await_recovery_arrival=False
+                if getattr(self, 'observation_protocol', None) == 'voi_g4':
+                    self.voi_moved_since_rejection = True
+                    self.voi_stay_frames = 0
                 if not self.stop_reason and row['execution'].get('replan_observation'):
                     self.feedback_trace.append(dict(frame=len(p.views),action=row['execution'].get('replan_reason','new_camera_obstacle_replan')))
                     continue
@@ -392,6 +394,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
             self.voi_blocked_tracks = set()
             self.voi_blocked_approaches = []
             self.voi_recovery_cycles = 0
+            self.voi_moved_since_rejection = True
             self.voi_stay_frames = 0
         self.policy.force_generate_next = False
         bbox=self.reset();self.switch_to_joint_trajectory_control()

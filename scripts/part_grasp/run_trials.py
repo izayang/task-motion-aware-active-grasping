@@ -19,6 +19,7 @@ def configure(controller,item):
         controller.policy.voi_obstacles = obstacle_map(controller)
     controller.approach_backup = item.get('approach_backup', False)
     controller.observation_protocol = item.get('observation_protocol')
+    controller.policy.voi_mode = controller.observation_protocol == 'voi_g4'
     if controller.observation_protocol == 'random_nbv':
         controller.random_view_key = (item['case_id'], item['backend_seed'])
     if controller.observation_protocol == 'gcn':

@@ -15,14 +15,16 @@ from .direction_diversity import diverse_order
 def stable_memory_candidates(controller, existing):
     """Rescue stable, task-compatible proposals truncated before motion checks."""
     p=controller.policy
+    voi = getattr(controller, 'observation_protocol', None) == 'voi_g4'
+    blocked_tracks = getattr(controller, 'voi_blocked_tracks', ()) if voi else ()
     candidates={c['track_id']:c for c in existing}
     for row in p.memory.records:
-        if row['id'] in candidates or row['score']<.8:
+        if row['id'] in candidates or row['id'] in blocked_tracks or row['score']<.8:
             continue
         ready=(getattr(p,'contact_readiness_enabled',False) and row['id'] in getattr(p,'evidence_ready_ids',set()))
         if not row['evidence']['compatible'] or not (p.memory.stable(row) or ready):
             continue
-        if getattr(p,'contact_readiness_enabled',False):
+        if voi or getattr(p,'contact_readiness_enabled',False):
             from .candidate_readiness import nominal_table_conflict
             if nominal_table_conflict(row['pose'],p.support_model,p.known_table_prior):continue
         pose=Transform.from_matrix(to_vgn_pose(row['pose']))

@@ -174,13 +174,14 @@ class GraspGenPartPolicy(PartTaskPolicy):
                 continue
             grasp=ParallelJawGrasp(pose,row['evidence']['width'])
             early_ready=False;endpoint_blocked=False
-            if getattr(self,'contact_readiness_enabled',False) or getattr(self,'voi_early_stop',False):
+            contact_ready = getattr(self, 'contact_readiness_enabled', False)
+            if contact_ready or getattr(self, 'voi_early_stop', False) or getattr(self, 'voi_mode', False):
                 from .candidate_readiness import observed_readiness,nominal_table_conflict
                 endpoint_blocked=nominal_table_conflict(row['pose'],self.support_model,self.known_table_prior)
                 if endpoint_blocked:
                     readiness.append(dict(track_id=int(row['id']),ready=False,
                         history_frames=len(row['history']),reason='known_hand_goal_below_table'))
-                elif not self.memory.stable(row) and not getattr(self, 'voi_early_stop', False):
+                elif contact_ready and not self.memory.stable(row) and not getattr(self, 'voi_early_stop', False):
                     check=observed_readiness(points,labels,row,self.region_task.allowed_parts,self.finger_geometry)
                     readiness.append(dict(track_id=int(row['id']),**check))
                     early_ready=check['ready']
@@ -227,11 +228,14 @@ class GraspGenPartPolicy(PartTaskPolicy):
     def stable_candidates(self):
         if self.backend=='vgn':return super().stable_candidates()
         voi = getattr(self, 'voi_early_stop', False)
-        stable = stable_near_best(self.candidates,.02 if getattr(self,'support_best_stable',False) else None,
+        candidates = self.candidates
+        if getattr(self, 'voi_mode', False):
+            candidates = [c for c in candidates if not c.get('known_endpoint_blocked', False)]
+        stable = stable_near_best(candidates,.02 if getattr(self,'support_best_stable',False) else None,
             allow_evidence_ready=voi or getattr(self,'contact_readiness_enabled',False))
         if voi:
             ids = {c['track_id'] for c in stable}
-            return [c for c in self.candidates if c['track_id'] in ids or c.get('voi_ready', False)]
+            return [c for c in candidates if c['track_id'] in ids or c.get('voi_ready', False)]
         return stable
 
     def gains(self,views,tracks=None,shadow_weights=None):

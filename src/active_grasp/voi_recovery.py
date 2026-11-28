@@ -69,7 +69,9 @@ def approach_probes(policy, row):
 
 def should_stay_and_confirm(controller):
     p = controller.policy
-    if controller.voi_stay_frames >= 14 or p.support_height is None:
+    if not controller.path_decisions or not getattr(controller, 'voi_moved_since_rejection', True):
+        return False
+    if controller.voi_stay_frames >= 8 or p.support_height is None:
         return False
     records = {row['id']: row for row in p.memory.records}
     tree = None
