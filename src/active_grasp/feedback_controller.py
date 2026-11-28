@@ -98,6 +98,10 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         impossible. The same quality/history/part checks still apply to backups.
         """
         if getattr(self, 'observation_protocol', None) == 'voi_g4':
+            last_cands = self.validation_trace[-1].get('candidates', []) if self.validation_trace else []
+            if self.voi_recovery_cycles >= 1 and last_cands and all(
+                    c.get('result') == 'known_geometry_blocked' for c in last_cands):
+                return False
             now = time.monotonic()
             remaining = self.search_start + self.search_wall_limit - now
             if (reason != 'quality_history_stable' or not self.recovery

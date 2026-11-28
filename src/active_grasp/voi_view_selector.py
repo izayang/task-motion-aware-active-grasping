@@ -55,6 +55,26 @@ def azimuth_novelty(positions, past, anchor):
     return ((1. - np.cos(differences)) / 2.).min(axis=1)
 
 
+def visited_view_penalty(controller, views):
+    commanded = [d['poses'][d['chosen']] for d in controller.path_decisions
+                 if d.get('chosen') is not None]
+    matrices = np.asarray([view.as_matrix() for view in views])
+
+    def matches(history, distance, degrees):
+        if not len(history):
+            return np.zeros(len(views), dtype=bool)
+        past = np.asarray(history)
+        offsets = matrices[:, None, :3, 3] - past[None, :, :3, 3]
+        # Frobenius inner product equals trace(R_past.T @ R_view).
+        trace = np.einsum('vij,hij->vh', matrices[:, :3, :3], past[:, :3, :3])
+        angles = np.arccos(np.clip((trace - 1) / 2, -1, 1))
+        return ((np.linalg.norm(offsets, axis=2) <= distance) &
+                (angles <= np.deg2rad(degrees))).any(axis=1)
+
+    return np.where(matches(commanded, .075, 22), 2.,
+                    .6 * matches(controller.policy.camera_frames, .045, 15))
+
+
 def escape_gain(positions, anchor, approaches, obstacles, target_probes):
     target_probes = np.ascontiguousarray(target_probes)
     obstacles = np.ascontiguousarray(obstacles)
@@ -117,6 +137,10 @@ def voi_view_order(controller, views, q):
         shadow = lambda points: shadow_weights(p.camera_frames[0][:3,3], points, obstacles)
     geometry, task, field = p.gains(views, tracks=tracks, shadow_weights=shadow)
     details = dict(unblocked_tracks=[r['id'] for r in tracks], joint_time_s=times.tolist())
+    penalty = visited_view_penalty(controller, views)
+    if np.all(penalty >= 2.):
+        penalty *= .6
+    details['visited_penalty'] = penalty.tolist()
     if discovery:
         regime = 'A'
         novelty = azimuth_novelty(positions, p.camera_frames, p.bbox.center)
@@ -145,12 +169,19 @@ def voi_view_order(controller, views, q):
             details.update(track_id=best['track_id'], verify_gain=verify)
         else:
             regime = 'C2'
-            scores = norm_max(task) - .22*motion
+            novelty = azimuth_novelty(positions, p.camera_frames, p.bbox.center)
+            stagnant = bool(controller.path_decisions) and not any(
+                c['track_id'] in records for c in p.candidates)
+            task_weight, novelty_weight, motion_weight = (.55, .45, .10) if stagnant else (.85, .15, .20)
+            offset = novelty_weight * norm_max(novelty) - motion_weight * motion
+            scores = task_weight * norm_max(task) + offset
+            details.update(stagnant=stagnant, azimuth_novelty=novelty.tolist())
             if p.focused_context is not None:
-                shortlist = np.argsort(-scores, kind='stable')[:6]
+                shortlist = np.argsort(-(scores - penalty), kind='stable')[:6]
                 task = trajectory_gain(p, np.asarray(q), targets, shortlist, geometry, field)
-                scores = norm_max(task) - .22*motion
+                scores = task_weight * norm_max(task) + offset
                 details.update(midpoint_views=shortlist.tolist(), trajectory_gain=task.tolist())
+    scores -= penalty
     order = np.argsort(-scores, kind='stable').tolist()
     return order, dict(method='voi_g4', regime=regime, scores=scores.tolist(),
                        order_wall_s=time.perf_counter()-start, **details)

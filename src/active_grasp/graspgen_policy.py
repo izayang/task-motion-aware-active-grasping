@@ -228,15 +228,14 @@ class GraspGenPartPolicy(PartTaskPolicy):
     def stable_candidates(self):
         if self.backend=='vgn':return super().stable_candidates()
         voi = getattr(self, 'voi_early_stop', False)
-        candidates = self.candidates
-        if getattr(self, 'voi_mode', False):
-            candidates = [c for c in candidates if not c.get('known_endpoint_blocked', False)]
-        stable = stable_near_best(candidates,.02 if getattr(self,'support_best_stable',False) else None,
-            allow_evidence_ready=voi or getattr(self,'contact_readiness_enabled',False))
-        if voi:
-            ids = {c['track_id'] for c in stable}
-            return [c for c in candidates if c['track_id'] in ids or c.get('voi_ready', False)]
-        return stable
+        allow_ready = voi or getattr(self, 'contact_readiness_enabled', False)
+        gap = .02 if getattr(self, 'support_best_stable', False) else None
+        late_voi = getattr(self, 'voi_mode', False) and len(self.views) >= 22
+        pool = self.candidates
+        if getattr(self, 'voi_mode', False) and not late_voi:
+            pool = [c for c in pool if not c.get('known_endpoint_blocked', False)]
+        return stable_near_best(pool, gap, allow_evidence_ready=allow_ready,
+                                allow_blocked_history=late_voi)
 
     def gains(self,views,tracks=None,shadow_weights=None):
         geometry,regional,field=super().gains(views, shadow_weights)

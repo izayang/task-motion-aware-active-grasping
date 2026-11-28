@@ -132,7 +132,7 @@ def test_plan_reuses_ik_only_for_matching_pose_and_seed(library, count):
 
 def selector_scene():
     p, views = scene()
-    c = NS(policy=p, voi_blocked_tracks=set(), voi_blocked_approaches=[],
+    c = NS(policy=p, path_decisions=[], voi_blocked_tracks=set(), voi_blocked_approaches=[],
            blocked_until={}, voi_recovery_cycles=0, eligible_candidates=lambda:[],
            unknown_points=np.empty((0,3)), _transit_obstacles=NS(surfaces=lambda _:np.empty((0,3))))
     return c, p, views
@@ -195,6 +195,7 @@ def test_midpoint_union_changes_ranking_without_adding_contacts_twice(monkeypatc
     q = np.zeros(7)
     for i, v in enumerate(views):
         p.last_view_iks[v.as_matrix().tobytes()] = np.full(7,i+.1)
+    p.camera_frames = []
     p.self_mask = Mock()
     p.base_frame, p.cam_frame = 'base','cam'
     p.self_mask.transforms.side_effect = lambda qm:{'base':np.eye(4),'cam':Transform.t_[qm[0],0,0].as_matrix()}
@@ -253,6 +254,9 @@ def test_rejections_filter_obstacles_and_free_rays_and_limit_recovery(monkeypatc
     p.force_generate_next = p.recovery_arrival = True
     assert p.should_generate(4,10) and not p.force_generate_next
     c.voi_recovery_cycles = 1
+    c.validation_trace[-1]['candidates'] = [fail(4, 'known_geometry_blocked')]
+    assert not c.begin_candidate_recovery('quality_history_stable')
+    c.validation_trace[-1]['candidates'] = []
     c.path_decisions = [None]*8
     assert not c.begin_candidate_recovery('quality_history_stable')
     c.path_decisions = []
@@ -271,18 +275,21 @@ def test_early_stop_five_gates_and_stable_candidate():
     p.part_map.points = points
     p.part_map.labels = np.ones(len(points),int)
     evidence = fast_contact_evidence(points,p.part_map.labels,pose[None],[1])[0]
-    row = dict(history=[.90]*5, score=.90, pose=pose, evidence=evidence)
+    row = dict(history=[.90]*7, score=.90, pose=pose, evidence=evidence)
     p.support_height, p.finger_geometry = .2, None
     p.camera_frames = [np.eye(4)]
     p.depth_frames = [np.full((240,320),.6)]
     p.voi_obstacles = NS(surfaces=lambda _:np.empty((0,3)))
     ready = lambda: voi_readiness(p, row, False)['ready']
+    p.views = [None]*7
+    assert not ready()
+    p.views.append(None)
     assert ready()
     assert not voi_readiness(p, row, True)['ready']
-    for h in ([.9]*4, [.77]+[.9]*4, [.80]*5):
+    for h in ([.9]*6, [.77]+[.9]*6, [.80]*7):
         row['history'] = h
         assert not ready()
-    row['history'] = [.9]*5
+    row['history'] = [.9]*7
     p.depth_frames[0][:] = .2
     assert not ready()
     p.depth_frames[0][:] = .6
@@ -296,10 +303,18 @@ def test_early_stop_five_gates_and_stable_candidate():
     p.voi_early_stop = p.support_best_stable = True
     p.candidates = [dict(priority=.99,track_id=0,history_stable=False),
                     dict(priority=.9,track_id=1,history_stable=False,voi_ready=True,evidence_ready=True)]
+    assert p.stable_candidates() == []
+    p.candidates[1]['priority'] = .98
     assert [c['track_id'] for c in p.stable_candidates()] == [1]
+    p.voi_mode = True
+    p.candidates = [dict(priority=.9, history_stable=True, known_endpoint_blocked=True)]
+    p.views = [None]*21
+    assert p.stable_candidates() == []
+    p.views.append(None)
+    assert p.stable_candidates() == p.candidates
 
 
-@pytest.mark.parametrize('counts,expected,calls', [([4],0,1), ([1,0],0,1), ([8,0],1,2)])
+@pytest.mark.parametrize('counts,expected,calls', [([(4,0)],0,1), ([(0,0),(0,0)],0,1), ([(1,0),(0,0)],1,2), ([(0,1),(0,0)],1,2), ([(15,15)],0,1)])
 def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, counts, expected, calls):
     from active_grasp import observed_motion_selection as motion
     p = NS(support_height=.2, world_origin=np.zeros(3), known_table_prior={}, views=[None]*12)
@@ -316,20 +331,24 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
     c._transit_obstacles = NS(surfaces=lambda _:np.ones((10,3)))
     c.action_feasibility_model = NS(evaluate=lambda *_:dict(gross_table_blocked=False,deep_arm_points=0,table_severity=0.))
     c.observed_motion_model = NS(names=['panda_link1','panda_hand','panda_leftfinger','panda_rightfinger'],
-        state_counts=lambda cloud,q:np.array([100,0,counts[int(q[0])],0]))
+        state_counts=lambda cloud,q:np.array([100,0,counts[int(q[0])][int(q[1])],0]))
     def prepare(controller, grasp, **kwargs):
         index = next(i for i,candidate in enumerate(candidates) if candidate['grasp'] is grasp)
         pt = NS(positions=np.full(7,index),time_from_start=NS(to_sec=lambda:.2))
         traj = NS(joint_trajectory=NS(points=[pt]))
-        return dict(pre=traj, approach=traj, retreat=traj)
+        pt.positions[1] = 0
+        app = NS(positions=pt.positions.copy(), time_from_start=pt.time_from_start)
+        app.positions[1] = 1
+        return dict(pre=traj, approach=NS(joint_trajectory=NS(points=[app])), retreat=traj)
     planner = Mock(side_effect=prepare)
     monkeypatch.setattr(motion, 'execute_author_grasp', planner)
     assert motion.select_feasible_candidate(c)['grasp'] is candidates[expected]['grasp']
     event = c.validation_trace[0]
     assert event['stable_backup_count'] == 0
     assert planner.call_count == calls and event['ready_comparisons'] == calls
-    assert [x['approach_occluder_points'] for x in event['candidates']] == counts[:calls]
-    assert event['candidates'][0]['selection_score'] == pytest.approx(.9-.025*counts[0])
+    assert [(x['pregrasp_occluder_points'], x['approach_occluder_points'])
+            for x in event['candidates']] == counts[:calls]
+    assert event['candidates'][0]['selection_score'] == pytest.approx(.9-.03*min(sum(counts[0]), 25))
 
 
 @pytest.mark.parametrize('blocked,chosen,attempts', [(False,4,5), (True,None,8)])
@@ -545,3 +564,19 @@ def test_paired_generator_preserves_layout_seed_and_backend(tmp_path,monkeypatch
             assert lhs[key] == rhs[key]
         assert lhs['voi_early_stop'] == lhs['approach_occluder_soft_rank'] == (mode=='paired_full')
         assert not rhs['voi_early_stop'] and not rhs['approach_occluder_soft_rank']
+
+
+def test_visited_view_penalty_uses_command_and_frame_with_rotation():
+    from scipy.spatial.transform import Rotation
+    from active_grasp.voi_view_selector import visited_view_penalty, voi_view_order
+    c, p, views = selector_scene()
+    def view(x, degrees):
+        return Transform(Rotation.from_euler('z', degrees, degrees=True), [x, 0, 0])
+    c.path_decisions = [dict(chosen=None), dict(chosen=0, poses=[view(0, 0).as_matrix()])]
+    p.camera_frames = [view(.2, 0).as_matrix()]
+    probes = [view(.074, 21), view(.074, 23), view(.244, 14), view(.244, 16), view(.25, 0)]
+    np.testing.assert_equal(visited_view_penalty(c, probes), [2., 0., .6, 0., 0.])
+    c.path_decisions = [dict(chosen=i, poses=[v.as_matrix() for v in views]) for i in range(len(views))]
+    p.part_map.labels[:] = 0
+    objective = voi_view_order(c, views, np.zeros(7))[1]
+    np.testing.assert_allclose(objective['visited_penalty'], 1.2)

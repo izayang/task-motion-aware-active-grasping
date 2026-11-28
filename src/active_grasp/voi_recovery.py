@@ -103,8 +103,8 @@ def should_stay_and_confirm(controller):
 
 
 def voi_readiness(policy, row, table_blocked):
-    history = row['history'][-5:]
-    if len(history) < 5 or min(history) < .78 or np.mean(history) < .84:
+    history = row['history'][-7:]
+    if len(policy.views) < 8 or len(history) < 7 or min(history) < .78 or np.mean(history) < .84:
         return dict(ready=False, reason='quality_history')
     if table_blocked:
         return dict(ready=False, reason='known_hand_goal_below_table')

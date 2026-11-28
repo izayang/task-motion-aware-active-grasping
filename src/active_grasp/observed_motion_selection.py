@@ -190,6 +190,10 @@ def select_feasible_candidate(controller):
             continue
         if ready and all(c['track_id']!=x['track_id'] for x in candidates):
             if len(p.views)>=controller.blocked_until.get(controller.candidate_key(c),0):candidates.append(c)
+    def blocked_last(candidate):
+        return candidate.get('known_endpoint_blocked', False)
+    if getattr(p, 'voi_mode', False):
+        candidates.sort(key=blocked_last)
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
     cloud=cloud[cloud[:,2]>p.support_height+.005]
     soft_rank = getattr(controller, 'approach_occluder_soft_rank', False)
@@ -248,10 +252,12 @@ def select_feasible_candidate(controller):
         soft_hand=getattr(controller,'continuation_hand_cost',False)
         hand_points=geometry.get('pregrasp_deep_hand_points',0) if (soft_hand or getattr(controller,'pregrasp_hand_check',False)) else 0
         hand_blocked=getattr(controller,'pregrasp_hand_check',False) and hand_points>=8
-        approach_points = 0
+        total_occ = 0
         if soft_rank:
-            approach_points = approach_occluder_points(controller.observed_motion_model, obstacles, prepared['approach'])
-            check['approach_occluder_points'] = approach_points
+            for stage, field in (('pre', 'pregrasp_occluder_points'), ('approach', 'approach_occluder_points')):
+                check[field] = approach_occluder_points(controller.observed_motion_model, obstacles, prepared[stage])
+                total_occ += check[field]
+            check['total_occluder_points'] = total_occ
         if geometry['gross_table_blocked'] or hand_blocked:
             check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
             check['blocked_component']='pregrasp_hand_path' if hand_blocked else 'known_table'
@@ -262,14 +268,14 @@ def select_feasible_candidate(controller):
             score=action_selection_score(candidate.get('priority',candidate['quality']),
                 geometry['table_severity'],geometry['deep_arm_points'],hand_points,transit_cost,soft_hand)
             if soft_rank:
-                score -= .025 * min(approach_points, 20)
+                score -= .03 * min(total_occ, 25)
             check['transit_contact_soft_cost']=transit_cost
             check['pregrasp_hand_soft_cost']=hand_cost
             check['selection_score']=float(score)
             ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
         transit_contact=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
         clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25 and transit_contact==0.
-        return prepared,clear and approach_points <= 1,duration,check
+        return prepared,clear and (not soft_rank or total_occ == 0),duration,check
     def compare_approach_backup(candidate, primary, queue):
         from .observed_obstacles import obstacle_map
         if not queue or not ready or ready[-1][1] != primary[3]['rank']:
@@ -372,12 +378,14 @@ def select_feasible_candidate(controller):
                 candidates,event['prescreen']=screen_candidates(controller,candidates,cloud,started+budget-.15)
                 event['prescreen']['trigger']='first_full_plan_not_clear'
                 queue=[c for c in candidates if c['track_id'] not in checked_ids]
+                if getattr(p, 'voi_mode', False):
+                    queue.sort(key=blocked_last)
                 screen_pending=False
                 if balanced:
                     primary_limit=primary_plan_quota(primary_count+len(queue),controller.author_candidate_limit)
                     event['primary_plan_quota']=primary_limit
-            if soft_rank and primary_count == 1 and primary and primary[3].get('approach_occluder_points', 0) >= 2:
-                queue.sort(key=lambda other: not distinct_backup(candidate, other))
+            if soft_rank and primary and primary[3].get('total_occluder_points', 0) >= 1:
+                queue.sort(key=lambda other: (blocked_last(other), not distinct_backup(candidate, other)))
                 primary_limit = controller.author_candidate_limit
             if primary is None:
                 if (event['candidates'] and event['candidates'][-1]['result'] in
