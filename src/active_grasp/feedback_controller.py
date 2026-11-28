@@ -12,7 +12,7 @@ import trimesh
 from moveit_msgs.srv import GetStateValidity,GetPositionFK
 from robot_helpers.ros.moveit import create_collision_object_from_mesh
 from robot_helpers.spatial import Transform
-from . import observation_protocol
+from . import observation_protocol, voi_recovery
 from .controller import ViewHalfSphere
 from .planned_camera import PlannedCameraController
 from .graspgen_geometry import pose_key
@@ -76,7 +76,14 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
             # After an action is rejected, its high priority must not hide a
             # stable alternative outside the original near-best/top-eight set.
             from .candidate_screening import stable_memory_candidates
-            candidates=stable_memory_candidates(self,[])
+            voi = getattr(self, 'observation_protocol', None) == 'voi_g4'
+            ready = []
+            if voi and getattr(self.policy, 'voi_early_stop', False):
+                ready = [c for c in self.policy.candidates if c.get('voi_ready', False)
+                         and voi_recovery.unblocked_candidate(self, c)]
+            candidates = stable_memory_candidates(self, ready)
+            if voi:
+                candidates = [c for c in candidates if voi_recovery.unblocked_candidate(self, c)]
             if getattr(self,'author_grasp_map',None)=='observed_obstacles':
                 from .candidate_screening import transit_recovery_candidates
                 candidates=transit_recovery_candidates(self,candidates)
@@ -99,7 +106,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                     or len(self.policy.views) >= self.policy.max_views or remaining < 2.5):
                 return False
             self.voi_recovery_cycles += 1
-            self.candidate_recovery_deadline = now + min(6., remaining)
+            self.candidate_recovery_deadline = now + min(10., remaining)
             self.validation_after = len(self.policy.views) + 2
             self.policy.force_generate_next = True
             self.policy.recovery_start_allowed_count = self.policy.last_allowed_count
@@ -276,6 +283,15 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 if getattr(self, 'observation_protocol', None) in ('stationary', 'fixed_full', 'fixed_early'):
                     observation_protocol.step(self)
                     continue
+                if (getattr(self, 'observation_protocol', None) == 'voi_g4'
+                        and voi_recovery.should_stay_and_confirm(self)):
+                    self.phase_callback('observation')
+                    rospy.sleep(1.0 / self.policy_rate)
+                    self.observe('voi_stay_confirm')
+                    self.voi_stay_frames += 1
+                    if self.voi_stay_frames == 1:
+                        self.feedback_trace.append(dict(action='voi_stay_confirm', frame=len(self.policy.views)))
+                    continue
                 if len(self.path_decisions)>=self.max_decisions:
                     self.stop_reason='maximum_decisions';return None
                 _,pose,q=self.get_state();p=self.policy
@@ -352,6 +368,8 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
                 # cancelling the recovery view before its destination. Keep
                 # integrating online; observation/time caps can still stop it.
                 self.await_recovery_arrival=bool(self.recovery and self.validation_trace)
+                if getattr(self, 'observation_protocol', None) == 'voi_g4':
+                    self.voi_stay_frames = 0
                 try:row['execution']=self.execute_observation_path(trajectories[chosen])
                 finally:self.await_recovery_arrival=False
                 if not self.stop_reason and row['execution'].get('replan_observation'):
@@ -374,6 +392,7 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
             self.voi_blocked_tracks = set()
             self.voi_blocked_approaches = []
             self.voi_recovery_cycles = 0
+            self.voi_stay_frames = 0
         self.policy.force_generate_next = False
         bbox=self.reset();self.switch_to_joint_trajectory_control()
         with Timer('search_time'):prepared=self.search_prepared_grasp(bbox)

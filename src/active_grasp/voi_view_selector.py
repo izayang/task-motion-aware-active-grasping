@@ -4,7 +4,7 @@ import time
 import numpy as np
 
 from .corridor_observation import camera_intrinsics, corridor_view_gains
-from .focused_contact import contact_quality, deficit_gain, combine_focused
+from .focused_contact import contact_quality, deficit_gain, combine_focused, visible_segments
 from .graspgen_geometry import author_postprocessed_pose, pose_key, to_vgn_pose
 from .observed_obstacles import obstacle_map
 from .planned_camera import joint_motion_time_proxy
@@ -55,7 +55,9 @@ def azimuth_novelty(positions, past, anchor):
     return ((1. - np.cos(differences)) / 2.).min(axis=1)
 
 
-def escape_gain(positions, anchor, approaches, obstacles):
+def escape_gain(positions, anchor, approaches, obstacles, target_probes):
+    target_probes = np.ascontiguousarray(target_probes)
+    obstacles = np.ascontiguousarray(obstacles)
     axes = np.asarray(approaches).reshape(-1,3)[:,:2]
     lengths = np.linalg.norm(axes, axis=1)
     axes = axes[lengths > 1e-8] / lengths[lengths > 1e-8, None]
@@ -64,7 +66,7 @@ def escape_gain(positions, anchor, approaches, obstacles):
         look = (anchor - pos)[:2]
         look /= max(np.linalg.norm(look), 1e-8)
         angle = (1.-np.clip(axes @ look, -1., 1.)).min()/2 if len(axes) else 1.
-        clear = predicted_visibility(pos, anchor[None], obstacles, radius=.012)[0]
+        clear = float(visible_segments(np.ascontiguousarray(pos), target_probes, obstacles, .022, .015).mean())
         gains.append(angle * (.3 + .7 * clear))
     return gains
 
@@ -124,7 +126,8 @@ def voi_view_order(controller, views, q):
     elif recovering:
         regime = 'B'
         anchor = allowed.mean(axis=0) if len(allowed) >= 6 else p.bbox.center
-        escape = escape_gain(positions, anchor, controller.voi_blocked_approaches, obstacles)
+        probes = allowed[::max(1, len(allowed)//16)][:16] if len(allowed) else p.bbox.center[None]
+        escape = escape_gain(positions, anchor, controller.voi_blocked_approaches, obstacles, probes)
         corridor = corridor_view_gains(p, views, controller.unknown_points)
         scores = .40*norm_max(task) + .40*norm_max(escape) + .20*norm_max(corridor) - .12*motion
         details.update(escape_gain=escape, corridor_gain=corridor.tolist())

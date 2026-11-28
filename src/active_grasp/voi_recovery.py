@@ -55,6 +55,51 @@ def record_rejections(controller):
     controller.validation_trace[-1]['unknown_points'] = unknown.tolist()
 
 
+def unblocked_candidate(controller, candidate):
+    return (candidate['track_id'] not in getattr(controller, 'voi_blocked_tracks', set())
+            and not candidate.get('known_endpoint_blocked', False)
+            and len(controller.policy.views) >= controller.blocked_until.get(
+                controller.candidate_key(candidate), 0))
+
+
+def approach_probes(policy, row):
+    post = author_postprocessed_pose(to_vgn_pose(row['pose']))
+    return lane_points(post, .012, .036, np.linspace(-.075, -.020, 5), policy.support_height + .005)
+
+
+def should_stay_and_confirm(controller):
+    p = controller.policy
+    if controller.voi_stay_frames >= 14 or p.support_height is None:
+        return False
+    records = {row['id']: row for row in p.memory.records}
+    tree = None
+    for candidate in p.candidates:
+        if not unblocked_candidate(controller, candidate):
+            continue
+        row = records[candidate['track_id']]
+        if not row['history']:
+            continue
+        quality, latest = candidate['quality'], row['history'][-1]
+        recovery = controller.voi_recovery_cycles > 0 and quality >= .82 and latest >= .80
+        if not recovery:
+            if quality < .84 or candidate['priority'] < .80 or latest < .82:
+                continue
+            check = observed_readiness(p.part_map.points, p.part_map.labels, row,
+                                       p.region_task.allowed_parts, p.finger_geometry)
+            if not check['ready']:
+                continue
+        probes = approach_probes(p, row)
+        if not len(probes):
+            continue
+        if tree is None:
+            tree = cKDTree(obstacle_map(controller).surfaces(p))
+        if np.any(tree.query(probes)[0] <= .008):
+            continue
+        if recovery or free_samples(p, probes).mean() >= .60:
+            return True
+    return False
+
+
 def voi_readiness(policy, row, table_blocked):
     history = row['history'][-5:]
     if len(history) < 5 or min(history) < .78 or np.mean(history) < .84:
@@ -67,8 +112,7 @@ def voi_readiness(policy, row, table_blocked):
                               policy.region_task.allowed_parts, policy.finger_geometry)
     if not check['ready'] or min(check['contact_patch_points']) < 4 or check['compatible_fraction'] < .83:
         return dict(check, ready=False, reason='insufficient_bilateral_support')
-    post = author_postprocessed_pose(to_vgn_pose(row['pose']))
-    probes = lane_points(post, .012, .036, np.linspace(-.075,-.020,5), policy.support_height+.005)
+    probes = approach_probes(policy, row)
     free = float(free_samples(policy, probes).mean()) if len(probes) else 0.
     obstacles = policy.voi_obstacles.surfaces(policy)
     near = int(np.count_nonzero(cKDTree(obstacles).query(probes)[0] <= .008)) if len(obstacles) else 0

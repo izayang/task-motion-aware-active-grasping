@@ -22,12 +22,13 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def templates(stage):
+def templates(stage, source_root=ROOT):
+    previous = source_root / 'outputs/view_comparison_20261127/formal'
     if stage != 'dev':
-        return [r for r in read(PREVIOUS/stage/'experiment_plan.json')['trials'] if r['ablation_arm']=='focused']
-    mug = read(PREVIOUS/'preflight/experiment_plan.json')['trials'][0]
-    driver = read(PREVIOUS/'external_dev/experiment_plan.json')['trials'][0]
-    spoon = next(r for r in read(ROOT/'outputs/proposal_paired_20261127/experiment_plan.json')['trials']
+        return [r for r in read(previous/stage/'experiment_plan.json')['trials'] if r['ablation_arm']=='focused']
+    mug = read(previous/'preflight/experiment_plan.json')['trials'][0]
+    driver = read(previous/'external_dev/experiment_plan.json')['trials'][0]
+    spoon = next(r for r in read(source_root/'outputs/proposal_paired_20261127/experiment_plan.json')['trials']
                  if r['case_id']==352 and r['method']=='focused' and r['cohort']=='paired'
                  and not r['check_final_approach'] and not r.get('reasoned_recovery')
                  and r['motion_objective']['weight']==.25)

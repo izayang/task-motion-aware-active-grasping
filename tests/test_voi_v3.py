@@ -236,11 +236,13 @@ def test_rejections_filter_obstacles_and_free_rays_and_limit_recovery(monkeypatc
     assert sorted(c.blocked_until.values()) == [18,81]
     assert len(c.unknown_points) and np.all(c.unknown_points[:,1] > 0)
     assert np.linalg.norm(c.unknown_points-obs[0], axis=1).min() > .0075
-    monkeypatch.setattr(feedback.time, 'monotonic', lambda:276.)
+    monkeypatch.setattr(feedback.time, 'monotonic', lambda:260.)
     for cycle in range(1,4):
+        if cycle == 2:
+            monkeypatch.setattr(feedback.time, 'monotonic', lambda:276.)
         c.validation_terminal_reason = 'observed_transit_unresolved'
         assert c.begin_candidate_recovery('quality_history_stable')
-        assert c.voi_recovery_cycles == cycle and c.candidate_recovery_deadline == 280
+        assert c.voi_recovery_cycles == cycle and c.candidate_recovery_deadline == (270 if cycle == 1 else 280)
         assert c.validation_after == 14 and p.force_generate_next
     assert not c.begin_candidate_recovery('quality_history_stable')
     p.recovery_arrival = False
@@ -323,14 +325,96 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
     assert event['candidates'][0]['selection_score'] == pytest.approx(.9-.025*counts[0])
 
 
-def test_v3_lazy_planner_counts_failed_moveit_attempts():
+@pytest.mark.parametrize('blocked,chosen,attempts', [(False,4,5), (True,None,8)])
+def test_v3_planner_caps_feasible_safety_checks(blocked, chosen, attempts):
     from active_grasp.random_nbv import plan_random_view
     p, views = scene()
+    safety = NS(surfaces=lambda _:[], check=Mock(return_value=dict(blocked=blocked)))
     c = NS(policy=p,path_decisions=[],phase_callback=lambda _:None,refresh_observed_scene=lambda:{},
-           camera_safety=lambda:NS(surfaces=lambda _:[]),search_start=time.monotonic(),search_wall_limit=180.)
-    c.plan_candidates = Mock(return_value=([None],[dict(feasible=False,points=[])]))
+           camera_safety=lambda:safety,search_start=time.monotonic(),search_wall_limit=180.)
+    c.plan_candidates = Mock(side_effect=[([None], [dict(feasible=i>=4, points=[])]) for i in range(8)])
     _, log = plan_random_view(c, views, np.zeros(7), list(range(32)), dict(method='voi_g4'))
-    assert c.plan_candidates.call_count == 4 and log['chosen'] is None
+    assert log['chosen'] == chosen and c.plan_candidates.call_count == attempts
+    assert safety.check.call_count == attempts - 4
+
+
+def test_stay_confirmation_and_recovery_arrival(monkeypatch):
+    from active_grasp import voi_recovery as recovery
+    c, p, _ = selector_scene()
+    p.support_height, p.finger_geometry = .2, None
+    row = dict(id=1, pose=Transform.t_[0,0,.4].as_matrix(), history=[.82])
+    p.memory.records = [row]
+    candidate = dict(track_id=1, quality=.84, priority=.80)
+    p.candidates = [candidate]
+    c.candidate_key = lambda _: 'pose'
+    c.voi_stay_frames = 0
+    check = Mock(return_value=dict(ready=True))
+    monkeypatch.setattr(recovery, 'observed_readiness', check)
+    monkeypatch.setattr(recovery, 'free_samples', lambda _,pts:np.arange(len(pts)) < 18)
+    stay = lambda: recovery.should_stay_and_confirm(c)
+    assert len(recovery.approach_probes(p, row)) == 30 and stay()
+    for field in ('quality', 'priority'):
+        candidate[field] -= .001
+        assert not stay()
+        candidate[field] += .001
+    row['history'] = [.81]
+    assert not stay()
+    row['history'] = [.82]
+    check.return_value = dict(ready=False)
+    assert not stay()
+    check.return_value = dict(ready=True)
+    monkeypatch.setattr(recovery, 'free_samples', lambda _,pts:np.arange(len(pts)) < 17)
+    assert not stay()
+    c.voi_recovery_cycles = 1
+    candidate.update(quality=.82, priority=.60)
+    row['history'] = [.80]
+    assert stay()
+    c.voi_blocked_tracks.add(1)
+    assert not stay()
+    c.voi_blocked_tracks.clear()
+    c.blocked_until['pose'] = len(p.views)+1
+    assert not stay()
+    c.blocked_until['pose'] = len(p.views)
+    candidate['known_endpoint_blocked'] = True
+    assert not stay()
+    candidate['known_endpoint_blocked'] = False
+    c._transit_obstacles.surfaces = lambda _:recovery.approach_probes(p,row)[:1]
+    assert not stay()
+    c._transit_obstacles.surfaces = lambda _:np.empty((0,3))
+    c.voi_stay_frames = 14
+    assert not stay()
+    c.voi_stay_frames = 13
+    assert stay()
+    p.support_height = None
+    assert not stay()
+
+
+def test_voi_ready_candidates_stop_recovery():
+    from active_grasp.feedback_controller import FeedbackGraspController
+    c = object.__new__(FeedbackGraspController)
+    p, _ = scene()
+    c.policy, c.observation_protocol = p, 'voi_g4'
+    c.candidate_recovery_deadline, c.validation_after = 10., len(p.views)
+    c.candidate_key = lambda candidate: candidate['track_id']
+    c.blocked_until, c.voi_blocked_tracks = {2:2}, {1}
+    p.memory.records = []
+    p.voi_early_stop = True
+    p.candidates = [dict(track_id=i, quality=.88, priority=.89, grasp=NS(pose=Transform.identity()),
+                         voi_ready=i!=3, known_endpoint_blocked=i==4) for i in range(5)]
+    assert c.eligible_candidates() == p.candidates[:1]
+    assert c.candidate_recovery_stop(1.) == 'quality_history_stable'
+    p.voi_early_stop = False
+    assert c.eligible_candidates() == [] and c.candidate_recovery_stop(1.) is None
+
+
+def test_escape_gain_accounts_for_partial_gripper_scale_occlusion():
+    from active_grasp.voi_view_selector import escape_gain
+    positions = np.array([[0.,0.,0.]])
+    probes = np.array([[1.,0.,0.], [1.,.2,0.]])
+    # 18 mm misses a narrow optical ray but intrudes on the 22 mm gripper clearance.
+    obstacles = np.array([[.5,0.,.018]])
+    score = escape_gain(positions, probes.mean(axis=0), [], obstacles, probes)
+    assert score == pytest.approx([.3 + .7 * .5])
 
 
 def test_filter_grasps_uses_ik_and_caps_expensive_readiness_checks(monkeypatch):
