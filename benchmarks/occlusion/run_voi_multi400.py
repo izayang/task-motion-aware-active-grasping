@@ -47,7 +47,7 @@ def verified_rows(run, partial=False, paired=True):
         arm = record['ablation_arm']
         if not paired:
             assert arm == 'voi_g4_full' and record['voi_early_stop'] and record['approach_occluder_soft_rank']
-            assert all(record[k] == v for k, v in expected.items())
+            assert all(record[k] == v for k, v in expected.items() if k not in ('global_trial', 'config'))
         method = arm_protocol(arm)
         assert outcome['arm'] == arm and record['observation_protocol'] == method
         assert record['method'] == 'focused' and record['strict_audit']

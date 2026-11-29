@@ -399,10 +399,13 @@ def test_stay_confirmation_and_recovery_arrival(monkeypatch):
     p.solve_ee_ik = lambda seed,pose:seed+1
     c._transit_obstacles.surfaces = lambda _:np.array([[1.,1.,1.]])
     for obstructed_state in (1, 2):
-        c.observed_motion_model = NS(state_counts=lambda _,q:np.array([int(q[0]==obstructed_state),0]))
+        c.observed_motion_model = NS(state_counts=lambda _,q,padding=0.:np.array([int(q[0]==obstructed_state),0]))
         assert not stay()
-    c.observed_motion_model.state_counts = lambda _,q:np.zeros(2)
+    c.observed_motion_model.state_counts = lambda _,q,padding=0.:np.zeros(2)
     assert stay()
+    c.feedback_trace, c.validation_after = [dict(action='voi_early_defer_to_full_window')], len(p.views) + 1
+    assert not stay()
+    c.feedback_trace = []
     for field in ('quality', 'priority'):
         candidate[field] -= .001
         assert not stay()

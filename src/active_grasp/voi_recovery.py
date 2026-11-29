@@ -73,6 +73,10 @@ def should_stay_and_confirm(controller):
     p = controller.policy
     if not controller.path_decisions or not getattr(controller, 'voi_moved_since_rejection', True):
         return False
+    trace = getattr(controller, 'feedback_trace', None)
+    if (trace and trace[-1].get('action') == 'voi_early_defer_to_full_window'
+            and len(p.views) < getattr(controller, 'validation_after', 0)):
+        return False
     if controller.voi_stay_frames >= 8 or p.support_height is None:
         return False
     records = {row['id']: row for row in p.memory.records}
@@ -107,7 +111,7 @@ def should_stay_and_confirm(controller):
                 qpre = p.solve_ee_ik(p.joint_frames[-1], target * Transform.t_[0, 0, -.06])
                 qgoal = None if qpre is None else p.solve_ee_ik(qpre, target)
                 if qgoal is not None and len(tree.data) and any(
-                        np.any(controller.observed_motion_model.state_counts(tree.data, q) > 0)
+                        np.any(controller.observed_motion_model.state_counts(tree.data, q, padding=.002) > 0)
                         for q in (qpre, qgoal)):
                     continue
         return True

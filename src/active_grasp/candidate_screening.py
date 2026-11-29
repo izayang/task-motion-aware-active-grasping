@@ -46,20 +46,22 @@ def stable_memory_candidates(controller, existing):
 def _screen_branch(controller, cloud, obstacles, qpre, qgoal, priority):
     from .observed_motion_selection import hand_interference_cost, occluder_penalty, state_occluder_counts
     model, prior = controller.action_feasibility_model, controller.policy.known_table_prior
-    maximum = arm_occ = hand_occ = 0
+    maximum = approach_arm = arm_occ = hand_occ = 0
     table = 0.
     for stage, q in enumerate((qpre, (qpre+qgoal)/2, qgoal)):
         arm, hand, depths = model.state_components(cloud, q, prior)
         if stage == 0:
             pre_hand = hand
+        else:
+            approach_arm = max(approach_arm, arm)
         maximum = max(maximum, arm)
         table = max(table, max((d / (.012 if 'finger' in n else .008) for n, d in depths.items()), default=0.))
         obstacle_arm, obstacle_hand = state_occluder_counts(controller.observed_motion_model, obstacles, q)
         arm_occ, hand_occ = max(arm_occ, obstacle_arm), max(hand_occ, obstacle_hand)
     hand_cost = hand_interference_cost(pre_hand)
-    score = priority - .15*table - .015*maximum - hand_cost - occluder_penalty(arm, arm_occ, hand_occ)
+    score = priority - .15*table - .015*maximum - hand_cost - occluder_penalty(approach_arm, arm_occ, hand_occ)
     return dict(deep_arm_points=maximum, table_severity=float(table), pregrasp_hand_points=pre_hand,
-                pregrasp_hand_soft_cost=hand_cost, goal_deep_arm=arm, goal_arm_occluder=obstacle_arm,
+                pregrasp_hand_soft_cost=hand_cost, goal_deep_arm=approach_arm, goal_arm_occluder=obstacle_arm,
                 arm_occluder_points=arm_occ, hand_occluder_points=hand_occ, score=score)
 
 
@@ -101,7 +103,7 @@ def screen_candidates(controller, existing, cloud, deadline):
         qpre,qgoal=np.asarray(qpre),np.asarray(qgoal)
         if soft_rank:
             branch = _screen_branch(controller, cloud, obstacles, qpre, qgoal, entry['priority'])
-            if ((branch['goal_deep_arm'] or branch['goal_arm_occluder'])
+            if ((branch['deep_arm_points'] or branch['arm_occluder_points'])
                     and deadline-time.monotonic() >= .015):
                 from .arm_configurations import NEUTRAL_Q
                 pre = p.solve_ee_ik(np.array(NEUTRAL_Q), target * Transform.t_[0, 0, -.06])
