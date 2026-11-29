@@ -120,4 +120,6 @@ if __name__=='__main__':
         row['legacy_direction_success']=row.pop('task_success')
         row['task_success']=None
         row['part_success_status']='pending_offline_bilateral_contact_audit'
-    path.write_text(json.dumps(records,indent=2)+'\n')
+    temp = path.with_suffix('.tmp')
+    temp.write_text(json.dumps(records,indent=2)+'\n')
+    temp.replace(path)

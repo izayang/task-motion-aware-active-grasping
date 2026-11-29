@@ -32,14 +32,18 @@ def contacts(run,row):
     return dict(peak_normal_force_N=dict(peaks),contact_seconds={k:v/60 for k,v in counts.items()},
                 max_screen_translation_m=displacements)
 
-def verify(run,preflight=False):
-    audit(run,False)
-    rows=json.loads((run/'audited_trials.json').read_text())
-    checks=[json.loads(x) for x in (run/'reset_checks.jsonl').read_text().splitlines()]
+def verify(run,preflight=False, prefix=None):
+    partial = prefix is not None
+    audit(run, partial, limit=prefix)
+    rows=json.loads((run/('partial_audit.json' if partial else 'audited_trials.json')).read_text())
+    if partial:
+        assert len(rows) == prefix
+    checks=[json.loads(x) for x in (run/'reset_checks.jsonl').read_text().splitlines()[:prefix]]
     assert [x['trial'] for x in checks]==[r['trial'] for r in rows]
     assert all(not any(v for k,v in x.items() if k!='trial') for x in checks)
     for r in rows:r.update(contacts(run,r))
-    snapshots=[replay(p) for p in sorted(run.glob('reject_*.json')) if not p.name.endswith('_state.json')]
+    snapshots=[replay(p) for p in sorted(run.glob('reject_*.json')) if not p.name.endswith('_state.json')
+               and (not partial or int(p.stem.split('_')[1]) <= prefix)]
     assert len(snapshots)==sum(r['final_checks_blocked']+r['approach_rechecks_blocked'] for r in rows)
     if preflight:
         arms = {r['arm'] for r in rows}
@@ -47,7 +51,7 @@ def verify(run,preflight=False):
                         {'voi_g4_full','random_nbv'}, {'voi_g4_full','voi_g4','random_nbv'})
         assert snapshots and any(r['force_shares'] is not None for r in rows)
     data=dict(rows=rows,snapshots=snapshots,reset_count=len(checks))
-    (run/'strict_results.json').write_text(json.dumps(data,indent=2)+'\n')
+    (run/('prefix_audit.json' if partial else 'strict_results.json')).write_text(json.dumps(data,indent=2)+'\n')
     print('Verified',len(rows),'trials and',len(snapshots),'rejection snapshots')
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('run',type=Path);parser.add_argument('--preflight',action='store_true')

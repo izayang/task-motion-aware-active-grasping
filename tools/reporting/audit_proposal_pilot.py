@@ -164,7 +164,7 @@ def audit_row(row, rec, run, annotations, evaluator):
         initial_objects=truth['initial_objects'])
 
 
-def audit(run, partial):
+def audit(run, partial, limit=None):
     protocol = read(run/'protocol.json')
     assert sha(run/'experiment_plan.json')==protocol['plan_sha256']
     assert sha(run/'evaluation_protocol.json')==protocol['evaluation_protocol_sha256']
@@ -181,7 +181,7 @@ def audit(run, partial):
             assert hashlib.sha256(content).hexdigest()==protocol['source_sha256']['benchmarks/occlusion/annotations/'+name]
     evaluator = ContactSuccessEvaluator(read(run/'evaluation_protocol.json'),label_loader=annotations.labels)
     results = []
-    for i,(r,expected) in enumerate(zip(records,plan),1):
+    for i,(r,expected) in enumerate(zip(records[:limit],plan),1):
         if i not in recordings and partial:
             continue
         assert r['global_trial']==i and all(r[k]==v for k,v in expected.items())

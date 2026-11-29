@@ -89,7 +89,9 @@ def finish():
         if physics_handle is not None:
             physics_handle.close()
             physics_handle=None
-        (OUT / 'state_recordings.json').write_text(json.dumps(metadata, indent=2) + '\n')
+        temp = OUT / 'state_recordings.tmp'
+        temp.write_text(json.dumps(metadata, indent=2) + '\n')
+        temp.replace(OUT / 'state_recordings.json')
 
 
 def capture(self):

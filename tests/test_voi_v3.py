@@ -580,3 +580,118 @@ def test_visited_view_penalty_uses_command_and_frame_with_rotation():
     p.part_map.labels[:] = 0
     objective = voi_view_order(c, views, np.zeros(7))[1]
     np.testing.assert_allclose(objective['visited_penalty'], 1.2)
+
+
+@pytest.fixture
+def multi400(monkeypatch):
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    monkeypatch.syspath_prepend(str(root/'benchmarks/occlusion'))
+    monkeypatch.syspath_prepend(str(root/'tools/reporting'))
+    import register_voi_multi400 as reg
+    return reg
+
+
+def test_multi400_registration(multi400):
+    reg = multi400
+    suite = reg.read(reg.HERE/'multi400.json')
+    preset = reg.read(reg.ROOT/'cfg/contact_regions/approach_repair.json')['runtime_overrides']
+    stages, families = reg.schedule(suite, preset)
+    assert [len(s) for s in stages.values()] == [4,96]+[100]*7
+    assert list(stages) == [f'to_{n:03d}' for n in reg.ENDS]
+    assert len({r['case_id'] for r in suite['trials']}) == 400
+    assert sum(c[reg.VOI] for c in families.values()) == sum(c[reg.RANDOM] for c in families.values()) == 200
+    assert sorted(c[reg.VOI] for c in families.values()) == [35,37,38,44,46]
+    offset = 0
+    for stage in stages.values():
+        for i, r in enumerate(stage):
+            pair = 1 + offset + i//2
+            original = suite['trials'][pair-1]
+            voi = (pair+i) % 2 == 1
+            assert r['ablation_arm'] == (reg.VOI if voi else reg.RANDOM)
+            assert r['observation_protocol'] == ('voi_g4' if voi else 'random_nbv')
+            assert r['voi_early_stop'] == r['approach_occluder_soft_rank'] == voi
+            assert not r['approach_backup'] and not r['check_final_approach']
+            assert r['pair_number'] == pair and r['global_trial'] == i+1
+            assert r['run_seed'] == r['backend_seed'] == original['backend_seed']
+            assert r['cohort'] == 'multi400' and r['strict_audit']
+            assert all(r[k] == v for k,v in preset.items())
+            assert all(r[k] == v for k,v in original.items()
+                       if k not in preset and k not in ('global_trial','ablation_arm'))
+        offset += len(stage)//2
+
+
+def test_multi400_report_matches_published_results_and_partial_cases(multi400):
+    import report_voi_multi400 as report
+    reg = multi400
+    ref = reg.read(reg.REFERENCE)
+    expected = reg.read(reg.REFERENCE.with_name('summary.json'))
+    # Reverse the anchor order to catch accidental positional joins.
+    anchor = [{k:r[k] for k in ('case_id',*report.GROUPS)} for r in reversed(ref['focused'])]
+    arms = {reg.VOI:anchor}
+    report.match_history(arms,ref)
+    for method in report.HISTORY:
+        rows = arms[method]
+        assert [r['case_id'] for r in rows] == [r['case_id'] for r in anchor]
+        s, old = report.pickup_stats(rows), expected[method]
+        assert s['pickups'] == old['pickups'] and s['n'] == 400
+        for k, original in [('mean_s','successful_time_s'),('observation_m','successful_observation_m'),
+                            ('total_joint_rad','successful_total_joint_rad')]:
+            assert s[k] == pytest.approx(old[original]['mean'])
+        assert s['median_s'] == pytest.approx(old['successful_time_s']['median'])
+        assert s['p90_s'] == pytest.approx(old['successful_time_s']['p90'])
+        assert s['wilson95'] == pytest.approx(old['success_wilson95'], abs=1e-5)
+    a,b = [dict(case_id=1,physical=1,task_s=2.),dict(case_id=2,physical=0,task_s=90.)], [
+        dict(case_id=1,physical=1,task_s=4.),dict(case_id=2,physical=1,task_s=3.)]
+    joint = report.joint_times(a,b,'physical',271202,40000)
+    assert joint['n'] == 1 and joint['difference']['ci95'] == [-2.,-2.]
+    assert joint['difference']['wins'] == 1
+    delta = report.comparison(a,b,['physical'],271202,40000)['physical']
+    assert (delta['wins'],delta['losses'],delta['ties']) == (0,1,1)
+    assert delta['delta'] == -.5 and delta['ci95'] == [-1.,0.]
+    for row in a:
+        row['physical'] = 0
+        row.update(entered=True,observation_m=.2,total_joint_rad=.4)
+    assert report.joint_times(a,b,'physical',271202,40000)['difference'] is None
+    stats = report.pickup_stats(a)
+    assert stats['post_entry_loss'] == 2 and stats['mean_s'] is None
+
+
+def test_multi400_interrupted_pair_resumes_once(multi400, tmp_path, monkeypatch):
+    import run_voi_multi400 as runner
+    reg = multi400
+    monkeypatch.setattr(runner,'RAW',tmp_path)
+    base = tmp_path/'to_002'
+    base.mkdir()
+    rows = [dict(global_trial=i+1, pair_number=i//2+1, scene_id=f's{i//2}', config=str(base/f's{i//2}.yaml'))
+            for i in range(4)]
+    reg.save(base/'experiment_plan.json',dict(trials=rows))
+    reg.save(base/'protocol.json',{})
+    stage = dict(name=base.name, n=4, plan_sha256=reg.sha(base/'experiment_plan.json'),
+                 protocol_sha256=reg.sha(base/'protocol.json'))
+    launches = []
+    def launch(run, lock):
+        launches.append(run.name)
+        count = 3 if run == base else 2
+        reg.save(run/'trial_records.json',[{}]*count)
+        reg.save(run/'state_recordings.json',[dict(trial=i) for i in range(count)])
+        return int(run == base)
+    def suffix(parent, pending, run):
+        assert parent == base and pending == rows[2:]
+        run.mkdir()
+        reg.save(run/'experiment_plan.json',dict(trials=[dict(r,global_trial=i,config=str(run/'s1.yaml'))
+                                                         for i,r in enumerate(pending,1)]))
+        reg.save(run/'protocol.json',{})
+    def audit(run, partial):
+        assert partial == (run == base)
+        kept = runner.available_trials(run)//2*2
+        reg.save(run/('prefix_audit.json' if partial else 'strict_results.json'),dict(rows=[{}]*kept))
+        return [{}]*kept
+    monkeypatch.setattr(runner,'launch',launch)
+    monkeypatch.setattr(runner,'verified_pair_rows',audit)
+    monkeypatch.setattr(runner,'create_suffix',suffix)
+    runner.run_stage(stage,None)
+    runner.run_stage(stage,None)
+    checkpoint = reg.read(base/'checkpoint.json')
+    assert checkpoint['kept'] == 4 and [p['n'] for p in checkpoint['parts']] == [2,2]
+    assert launches == ['to_002','to_002_resume1']
