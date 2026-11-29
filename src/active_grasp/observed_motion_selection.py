@@ -232,9 +232,10 @@ def select_feasible_candidate(controller):
     if soft_rank or getattr(p, 'voi_early_stop', False) or getattr(p, 'voi_mode', False):
         event['early_only_validation'] = early_only
     alternatives=getattr(controller,'arm_configurations',False)
+    extra_cap = 3.5 if soft_rank else 1.5
     if alternatives:
         event.update(arm_configurations=True,max_alternatives_per_grasp=2,
-                     extra_nominal_motion_cap_s=1.5)
+                     extra_nominal_motion_cap_s=extra_cap)
     controller.validation_trace.append(event);controller.phase_callback('grasp_validation')
     screen_pending=getattr(controller,'candidate_screening',False)
     balanced=alternatives and getattr(controller,'balanced_search',False)
@@ -269,7 +270,7 @@ def select_feasible_candidate(controller):
         duration=sum(prepared[k].joint_trajectory.points[-1].time_from_start.to_sec()
                      for k in ('pre','approach','retreat'))
         check['nominal_motion_s']=duration
-        if reference_duration is not None and duration>reference_duration+1.5:
+        if reference_duration is not None and duration>reference_duration+extra_cap:
             check.update(result='extra_motion_budget',reference_nominal_s=reference_duration)
             return None
         geometry=controller.action_feasibility_model.evaluate(cloud,
@@ -315,6 +316,8 @@ def select_feasible_candidate(controller):
                     score += .06
                 if configuration is not None:
                     score -= .05
+                    if reference_duration is not None:
+                        score -= .02 * max(0., duration - reference_duration)
             check['transit_contact_soft_cost']=transit_contact
             check['pregrasp_hand_soft_cost']=hand_cost
             check['selection_score']=float(score)
