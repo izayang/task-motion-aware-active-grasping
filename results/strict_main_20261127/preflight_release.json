@@ -1,0 +1,43 @@
+{
+  "registration_sha256": "a78797463d047dfdf0566fb74803d38bddb8328b7830767db15bef4cb5cac04a",
+  "plans": {
+    "1": "989c419553684a9a6bfffb1c2e26047d436864990776c6ca70e47d4aa20076fb",
+    "2": "82a38f9d61dd640d25ffa2ea68942bcef1ebc14c01cb4ee5fc2db10adeee003c"
+  },
+  "reset_checks": 7,
+  "rejection_replays": [
+    {
+      "event": "reject_002_a4693ab76ae94f3ab933b29a28ec6a7d.json",
+      "samples": 29,
+      "duration": 2.705205768,
+      "initial_camera_error_m": 0.0,
+      "touched_body_indices": [
+        0,
+        2
+      ],
+      "mode": "kinematic waypoint replay; no dynamic counterfactual"
+    },
+    {
+      "event": "reject_007_c566c7a57b064b23a274d6fd8c7b01c2.json",
+      "samples": 16,
+      "duration": 1.497444673,
+      "initial_camera_error_m": 0.0,
+      "touched_body_indices": [
+        1,
+        2
+      ],
+      "mode": "kinematic waypoint replay; no dynamic counterfactual"
+    }
+  ],
+  "preflight_results_sha256": "22b7c85098cc49b8084b0a801f73d1c8cf60911ec07e831edb5238b0b6979857",
+  "analysis_sha256": {
+    "audit_proposal_pilot.py": "45443188ea9690737e9a585142b7da3d80759b752aefd04b1796b45d17caa02f",
+    "strict_metrics.py": "28181bf1139b7f73855d0687127b2cadb121726a526988294a1e84d47e8ffe88",
+    "report_strict_main.py": "0fab274ce926c8fa2075768875dbfd8af2bcdf6f1771469a4d0407f1053e3d7a",
+    "replay_strict_rejection.py": "4e3da4162246fdbeda1bb93754f9857e6ca0cbb001d1e76ab8a8e6a5aa1f938e",
+    "release_strict_main.py": "15dbc96bf075361809bebc28e136a6b95e2758317770a8df1cce7a3147d5b716",
+    "run_strict_batches.sh": "8c12d999e46423aedc80c0205dc80c296154f562508d8af47ad83192fc345969"
+  },
+  "all_five_groups": true,
+  "physical_force_mapping": true
+}

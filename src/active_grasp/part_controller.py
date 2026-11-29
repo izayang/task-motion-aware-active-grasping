@@ -17,6 +17,14 @@ class PartGraspController(MotionCostFeedbackController):
         self.active_observation_action=None
         return super().run()
 
+    def begin_candidate_recovery(self, reason):
+        if not super().begin_candidate_recovery(reason):
+            return False
+        if getattr(self, 'reasoned_recovery', False):
+            from .recovery_observation import choose_recovery
+            choose_recovery(self)
+        return True
+
     def eligible_candidates(self):
         candidates=super().eligible_candidates()
         if not getattr(self,'coupled_observation_action',False):return candidates

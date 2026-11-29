@@ -21,6 +21,23 @@ from .timer import Timer
 from .view_objective import joint_path_length, rank_views
 
 
+PANDA_VIEW_VELOCITIES = .15 * np.array([2.175]*4 + [2.61]*3)
+
+
+def joint_motion_time_proxy(q_curr, q_target):
+    dq = np.abs(np.asarray(q_target) - np.asarray(q_curr))
+    return float(max(np.max(dq / PANDA_VIEW_VELOCITIES), .35 * np.linalg.norm(dq)))
+
+
+def camera_target(policy, q, view):
+    ref = getattr(policy, 'last_view_q_ref', None)
+    if ref is not None and np.allclose(q, ref, atol=1e-4, rtol=0.):
+        cached = policy.last_view_iks.get(view.as_matrix().tobytes())
+        if cached is not None:
+            return cached
+    return policy.solve_cam_ik(q, view)
+
+
 class PlannedTaskPolicy(TaskNextBestView, ExpandedMapNBV):
     """Cooperative inheritance: task filter/history plus auxiliary observed map.
 
@@ -120,14 +137,14 @@ class PlannedCameraController(ExpandedMapController):
         trajectories, logs = [], []
         for view in views:
             start = time.monotonic()
-            target_q = self.policy.solve_cam_ik(q, view)
+            target_q = camera_target(self.policy, q, view)
             success, trajectory = (False, None)
             if target_q is not None:
                 success, trajectory = self.moveit.plan(list(target_q), .15, .15)
             points = trajectory.joint_trajectory.points if trajectory is not None else []
             success = bool(success and points)
             trajectories.append(trajectory if success else None)
-            logs.append(dict(feasible=success, planning_s=time.monotonic()-start,
+            logs.append(dict(feasible=success, ik_solved=target_q is not None, planning_s=time.monotonic()-start,
                 joint_path_rad=joint_path_length([p.positions for p in points]) if success else None,
                 duration_s=points[-1].time_from_start.to_sec() if success else None,
                 points=[dict(t=p.time_from_start.to_sec(), q=list(p.positions)) for p in points]))

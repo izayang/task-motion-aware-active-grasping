@@ -8,6 +8,10 @@ import numpy as np
 from .task_contact_score import project,predicted_visibility
 
 
+def camera_intrinsics(policy):
+    return {k:getattr(policy.intrinsic, k) for k in ('fx','fy','cx','cy','width','height')}
+
+
 def seen_free(points,poses,depths,intrinsic,clearance=.006,far_clip=None):
     """No-hit rays are free only with an explicit known sensor contract.
 
@@ -58,7 +62,7 @@ def corridor_samples(policy,trajectories,max_states=18):
 
 def corridor_evidence(policy,trajectories):
     points=corridor_samples(policy,trajectories)
-    intr={k:getattr(policy.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
+    intr=camera_intrinsics(policy)
     far_clip=getattr(policy,'depth_far_clip_free',None)
     free=seen_free(points,policy.camera_frames,policy.depth_frames,intr,far_clip=far_clip)
     # Empty sampling is unresolved, not perfect coverage.
@@ -73,7 +77,7 @@ def corridor_view_gains(policy,views,unknown):
     if not len(unknown):return np.zeros(len(views))
     # Bound diagnostic query cost with deterministic, uniformly spaced samples.
     points=np.asarray(unknown)[np.unique(np.linspace(0,len(unknown)-1,min(192,len(unknown))).astype(int))]
-    intr={k:getattr(policy.intrinsic,k) for k in ('fx','fy','cx','cy','width','height')}
+    intr=camera_intrinsics(policy)
     cloud=policy.world_tsdf.get_scene_cloud().voxel_down_sample(.015)
     cloud=np.asarray(cloud.points)+policy.world_origin
     gains=[]

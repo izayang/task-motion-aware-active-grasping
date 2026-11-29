@@ -1,0 +1,61 @@
+{
+  "raw_directory": "outputs/view_comparison_20261127/formal",
+  "schedule_sha256": "15a4c9b126c7ce4f382073fc434053bf61889ea6fb4569d95b80b6d8bafa286b",
+  "stage_protocol_sha256": {
+    "preflight": "510b3f0944dff97ffbd937769fcdd52bf59d65f2d7cbe0fbed6397fc944a93ef",
+    "1": "bbeccd02b71c820bf8fc43b144f8af315f83d4b15f62fe07d56301f00798c892",
+    "2": "7cb8d27bb91c9a320ae17ec8d5780cb9e5e100b737e1f2d073c411e6f231615a",
+    "external_dev": "aeaae918a263a3eb72a534635082fc95f301ea26045e277f66fa68daac6208ab",
+    "external": "5a5fd23efe57f37a08c8d2b6969631de07a99f98885f03494bf46bc192d0e0bd"
+  },
+  "development_only": [
+    {
+      "case_id": 203,
+      "arm": "stationary",
+      "physical": true,
+      "task_success": true,
+      "view_frames": 27,
+      "observation_m": 0.0012594543356883015,
+      "physics_sha256": "60ed4ab11b3f23c55a89e30d86be7e563d285876504ececfce7ba30d6eb74ec6",
+      "issued": 0
+    },
+    {
+      "case_id": 203,
+      "arm": "fixed_early",
+      "physical": true,
+      "task_success": true,
+      "view_frames": 32,
+      "observation_m": 0.6637252613634509,
+      "physics_sha256": "bf983cf0f1f4ce05323a9721283315f16ebb04d4e1a5b5075f5d4e5072e5f3e1",
+      "issued": 3
+    },
+    {
+      "case_id": 203,
+      "arm": "fixed_full",
+      "physical": true,
+      "task_success": true,
+      "view_frames": 45,
+      "observation_m": 0.7845881915857971,
+      "physics_sha256": "aedb9652cec165c5c46087f5ca7dbae926b142ff7229bbe8bb12d0c9d8eed391",
+      "issued": 3
+    },
+    {
+      "case_id": 11,
+      "arm": "gcn",
+      "physical": true,
+      "task_success": true,
+      "view_frames": 12,
+      "observation_m": 0.45111236988125575,
+      "physics_sha256": "c7d969e8559ba8a58c919a407a781e5854a375d9ca7dff3482f058978abc0502",
+      "issued": 1,
+      "view_ranking": [
+        {
+          "visible_target": 330,
+          "hotspot_points": 104,
+          "scored": 23,
+          "chosen": 19
+        }
+      ]
+    }
+  ]
+}

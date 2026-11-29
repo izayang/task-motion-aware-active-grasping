@@ -4,3 +4,6 @@
 [submodule "baseline/GCNGrasp-VP"]
 	path = baseline/GCNGrasp-VP
 	url = https://github.com/Instinct323/GCNGrasp-VP.git
+[submodule "baseline/ActiveNGF"]
+	path = baseline/ActiveNGF
+	url = https://github.com/mahaoxiang822/ActiveNGF.git

@@ -17,12 +17,7 @@ class ContactTaskPolicy(PlannedTaskPolicy):
             return super().generate_views(q)
         if self.view_library!='wide':
             raise ValueError(self.view_library)
-        views=[]
-        for theta,phi in itertools.product(np.deg2rad([15,30,45,60]),np.arange(8)*np.pi/4):
-            view=self.view_sphere.get_view(theta,phi)
-            if self.solve_cam_ik(q,view):
-                views.append(view)
-        return views
+        return self.reachable_views(q, itertools.product(np.deg2rad([15,30,45,60]), np.arange(8)*np.pi/4))
 
     def gains(self,views):
         indices=[visible_rear_indices(self,v,self.downsample) for v in views]

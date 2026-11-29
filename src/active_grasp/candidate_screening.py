@@ -15,14 +15,16 @@ from .direction_diversity import diverse_order
 def stable_memory_candidates(controller, existing):
     """Rescue stable, task-compatible proposals truncated before motion checks."""
     p=controller.policy
+    voi = getattr(controller, 'observation_protocol', None) == 'voi_g4'
+    blocked_tracks = getattr(controller, 'voi_blocked_tracks', ()) if voi else ()
     candidates={c['track_id']:c for c in existing}
     for row in p.memory.records:
-        if row['id'] in candidates or row['score']<.8:
+        if row['id'] in candidates or row['id'] in blocked_tracks or row['score']<.8:
             continue
         ready=(getattr(p,'contact_readiness_enabled',False) and row['id'] in getattr(p,'evidence_ready_ids',set()))
         if not row['evidence']['compatible'] or not (p.memory.stable(row) or ready):
             continue
-        if getattr(p,'contact_readiness_enabled',False):
+        if voi or getattr(p,'contact_readiness_enabled',False):
             from .candidate_readiness import nominal_table_conflict
             if nominal_table_conflict(row['pose'],p.support_model,p.known_table_prior):continue
         pose=Transform.from_matrix(to_vgn_pose(row['pose']))
@@ -41,6 +43,28 @@ def stable_memory_candidates(controller, existing):
     return [candidates[i] for i in order]
 
 
+def _screen_branch(controller, cloud, obstacles, qpre, qgoal, priority):
+    from .observed_motion_selection import hand_interference_cost, occluder_penalty, state_occluder_counts
+    model, prior = controller.action_feasibility_model, controller.policy.known_table_prior
+    maximum = approach_arm = arm_occ = hand_occ = 0
+    table = 0.
+    for stage, q in enumerate((qpre, (qpre+qgoal)/2, qgoal)):
+        arm, hand, depths = model.state_components(cloud, q, prior)
+        if stage == 0:
+            pre_hand = hand
+        else:
+            approach_arm = max(approach_arm, arm)
+        maximum = max(maximum, arm)
+        table = max(table, max((d / (.012 if 'finger' in n else .008) for n, d in depths.items()), default=0.))
+        obstacle_arm, obstacle_hand = state_occluder_counts(controller.observed_motion_model, obstacles, q)
+        arm_occ, hand_occ = max(arm_occ, obstacle_arm), max(hand_occ, obstacle_hand)
+    hand_cost = hand_interference_cost(pre_hand)
+    score = priority - .15*table - .015*maximum - hand_cost - occluder_penalty(approach_arm, arm_occ, hand_occ)
+    return dict(deep_arm_points=maximum, table_severity=float(table), pregrasp_hand_points=pre_hand,
+                pregrasp_hand_soft_cost=hand_cost, goal_deep_arm=approach_arm, goal_arm_occluder=obstacle_arm,
+                arm_occluder_points=arm_occ, hand_occluder_points=hand_occ, score=score)
+
+
 def screen_candidates(controller, existing, cloud, deadline):
     """Use at most 0.25 s and 16 probes from the SAME overall check budget.
 
@@ -56,7 +80,8 @@ def screen_candidates(controller, existing, cloud, deadline):
                changes_observation_stop=False,hard_geometry_rejection=False)
     q0=controller.moveit.move_group.get_current_joint_values()
     transit=getattr(controller,'author_grasp_map',None)=='observed_obstacles'
-    if transit:
+    soft_rank = getattr(controller, 'approach_occluder_soft_rank', False)
+    if transit or soft_rank:
         from .observed_obstacles import obstacle_map
         obstacles=obstacle_map(controller).surfaces(p)
     scored=[];seen=set()
@@ -76,31 +101,52 @@ def screen_candidates(controller, existing, cloud, deadline):
             entry['result']='quick_ik_unavailable'
             continue
         qpre,qgoal=np.asarray(qpre),np.asarray(qgoal)
-        maximum=0;hand_maximum=0;table=0.
-        for stage,q in enumerate((qpre,(qpre+qgoal)/2,qgoal)):
-            if getattr(controller,'pregrasp_hand_check',False) or getattr(controller,'continuation_hand_cost',False):
-                count,hand,depths=controller.action_feasibility_model.state_components(cloud,q,p.known_table_prior)
-                if stage==0:
-                    hand_maximum=hand
-                    if not getattr(controller,'continuation_hand_cost',False):count+=hand
-            else:
-                count,depths=controller.action_feasibility_model.state(cloud,q,p.known_table_prior)
-            maximum=max(maximum,count)
-            table=max(table,max((d/(.012 if 'finger' in name else .008)
-                                  for name,d in depths.items()),default=0.))
-        from .observed_motion_selection import hand_interference_cost
-        hand_cost=hand_interference_cost(hand_maximum) if getattr(controller,'continuation_hand_cost',False) else 0.
-        score=entry['priority']-.15*table-.015*maximum-hand_cost
+        if soft_rank:
+            branch = _screen_branch(controller, cloud, obstacles, qpre, qgoal, entry['priority'])
+            if ((branch['deep_arm_points'] or branch['arm_occluder_points'])
+                    and deadline-time.monotonic() >= .015):
+                from .arm_configurations import NEUTRAL_Q
+                pre = p.solve_ee_ik(np.array(NEUTRAL_Q), target * Transform.t_[0, 0, -.06])
+                goal = None if pre is None or time.monotonic() >= deadline else p.solve_ee_ik(pre, target)
+                if goal is not None and time.monotonic() < deadline:
+                    pre, goal = np.asarray(pre), np.asarray(goal)
+                    other = _screen_branch(controller, cloud, obstacles, pre, goal, entry['priority'])
+                    if other['score'] > branch['score']:
+                        branch, qpre, qgoal = other, pre, goal
+            entry.update(branch)
+            score = branch['score']
+        else:
+            maximum=0;hand_maximum=0;table=0.
+            for stage,q in enumerate((qpre,(qpre+qgoal)/2,qgoal)):
+                if getattr(controller,'pregrasp_hand_check',False) or getattr(controller,'continuation_hand_cost',False):
+                    count,hand,depths=controller.action_feasibility_model.state_components(cloud,q,p.known_table_prior)
+                    if stage==0:
+                        hand_maximum=hand
+                        if not getattr(controller,'continuation_hand_cost',False):count+=hand
+                else:
+                    count,depths=controller.action_feasibility_model.state(cloud,q,p.known_table_prior)
+                maximum=max(maximum,count)
+                table=max(table,max((d/(.012 if 'finger' in name else .008)
+                                      for name,d in depths.items()),default=0.))
+            from .observed_motion_selection import hand_interference_cost
+            hand_cost=hand_interference_cost(hand_maximum) if getattr(controller,'continuation_hand_cost',False) else 0.
+            score=entry['priority']-.15*table-.015*maximum-hand_cost
+            entry.update(deep_arm_points=maximum,table_severity=float(table),
+                         pregrasp_hand_points=hand_maximum,pregrasp_hand_soft_cost=hand_cost)
+        transit_cost = 0.
         if transit:
             from .observed_obstacles import check_transit
             endpoint=check_transit(controller,[qpre])
             # Local gripper contact alone does not prove the action fails.
             # Prefer lower exposure without deleting all usable alternatives.
-            score-=.3*endpoint.get('soft_contact_cost',0.)
+            transit_cost = endpoint.get('soft_contact_cost',0.)
+            score-=.3*transit_cost
             entry.update(transit_endpoint_check=endpoint,
                          fixed_pregrasp_hand_blocked=False)
-        entry.update(result='ranked_only',deep_arm_points=maximum,table_severity=float(table),
-                     pregrasp_hand_points=hand_maximum,pregrasp_hand_soft_cost=hand_cost,
+        if soft_rank and not any((branch['deep_arm_points'], branch['pregrasp_hand_points'],
+                                  branch['arm_occluder_points'], branch['hand_occluder_points'], transit_cost)):
+            score += .06
+        entry.update(result='ranked_only',
                      score=float(score),pregrasp_q=qpre.tolist(),goal_q=qgoal.tolist())
         scored.append((score,candidate));seen.add(candidate['track_id'])
     ordered=[c for _,c in sorted(scored,key=lambda x:-x[0])]

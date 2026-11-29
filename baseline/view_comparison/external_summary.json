@@ -1,0 +1,94 @@
+{
+  "reset_deviation_from_first_arm": {
+    "max_joint_rad": 0.0,
+    "max_object_m": 2.355251122873975e-05,
+    "max_object_deg": 0.03377664916114004
+  },
+  "arms": {
+    "gcn": {
+      "n": 6,
+      "physical": 6,
+      "part_success": 6,
+      "task_success": 5,
+      "clean_task_success": 0,
+      "observation_m": 0.4429696927312074,
+      "task_s": 20.490256937016966,
+      "requests": 1.3333333333333333,
+      "view_frames": 14.666666666666666,
+      "frames_at_cap": 0,
+      "stops": {
+        "succeeded": 6
+      }
+    },
+    "focused": {
+      "n": 6,
+      "physical": 6,
+      "part_success": 6,
+      "task_success": 6,
+      "clean_task_success": 2,
+      "observation_m": 0.4499955928071035,
+      "task_s": 20.373095474836493,
+      "requests": 1.3333333333333333,
+      "view_frames": 15.333333333333334,
+      "frames_at_cap": 0,
+      "stops": {
+        "succeeded": 6
+      }
+    },
+    "geometry": {
+      "n": 6,
+      "physical": 6,
+      "part_success": 6,
+      "task_success": 6,
+      "clean_task_success": 4,
+      "observation_m": 0.4882064963234718,
+      "task_s": 21.155374232679605,
+      "requests": 1.3333333333333333,
+      "view_frames": 14.666666666666666,
+      "frames_at_cap": 0,
+      "stops": {
+        "succeeded": 6
+      }
+    }
+  },
+  "pairs": {
+    "focused-gcn": {
+      "n": 6,
+      "layouts": 3,
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "task_success": {
+        "difference": 0.16666666666666666
+      },
+      "observation_m": {
+        "difference": 0.007025900075896152
+      },
+      "requests": {
+        "difference": 0.0
+      },
+      "task_s": {
+        "difference": -0.11716146218047167
+      }
+    },
+    "geometry-gcn": {
+      "n": 6,
+      "layouts": 3,
+      "wins": 1,
+      "losses": 0,
+      "ties": 5,
+      "task_success": {
+        "difference": 0.16666666666666666
+      },
+      "observation_m": {
+        "difference": 0.04523680359226445
+      },
+      "requests": {
+        "difference": 0.0
+      },
+      "task_s": {
+        "difference": 0.6651172956626397
+      }
+    }
+  }
+}

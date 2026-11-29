@@ -10,6 +10,8 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from trac_ik_python.trac_ik import IK
 
+NEUTRAL_Q = (0., -.785, 0., -2.356, 0., 1.571, .785)
+
 
 class ArmConfigurations:
     def __init__(self, robot):
@@ -22,7 +24,7 @@ class ArmConfigurations:
     def pose(self, q):
         return self.robot.transforms(q)['panda_link8']
 
-    def sample(self, goal, reference_q, deadline, limit=2):
+    def sample(self, goal, reference_q, deadline, limit=2, wide=False):
         if time.monotonic() >= deadline:
             return []
         reference = np.asarray(reference_q, dtype=float)
@@ -40,10 +42,14 @@ class ArmConfigurations:
         target = goal.as_matrix()
         xyz = goal.translation.tolist(); quat = goal.rotation.as_quat().tolist()
         result = []
-        for sign in (1., -1.):
+        steps = (None, 1., -1., 1.8, -1.8) if wide else (1., -1.)
+        if wide:
+            limit = 4
+        for sign in steps:
             if len(result) >= limit or deadline-time.monotonic() < .01:
                 break
-            seed = np.clip(reference+sign*1.0*direction, self.lower+1e-4, self.upper-1e-4)
+            seed = (np.array(NEUTRAL_Q) if sign is None else
+                    np.clip(reference+sign*direction, self.lower+1e-4, self.upper-1e-4))
             started = time.monotonic()
             solution = self.solver.get_ik(seed.tolist(), *xyz, *quat)
             if solution is None:

@@ -1,0 +1,1581 @@
+{
+  "budgets": [
+    {
+      "arm": "G4",
+      "case": 210,
+      "seed": 270221,
+      "band": "moderate",
+      "requests": 5,
+      "decisions": 5,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 210,
+      "seed": 270221,
+      "band": "moderate",
+      "requests": 4,
+      "decisions": 4,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 284,
+      "seed": 270295,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 284,
+      "seed": 270295,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 391,
+      "seed": 270402,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 391,
+      "seed": 270402,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 379,
+      "seed": 270390,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 379,
+      "seed": 270390,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 194,
+      "seed": 270205,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 194,
+      "seed": 270205,
+      "band": "light",
+      "requests": 6,
+      "decisions": 6,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 323,
+      "seed": 270334,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 323,
+      "seed": 270334,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 300,
+      "seed": 270311,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 300,
+      "seed": 270311,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 383,
+      "seed": 270394,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 383,
+      "seed": 270394,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 306,
+      "seed": 270317,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 306,
+      "seed": 270317,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 234,
+      "seed": 270245,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 234,
+      "seed": 270245,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 343,
+      "seed": 270354,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 343,
+      "seed": 270354,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 122,
+      "seed": 270133,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 122,
+      "seed": 270133,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 143,
+      "seed": 270154,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 143,
+      "seed": 270154,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 266,
+      "seed": 270277,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 266,
+      "seed": 270277,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 218,
+      "seed": 270229,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 218,
+      "seed": 270229,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 171,
+      "seed": 270182,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 171,
+      "seed": 270182,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 362,
+      "seed": 270373,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 362,
+      "seed": 270373,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 223,
+      "seed": 270234,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 223,
+      "seed": 270234,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 111,
+      "seed": 270122,
+      "band": "moderate",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 111,
+      "seed": 270122,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 102,
+      "seed": 270113,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 102,
+      "seed": 270113,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 318,
+      "seed": 270329,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 318,
+      "seed": 270329,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 162,
+      "seed": 270173,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 162,
+      "seed": 270173,
+      "band": "light",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 357,
+      "seed": 270368,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 357,
+      "seed": 270368,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 188,
+      "seed": 270199,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 188,
+      "seed": 270199,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 244,
+      "seed": 270255,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 244,
+      "seed": 270255,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 336,
+      "seed": 270347,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 336,
+      "seed": 270347,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 135,
+      "seed": 270146,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 135,
+      "seed": 270146,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 252,
+      "seed": 270263,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 252,
+      "seed": 270263,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 280,
+      "seed": 270291,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 280,
+      "seed": 270291,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 158,
+      "seed": 270169,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 158,
+      "seed": 270169,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 379,
+      "seed": 270408,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 379,
+      "seed": 270408,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 362,
+      "seed": 270391,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 362,
+      "seed": 270391,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 223,
+      "seed": 270252,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 223,
+      "seed": 270252,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 102,
+      "seed": 270131,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 102,
+      "seed": 270131,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 234,
+      "seed": 270263,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 234,
+      "seed": 270263,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 391,
+      "seed": 270420,
+      "band": "heavy",
+      "requests": 8,
+      "decisions": 8,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 391,
+      "seed": 270420,
+      "band": "heavy",
+      "requests": 6,
+      "decisions": 6,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 135,
+      "seed": 270164,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 135,
+      "seed": 270164,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 266,
+      "seed": 270295,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 266,
+      "seed": 270295,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 343,
+      "seed": 270372,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 343,
+      "seed": 270372,
+      "band": "light",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 218,
+      "seed": 270247,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 218,
+      "seed": 270247,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 162,
+      "seed": 270191,
+      "band": "light",
+      "requests": 5,
+      "decisions": 5,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 162,
+      "seed": 270191,
+      "band": "light",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 111,
+      "seed": 270140,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 111,
+      "seed": 270140,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 188,
+      "seed": 270217,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 188,
+      "seed": 270217,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 357,
+      "seed": 270386,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 357,
+      "seed": 270386,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 210,
+      "seed": 270239,
+      "band": "moderate",
+      "requests": 4,
+      "decisions": 4,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 210,
+      "seed": 270239,
+      "band": "moderate",
+      "requests": 4,
+      "decisions": 4,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 280,
+      "seed": 270309,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 280,
+      "seed": 270309,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 143,
+      "seed": 270172,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 143,
+      "seed": 270172,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 318,
+      "seed": 270347,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 318,
+      "seed": 270347,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 194,
+      "seed": 270223,
+      "band": "light",
+      "requests": 5,
+      "decisions": 5,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 194,
+      "seed": 270223,
+      "band": "light",
+      "requests": 6,
+      "decisions": 6,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 336,
+      "seed": 270365,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 336,
+      "seed": 270365,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 244,
+      "seed": 270273,
+      "band": "heavy",
+      "requests": 3,
+      "decisions": 3,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 244,
+      "seed": 270273,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 122,
+      "seed": 270151,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G4",
+      "case": 122,
+      "seed": 270151,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": false
+    },
+    {
+      "arm": "G2",
+      "case": 284,
+      "seed": 270313,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 284,
+      "seed": 270313,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 323,
+      "seed": 270352,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 323,
+      "seed": 270352,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 300,
+      "seed": 270329,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 300,
+      "seed": 270329,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 171,
+      "seed": 270200,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 171,
+      "seed": 270200,
+      "band": "moderate",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 158,
+      "seed": 270187,
+      "band": "heavy",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 158,
+      "seed": 270187,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 383,
+      "seed": 270412,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 383,
+      "seed": 270412,
+      "band": "moderate",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 252,
+      "seed": 270281,
+      "band": "light",
+      "requests": 3,
+      "decisions": 3,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 252,
+      "seed": 270281,
+      "band": "light",
+      "requests": 1,
+      "decisions": 1,
+      "success": true
+    },
+    {
+      "arm": "G2",
+      "case": 306,
+      "seed": 270335,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    },
+    {
+      "arm": "G4",
+      "case": 306,
+      "seed": 270335,
+      "band": "heavy",
+      "requests": 2,
+      "decisions": 2,
+      "success": true
+    }
+  ],
+  "development": [
+    {
+      "case": 191,
+      "object": "025_mug",
+      "task": "pour",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.34386946937358964,
+      "views": [
+        {
+          "view": "initial",
+          "points": 640,
+          "handle": 0,
+          "unknown": 0,
+          "top": 128,
+          "hits": 0
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 3858,
+          "handle": 238,
+          "unknown": 0,
+          "top": 772,
+          "hits": 130
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 1818,
+          "handle": 0,
+          "unknown": 0,
+          "top": 364,
+          "hits": 0
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 4101,
+          "handle": 288,
+          "unknown": 0,
+          "top": 821,
+          "hits": 77
+        }
+      ]
+    },
+    {
+      "case": 203,
+      "object": "025_mug",
+      "task": "pour",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.3438690097904649,
+      "views": [
+        {
+          "view": "initial",
+          "points": 786,
+          "handle": 12,
+          "unknown": 0,
+          "top": 158,
+          "hits": 0
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 0,
+          "handle": 0,
+          "top": 0,
+          "hits": 0
+        },
+        {
+          "view": 180,
+          "status": "endpoint_clear",
+          "points": 978,
+          "handle": 0,
+          "unknown": 0,
+          "top": 196,
+          "hits": 0
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 901,
+          "handle": 334,
+          "unknown": 0,
+          "top": 181,
+          "hits": 129
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 3599,
+          "handle": 414,
+          "unknown": 0,
+          "top": 720,
+          "hits": 162
+        }
+      ]
+    },
+    {
+      "case": 219,
+      "object": "025_mug",
+      "task": "pour",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.34386900177947755,
+      "views": [
+        {
+          "view": "initial",
+          "points": 761,
+          "handle": 0,
+          "unknown": 0,
+          "top": 153,
+          "hits": 0
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 4047,
+          "handle": 0,
+          "unknown": 0,
+          "top": 810,
+          "hits": 0
+        },
+        {
+          "view": 180,
+          "status": "endpoint_clear",
+          "points": 2547,
+          "handle": 0,
+          "unknown": 0,
+          "top": 510,
+          "hits": 0
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 43,
+          "handle": 43,
+          "unknown": 0,
+          "top": 9,
+          "hits": 9
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 3656,
+          "handle": 416,
+          "unknown": 0,
+          "top": 732,
+          "hits": 230
+        }
+      ]
+    },
+    {
+      "case": 349,
+      "object": "polyhaven_wooden_spoon",
+      "task": "scoop",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.3211746810539039,
+      "views": [
+        {
+          "view": "initial",
+          "points": 979,
+          "handle": 355,
+          "unknown": 0,
+          "top": 196,
+          "hits": 0
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 2756,
+          "handle": 1361,
+          "unknown": 0,
+          "top": 552,
+          "hits": 0
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 971,
+          "handle": 957,
+          "unknown": 0,
+          "top": 195,
+          "hits": 181
+        },
+        {
+          "view": 90,
+          "status": "endpoint_blocked"
+        }
+      ]
+    },
+    {
+      "case": 352,
+      "object": "polyhaven_wooden_spoon",
+      "task": "scoop",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.3211437816379631,
+      "views": [
+        {
+          "view": "initial",
+          "points": 612,
+          "handle": 189,
+          "unknown": 0,
+          "top": 123,
+          "hits": 17
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 2490,
+          "handle": 1379,
+          "unknown": 0,
+          "top": 498,
+          "hits": 0
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 2986,
+          "handle": 335,
+          "unknown": 0,
+          "top": 598,
+          "hits": 9
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 4271,
+          "handle": 557,
+          "unknown": 0,
+          "top": 855,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "case": 366,
+      "object": "polyhaven_wooden_spoon",
+      "task": "scoop",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.32117468104961644,
+      "views": [
+        {
+          "view": "initial",
+          "points": 272,
+          "handle": 270,
+          "unknown": 0,
+          "top": 55,
+          "hits": 53
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 2617,
+          "handle": 1607,
+          "unknown": 0,
+          "top": 524,
+          "hits": 524
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 3717,
+          "handle": 96,
+          "unknown": 0,
+          "top": 744,
+          "hits": 96
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 4428,
+          "handle": 422,
+          "unknown": 0,
+          "top": 886,
+          "hits": 310
+        }
+      ]
+    },
+    {
+      "case": 11,
+      "object": "043_phillips_screwdriver",
+      "task": "screw",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.3958278919626541,
+      "views": [
+        {
+          "view": "initial",
+          "points": 331,
+          "handle": 243,
+          "unknown": 0,
+          "top": 67,
+          "hits": 67
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 760,
+          "handle": 578,
+          "unknown": 0,
+          "top": 152,
+          "hits": 152
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 987,
+          "handle": 975,
+          "unknown": 0,
+          "top": 198,
+          "hits": 186
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 79,
+          "handle": 0,
+          "unknown": 0,
+          "top": 16,
+          "hits": 0
+        }
+      ]
+    },
+    {
+      "case": 13,
+      "object": "043_phillips_screwdriver",
+      "task": "screw",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.35859632997033586,
+      "views": [
+        {
+          "view": "initial",
+          "points": 218,
+          "handle": 215,
+          "unknown": 0,
+          "top": 44,
+          "hits": 41
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 1381,
+          "handle": 1311,
+          "unknown": 0,
+          "top": 277,
+          "hits": 266
+        },
+        {
+          "view": 180,
+          "status": "endpoint_clear",
+          "points": 589,
+          "handle": 589,
+          "unknown": 0,
+          "top": 118,
+          "hits": 118
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 458,
+          "handle": 176,
+          "unknown": 0,
+          "top": 92,
+          "hits": 56
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 1061,
+          "handle": 797,
+          "unknown": 0,
+          "top": 213,
+          "hits": 160
+        }
+      ]
+    },
+    {
+      "case": 64,
+      "object": "043_phillips_screwdriver",
+      "task": "screw",
+      "fixed_depth_changed": 0,
+      "route": [
+        225,
+        180,
+        135,
+        90
+      ],
+      "radius_m": 0.3958154419861146,
+      "views": [
+        {
+          "view": "initial",
+          "points": 194,
+          "handle": 91,
+          "unknown": 0,
+          "top": 39,
+          "hits": 35
+        },
+        {
+          "view": 225,
+          "status": "endpoint_clear",
+          "points": 841,
+          "handle": 632,
+          "unknown": 0,
+          "top": 169,
+          "hits": 169
+        },
+        {
+          "view": 180,
+          "status": "ik_failed"
+        },
+        {
+          "view": 135,
+          "status": "endpoint_clear",
+          "points": 797,
+          "handle": 797,
+          "unknown": 0,
+          "top": 160,
+          "hits": 160
+        },
+        {
+          "view": 90,
+          "status": "endpoint_clear",
+          "points": 1114,
+          "handle": 1038,
+          "unknown": 0,
+          "top": 223,
+          "hits": 186
+        }
+      ]
+    }
+  ]
+}

@@ -188,6 +188,12 @@ def _execute_complete_approach(author,controller,grasp,prepare_only=False,pregra
     try:
         approach=linear(target,state_after(pre),'approach')
         if approach is None:return 'approach_plan_incomplete'
+        if getattr(controller,'check_final_approach',False):
+            from .observed_obstacles import check_final_approach
+            check=check_final_approach(controller,approach)
+            log.update(approach_obstacle_check=True,approach_surface_check=check,
+                       collision_map_policy='observed transit, sampled non-target approach check and observed lift')
+            if check['blocked']:return 'approach_obstacle_path_blocked'
         if map_policy=='observed_obstacles':
             from .observed_obstacles import plan_observed_lift
             retreat,lift_log=plan_observed_lift(controller,Transform.t_[0,0,.05]*target,state_after(approach))
@@ -258,6 +264,10 @@ def _execute_prepared_author(controller,prepared):
                 if fraction<1.-1e-6 or not new.joint_trajectory.points:return None
                 new=group.retime_trajectory(state,new,velocity_scaling_factor=.1,
                     acceleration_scaling_factor=.1,algorithm='time_optimal_trajectory_generation')
+                if stage=='approach' and getattr(controller,'check_final_approach',False):
+                    from .observed_obstacles import check_final_approach
+                    entry['approach_surface_check']=check_final_approach(controller,new)
+                    if entry['approach_surface_check']['blocked']:return None
             if getattr(controller,'motion_feasibility',False):
                 check=controller.action_feasibility_model.evaluate(
                     controller.motion_check_cloud,{stage:new},controller.policy.known_table_prior)

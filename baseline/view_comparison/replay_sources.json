@@ -1,0 +1,45 @@
+{
+  "playback_speed": 2,
+  "records": [
+    {
+      "case": 210,
+      "arm": "G4",
+      "seed": 270221,
+      "trial": 3,
+      "stage": "strict_main/batch1",
+      "result": "succeeded",
+      "task_success": true,
+      "physics_sha256": "daecda3dc868b77e754314641baddc112ec35e474e273c4d0c87aef9a059a666"
+    },
+    {
+      "case": 210,
+      "arm": "G2",
+      "seed": 270221,
+      "trial": 4,
+      "stage": "strict_main/batch1",
+      "result": "maximum_observations",
+      "task_success": false,
+      "physics_sha256": "d63404999bf388a7a91a9b52c6b004ee6e69cb27d4722ef6cdc6bf6ed70cfa55"
+    },
+    {
+      "case": 194,
+      "arm": "G4",
+      "seed": 270205,
+      "trial": 23,
+      "stage": "strict_main/batch1",
+      "result": "pregrasp_execution_failed",
+      "task_success": false,
+      "physics_sha256": "eb59d20958559581869630c01fb1469f0e861e42cbb6f2dace2b90c5883b6f31"
+    },
+    {
+      "case": 194,
+      "arm": "G2",
+      "seed": 270205,
+      "trial": 24,
+      "stage": "strict_main/batch1",
+      "result": "succeeded",
+      "task_success": true,
+      "physics_sha256": "d9b006a718d05123d76f129c2239098d0d35f8b81a8c16a322ec026d82ea632e"
+    }
+  ]
+}

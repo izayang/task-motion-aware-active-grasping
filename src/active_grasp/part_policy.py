@@ -2,11 +2,10 @@
 import json,os,time
 from pathlib import Path
 import numpy as np
-from scipy.spatial import cKDTree
 from vgn.detection import Output
 from .feedback_policy import FeedbackTaskPolicy
 from .part_task import PartTask,ObservedPartMap,prediction_contacts
-from .task_motion_score import visible_rear_indices
+from .fast_raycast import rear_gains, warmup_fast_raycast
 from .task_contact_score import combine_information
 
 
@@ -17,6 +16,10 @@ class PartTaskPolicy(FeedbackTaskPolicy):
     def configure_part_task(self, task, scoring=True):
         if not isinstance(task,PartTask):raise TypeError('Expected PartTask')
         self.region_task=task;self.task=task.approach;self.part_scoring=scoring
+
+    def compile(self):
+        super().compile()
+        warmup_fast_raycast()
 
     def activate(self,bbox,view_sphere):
         self.part_map=ObservedPartMap();self.semantic_trace=[];self.part_frames=[]
@@ -49,25 +52,13 @@ class PartTaskPolicy(FeedbackTaskPolicy):
         self.semantic_trace[-1].update(metadata)
         return result
 
-    def gains(self,views):
-        indices=[visible_rear_indices(self,v,self.downsample) for v in views]
-        geometry=np.asarray([len(i) for i in indices],float)
-        allowed=self.part_map.allowed_points(self.region_task)
-        regional=np.zeros(len(views))
-        sigma=.025
-        if getattr(self,'information_mode',None)=='focused':
+    def gains(self, views, shadow_weights=None):
+        allowed = self.part_map.allowed_points(self.region_task)
+        sigma = .025
+        if getattr(self, 'information_mode', None) == 'focused':
             from .focused_contact import observed_part_scale
-            sigma=observed_part_scale(allowed,self.tsdf.voxel_size)
-        # Weight only unknown/behind-surface TSDF samples already used by the
-        # author's information metric. The ROI comes from PAST visible labels,
-        # never from a hidden part mesh or a configured object location.
-        if len(allowed):
-            tree=cKDTree(allowed)
-            for i,ids in enumerate(indices):
-                points=self.T_base_task.apply(ids*self.tsdf.voxel_size)
-                if len(points):
-                    d=tree.query(points)[0]
-                    regional[i]=np.exp(-.5*(d/sigma)**2).sum()
+            sigma = observed_part_scale(allowed, self.tsdf.voxel_size)
+        geometry, regional, shadow = rear_gains(self, views, allowed, sigma, shadow_weights)
         combined=combine_information(geometry,regional,.8)
         self.weighted=self.part_scoring
         return geometry,combined,dict(method='observed_part_region_information',
@@ -75,7 +66,7 @@ class PartTaskPolicy(FeedbackTaskPolicy):
             observed_allowed_points=len(allowed),region_sigma_m=sigma,task_weight=.8,
             geometry_weight=.2,region_gains=regional.tolist(),combined_scores=combined.tolist(),
             fallback='geometry_until_part_becomes_visible' if not len(allowed) else None,
-            no_hidden_labels=True)
+            no_hidden_labels=True, **({'shadow_gains':shadow.tolist()} if shadow_weights is not None else {}))
 
     def deactivate(self):
         super().deactivate()

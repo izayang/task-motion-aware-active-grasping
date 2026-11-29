@@ -1,0 +1,573 @@
+{
+  "191": {
+    "trial": 15,
+    "backend_sha256": "1e94e884ce504a654b0bbe5592e3871007f6f599dbcbb77a92a4feaa48ef34bc",
+    "gates": {
+      "0.8/history=True": {
+        "track_count": 0,
+        "qualifying_frames": [],
+        "first_track": null
+      },
+      "0.8/history=False": {
+        "track_count": 0,
+        "qualifying_frames": [],
+        "first_track": null
+      },
+      "0.4/history=True": {
+        "track_count": 1,
+        "qualifying_frames": [
+          68,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          79,
+          80
+        ],
+        "first_track": {
+          "id": 0,
+          "source": "diffusion",
+          "score": 0.4435356855392456,
+          "history": [
+            0.481342613697052,
+            0.4042768180370331,
+            0.420890212059021,
+            0.420950710773468,
+            0.41639426350593567,
+            0.40388137102127075,
+            0.4843495190143585,
+            0.4880141615867615,
+            0.41946396231651306,
+            0.43326228857040405,
+            0.41834720969200134,
+            0.4435356855392456
+          ],
+          "priority": -0.12277247633430355,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.16469312733976843,
+            "finger_min_z_m": 0.19735211294575333,
+            "palm_penetration_after_tolerance_m": 0.03530687266023158,
+            "finger_penetration_after_tolerance_m": 0.002647887054246678,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 179,
+          "stable": false,
+          "compatible": true,
+          "pose": [
+            [
+              0.09509098529815674,
+              -0.02267027646303177,
+              0.9952104687690735,
+              0.34890955686569214
+            ],
+            [
+              0.2087211310863495,
+              -0.9770644903182983,
+              -0.042199939489364624,
+              -0.004259777721017599
+            ],
+            [
+              0.9733412861824036,
+              0.21173429489135742,
+              -0.08817839622497559,
+              0.2698749601840973
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      },
+      "0.4/history=False": {
+        "track_count": 1,
+        "qualifying_frames": [
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          79,
+          80
+        ],
+        "first_track": {
+          "id": 0,
+          "source": "diffusion",
+          "score": 0.481342613697052,
+          "history": [
+            0.481342613697052
+          ],
+          "priority": -0.08496554817649715,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.16469312733976843,
+            "finger_min_z_m": 0.19735211294575333,
+            "palm_penetration_after_tolerance_m": 0.03530687266023158,
+            "finger_penetration_after_tolerance_m": 0.002647887054246678,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 179,
+          "stable": false,
+          "compatible": true,
+          "pose": [
+            [
+              0.09509098529815674,
+              -0.02267027646303177,
+              0.9952104687690735,
+              0.34890955686569214
+            ],
+            [
+              0.2087211310863495,
+              -0.9770644903182983,
+              -0.042199939489364624,
+              -0.004259777721017599
+            ],
+            [
+              0.9733412861824036,
+              0.21173429489135742,
+              -0.08817839622497559,
+              0.2698749601840973
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "203": {
+    "trial": 22,
+    "backend_sha256": "be4e690f7c4fa8eb25494a2c7c7b6f62e39ce33b78caf005e582461a603861bf",
+    "gates": {
+      "0.8/history=True": {
+        "track_count": 4,
+        "qualifying_frames": [
+          33
+        ],
+        "first_track": {
+          "id": 73,
+          "source": "observed_part_obb",
+          "score": 0.8161246180534363,
+          "history": [
+            0.8692766427993774,
+            0.9036301374435425,
+            0.8555561900138855,
+            0.8834240436553955,
+            0.770821750164032,
+            0.836540162563324,
+            0.7911224961280823,
+            0.8181379437446594,
+            0.7825164794921875,
+            0.7965350151062012,
+            0.6695359349250793,
+            0.8161246180534363
+          ],
+          "priority": 0.8161246180534363,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.2116834458343506,
+            "finger_min_z_m": 0.2328044458343506,
+            "palm_penetration_after_tolerance_m": 0.0,
+            "finger_penetration_after_tolerance_m": 0.0,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 0,
+          "stable": true,
+          "compatible": true,
+          "pose": [
+            [
+              0.9517406821250916,
+              1.165546187481683e-16,
+              -0.3069033920764923,
+              0.564200222492218
+            ],
+            [
+              -0.3069033920764923,
+              -3.758482386825363e-17,
+              -0.9517406821250916,
+              0.14124566316604614
+            ],
+            [
+              -1.2246468525851679e-16,
+              1.0,
+              0.0,
+              0.24329924583435059
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      },
+      "0.8/history=False": {
+        "track_count": 29,
+        "qualifying_frames": [
+          7,
+          9,
+          10,
+          11,
+          13,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "first_track": {
+          "id": 6,
+          "source": "observed_contact_refined",
+          "score": 0.801049530506134,
+          "history": [
+            0.7631070613861084,
+            0.7724744081497192,
+            0.801049530506134
+          ],
+          "priority": 0.801049530506134,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.23519449796600342,
+            "finger_min_z_m": 0.25631549796600345,
+            "palm_penetration_after_tolerance_m": 0.0,
+            "finger_penetration_after_tolerance_m": 0.0,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 0,
+          "stable": false,
+          "compatible": true,
+          "pose": [
+            [
+              -0.9959046244621277,
+              0.0,
+              -0.09041032195091248,
+              0.5417560338973999
+            ],
+            [
+              0.09041032195091248,
+              0.0,
+              -0.9959046244621277,
+              0.13864977657794952
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.2668102979660034
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      },
+      "0.4/history=True": {
+        "track_count": 50,
+        "qualifying_frames": [
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "first_track": {
+          "id": 1,
+          "source": "observed_part_obb",
+          "score": 0.6349202394485474,
+          "history": [
+            0.4128952920436859,
+            0.5299496054649353,
+            0.4696984589099884,
+            0.5317779779434204,
+            0.5732617378234863,
+            0.6146220564842224,
+            0.5728597640991211,
+            0.5803494453430176,
+            0.7519619464874268,
+            0.7160757184028625,
+            0.6623256206512451,
+            0.6349202394485474
+          ],
+          "priority": 0.6349202394485474,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.23623155918045044,
+            "finger_min_z_m": 0.25735255918045047,
+            "palm_penetration_after_tolerance_m": 0.0,
+            "finger_penetration_after_tolerance_m": 0.0,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 0,
+          "stable": false,
+          "compatible": true,
+          "pose": [
+            [
+              -0.9385700821876526,
+              0.0,
+              -0.34508875012397766,
+              0.568173885345459
+            ],
+            [
+              0.34508875012397766,
+              0.0,
+              -0.9385700821876526,
+              0.13341985642910004
+            ],
+            [
+              0.0,
+              -1.0,
+              0.0,
+              0.26784735918045044
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      },
+      "0.4/history=False": {
+        "track_count": 129,
+        "qualifying_frames": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33
+        ],
+        "first_track": {
+          "id": 0,
+          "source": "diffusion",
+          "score": 0.7074810862541199,
+          "history": [
+            0.7074810862541199
+          ],
+          "priority": 0.7074810862541199,
+          "support_geometry": {
+            "available": true,
+            "palm_min_z_m": 0.22456849055497713,
+            "finger_min_z_m": 0.2449445566688276,
+            "palm_penetration_after_tolerance_m": 0.0,
+            "finger_penetration_after_tolerance_m": 0.0,
+            "palm_tolerance_m": 0.0,
+            "finger_tolerance_m": 0.0,
+            "hard_rejection": false
+          },
+          "observed_sweep_points": 0,
+          "stable": false,
+          "compatible": true,
+          "pose": [
+            [
+              0.6485209465026855,
+              -0.0050484538078308105,
+              0.76118004322052,
+              0.45888373255729675
+            ],
+            [
+              0.758746862411499,
+              0.08445250988006592,
+              -0.6458877921104431,
+              0.08157727122306824
+            ],
+            [
+              -0.06102284789085388,
+              0.9964147210121155,
+              0.05859971046447754,
+              0.2558882534503937
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "labels": [
+            1,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "352": {
+    "trial": 44,
+    "backend_sha256": "19c44599010615212842d208c835cd049070fb684fd67d127693c88789c72a97",
+    "frame": 24,
+    "screened_order_verified": [
+      119,
+      90,
+      84,
+      88,
+      12,
+      85
+    ],
+    "execution_order": [
+      [
+        119,
+        "known_geometry_blocked"
+      ],
+      [
+        90,
+        "known_geometry_blocked"
+      ],
+      [
+        84,
+        "known_geometry_blocked"
+      ]
+    ],
+    "terminal_reason": "observed_transit_unresolved",
+    "note": "Verified frozen scored prefix and attempted poses. This does not reproduce an OMPL plan."
+  },
+  "366": {
+    "trial": 49,
+    "backend_sha256": "c3c94cd5bf7a0945e28a58bfd94e94d9bb124e54813476c47708caba3963eed1",
+    "frame": 20,
+    "screened_order_verified": [
+      68,
+      72,
+      75,
+      69,
+      79,
+      73,
+      76,
+      80,
+      67,
+      85,
+      82
+    ],
+    "execution_order": [
+      [
+        67,
+        "retreat_plan_incomplete"
+      ],
+      [
+        68,
+        "known_geometry_blocked"
+      ],
+      [
+        72,
+        "known_geometry_blocked"
+      ],
+      [
+        67,
+        "pregrasp_repair_budget_exhausted"
+      ]
+    ],
+    "terminal_reason": "observed_transit_unresolved",
+    "note": "Verified frozen scored prefix and attempted poses. This does not reproduce an OMPL plan."
+  }
+}

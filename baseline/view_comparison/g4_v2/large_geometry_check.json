@@ -1,0 +1,3887 @@
+{
+  "accepted": [
+    {
+      "case_id": 360,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271491,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 79,
+      "rendered": {
+        "object_visible": 481,
+        "object_reference": 1130,
+        "part_visible": 160,
+        "part_reference": 781,
+        "object_occlusion": 0.5743362831858407,
+        "part_occlusion": 0.795134443021767
+      }
+    },
+    {
+      "case_id": 302,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271433,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 12,
+      "rendered": {
+        "object_visible": 180,
+        "object_reference": 506,
+        "part_visible": 107,
+        "part_reference": 433,
+        "object_occlusion": 0.6442687747035574,
+        "part_occlusion": 0.7528868360277137
+      }
+    },
+    {
+      "case_id": 338,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271469,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 70,
+      "rendered": {
+        "object_visible": 131,
+        "object_reference": 504,
+        "part_visible": 45,
+        "part_reference": 80,
+        "object_occlusion": 0.7400793650793651,
+        "part_occlusion": 0.4375
+      }
+    },
+    {
+      "case_id": 137,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271268,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 37,
+      "rendered": {
+        "object_visible": 963,
+        "object_reference": 1345,
+        "part_visible": 308,
+        "part_reference": 412,
+        "object_occlusion": 0.2840148698884758,
+        "part_occlusion": 0.2524271844660194
+      }
+    },
+    {
+      "case_id": 213,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271344,
+      "repeat": false,
+      "source_case_id": 3,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 458,
+        "object_reference": 1325,
+        "part_visible": 0,
+        "part_reference": 92,
+        "object_occlusion": 0.6543396226415095,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 201,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271332,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 54,
+      "rendered": {
+        "object_visible": 813,
+        "object_reference": 1416,
+        "part_visible": 33,
+        "part_reference": 86,
+        "object_occlusion": 0.4258474576271186,
+        "part_occlusion": 0.6162790697674418
+      }
+    },
+    {
+      "case_id": 212,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271343,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 56,
+      "rendered": {
+        "object_visible": 473,
+        "object_reference": 1335,
+        "part_visible": 64,
+        "part_reference": 87,
+        "object_occlusion": 0.645692883895131,
+        "part_occlusion": 0.26436781609195403
+      }
+    },
+    {
+      "case_id": 353,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271484,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 80,
+      "rendered": {
+        "object_visible": 731,
+        "object_reference": 1420,
+        "part_visible": 413,
+        "part_reference": 1071,
+        "object_occlusion": 0.4852112676056338,
+        "part_occlusion": 0.6143790849673203
+      }
+    },
+    {
+      "case_id": 180,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271311,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 59,
+      "rendered": {
+        "object_visible": 638,
+        "object_reference": 1315,
+        "part_visible": 564,
+        "part_reference": 1241,
+        "object_occlusion": 0.514828897338403,
+        "part_occlusion": 0.5455278001611603
+      }
+    },
+    {
+      "case_id": 112,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271243,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 81,
+      "rendered": {
+        "object_visible": 770,
+        "object_reference": 1624,
+        "part_visible": 547,
+        "part_reference": 1234,
+        "object_occlusion": 0.5258620689655172,
+        "part_occlusion": 0.5567260940032415
+      }
+    },
+    {
+      "case_id": 146,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271277,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 87,
+      "rendered": {
+        "object_visible": 1153,
+        "object_reference": 2009,
+        "part_visible": 291,
+        "part_reference": 432,
+        "object_occlusion": 0.4260826281732205,
+        "part_occlusion": 0.32638888888888884
+      }
+    },
+    {
+      "case_id": 365,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271496,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 26,
+      "rendered": {
+        "object_visible": 400,
+        "object_reference": 1204,
+        "part_visible": 198,
+        "part_reference": 890,
+        "object_occlusion": 0.6677740863787376,
+        "part_occlusion": 0.7775280898876404
+      }
+    },
+    {
+      "case_id": 153,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271284,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 88,
+      "rendered": {
+        "object_visible": 493,
+        "object_reference": 1560,
+        "part_visible": 37,
+        "part_reference": 391,
+        "object_occlusion": 0.683974358974359,
+        "part_occlusion": 0.9053708439897699
+      }
+    },
+    {
+      "case_id": 128,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271259,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 33,
+      "rendered": {
+        "object_visible": 385,
+        "object_reference": 1317,
+        "part_visible": 315,
+        "part_reference": 933,
+        "object_occlusion": 0.7076689445709947,
+        "part_occlusion": 0.662379421221865
+      }
+    },
+    {
+      "case_id": 206,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271337,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 792,
+        "object_reference": 1442,
+        "part_visible": 0,
+        "part_reference": 100,
+        "object_occlusion": 0.4507628294036061,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 358,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271489,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 26,
+      "rendered": {
+        "object_visible": 596,
+        "object_reference": 1101,
+        "part_visible": 278,
+        "part_reference": 758,
+        "object_occlusion": 0.4586739327883742,
+        "part_occlusion": 0.633245382585752
+      }
+    },
+    {
+      "case_id": 396,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271527,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 73,
+      "rendered": {
+        "object_visible": 411,
+        "object_reference": 1181,
+        "part_visible": 234,
+        "part_reference": 342,
+        "object_occlusion": 0.6519898391193903,
+        "part_occlusion": 0.3157894736842105
+      }
+    },
+    {
+      "case_id": 265,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271396,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 49,
+      "rendered": {
+        "object_visible": 151,
+        "object_reference": 275,
+        "part_visible": 0,
+        "part_reference": 67,
+        "object_occlusion": 0.4509090909090909,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 310,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271441,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 12,
+      "rendered": {
+        "object_visible": 163,
+        "object_reference": 514,
+        "part_visible": 90,
+        "part_reference": 441,
+        "object_occlusion": 0.6828793774319066,
+        "part_occlusion": 0.7959183673469388
+      }
+    },
+    {
+      "case_id": 335,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271466,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 67,
+      "rendered": {
+        "object_visible": 190,
+        "object_reference": 561,
+        "part_visible": 37,
+        "part_reference": 69,
+        "object_occlusion": 0.661319073083779,
+        "part_occlusion": 0.46376811594202894
+      }
+    },
+    {
+      "case_id": 247,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271378,
+      "repeat": false,
+      "source_case_id": 45,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 86,
+        "object_reference": 295,
+        "part_visible": 24,
+        "part_reference": 233,
+        "object_occlusion": 0.7084745762711864,
+        "part_occlusion": 0.8969957081545065
+      }
+    },
+    {
+      "case_id": 238,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271369,
+      "repeat": false,
+      "source_case_id": 45,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 127,
+        "object_reference": 301,
+        "part_visible": 51,
+        "part_reference": 225,
+        "object_occlusion": 0.5780730897009967,
+        "part_occlusion": 0.7733333333333333
+      }
+    },
+    {
+      "case_id": 187,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271318,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 60,
+      "rendered": {
+        "object_visible": 378,
+        "object_reference": 1250,
+        "part_visible": 353,
+        "part_reference": 1225,
+        "object_occlusion": 0.6976,
+        "part_occlusion": 0.7118367346938775
+      }
+    },
+    {
+      "case_id": 367,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271498,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 78,
+      "rendered": {
+        "object_visible": 328,
+        "object_reference": 1127,
+        "part_visible": 93,
+        "part_reference": 789,
+        "object_occlusion": 0.7089618456078084,
+        "part_occlusion": 0.8821292775665399
+      }
+    },
+    {
+      "case_id": 159,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271290,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 404,
+        "object_reference": 1691,
+        "part_visible": 37,
+        "part_reference": 407,
+        "object_occlusion": 0.7610881135422827,
+        "part_occlusion": 0.9090909090909091
+      }
+    },
+    {
+      "case_id": 198,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271329,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 911,
+        "object_reference": 1319,
+        "part_visible": 0,
+        "part_reference": 94,
+        "object_occlusion": 0.309325246398787,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 179,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271310,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 57,
+      "rendered": {
+        "object_visible": 523,
+        "object_reference": 1242,
+        "part_visible": 511,
+        "part_reference": 1230,
+        "object_occlusion": 0.5789049919484702,
+        "part_occlusion": 0.5845528455284552
+      }
+    },
+    {
+      "case_id": 148,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271279,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 857,
+        "object_reference": 1560,
+        "part_visible": 261,
+        "part_reference": 421,
+        "object_occlusion": 0.4506410256410256,
+        "part_occlusion": 0.3800475059382423
+      }
+    },
+    {
+      "case_id": 107,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271238,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 32,
+      "rendered": {
+        "object_visible": 897,
+        "object_reference": 1389,
+        "part_visible": 587,
+        "part_reference": 999,
+        "object_occlusion": 0.3542116630669546,
+        "part_occlusion": 0.41241241241241244
+      }
+    },
+    {
+      "case_id": 117,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271248,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 32,
+      "rendered": {
+        "object_visible": 770,
+        "object_reference": 1714,
+        "part_visible": 610,
+        "part_reference": 1331,
+        "object_occlusion": 0.5507584597432906,
+        "part_occlusion": 0.5416979714500376
+      }
+    },
+    {
+      "case_id": 334,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271465,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 19,
+      "rendered": {
+        "object_visible": 164,
+        "object_reference": 559,
+        "part_visible": 47,
+        "part_reference": 72,
+        "object_occlusion": 0.706618962432916,
+        "part_occlusion": 0.3472222222222222
+      }
+    },
+    {
+      "case_id": 216,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271347,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 408,
+        "object_reference": 1330,
+        "part_visible": 0,
+        "part_reference": 101,
+        "object_occlusion": 0.693233082706767,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 267,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271398,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 129,
+        "object_reference": 279,
+        "part_visible": 0,
+        "part_reference": 69,
+        "object_occlusion": 0.5376344086021505,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 250,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271381,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 94,
+      "rendered": {
+        "object_visible": 65,
+        "object_reference": 259,
+        "part_visible": 3,
+        "part_reference": 196,
+        "object_occlusion": 0.7490347490347491,
+        "part_occlusion": 0.9846938775510204
+      }
+    },
+    {
+      "case_id": 217,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271348,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 56,
+      "rendered": {
+        "object_visible": 301,
+        "object_reference": 1291,
+        "part_visible": 0,
+        "part_reference": 65,
+        "object_occlusion": 0.766847405112316,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 114,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271245,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 34,
+      "rendered": {
+        "object_visible": 846,
+        "object_reference": 1816,
+        "part_visible": 689,
+        "part_reference": 1418,
+        "object_occlusion": 0.5341409691629956,
+        "part_occlusion": 0.5141043723554302
+      }
+    },
+    {
+      "case_id": 378,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271509,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 74,
+      "rendered": {
+        "object_visible": 733,
+        "object_reference": 1067,
+        "part_visible": 142,
+        "part_reference": 332,
+        "object_occlusion": 0.3130271790065604,
+        "part_occlusion": 0.572289156626506
+      }
+    },
+    {
+      "case_id": 228,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271359,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 91,
+      "rendered": {
+        "object_visible": 180,
+        "object_reference": 281,
+        "part_visible": 106,
+        "part_reference": 207,
+        "object_occlusion": 0.35943060498220636,
+        "part_occlusion": 0.4879227053140096
+      }
+    },
+    {
+      "case_id": 163,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271294,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 7,
+      "rendered": {
+        "object_visible": 919,
+        "object_reference": 1306,
+        "part_visible": 839,
+        "part_reference": 1226,
+        "object_occlusion": 0.29632465543644715,
+        "part_occlusion": 0.3156606851549756
+      }
+    },
+    {
+      "case_id": 317,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271448,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 67,
+      "rendered": {
+        "object_visible": 360,
+        "object_reference": 573,
+        "part_visible": 0,
+        "part_reference": 79,
+        "object_occlusion": 0.3717277486910995,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 390,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271521,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 23,
+      "rendered": {
+        "object_visible": 678,
+        "object_reference": 1325,
+        "part_visible": 164,
+        "part_reference": 355,
+        "object_occlusion": 0.4883018867924528,
+        "part_occlusion": 0.5380281690140845
+      }
+    },
+    {
+      "case_id": 121,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271252,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 31,
+      "rendered": {
+        "object_visible": 377,
+        "object_reference": 1655,
+        "part_visible": 343,
+        "part_reference": 1252,
+        "object_occlusion": 0.7722054380664652,
+        "part_occlusion": 0.726038338658147
+      }
+    },
+    {
+      "case_id": 392,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271523,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 71,
+      "rendered": {
+        "object_visible": 463,
+        "object_reference": 1237,
+        "part_visible": 218,
+        "part_reference": 333,
+        "object_occlusion": 0.6257073565076798,
+        "part_occlusion": 0.34534534534534533
+      }
+    },
+    {
+      "case_id": 301,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271432,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 63,
+      "rendered": {
+        "object_visible": 156,
+        "object_reference": 499,
+        "part_visible": 88,
+        "part_reference": 431,
+        "object_occlusion": 0.687374749498998,
+        "part_occlusion": 0.7958236658932715
+      }
+    },
+    {
+      "case_id": 270,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271401,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 100,
+      "rendered": {
+        "object_visible": 112,
+        "object_reference": 264,
+        "part_visible": 30,
+        "part_reference": 73,
+        "object_occlusion": 0.5757575757575757,
+        "part_occlusion": 0.589041095890411
+      }
+    },
+    {
+      "case_id": 241,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271372,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 41,
+      "rendered": {
+        "object_visible": 90,
+        "object_reference": 257,
+        "part_visible": 37,
+        "part_reference": 204,
+        "object_occlusion": 0.6498054474708171,
+        "part_occlusion": 0.8186274509803921
+      }
+    },
+    {
+      "case_id": 344,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271475,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 28,
+      "rendered": {
+        "object_visible": 798,
+        "object_reference": 1195,
+        "part_visible": 512,
+        "part_reference": 805,
+        "object_occlusion": 0.33221757322175727,
+        "part_occlusion": 0.3639751552795031
+      }
+    },
+    {
+      "case_id": 230,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271361,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 44,
+      "rendered": {
+        "object_visible": 231,
+        "object_reference": 303,
+        "part_visible": 164,
+        "part_reference": 236,
+        "object_occlusion": 0.2376237623762376,
+        "part_occlusion": 0.30508474576271183
+      }
+    },
+    {
+      "case_id": 225,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271356,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 92,
+      "rendered": {
+        "object_visible": 197,
+        "object_reference": 273,
+        "part_visible": 137,
+        "part_reference": 213,
+        "object_occlusion": 0.2783882783882784,
+        "part_occlusion": 0.35680751173708924
+      }
+    },
+    {
+      "case_id": 140,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271271,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 981,
+        "object_reference": 1363,
+        "part_visible": 289,
+        "part_reference": 411,
+        "object_occlusion": 0.28026412325752015,
+        "part_occlusion": 0.2968369829683698
+      }
+    },
+    {
+      "case_id": 207,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271338,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 51,
+      "rendered": {
+        "object_visible": 571,
+        "object_reference": 1343,
+        "part_visible": 11,
+        "part_reference": 105,
+        "object_occlusion": 0.5748324646314222,
+        "part_occlusion": 0.8952380952380953
+      }
+    },
+    {
+      "case_id": 208,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271339,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 759,
+        "object_reference": 1411,
+        "part_visible": 6,
+        "part_reference": 61,
+        "object_occlusion": 0.4620836286321758,
+        "part_occlusion": 0.9016393442622951
+      }
+    },
+    {
+      "case_id": 351,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271482,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 29,
+      "rendered": {
+        "object_visible": 592,
+        "object_reference": 1214,
+        "part_visible": 228,
+        "part_reference": 850,
+        "object_occlusion": 0.5123558484349259,
+        "part_occlusion": 0.7317647058823529
+      }
+    },
+    {
+      "case_id": 186,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271317,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 10,
+      "rendered": {
+        "object_visible": 455,
+        "object_reference": 1355,
+        "part_visible": 455,
+        "part_reference": 1271,
+        "object_occlusion": 0.6642066420664207,
+        "part_occlusion": 0.6420141620771047
+      }
+    },
+    {
+      "case_id": 294,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271425,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 64,
+      "rendered": {
+        "object_visible": 297,
+        "object_reference": 625,
+        "part_visible": 220,
+        "part_reference": 548,
+        "object_occlusion": 0.5247999999999999,
+        "part_occlusion": 0.5985401459854014
+      }
+    },
+    {
+      "case_id": 232,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271363,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 94,
+      "rendered": {
+        "object_visible": 120,
+        "object_reference": 240,
+        "part_visible": 120,
+        "part_reference": 190,
+        "object_occlusion": 0.5,
+        "part_occlusion": 0.368421052631579
+      }
+    },
+    {
+      "case_id": 124,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271255,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 85,
+      "rendered": {
+        "object_visible": 539,
+        "object_reference": 1607,
+        "part_visible": 424,
+        "part_reference": 1172,
+        "object_occlusion": 0.6645924082140635,
+        "part_occlusion": 0.6382252559726962
+      }
+    },
+    {
+      "case_id": 296,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271427,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 64,
+      "rendered": {
+        "object_visible": 308,
+        "object_reference": 605,
+        "part_visible": 303,
+        "part_reference": 506,
+        "object_occlusion": 0.49090909090909096,
+        "part_occlusion": 0.40118577075098816
+      }
+    },
+    {
+      "case_id": 376,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271507,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 72,
+      "rendered": {
+        "object_visible": 654,
+        "object_reference": 1053,
+        "part_visible": 132,
+        "part_reference": 352,
+        "object_occlusion": 0.37891737891737887,
+        "part_occlusion": 0.625
+      }
+    },
+    {
+      "case_id": 246,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271377,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 41,
+      "rendered": {
+        "object_visible": 74,
+        "object_reference": 265,
+        "part_visible": 74,
+        "part_reference": 207,
+        "object_occlusion": 0.7207547169811321,
+        "part_occlusion": 0.642512077294686
+      }
+    },
+    {
+      "case_id": 173,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271304,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 9,
+      "rendered": {
+        "object_visible": 740,
+        "object_reference": 1295,
+        "part_visible": 669,
+        "part_reference": 1197,
+        "object_occlusion": 0.4285714285714286,
+        "part_occlusion": 0.44110275689223055
+      }
+    },
+    {
+      "case_id": 185,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271316,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 7,
+      "rendered": {
+        "object_visible": 339,
+        "object_reference": 1327,
+        "part_visible": 268,
+        "part_reference": 1246,
+        "object_occlusion": 0.7445365486058779,
+        "part_occlusion": 0.7849117174959872
+      }
+    },
+    {
+      "case_id": 355,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271486,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 76,
+      "rendered": {
+        "object_visible": 649,
+        "object_reference": 1238,
+        "part_visible": 268,
+        "part_reference": 857,
+        "object_occlusion": 0.475767366720517,
+        "part_occlusion": 0.6872812135355892
+      }
+    },
+    {
+      "case_id": 214,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271345,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 3,
+      "rendered": {
+        "object_visible": 386,
+        "object_reference": 1326,
+        "part_visible": 0,
+        "part_reference": 85,
+        "object_occlusion": 0.7088989441930618,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 106,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271237,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 35,
+      "rendered": {
+        "object_visible": 1077,
+        "object_reference": 1553,
+        "part_visible": 754,
+        "part_reference": 1158,
+        "object_occlusion": 0.3065035415325177,
+        "part_occlusion": 0.3488773747841105
+      }
+    },
+    {
+      "case_id": 197,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271328,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 53,
+      "rendered": {
+        "object_visible": 1068,
+        "object_reference": 1375,
+        "part_visible": 0,
+        "part_reference": 96,
+        "object_occlusion": 0.2232727272727273,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 259,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271390,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 96,
+      "rendered": {
+        "object_visible": 157,
+        "object_reference": 249,
+        "part_visible": 0,
+        "part_reference": 68,
+        "object_occlusion": 0.3694779116465864,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 149,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271280,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 867,
+        "object_reference": 1867,
+        "part_visible": 160,
+        "part_reference": 403,
+        "object_occlusion": 0.5356186395286555,
+        "part_occlusion": 0.6029776674937966
+      }
+    },
+    {
+      "case_id": 289,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271420,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 12,
+      "rendered": {
+        "object_visible": 293,
+        "object_reference": 442,
+        "part_visible": 213,
+        "part_reference": 362,
+        "object_occlusion": 0.33710407239819007,
+        "part_occlusion": 0.4116022099447514
+      }
+    },
+    {
+      "case_id": 382,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271513,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 71,
+      "rendered": {
+        "object_visible": 668,
+        "object_reference": 1284,
+        "part_visible": 127,
+        "part_reference": 309,
+        "object_occlusion": 0.47975077881619943,
+        "part_occlusion": 0.5889967637540453
+      }
+    },
+    {
+      "case_id": 177,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271308,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 6,
+      "rendered": {
+        "object_visible": 667,
+        "object_reference": 1454,
+        "part_visible": 667,
+        "part_reference": 1347,
+        "object_occlusion": 0.5412654745529574,
+        "part_occlusion": 0.5048255382331106
+      }
+    },
+    {
+      "case_id": 243,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271374,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 93,
+      "rendered": {
+        "object_visible": 84,
+        "object_reference": 266,
+        "part_visible": 16,
+        "part_reference": 198,
+        "object_occlusion": 0.6842105263157895,
+        "part_occlusion": 0.9191919191919192
+      }
+    },
+    {
+      "case_id": 263,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271394,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 46,
+      "rendered": {
+        "object_visible": 122,
+        "object_reference": 275,
+        "part_visible": 0,
+        "part_reference": 65,
+        "object_occlusion": 0.5563636363636364,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 264,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271395,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 49,
+      "rendered": {
+        "object_visible": 128,
+        "object_reference": 250,
+        "part_visible": 0,
+        "part_reference": 50,
+        "object_occlusion": 0.488,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 184,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271315,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 7,
+      "rendered": {
+        "object_visible": 400,
+        "object_reference": 1265,
+        "part_visible": 400,
+        "part_reference": 1171,
+        "object_occlusion": 0.6837944664031621,
+        "part_occlusion": 0.6584116140051238
+      }
+    },
+    {
+      "case_id": 384,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271515,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 75,
+      "rendered": {
+        "object_visible": 509,
+        "object_reference": 1198,
+        "part_visible": 174,
+        "part_reference": 311,
+        "object_occlusion": 0.5751252086811351,
+        "part_occlusion": 0.44051446945337625
+      }
+    },
+    {
+      "case_id": 347,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271478,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 29,
+      "rendered": {
+        "object_visible": 878,
+        "object_reference": 1293,
+        "part_visible": 613,
+        "part_reference": 977,
+        "object_occlusion": 0.32095901005413763,
+        "part_occlusion": 0.3725690890481065
+      }
+    },
+    {
+      "case_id": 337,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271468,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 20,
+      "rendered": {
+        "object_visible": 133,
+        "object_reference": 544,
+        "part_visible": 32,
+        "part_reference": 73,
+        "object_occlusion": 0.7555147058823529,
+        "part_occlusion": 0.5616438356164384
+      }
+    },
+    {
+      "case_id": 286,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271417,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 62,
+      "rendered": {
+        "object_visible": 365,
+        "object_reference": 502,
+        "part_visible": 278,
+        "part_reference": 415,
+        "object_occlusion": 0.2729083665338645,
+        "part_occlusion": 0.3301204819277108
+      }
+    },
+    {
+      "case_id": 254,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271385,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 97,
+      "rendered": {
+        "object_visible": 197,
+        "object_reference": 281,
+        "part_visible": 0,
+        "part_reference": 66,
+        "object_occlusion": 0.29893238434163705,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 251,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271382,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 99,
+      "rendered": {
+        "object_visible": 176,
+        "object_reference": 239,
+        "part_visible": 20,
+        "part_reference": 46,
+        "object_occlusion": 0.2635983263598326,
+        "part_occlusion": 0.5652173913043479
+      }
+    },
+    {
+      "case_id": 154,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271285,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 38,
+      "rendered": {
+        "object_visible": 643,
+        "object_reference": 1867,
+        "part_visible": 101,
+        "part_reference": 419,
+        "object_occlusion": 0.6555972147830744,
+        "part_occlusion": 0.7589498806682577
+      }
+    },
+    {
+      "case_id": 126,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271257,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 35,
+      "rendered": {
+        "object_visible": 519,
+        "object_reference": 1875,
+        "part_visible": 482,
+        "part_reference": 1488,
+        "object_occlusion": 0.7232000000000001,
+        "part_occlusion": 0.6760752688172043
+      }
+    },
+    {
+      "case_id": 227,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271358,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 41,
+      "rendered": {
+        "object_visible": 184,
+        "object_reference": 268,
+        "part_visible": 118,
+        "part_reference": 202,
+        "object_occlusion": 0.31343283582089554,
+        "part_occlusion": 0.4158415841584159
+      }
+    },
+    {
+      "case_id": 375,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271506,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 22,
+      "rendered": {
+        "object_visible": 897,
+        "object_reference": 1225,
+        "part_visible": 75,
+        "part_reference": 389,
+        "object_occlusion": 0.2677551020408163,
+        "part_occlusion": 0.8071979434447301
+      }
+    },
+    {
+      "case_id": 370,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271501,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 27,
+      "rendered": {
+        "object_visible": 351,
+        "object_reference": 1218,
+        "part_visible": 41,
+        "part_reference": 863,
+        "object_occlusion": 0.7118226600985222,
+        "part_occlusion": 0.9524913093858632
+      }
+    },
+    {
+      "case_id": 342,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271473,
+      "repeat": false,
+      "source_case_id": 30,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 806,
+        "object_reference": 1166,
+        "part_visible": 452,
+        "part_reference": 812,
+        "object_occlusion": 0.3087478559176673,
+        "part_occlusion": 0.4433497536945813
+      }
+    },
+    {
+      "case_id": 104,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271235,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 32,
+      "rendered": {
+        "object_visible": 945,
+        "object_reference": 1303,
+        "part_visible": 654,
+        "part_reference": 917,
+        "object_occlusion": 0.2747505755947812,
+        "part_occlusion": 0.2868047982551799
+      }
+    },
+    {
+      "case_id": 290,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271421,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 13,
+      "rendered": {
+        "object_visible": 310,
+        "object_reference": 492,
+        "part_visible": 310,
+        "part_reference": 429,
+        "object_occlusion": 0.36991869918699183,
+        "part_occlusion": 0.27738927738927743
+      }
+    },
+    {
+      "case_id": 136,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271267,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 90,
+      "rendered": {
+        "object_visible": 979,
+        "object_reference": 1479,
+        "part_visible": 249,
+        "part_reference": 403,
+        "object_occlusion": 0.33806626098715353,
+        "part_occlusion": 0.3821339950372209
+      }
+    },
+    {
+      "case_id": 125,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271256,
+      "repeat": false,
+      "source_case_id": 34,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 504,
+        "object_reference": 1624,
+        "part_visible": 463,
+        "part_reference": 1237,
+        "object_occlusion": 0.6896551724137931,
+        "part_occlusion": 0.6257073565076798
+      }
+    },
+    {
+      "case_id": 242,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271373,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 92,
+      "rendered": {
+        "object_visible": 72,
+        "object_reference": 269,
+        "part_visible": 72,
+        "part_reference": 209,
+        "object_occlusion": 0.7323420074349443,
+        "part_occlusion": 0.6555023923444976
+      }
+    },
+    {
+      "case_id": 220,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271351,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 52,
+      "rendered": {
+        "object_visible": 338,
+        "object_reference": 1345,
+        "part_visible": 39,
+        "part_reference": 97,
+        "object_occlusion": 0.7486988847583643,
+        "part_occlusion": 0.5979381443298969
+      }
+    },
+    {
+      "case_id": 235,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271366,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 93,
+      "rendered": {
+        "object_visible": 124,
+        "object_reference": 271,
+        "part_visible": 124,
+        "part_reference": 202,
+        "object_occlusion": 0.5424354243542435,
+        "part_occlusion": 0.38613861386138615
+      }
+    },
+    {
+      "case_id": 319,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271450,
+      "repeat": false,
+      "source_case_id": 70,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 291,
+        "object_reference": 447,
+        "part_visible": 26,
+        "part_reference": 80,
+        "object_occlusion": 0.3489932885906041,
+        "part_occlusion": 0.675
+      }
+    },
+    {
+      "case_id": 226,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271357,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 91,
+      "rendered": {
+        "object_visible": 195,
+        "object_reference": 293,
+        "part_visible": 128,
+        "part_reference": 226,
+        "object_occlusion": 0.33447098976109213,
+        "part_occlusion": 0.4336283185840708
+      }
+    },
+    {
+      "case_id": 330,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271461,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 70,
+      "rendered": {
+        "object_visible": 251,
+        "object_reference": 518,
+        "part_visible": 3,
+        "part_reference": 72,
+        "object_occlusion": 0.5154440154440154,
+        "part_occlusion": 0.9583333333333334
+      }
+    },
+    {
+      "case_id": 139,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271270,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 1177,
+        "object_reference": 1893,
+        "part_visible": 287,
+        "part_reference": 396,
+        "object_occlusion": 0.3782356048600105,
+        "part_occlusion": 0.2752525252525253
+      }
+    },
+    {
+      "case_id": 174,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271305,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 60,
+      "rendered": {
+        "object_visible": 609,
+        "object_reference": 1268,
+        "part_visible": 594,
+        "part_reference": 1253,
+        "object_occlusion": 0.5197160883280757,
+        "part_occlusion": 0.5259377494014366
+      }
+    },
+    {
+      "case_id": 325,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271456,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 67,
+      "rendered": {
+        "object_visible": 264,
+        "object_reference": 572,
+        "part_visible": 3,
+        "part_reference": 79,
+        "object_occlusion": 0.5384615384615384,
+        "part_occlusion": 0.9620253164556962
+      }
+    },
+    {
+      "case_id": 309,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271440,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 15,
+      "rendered": {
+        "object_visible": 123,
+        "object_reference": 507,
+        "part_visible": 95,
+        "part_reference": 438,
+        "object_occlusion": 0.757396449704142,
+        "part_occlusion": 0.7831050228310502
+      }
+    },
+    {
+      "case_id": 199,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271330,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 2,
+      "rendered": {
+        "object_visible": 1022,
+        "object_reference": 1352,
+        "part_visible": 39,
+        "part_reference": 59,
+        "object_occlusion": 0.24408284023668636,
+        "part_occlusion": 0.3389830508474576
+      }
+    },
+    {
+      "case_id": 364,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271495,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 30,
+      "rendered": {
+        "object_visible": 279,
+        "object_reference": 1218,
+        "part_visible": 42,
+        "part_reference": 903,
+        "object_occlusion": 0.770935960591133,
+        "part_occlusion": 0.9534883720930233
+      }
+    },
+    {
+      "case_id": 288,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271419,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 13,
+      "rendered": {
+        "object_visible": 293,
+        "object_reference": 431,
+        "part_visible": 217,
+        "part_reference": 355,
+        "object_occlusion": 0.32018561484918795,
+        "part_occlusion": 0.3887323943661972
+      }
+    },
+    {
+      "case_id": 205,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271336,
+      "repeat": false,
+      "source_case_id": 51,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 720,
+        "object_reference": 1378,
+        "part_visible": 27,
+        "part_reference": 84,
+        "object_occlusion": 0.47750362844702465,
+        "part_occlusion": 0.6785714285714286
+      }
+    },
+    {
+      "case_id": 332,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271463,
+      "repeat": false,
+      "source_case_id": 68,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 174,
+        "object_reference": 560,
+        "part_visible": 41,
+        "part_reference": 71,
+        "object_occlusion": 0.6892857142857143,
+        "part_occlusion": 0.4225352112676056
+      }
+    },
+    {
+      "case_id": 170,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271301,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 58,
+      "rendered": {
+        "object_visible": 851,
+        "object_reference": 1260,
+        "part_visible": 851,
+        "part_reference": 1160,
+        "object_occlusion": 0.32460317460317456,
+        "part_occlusion": 0.26637931034482754
+      }
+    },
+    {
+      "case_id": 395,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271526,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 21,
+      "rendered": {
+        "object_visible": 304,
+        "object_reference": 1253,
+        "part_visible": 180,
+        "part_reference": 326,
+        "object_occlusion": 0.7573822825219474,
+        "part_occlusion": 0.4478527607361963
+      }
+    },
+    {
+      "case_id": 165,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271296,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 7,
+      "rendered": {
+        "object_visible": 982,
+        "object_reference": 1301,
+        "part_visible": 886,
+        "part_reference": 1205,
+        "object_occlusion": 0.24519600307455802,
+        "part_occlusion": 0.2647302904564315
+      }
+    },
+    {
+      "case_id": 202,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271333,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 635,
+        "object_reference": 1417,
+        "part_visible": 26,
+        "part_reference": 88,
+        "object_occlusion": 0.5518701482004233,
+        "part_occlusion": 0.7045454545454546
+      }
+    },
+    {
+      "case_id": 363,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271494,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 27,
+      "rendered": {
+        "object_visible": 454,
+        "object_reference": 1216,
+        "part_visible": 86,
+        "part_reference": 823,
+        "object_occlusion": 0.6266447368421053,
+        "part_occlusion": 0.8955042527339003
+      }
+    },
+    {
+      "case_id": 350,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271481,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 80,
+      "rendered": {
+        "object_visible": 851,
+        "object_reference": 1178,
+        "part_visible": 486,
+        "part_reference": 800,
+        "object_occlusion": 0.2775891341256367,
+        "part_occlusion": 0.39249999999999996
+      }
+    },
+    {
+      "case_id": 233,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271364,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 95,
+      "rendered": {
+        "object_visible": 132,
+        "object_reference": 245,
+        "part_visible": 84,
+        "part_reference": 197,
+        "object_occlusion": 0.46122448979591835,
+        "part_occlusion": 0.5736040609137056
+      }
+    },
+    {
+      "case_id": 328,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271459,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 70,
+      "rendered": {
+        "object_visible": 250,
+        "object_reference": 465,
+        "part_visible": 0,
+        "part_reference": 80,
+        "object_occlusion": 0.4623655913978495,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 295,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271426,
+      "repeat": false,
+      "source_case_id": 14,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 320,
+        "object_reference": 608,
+        "part_visible": 218,
+        "part_reference": 506,
+        "object_occlusion": 0.4736842105263158,
+        "part_occlusion": 0.5691699604743083
+      }
+    },
+    {
+      "case_id": 192,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271323,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 53,
+      "rendered": {
+        "object_visible": 1012,
+        "object_reference": 1417,
+        "part_visible": 0,
+        "part_reference": 93,
+        "object_occlusion": 0.28581510232886376,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 393,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271524,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 74,
+      "rendered": {
+        "object_visible": 329,
+        "object_reference": 1154,
+        "part_visible": 248,
+        "part_reference": 343,
+        "object_occlusion": 0.7149046793760832,
+        "part_occlusion": 0.27696793002915454
+      }
+    },
+    {
+      "case_id": 322,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271453,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 16,
+      "rendered": {
+        "object_visible": 289,
+        "object_reference": 500,
+        "part_visible": 0,
+        "part_reference": 70,
+        "object_occlusion": 0.42200000000000004,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 249,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271380,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 45,
+      "rendered": {
+        "object_visible": 99,
+        "object_reference": 285,
+        "part_visible": 47,
+        "part_reference": 209,
+        "object_occlusion": 0.6526315789473685,
+        "part_occlusion": 0.7751196172248804
+      }
+    },
+    {
+      "case_id": 160,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271291,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 37,
+      "rendered": {
+        "object_visible": 510,
+        "object_reference": 1573,
+        "part_visible": 48,
+        "part_reference": 413,
+        "object_occlusion": 0.6757787666878576,
+        "part_occlusion": 0.8837772397094431
+      }
+    },
+    {
+      "case_id": 400,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271531,
+      "repeat": false,
+      "source_case_id": 25,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 393,
+        "object_reference": 1210,
+        "part_visible": 223,
+        "part_reference": 334,
+        "object_occlusion": 0.675206611570248,
+        "part_occlusion": 0.3323353293413174
+      }
+    },
+    {
+      "case_id": 142,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271273,
+      "repeat": false,
+      "source_case_id": 38,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 837,
+        "object_reference": 1713,
+        "part_visible": 147,
+        "part_reference": 405,
+        "object_occlusion": 0.5113835376532399,
+        "part_occlusion": 0.6370370370370371
+      }
+    },
+    {
+      "case_id": 256,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271387,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 185,
+        "object_reference": 282,
+        "part_visible": 15,
+        "part_reference": 64,
+        "object_occlusion": 0.34397163120567376,
+        "part_occlusion": 0.765625
+      }
+    },
+    {
+      "case_id": 326,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271457,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 20,
+      "rendered": {
+        "object_visible": 276,
+        "object_reference": 542,
+        "part_visible": 0,
+        "part_reference": 86,
+        "object_occlusion": 0.4907749077490775,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 151,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271282,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 36,
+      "rendered": {
+        "object_visible": 530,
+        "object_reference": 1397,
+        "part_visible": 129,
+        "part_reference": 438,
+        "object_occlusion": 0.6206156048675734,
+        "part_occlusion": 0.7054794520547945
+      }
+    },
+    {
+      "case_id": 346,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271477,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 77,
+      "rendered": {
+        "object_visible": 757,
+        "object_reference": 1168,
+        "part_visible": 425,
+        "part_reference": 799,
+        "object_occlusion": 0.3518835616438356,
+        "part_occlusion": 0.46808510638297873
+      }
+    },
+    {
+      "case_id": 119,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271250,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 82,
+      "rendered": {
+        "object_visible": 944,
+        "object_reference": 1842,
+        "part_visible": 711,
+        "part_reference": 1445,
+        "object_occlusion": 0.48751357220412594,
+        "part_occlusion": 0.5079584775086505
+      }
+    },
+    {
+      "case_id": 345,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271476,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 27,
+      "rendered": {
+        "object_visible": 726,
+        "object_reference": 1169,
+        "part_visible": 589,
+        "part_reference": 806,
+        "object_occlusion": 0.37895637296834905,
+        "part_occlusion": 0.2692307692307693
+      }
+    },
+    {
+      "case_id": 161,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271292,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 9,
+      "rendered": {
+        "object_visible": 822,
+        "object_reference": 1318,
+        "part_visible": 798,
+        "part_reference": 1294,
+        "object_occlusion": 0.37632776934749623,
+        "part_occlusion": 0.38330757341576505
+      }
+    },
+    {
+      "case_id": 331,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271462,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 19,
+      "rendered": {
+        "object_visible": 198,
+        "object_reference": 550,
+        "part_visible": 29,
+        "part_reference": 69,
+        "object_occlusion": 0.64,
+        "part_occlusion": 0.5797101449275363
+      }
+    },
+    {
+      "case_id": 182,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271313,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 60,
+      "rendered": {
+        "object_visible": 288,
+        "object_reference": 1251,
+        "part_visible": 283,
+        "part_reference": 1228,
+        "object_occlusion": 0.7697841726618705,
+        "part_occlusion": 0.7695439739413681
+      }
+    },
+    {
+      "case_id": 262,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271393,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 100,
+      "rendered": {
+        "object_visible": 149,
+        "object_reference": 274,
+        "part_visible": 0,
+        "part_reference": 57,
+        "object_occlusion": 0.45620437956204385,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 175,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271306,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 10,
+      "rendered": {
+        "object_visible": 639,
+        "object_reference": 1238,
+        "part_visible": 639,
+        "part_reference": 1145,
+        "object_occlusion": 0.48384491114701134,
+        "part_occlusion": 0.44192139737991265
+      }
+    },
+    {
+      "case_id": 178,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271309,
+      "repeat": false,
+      "source_case_id": 5,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 655,
+        "object_reference": 1259,
+        "part_visible": 633,
+        "part_reference": 1234,
+        "object_occlusion": 0.4797458300238284,
+        "part_occlusion": 0.4870340356564019
+      }
+    },
+    {
+      "case_id": 283,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271414,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 14,
+      "rendered": {
+        "object_visible": 472,
+        "object_reference": 613,
+        "part_visible": 369,
+        "part_reference": 510,
+        "object_occlusion": 0.23001631321370308,
+        "part_occlusion": 0.27647058823529413
+      }
+    },
+    {
+      "case_id": 316,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271447,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 17,
+      "rendered": {
+        "object_visible": 343,
+        "object_reference": 452,
+        "part_visible": 0,
+        "part_reference": 80,
+        "object_occlusion": 0.2411504424778761,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 253,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271384,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 188,
+        "object_reference": 260,
+        "part_visible": 9,
+        "part_reference": 54,
+        "object_occlusion": 0.27692307692307694,
+        "part_occlusion": 0.8333333333333334
+      }
+    },
+    {
+      "case_id": 209,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271340,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 55,
+      "rendered": {
+        "object_visible": 677,
+        "object_reference": 1395,
+        "part_visible": 10,
+        "part_reference": 85,
+        "object_occlusion": 0.5146953405017921,
+        "part_occlusion": 0.8823529411764706
+      }
+    },
+    {
+      "case_id": 277,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271408,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 76,
+        "object_reference": 274,
+        "part_visible": 0,
+        "part_reference": 71,
+        "object_occlusion": 0.7226277372262774,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 340,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271471,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 16,
+      "rendered": {
+        "object_visible": 105,
+        "object_reference": 474,
+        "part_visible": 24,
+        "part_reference": 55,
+        "object_occlusion": 0.7784810126582279,
+        "part_occlusion": 0.5636363636363637
+      }
+    },
+    {
+      "case_id": 312,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271443,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 19,
+      "rendered": {
+        "object_visible": 350,
+        "object_reference": 547,
+        "part_visible": 0,
+        "part_reference": 66,
+        "object_occlusion": 0.3601462522851919,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 239,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271370,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 45,
+      "rendered": {
+        "object_visible": 137,
+        "object_reference": 285,
+        "part_visible": 74,
+        "part_reference": 209,
+        "object_occlusion": 0.5192982456140351,
+        "part_occlusion": 0.6459330143540669
+      }
+    },
+    {
+      "case_id": 287,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271418,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 63,
+      "rendered": {
+        "object_visible": 342,
+        "object_reference": 457,
+        "part_visible": 264,
+        "part_reference": 379,
+        "object_occlusion": 0.25164113785557984,
+        "part_occlusion": 0.30343007915567277
+      }
+    },
+    {
+      "case_id": 236,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271367,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 91,
+      "rendered": {
+        "object_visible": 130,
+        "object_reference": 294,
+        "part_visible": 64,
+        "part_reference": 228,
+        "object_occlusion": 0.5578231292517006,
+        "part_occlusion": 0.7192982456140351
+      }
+    },
+    {
+      "case_id": 315,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271446,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 69,
+      "rendered": {
+        "object_visible": 339,
+        "object_reference": 486,
+        "part_visible": 0,
+        "part_reference": 88,
+        "object_occlusion": 0.30246913580246915,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 397,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271528,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 75,
+      "rendered": {
+        "object_visible": 345,
+        "object_reference": 1195,
+        "part_visible": 235,
+        "part_reference": 338,
+        "object_occlusion": 0.7112970711297071,
+        "part_occlusion": 0.3047337278106509
+      }
+    },
+    {
+      "case_id": 399,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271530,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 25,
+      "rendered": {
+        "object_visible": 315,
+        "object_reference": 1222,
+        "part_visible": 182,
+        "part_reference": 299,
+        "object_occlusion": 0.7422258592471358,
+        "part_occlusion": 0.3913043478260869
+      }
+    },
+    {
+      "case_id": 387,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271518,
+      "repeat": false,
+      "source_case_id": 74,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 592,
+        "object_reference": 1050,
+        "part_visible": 168,
+        "part_reference": 325,
+        "object_occlusion": 0.43619047619047624,
+        "part_occlusion": 0.48307692307692307
+      }
+    },
+    {
+      "case_id": 183,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "top",
+      "backend_seed": 271314,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 5,
+      "rendered": {
+        "object_visible": 488,
+        "object_reference": 1287,
+        "part_visible": 488,
+        "part_reference": 1198,
+        "object_occlusion": 0.6208236208236209,
+        "part_occlusion": 0.5926544240400669
+      }
+    },
+    {
+      "case_id": 368,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271499,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 76,
+      "rendered": {
+        "object_visible": 366,
+        "object_reference": 1450,
+        "part_visible": 161,
+        "part_reference": 1122,
+        "object_occlusion": 0.7475862068965518,
+        "part_occlusion": 0.85650623885918
+      }
+    },
+    {
+      "case_id": 132,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271263,
+      "repeat": false,
+      "source_case_id": 39,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 1010,
+        "object_reference": 1554,
+        "part_visible": 266,
+        "part_reference": 415,
+        "object_occlusion": 0.3500643500643501,
+        "part_occlusion": 0.35903614457831323
+      }
+    },
+    {
+      "case_id": 155,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271286,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 86,
+      "rendered": {
+        "object_visible": 448,
+        "object_reference": 1722,
+        "part_visible": 57,
+        "part_reference": 441,
+        "object_occlusion": 0.7398373983739837,
+        "part_occlusion": 0.8707482993197279
+      }
+    },
+    {
+      "case_id": 240,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "top",
+      "backend_seed": 271371,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 95,
+      "rendered": {
+        "object_visible": 130,
+        "object_reference": 231,
+        "part_visible": 126,
+        "part_reference": 168,
+        "object_occlusion": 0.4372294372294372,
+        "part_occlusion": 0.25
+      }
+    },
+    {
+      "case_id": 222,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271353,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 94,
+      "rendered": {
+        "object_visible": 206,
+        "object_reference": 276,
+        "part_visible": 146,
+        "part_reference": 216,
+        "object_occlusion": 0.2536231884057971,
+        "part_occlusion": 0.32407407407407407
+      }
+    },
+    {
+      "case_id": 389,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271520,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 23,
+      "rendered": {
+        "object_visible": 658,
+        "object_reference": 1358,
+        "part_visible": 250,
+        "part_reference": 363,
+        "object_occlusion": 0.5154639175257731,
+        "part_occlusion": 0.3112947658402204
+      }
+    },
+    {
+      "case_id": 166,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271297,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 10,
+      "rendered": {
+        "object_visible": 926,
+        "object_reference": 1262,
+        "part_visible": 827,
+        "part_reference": 1163,
+        "object_occlusion": 0.2662440570522979,
+        "part_occlusion": 0.28890799656061905
+      }
+    },
+    {
+      "case_id": 110,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271241,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 31,
+      "rendered": {
+        "object_visible": 870,
+        "object_reference": 1330,
+        "part_visible": 549,
+        "part_reference": 926,
+        "object_occlusion": 0.3458646616541353,
+        "part_occlusion": 0.40712742980561556
+      }
+    },
+    {
+      "case_id": 118,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271249,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 33,
+      "rendered": {
+        "object_visible": 993,
+        "object_reference": 1925,
+        "part_visible": 768,
+        "part_reference": 1535,
+        "object_occlusion": 0.4841558441558441,
+        "part_occlusion": 0.4996742671009772
+      }
+    },
+    {
+      "case_id": 304,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271435,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 14,
+      "rendered": {
+        "object_visible": 186,
+        "object_reference": 636,
+        "part_visible": 95,
+        "part_reference": 545,
+        "object_occlusion": 0.7075471698113207,
+        "part_occlusion": 0.8256880733944953
+      }
+    },
+    {
+      "case_id": 138,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271269,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 994,
+        "object_reference": 1345,
+        "part_visible": 310,
+        "part_reference": 413,
+        "object_occlusion": 0.26096654275092934,
+        "part_occlusion": 0.24939467312348673
+      }
+    },
+    {
+      "case_id": 374,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271505,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 23,
+      "rendered": {
+        "object_visible": 959,
+        "object_reference": 1339,
+        "part_visible": 208,
+        "part_reference": 324,
+        "object_occlusion": 0.28379387602688577,
+        "part_occlusion": 0.3580246913580247
+      }
+    },
+    {
+      "case_id": 278,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271409,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 46,
+      "rendered": {
+        "object_visible": 79,
+        "object_reference": 273,
+        "part_visible": 0,
+        "part_reference": 64,
+        "object_occlusion": 0.7106227106227105,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 127,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271258,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 84,
+      "rendered": {
+        "object_visible": 511,
+        "object_reference": 1449,
+        "part_visible": 397,
+        "part_reference": 1066,
+        "object_occlusion": 0.6473429951690821,
+        "part_occlusion": 0.6275797373358349
+      }
+    },
+    {
+      "case_id": 103,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271234,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 83,
+      "rendered": {
+        "object_visible": 1045,
+        "object_reference": 1382,
+        "part_visible": 723,
+        "part_reference": 984,
+        "object_occlusion": 0.24384949348769902,
+        "part_occlusion": 0.2652439024390244
+      }
+    },
+    {
+      "case_id": 200,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271331,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 4,
+      "rendered": {
+        "object_visible": 893,
+        "object_reference": 1304,
+        "part_visible": 10,
+        "part_reference": 92,
+        "object_occlusion": 0.3151840490797546,
+        "part_occlusion": 0.8913043478260869
+      }
+    },
+    {
+      "case_id": 130,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271261,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 84,
+      "rendered": {
+        "object_visible": 422,
+        "object_reference": 1681,
+        "part_visible": 363,
+        "part_reference": 1289,
+        "object_occlusion": 0.7489589530041643,
+        "part_occlusion": 0.7183863460046548
+      }
+    },
+    {
+      "case_id": 299,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271430,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 12,
+      "rendered": {
+        "object_visible": 207,
+        "object_reference": 472,
+        "part_visible": 157,
+        "part_reference": 391,
+        "object_occlusion": 0.5614406779661016,
+        "part_occlusion": 0.59846547314578
+      }
+    },
+    {
+      "case_id": 167,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271298,
+      "repeat": false,
+      "source_case_id": 5,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 960,
+        "object_reference": 1248,
+        "part_visible": 864,
+        "part_reference": 1152,
+        "object_occlusion": 0.23076923076923073,
+        "part_occlusion": 0.25
+      }
+    },
+    {
+      "case_id": 141,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271272,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 36,
+      "rendered": {
+        "object_visible": 950,
+        "object_reference": 1855,
+        "part_visible": 190,
+        "part_reference": 415,
+        "object_occlusion": 0.4878706199460916,
+        "part_occlusion": 0.5421686746987953
+      }
+    },
+    {
+      "case_id": 150,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271281,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 37,
+      "rendered": {
+        "object_visible": 823,
+        "object_reference": 1946,
+        "part_visible": 130,
+        "part_reference": 418,
+        "object_occlusion": 0.5770811921891059,
+        "part_occlusion": 0.6889952153110048
+      }
+    },
+    {
+      "case_id": 115,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "moderate",
+      "direction": "side",
+      "backend_seed": 271246,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 32,
+      "rendered": {
+        "object_visible": 997,
+        "object_reference": 1774,
+        "part_visible": 728,
+        "part_reference": 1367,
+        "object_occlusion": 0.4379932356257046,
+        "part_occlusion": 0.46744696415508413
+      }
+    },
+    {
+      "case_id": 195,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271326,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 1,
+      "rendered": {
+        "object_visible": 926,
+        "object_reference": 1392,
+        "part_visible": 16,
+        "part_reference": 42,
+        "object_occlusion": 0.33477011494252873,
+        "part_occlusion": 0.6190476190476191
+      }
+    },
+    {
+      "case_id": 274,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271405,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 97,
+      "rendered": {
+        "object_visible": 90,
+        "object_reference": 270,
+        "part_visible": 0,
+        "part_reference": 59,
+        "object_occlusion": 0.6666666666666667,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 327,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271458,
+      "repeat": false,
+      "source_case_id": 67,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 267,
+        "object_reference": 545,
+        "part_visible": 13,
+        "part_reference": 87,
+        "object_occlusion": 0.510091743119266,
+        "part_occlusion": 0.8505747126436781
+      }
+    },
+    {
+      "case_id": 292,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271423,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 11,
+      "rendered": {
+        "object_visible": 305,
+        "object_reference": 562,
+        "part_visible": 237,
+        "part_reference": 494,
+        "object_occlusion": 0.45729537366548045,
+        "part_occlusion": 0.5202429149797572
+      }
+    },
+    {
+      "case_id": 108,
+      "object_id": "006_mustard_bottle",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271239,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 84,
+      "rendered": {
+        "object_visible": 945,
+        "object_reference": 1380,
+        "part_visible": 689,
+        "part_reference": 993,
+        "object_occlusion": 0.3152173913043478,
+        "part_occlusion": 0.3061430010070494
+      }
+    },
+    {
+      "case_id": 297,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271428,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 63,
+      "rendered": {
+        "object_visible": 202,
+        "object_reference": 470,
+        "part_visible": 192,
+        "part_reference": 391,
+        "object_occlusion": 0.5702127659574467,
+        "part_occlusion": 0.5089514066496164
+      }
+    },
+    {
+      "case_id": 314,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271445,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 17,
+      "rendered": {
+        "object_visible": 378,
+        "object_reference": 505,
+        "part_visible": 0,
+        "part_reference": 81,
+        "object_occlusion": 0.2514851485148515,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 373,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271504,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 75,
+      "rendered": {
+        "object_visible": 813,
+        "object_reference": 1169,
+        "part_visible": 86,
+        "part_reference": 342,
+        "object_occlusion": 0.3045337895637297,
+        "part_occlusion": 0.7485380116959064
+      }
+    },
+    {
+      "case_id": 348,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271479,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 27,
+      "rendered": {
+        "object_visible": 961,
+        "object_reference": 1249,
+        "part_visible": 615,
+        "part_reference": 876,
+        "object_occlusion": 0.23058446757405926,
+        "part_occlusion": 0.297945205479452
+      }
+    },
+    {
+      "case_id": 215,
+      "object_id": "025_mug",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271346,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 56,
+      "rendered": {
+        "object_visible": 319,
+        "object_reference": 1253,
+        "part_visible": 68,
+        "part_reference": 99,
+        "object_occlusion": 0.7454110135674381,
+        "part_occlusion": 0.31313131313131315
+      }
+    },
+    {
+      "case_id": 145,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271276,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 86,
+      "rendered": {
+        "object_visible": 671,
+        "object_reference": 1328,
+        "part_visible": 176,
+        "part_reference": 425,
+        "object_occlusion": 0.49472891566265065,
+        "part_occlusion": 0.5858823529411765
+      }
+    },
+    {
+      "case_id": 381,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271512,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 71,
+      "rendered": {
+        "object_visible": 642,
+        "object_reference": 1294,
+        "part_visible": 122,
+        "part_reference": 281,
+        "object_occlusion": 0.5038639876352395,
+        "part_occlusion": 0.5658362989323844
+      }
+    },
+    {
+      "case_id": 224,
+      "object_id": "040_large_marker",
+      "part": "body",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271355,
+      "repeat": false,
+      "source_case_id": 91,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 222,
+        "object_reference": 288,
+        "part_visible": 150,
+        "part_reference": 216,
+        "object_occlusion": 0.22916666666666663,
+        "part_occlusion": 0.3055555555555556
+      }
+    },
+    {
+      "case_id": 273,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271404,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 50,
+      "rendered": {
+        "object_visible": 110,
+        "object_reference": 309,
+        "part_visible": 0,
+        "part_reference": 71,
+        "object_occlusion": 0.6440129449838188,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 168,
+      "object_id": "025_mug",
+      "part": "body",
+      "source_band": "light",
+      "direction": "side",
+      "backend_seed": 271299,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 58,
+      "rendered": {
+        "object_visible": 912,
+        "object_reference": 1331,
+        "part_visible": 909,
+        "part_reference": 1235,
+        "object_occlusion": 0.3148009015777611,
+        "part_occlusion": 0.2639676113360324
+      }
+    },
+    {
+      "case_id": 369,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271500,
+      "repeat": false,
+      "source_case_id": 80,
+      "first": "combined",
+      "rendered": {
+        "object_visible": 532,
+        "object_reference": 1419,
+        "part_visible": 339,
+        "part_reference": 1078,
+        "object_occlusion": 0.6250880902043693,
+        "part_occlusion": 0.6855287569573284
+      }
+    },
+    {
+      "case_id": 320,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271451,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 16,
+      "rendered": {
+        "object_visible": 335,
+        "object_reference": 467,
+        "part_visible": 0,
+        "part_reference": 81,
+        "object_occlusion": 0.2826552462526767,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 298,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271429,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 12,
+      "rendered": {
+        "object_visible": 203,
+        "object_reference": 442,
+        "part_visible": 126,
+        "part_reference": 365,
+        "object_occlusion": 0.5407239819004526,
+        "part_occlusion": 0.6547945205479452
+      }
+    },
+    {
+      "case_id": 356,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271487,
+      "repeat": false,
+      "source_case_id": 29,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 590,
+        "object_reference": 1220,
+        "part_visible": 371,
+        "part_reference": 896,
+        "object_occlusion": 0.5163934426229508,
+        "part_occlusion": 0.5859375
+      }
+    },
+    {
+      "case_id": 275,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271406,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 72,
+        "object_reference": 274,
+        "part_visible": 20,
+        "part_reference": 58,
+        "object_occlusion": 0.7372262773722628,
+        "part_occlusion": 0.6551724137931034
+      }
+    },
+    {
+      "case_id": 285,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271416,
+      "repeat": false,
+      "source_case_id": 65,
+      "first": "random_nbv",
+      "rendered": {
+        "object_visible": 366,
+        "object_reference": 520,
+        "part_visible": 298,
+        "part_reference": 452,
+        "object_occlusion": 0.2961538461538461,
+        "part_occlusion": 0.3407079646017699
+      }
+    },
+    {
+      "case_id": 255,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271386,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 49,
+      "rendered": {
+        "object_visible": 185,
+        "object_reference": 271,
+        "part_visible": 0,
+        "part_reference": 59,
+        "object_occlusion": 0.31734317343173435,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 303,
+      "object_id": "043_phillips_screwdriver",
+      "part": "handle",
+      "source_band": "heavy",
+      "direction": "unconstrained",
+      "backend_seed": 271434,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 11,
+      "rendered": {
+        "object_visible": 146,
+        "object_reference": 567,
+        "part_visible": 79,
+        "part_reference": 481,
+        "object_occlusion": 0.7425044091710759,
+        "part_occlusion": 0.8357588357588357
+      }
+    },
+    {
+      "case_id": 359,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "bowl",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271490,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 76,
+      "rendered": {
+        "object_visible": 597,
+        "object_reference": 1398,
+        "part_visible": 382,
+        "part_reference": 1076,
+        "object_occlusion": 0.5729613733905579,
+        "part_occlusion": 0.6449814126394052
+      }
+    },
+    {
+      "case_id": 276,
+      "object_id": "040_large_marker",
+      "part": "cap",
+      "source_band": "heavy",
+      "direction": "side",
+      "backend_seed": 271407,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 98,
+      "rendered": {
+        "object_visible": 67,
+        "object_reference": 279,
+        "part_visible": 0,
+        "part_reference": 65,
+        "object_occlusion": 0.7598566308243728,
+        "part_occlusion": 1.0
+      }
+    },
+    {
+      "case_id": 377,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "light",
+      "direction": "unconstrained",
+      "backend_seed": 271508,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 24,
+      "rendered": {
+        "object_visible": 774,
+        "object_reference": 1069,
+        "part_visible": 69,
+        "part_reference": 357,
+        "object_occlusion": 0.2759588400374181,
+        "part_occlusion": 0.8067226890756303
+      }
+    },
+    {
+      "case_id": 388,
+      "object_id": "polyhaven_wooden_spoon",
+      "part": "handle",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271519,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 21,
+      "rendered": {
+        "object_visible": 565,
+        "object_reference": 1214,
+        "part_visible": 198,
+        "part_reference": 348,
+        "object_occlusion": 0.5345963756177925,
+        "part_occlusion": 0.43103448275862066
+      }
+    },
+    {
+      "case_id": 329,
+      "object_id": "043_phillips_screwdriver",
+      "part": "metal",
+      "source_band": "moderate",
+      "direction": "unconstrained",
+      "backend_seed": 271460,
+      "repeat": false,
+      "first": "combined",
+      "source_case_id": 19,
+      "rendered": {
+        "object_visible": 265,
+        "object_reference": 525,
+        "part_visible": 6,
+        "part_reference": 90,
+        "object_occlusion": 0.49523809523809526,
+        "part_occlusion": 0.9333333333333333
+      }
+    },
+    {
+      "case_id": 133,
+      "object_id": "006_mustard_bottle",
+      "part": "cap",
+      "source_band": "light",
+      "direction": "top",
+      "backend_seed": 271264,
+      "repeat": false,
+      "first": "random_nbv",
+      "source_case_id": 89,
+      "rendered": {
+        "object_visible": 979,
+        "object_reference": 1372,
+        "part_visible": 292,
+        "part_reference": 407,
+        "object_occlusion": 0.28644314868804666,
+        "part_occlusion": 0.2825552825552825
+      }
+    }
+  ],
+  "pending": [],
+  "rejected_geometry": [
+    {
+      "case_id": 245,
+      "cell": [
+        "040_large_marker",
+        "body",
+        "heavy"
+      ],
+      "rendered": {
+        "object_visible": 92,
+        "object_reference": 241,
+        "part_visible": 92,
+        "part_reference": 172,
+        "object_occlusion": 0.6182572614107884,
+        "part_occlusion": 0.4651162790697675
+      }
+    },
+    {
+      "case_id": 313,
+      "cell": [
+        "043_phillips_screwdriver",
+        "metal",
+        "light"
+      ],
+      "rendered": {
+        "object_visible": 432,
+        "object_reference": 552,
+        "part_visible": 35,
+        "part_reference": 67,
+        "object_occlusion": 0.21739130434782605,
+        "part_occlusion": 0.4776119402985075
+      }
+    },
+    {
+      "case_id": 237,
+      "cell": [
+        "040_large_marker",
+        "body",
+        "moderate"
+      ],
+      "rendered": {
+        "object_visible": 162,
+        "object_reference": 279,
+        "part_visible": 114,
+        "part_reference": 224,
+        "object_occlusion": 0.4193548387096774,
+        "part_occlusion": 0.4910714285714286
+      }
+    },
+    {
+      "case_id": 333,
+      "cell": [
+        "043_phillips_screwdriver",
+        "metal",
+        "heavy"
+      ],
+      "rendered": {
+        "object_visible": 110,
+        "object_reference": 511,
+        "part_visible": 39,
+        "part_reference": 77,
+        "object_occlusion": 0.7847358121330724,
+        "part_occlusion": 0.49350649350649356
+      }
+    },
+    {
+      "case_id": 221,
+      "cell": [
+        "040_large_marker",
+        "body",
+        "light"
+      ],
+      "rendered": {
+        "object_visible": 160,
+        "object_reference": 259,
+        "part_visible": 93,
+        "part_reference": 192,
+        "object_occlusion": 0.38223938223938225,
+        "part_occlusion": 0.515625
+      }
+    }
+  ]
+}

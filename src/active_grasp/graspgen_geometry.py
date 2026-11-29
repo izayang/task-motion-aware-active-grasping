@@ -3,6 +3,11 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
+def pose_key(voxel, rotation):
+    return (*voxel, *np.rint(rotation[:, 2]/.15).astype(int),
+            *np.rint(abs(rotation[:, 1])/.15).astype(int))
+
+
 def to_vgn_pose(pose):
     """GraspGen hand/closing-X -> author raw grasp/closing-Y.
 
@@ -54,14 +59,15 @@ def same_pose(a,b,translation=.008,angle_degrees=15):
     return min(approach,closing)>=np.cos(np.deg2rad(angle_degrees))
 
 
-def stable_near_best(candidates,gap=None,allow_evidence_ready=False):
+def stable_near_best(candidates,gap=None,allow_evidence_ready=False,allow_blocked_history=False):
     """A worse old pose must not preempt a materially better current pose.
 
     Applies to the same IK-feasible candidate set, not unreachable hypotheses.
     Native quality and fixed-pose history are not modified by this selection.
     """
     if allow_evidence_ready:
-        candidates=[c for c in candidates if not c.get('known_endpoint_blocked',False)]
+        candidates = [c for c in candidates if not c.get('known_endpoint_blocked', False)
+                      or (allow_blocked_history and c['history_stable'])]
     stable=[c for c in candidates if c['history_stable'] or (allow_evidence_ready and c.get('evidence_ready',False))]
     if gap is None or not candidates:return stable
     best=max(c['priority'] for c in candidates)

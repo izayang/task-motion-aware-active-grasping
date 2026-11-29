@@ -1,0 +1,55 @@
+{
+  "method": "VOI-TAMP v3.3",
+  "stages": [
+    {
+      "name": "to_050",
+      "n": 50,
+      "plan_sha256": "2f1d7e591fcdd823c4b7485cb55a65255068adc81f4aba4b02ef08e2b3e394b8",
+      "protocol_sha256": "d0d2398d1dc9cbcbb15dd6ae1be0b0ae40c88be5d120c2adc13b7685dd7a9e51"
+    },
+    {
+      "name": "to_100",
+      "n": 50,
+      "plan_sha256": "5df39b84c72c2adce597c2dbf9923393b336214870fd1e596fe6ef854fcba4ad",
+      "protocol_sha256": "bff403054fe57bfe2df47a44024b33cf355e7d1d8f0e6036fbb39a4187355a5f"
+    },
+    {
+      "name": "to_150",
+      "n": 50,
+      "plan_sha256": "bf9c9a08a204866b8484fc52669bdc05ae604b0bdbece209660c75d89538d774",
+      "protocol_sha256": "714faeeeddd00ce2e1c70172f34d93cf9f9add5592710129a2ed5970221b2f1f"
+    },
+    {
+      "name": "to_200",
+      "n": 50,
+      "plan_sha256": "ccbea5e5fc4963eb10084f8c03225e5d33d52d4c4c26de5f893d9d5f651826d1",
+      "protocol_sha256": "41009a0d5a2e822b27c8bd8dd1be67b0688e3b0aeda4fc97bafaa4bedfa9f387"
+    },
+    {
+      "name": "to_250",
+      "n": 50,
+      "plan_sha256": "ae249c8334ac02a25cab3c961e50aa1b8279cd8f0a368a750dabc93703b35c44",
+      "protocol_sha256": "c891c8469e070ccff0f55a47db6456bdb503485a5fdcaac9cf91021fc2df2c9f"
+    },
+    {
+      "name": "to_300",
+      "n": 50,
+      "plan_sha256": "4c34a2e9f23d668a4198d8ea838711b3ae0c53c89234f85b31c6762dd0a83816",
+      "protocol_sha256": "d513eb464d7c85e19a736847743c6418eeedb9e31691694040433e4b13402623"
+    },
+    {
+      "name": "to_350",
+      "n": 50,
+      "plan_sha256": "70cf8c24d39d62fb914d7a4ea72b84610f55634b04a1fc2fc3bdc8fbd5a89df5",
+      "protocol_sha256": "a2a548139dc72c954d960d172fe7b9cb35b6ed20566be36f1d393f85b1a73769"
+    },
+    {
+      "name": "to_400",
+      "n": 50,
+      "plan_sha256": "8b1572a1168a5a90b34fe0b6c16429854f760757e1c80c3c0a2d3dc82572daa7",
+      "protocol_sha256": "7193c1d456dd441fa53c3da7ba17581a493591698fdf5aed1944c4b324b9ff84"
+    }
+  ],
+  "reference_sha256": "0b2a67b13ff00acea2e0b6037ef5369d63dd15d73cf04a3a7d6f7124145367c2",
+  "suite_sha256": "64871f04816c76ad3e51deabf04289c012cdf664ba319559de1eded6051caab9"
+}

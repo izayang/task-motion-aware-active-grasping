@@ -118,10 +118,17 @@ class NextBestView(MultiViewPolicy):
     def generate_views(self, q):
         thetas = np.deg2rad([15, 30])
         phis = np.arange(8) * np.deg2rad(45)
+        return self.reachable_views(q, itertools.product(thetas, phis))
+
+    def reachable_views(self, q, angles):
+        self.last_view_q_ref = np.asarray(q, dtype=float).copy()
+        self.last_view_iks = {}
         view_candidates = []
-        for theta, phi in itertools.product(thetas, phis):
+        for theta, phi in angles:
             view = self.view_sphere.get_view(theta, phi)
-            if self.solve_cam_ik(q, view):
+            solution = self.solve_cam_ik(q, view)
+            if solution is not None:
+                self.last_view_iks[view.as_matrix().tobytes()] = np.asarray(solution, dtype=float).copy()
                 view_candidates.append(view)
         return view_candidates
 

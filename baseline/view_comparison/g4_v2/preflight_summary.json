@@ -1,0 +1,48 @@
+{
+  "development_run": "outputs/g4_v2_20261128/dev",
+  "development_metrics": [
+    {
+      "case": 11,
+      "task": true,
+      "clean": false
+    },
+    {
+      "case": 203,
+      "task": true,
+      "clean": false
+    },
+    {
+      "case": 352,
+      "task": false,
+      "clean": false
+    }
+  ],
+  "new_branch_switched_on_development": 0,
+  "batch3_offline_sort_diagnostic": {
+    "g4_attempts": 60,
+    "dispatch_decisions": 109,
+    "first_cheap_choice_same_as_g4": 99,
+    "first_cheap_choice_changed": 10
+  },
+  "formal_new_closed_loop_trials": 0,
+  "additional_development_run": "outputs/g4_v2_20261128/dev_corridor",
+  "additional_development_metrics": [
+    {
+      "case": 191,
+      "task": true,
+      "clean": true
+    },
+    {
+      "case": 191,
+      "task": true,
+      "clean": true
+    },
+    {
+      "case": 219,
+      "task": true,
+      "clean": false
+    }
+  ],
+  "ready_for_formal_efficacy_claim": false,
+  "short60_registered_plan_sha256": "27c8fa3c70b04a52e5393fa51600b516d71b5455d5d06a988dc5786237222ca8"
+}

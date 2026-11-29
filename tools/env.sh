@@ -16,3 +16,5 @@ export BASELINE_ROOT="$AG_REPO"
 if [ -f "$AG_REPO/.local/ros_ws/devel/setup.bash" ]; then
   source "$AG_REPO/.local/ros_ws/devel/setup.bash"
 fi
+# Prefer checkout sources, while allowing generated ROS messages on the package path.
+export PYTHONPATH="$AG_REPO/src${PYTHONPATH:+:$PYTHONPATH}"
