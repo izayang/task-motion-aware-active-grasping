@@ -275,21 +275,31 @@ def test_early_stop_five_gates_and_stable_candidate():
     p.part_map.points = points
     p.part_map.labels = np.ones(len(points),int)
     evidence = fast_contact_evidence(points,p.part_map.labels,pose[None],[1])[0]
-    row = dict(history=[.90]*7, score=.90, pose=pose, evidence=evidence)
+    row = dict(history=[.90]*8, score=.90, pose=pose, evidence=evidence)
     p.support_height, p.finger_geometry = .2, None
-    p.camera_frames = [np.eye(4)]
-    p.depth_frames = [np.full((240,320),.6)]
+    p.camera_frames = [np.eye(4), np.eye(4)]
+    p.depth_frames = [np.full((240,320),.6)] * 2
     p.voi_obstacles = NS(surfaces=lambda _:np.empty((0,3)))
     ready = lambda: voi_readiness(p, row, False)['ready']
-    p.views = [None]*7
+    p.views = [None]*8
     assert not ready()
     p.views.append(None)
+    p.camera_frames[1][0,3] = .0599
+    assert voi_readiness(p, row, False)['reason'] == 'insufficient_stereo_baseline'
+    from scipy.spatial.transform import Rotation
+    p.camera_frames[1][:3,:3] = Rotation.from_euler('z', 15, degrees=True).as_matrix()
+    assert ready()
+    p.camera_frames[1] = Transform.t_[.06,0,0].as_matrix()
     assert ready()
     assert not voi_readiness(p, row, True)['ready']
-    for h in ([.9]*6, [.77]+[.9]*6, [.80]*7):
+    for h in ([.9]*7, [.77]+[.9]*7, [.80]*8):
         row['history'] = h
         assert not ready()
-    row['history'] = [.9]*7
+    row['history'] = [.1]+[.9]*8
+    with patch('active_grasp.voi_recovery.free_samples', return_value=np.arange(100)<71):
+        assert not ready()
+    with patch('active_grasp.voi_recovery.free_samples', return_value=np.arange(100)<72):
+        assert ready()
     p.depth_frames[0][:] = .2
     assert not ready()
     p.depth_frames[0][:] = .6
@@ -331,7 +341,7 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
     c._transit_obstacles = NS(surfaces=lambda _:np.ones((10,3)))
     c.action_feasibility_model = NS(evaluate=lambda *_:dict(gross_table_blocked=False,deep_arm_points=0,table_severity=0.))
     c.observed_motion_model = NS(names=['panda_link1','panda_hand','panda_leftfinger','panda_rightfinger'],
-        state_counts=lambda cloud,q:np.array([100,0,counts[int(q[0])][int(q[1])],0]))
+        state_counts=lambda cloud,q,padding:np.array([0,0,counts[int(q[0])][int(q[1])],0]))
     def prepare(controller, grasp, **kwargs):
         index = next(i for i,candidate in enumerate(candidates) if candidate['grasp'] is grasp)
         pt = NS(positions=np.full(7,index),time_from_start=NS(to_sec=lambda:.2))
@@ -348,7 +358,10 @@ def test_occluder_ranking_preserves_fallback_and_clear_fast_path(monkeypatch, co
     assert planner.call_count == calls and event['ready_comparisons'] == calls
     assert [(x['pregrasp_occluder_points'], x['approach_occluder_points'])
             for x in event['candidates']] == counts[:calls]
-    assert event['candidates'][0]['selection_score'] == pytest.approx(.9-.03*min(sum(counts[0]), 25))
+    pre, approach = counts[0]
+    assert event['candidates'][0]['retreat_occluder_points'] == pre
+    assert event['candidates'][0]['selection_score'] == pytest.approx(
+        .9-.03*min(2*pre+approach, 25)+(.06 if pre == approach == 0 else 0.))
 
 
 @pytest.mark.parametrize('blocked,chosen,attempts', [(False,4,5), (True,None,8)])
@@ -382,6 +395,14 @@ def test_stay_confirmation_and_recovery_arrival(monkeypatch):
     assert not stay()
     c.path_decisions.append(dict(chosen=0))
     assert len(recovery.approach_probes(p, row)) == 30 and stay()
+    p.joint_frames, p.T_grasp_ee = [np.zeros(7)], Transform.identity()
+    p.solve_ee_ik = lambda seed,pose:seed+1
+    c._transit_obstacles.surfaces = lambda _:np.array([[1.,1.,1.]])
+    for obstructed_state in (1, 2):
+        c.observed_motion_model = NS(state_counts=lambda _,q:np.array([int(q[0]==obstructed_state),0]))
+        assert not stay()
+    c.observed_motion_model.state_counts = lambda _,q:np.zeros(2)
+    assert stay()
     for field in ('quality', 'priority'):
         candidate[field] -= .001
         assert not stay()
@@ -475,6 +496,16 @@ def test_filter_grasps_uses_ik_and_caps_expensive_readiness_checks(monkeypatch):
     assert [args.args[1]['id'] for args in checked.call_args_list] == [1,2,3]
     assert set(p.evidence_ready_ids) == {1,2,3}
     assert [c['track_id'] for c in p.stable_candidates()] == [1,2,3]
+    p.voi_early_stop = False
+    row = p.memory.records[0]
+    p.memory.records = [dict(row, id=i, priority=.99-i*.001) for i in range(30)]
+    for p.voi_mode, considered, retained in ((False,16,8), (True,24,12)):
+        p.solve_ee_ik = lambda q,pose:None
+        p.filter_grasps(NS(qual=np.ones((40,40,40))),np.zeros(7))
+        assert p.backend_trace[-1]['ik_considered'] == considered and not p.candidates
+        p.solve_ee_ik = lambda q,pose:q
+        p.filter_grasps(NS(qual=np.ones((40,40,40))),np.zeros(7))
+        assert len(p.candidates) == retained
 
 
 def test_view_only_filters_table_conflicts_without_shortening_history(monkeypatch):
@@ -657,7 +688,8 @@ def test_multi400_report_matches_published_results_and_partial_cases(multi400):
     assert stats['post_entry_loss'] == 2 and stats['mean_s'] is None
 
 
-def test_multi400_interrupted_pair_resumes_once(multi400, tmp_path, monkeypatch):
+@pytest.mark.parametrize('paired', [True, False])
+def test_multi400_interrupted_checkpoint_resumes_once(multi400, tmp_path, monkeypatch, paired):
     import run_voi_multi400 as runner
     reg = multi400
     monkeypatch.setattr(runner,'RAW',tmp_path)
@@ -672,26 +704,285 @@ def test_multi400_interrupted_pair_resumes_once(multi400, tmp_path, monkeypatch)
     launches = []
     def launch(run, lock):
         launches.append(run.name)
-        count = 3 if run == base else 2
+        count = 3 if run == base else len(reg.read(run/'experiment_plan.json')['trials'])
         reg.save(run/'trial_records.json',[{}]*count)
         reg.save(run/'state_recordings.json',[dict(trial=i) for i in range(count)])
         return int(run == base)
     def suffix(parent, pending, run):
-        assert parent == base and pending == rows[2:]
+        assert parent == base and pending == rows[(2 if paired else 3):]
         run.mkdir()
         reg.save(run/'experiment_plan.json',dict(trials=[dict(r,global_trial=i,config=str(run/'s1.yaml'))
                                                          for i,r in enumerate(pending,1)]))
         reg.save(run/'protocol.json',{})
     def audit(run, partial):
         assert partial == (run == base)
-        kept = runner.available_trials(run)//2*2
+        kept = runner.available_trials(run)
+        if paired:
+            kept = kept//2*2
         reg.save(run/('prefix_audit.json' if partial else 'strict_results.json'),dict(rows=[{}]*kept))
         return [{}]*kept
     monkeypatch.setattr(runner,'launch',launch)
     monkeypatch.setattr(runner,'verified_pair_rows',audit)
     monkeypatch.setattr(runner,'create_suffix',suffix)
-    runner.run_stage(stage,None)
-    runner.run_stage(stage,None)
+    kwargs = {} if paired else dict(out=tmp_path, auditor=audit)
+    runner.run_stage(stage,None,**kwargs)
+    runner.run_stage(stage,None,**kwargs)
     checkpoint = reg.read(base/'checkpoint.json')
-    assert checkpoint['kept'] == 4 and [p['n'] for p in checkpoint['parts']] == [2,2]
+    assert checkpoint['kept'] == 4 and [p['n'] for p in checkpoint['parts']] == ([2,2] if paired else [3,1])
     assert launches == ['to_002','to_002_resume1']
+
+
+def validation_scene(monkeypatch, size=1, frames=12):
+    """Prepared actions encode the grasp/branch in joint 0 and stage in joint 1."""
+    from active_grasp import observed_motion_selection as motion
+    candidates = [dict(track_id=i, quality=.9, priority=.9-.01*i, voxel_index=(i,0,0),
+                       grasp=NS(pose=Transform.t_[.4+.03*i,0,.4])) for i in range(size)]
+    p = NS(T=12, views=[None]*frames, voi_early_stop=True, candidates=candidates,
+           support_height=.2, known_table_prior={}, world_origin=np.zeros(3), T_grasp_ee=Transform.identity(),
+           world_tsdf=NS(get_scene_cloud=lambda:NS(points=np.empty((0,3)))))
+    c = NS(policy=p, eligible_candidates=lambda:candidates, validation_trace=[], executor_log={},
+           motion_check_budget_s=1.5, author_candidate_limit=4, phase_callback=lambda _: None,
+           approach_occluder_soft_rank=True, arm_configurations=True, balanced_search=True,
+           author_grasp_map='observed_obstacles', arm_configuration_model=Mock(), moveit=Mock(),
+           action_feasibility_model=Mock(), _transit_obstacles=NS(surfaces=lambda _:np.ones((1,3))),
+           observed_motion_model=NS(names=['panda_link5','panda_hand'], state_counts=Mock(return_value=[0,0])))
+    c.action_feasibility_model.evaluate.return_value = dict(gross_table_blocked=False, table_severity=0.,
+                                                            deep_arm_points=0, pregrasp_deep_hand_points=0)
+    c.action_feasibility_model.state.return_value = (0, {})
+    p.solve_ee_ik = lambda seed, target: np.asarray(seed) + [0,1,0,0,0,0,0]
+
+    def prepare(controller, grasp, **kwargs):
+        branch = next(i for i, item in enumerate(candidates) if item['grasp'] is grasp)
+        if 'pregrasp_joints' in kwargs:
+            branch = kwargs['pregrasp_joints'][0]
+        result = dict(target=grasp.pose)
+        for i, stage in enumerate(('pre','approach','retreat')):
+            pt = NS(positions=np.array([branch,i,0,0,0,0,0]), time_from_start=NS(to_sec=lambda:.2))
+            result[stage] = NS(joint_trajectory=NS(points=[pt]))
+        return result
+
+    planner = Mock(side_effect=prepare)
+    monkeypatch.setattr(motion, 'execute_author_grasp', planner)
+    return c, planner
+
+
+@pytest.mark.parametrize('risk', ['deep_arm', 'pre_hand', 'table', 'transit', 'arm_obstacle', 'retreat_hand', 'no_plan'])
+def test_early_nonclear_defers_without_rejection_or_repair(monkeypatch, risk):
+    from active_grasp.feedback_controller import FeedbackGraspController
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, planner = validation_scene(monkeypatch, frames=11)
+    geometry = c.action_feasibility_model.evaluate.return_value
+    if risk == 'deep_arm':
+        geometry['deep_arm_points'] = 1
+    elif risk == 'pre_hand':
+        geometry['pregrasp_deep_hand_points'] = 1
+    elif risk == 'table':
+        geometry['table_severity'] = .15001
+    elif risk == 'transit':
+        c.executor_log['observed_transit_planning'] = dict(soft_contact_cost=.001)
+    elif risk == 'arm_obstacle':
+        c.observed_motion_model.state_counts.side_effect = lambda _, q, padding: [int(q[1]==1),0]
+    elif risk == 'retreat_hand':
+        c.observed_motion_model.state_counts.side_effect = lambda _, q, padding: [0,int(q[1]==2)]
+    else:
+        planner.side_effect = None
+        planner.return_value = 'no_motion_plan_found'
+    c.select_author_candidate = lambda: select_feasible_candidate(c)
+    c.grasp_execution_profile, c.observation_protocol = 'activegrasp', 'voi_g4'
+    c.feedback_trace, c.voi_recovery_cycles, c.blocked_until = [], 1, {}
+    assert FeedbackGraspController.validate_candidates(c) is None
+    event = c.validation_trace[-1]
+    assert event['early_only_validation'] and event['result'] == c.validation_terminal_reason == 'early_stop_deferred_for_clearance'
+    assert planner.call_count == 1
+    c.arm_configuration_model.sample.assert_not_called()
+    assert FeedbackGraspController.begin_candidate_recovery(c, 'quality_history_stable')
+    assert c.voi_recovery_cycles == 1 and not c.blocked_until
+    assert c.validation_terminal_reason is c.stop_reason is None
+    assert c.validation_after == 13 and not hasattr(c, 'candidate_recovery_deadline')
+    assert not hasattr(c.policy, 'force_generate_next')
+    assert c.feedback_trace == [dict(action='voi_early_defer_to_full_window', frame=11, resume_at_frame=13)]
+
+
+def test_early_validation_prefers_only_strict_primary(monkeypatch):
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, planner = validation_scene(monkeypatch, size=2, frames=9)
+    c.policy.candidates[1]['priority'] = .5
+    base = c.action_feasibility_model.evaluate.return_value
+    c.action_feasibility_model.evaluate.side_effect = [dict(base, table_severity=.16), dict(base, table_severity=.15)]
+    assert select_feasible_candidate(c)['grasp'] is c.policy.candidates[1]['grasp']
+    assert planner.call_count == 2
+    checks = c.validation_trace[-1]['candidates']
+    assert [row['strictly_clear'] for row in checks] == [False, True]
+    assert checks[0]['selection_score'] > checks[1]['selection_score']
+    c.policy.candidates[0]['history_stable'] = True
+    c.action_feasibility_model.evaluate.side_effect = [dict(base, table_severity=.16)]
+    assert select_feasible_candidate(c)['grasp'] is c.policy.candidates[0]['grasp']
+    assert not c.validation_trace[-1]['early_only_validation']
+
+
+def test_hand_only_uses_all_four_slots_for_distinct_grasps(monkeypatch):
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, planner = validation_scene(monkeypatch, size=5)
+    c.observed_motion_model.state_counts.side_effect = lambda _, q, padding: [0, int(q[0] < 3)]
+    assert select_feasible_candidate(c)['grasp'] is c.policy.candidates[3]['grasp']
+    assert planner.call_count == 4
+    assert [r['track_id'] for r in c.validation_trace[-1]['candidates']] == [0,1,2,3]
+    c.arm_configuration_model.sample.assert_not_called()
+
+
+@pytest.mark.parametrize('failed_primary', [False, True])
+def test_wide_repair_orders_branches_by_midpoint_and_goal(monkeypatch, failed_primary):
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, planner = validation_scene(monkeypatch)
+    c.moveit.move_group.get_current_joint_values.return_value = np.zeros(7)
+    c.arm_configuration_model.sample.return_value = [dict(q=np.array([i,0,0,0,0,0,0])) for i in (1,2,3,4)]
+    solve = c.policy.solve_ee_ik
+    c.policy.solve_ee_ik = lambda seed, target: None if seed[0] == 1 else solve(seed, target)
+    c.observed_motion_model.state_counts.side_effect = lambda _,q,padding: [
+        2 if q[0] == 0 else 10 if q[0] == 2 and q[1] == 1 else 0, 0]
+    c.action_feasibility_model.state.side_effect = lambda _,q,prior: (int(q[0] == 3 and q[1] == .5), {})
+    prepare = planner.side_effect
+    if failed_primary:
+        planner.side_effect = lambda *a, **kw: (prepare(*a, **kw) if 'pregrasp_joints' in kw else 'no_motion_plan_found')
+    assert select_feasible_candidate(c) is not None
+    assert c.arm_configuration_model.sample.call_args.kwargs == dict(wide=True)
+    checks = c.validation_trace[-1]['candidates']
+    assert [r['alternative_configuration']['q'][0] for r in checks[1:]] == [4, 3]
+    assert checks[1]['selection_score'] == pytest.approx(.9+.06-.05)
+    assert not checks[1]['strictly_clear']
+    assert c.validation_trace[-1]['selected_rank'] == 1
+
+
+def test_wide_ik_seeds_deduplicate_clip_and_stop_at_deadline():
+    from active_grasp.arm_configurations import ArmConfigurations, NEUTRAL_Q
+    model = object.__new__(ArmConfigurations)
+    model.lower, model.upper = -np.ones(7)*1.6, np.ones(7)*1.6
+    model.pose = lambda _:np.eye(4)
+    model.solver = Mock()
+    model.solver.get_ik.side_effect = lambda seed,*args: seed
+    q = np.zeros(7)
+    rows = model.sample(Transform.identity(), q, time.monotonic()+1, wide=True)
+    assert len(rows) == model.solver.get_ik.call_count == 4
+    np.testing.assert_allclose(rows[0]['q'], NEUTRAL_Q)
+    np.testing.assert_allclose(rows[1]['q'], -rows[2]['q'])
+    assert np.abs(rows[3]['q']).max() == pytest.approx(1.6-1e-4)
+    model.solver.get_ik.reset_mock()
+    model.solver.get_ik.side_effect = iter([q, np.ones(7), np.ones(7)+.01, None, -np.ones(7)])
+    rows = model.sample(Transform.identity(), q, time.monotonic()+1, wide=True)
+    assert len(rows) == 2
+    assert model.solver.get_ik.call_args_list[-1].args[0] == pytest.approx(-np.clip(1.8*np.eye(7)[-1], -1.5999, 1.5999))
+    model.solver.get_ik.reset_mock()
+    assert not model.sample(Transform.identity(), q, time.monotonic()-1, wide=True)
+    model.solver.get_ik.assert_not_called()
+
+
+def test_dilated_hulls_count_arm_and_hand_without_mutating_robot_geometry():
+    from active_grasp.observed_motion_selection import ObservedMotionCost, trajectory_occluder_counts
+    model = object.__new__(ObservedMotionCost)
+    model.names = ['panda_link6', 'panda_leftfinger']
+    model.robot = NS(hulls=[(n,np.eye(4),None,None,None) for n in model.names],
+                     transforms=lambda q:{model.names[0]:np.eye(4),model.names[1]:Transform.t_[1,0,0].as_matrix()})
+    normals = np.vstack((np.eye(3), -np.eye(3)))
+    model.equations = np.tile(np.c_[normals, np.full(6,-.01)], (2,1))
+    model.bounds = np.tile(np.array([[-.01]*3,[.01]*3]), (2,1,1))
+    model.offsets = np.array([0,6,12])
+    obstacles = np.array([[x,0,0] for x in (.0119,.0121,1.009,1.0119,1.0121)])
+    q = np.zeros(7)
+    traj = NS(joint_trajectory=NS(points=[NS(positions=q)]))
+    assert trajectory_occluder_counts(model,obstacles,traj) == (1,2)
+    np.testing.assert_array_equal(model.state_counts(obstacles,q), [0,1])
+
+
+@pytest.mark.parametrize('neutral_goal', [True, False])
+def test_prescreen_costs_include_midpoint_and_neutral_goal(monkeypatch, neutral_goal):
+    from active_grasp import candidate_screening as screening
+    from active_grasp.arm_configurations import NEUTRAL_Q
+    c, _ = validation_scene(monkeypatch, size=2)
+    c.author_grasp_map = None
+    p = c.policy
+    p.solve_ee_ik = Mock(side_effect=[
+        np.zeros(7), np.ones(7), np.full(7,2), np.full(7,3) if neutral_goal else None,
+        np.full(7,4), np.full(7,5)])
+    c.action_feasibility_model.state_components.side_effect = lambda _,q,prior: (3*int(q[0]==1),2*int(q[0]==0),{})
+    c.observed_motion_model.state_counts.side_effect = lambda _,q,padding: [4*int(q[0]==.5),5*int(q[0]==1)]
+    monkeypatch.setattr(screening,'stable_memory_candidates',lambda c,items:items)
+    ordered, event = screening.screen_candidates(c,p.candidates,np.empty((0,3)),time.monotonic()+1)
+    first = event['probes'][0]
+    assert first['score'] == pytest.approx(.96 if neutral_goal else .9-.015*3-.035*3-.025*4-.03*5-.015*2)
+    assert first['pregrasp_q'] == [2 if neutral_goal else 0]*7
+    assert [x['track_id'] for x in ordered] == ([0,1] if neutral_goal else [1,0])
+    np.testing.assert_array_equal(p.solve_ee_ik.call_args_list[2].args[0], NEUTRAL_Q)
+    assert all(call.kwargs == dict(padding=.002) for call in c.observed_motion_model.state_counts.call_args_list)
+
+
+@pytest.mark.parametrize('soft_hand', [False, True])
+def test_full_action_score_matches_geometry_and_all_stages(monkeypatch, soft_hand):
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, _ = validation_scene(monkeypatch)
+    c.arm_configurations, c.continuation_hand_cost = False, soft_hand
+    c.action_feasibility_model.evaluate.return_value.update(
+        deep_arm_points=9, pregrasp_deep_hand_points=3,
+        samples=[dict(stage='pre',deep_arm_points=9),dict(stage='approach',deep_arm_points=4)])
+    stage_counts = [(1,3), (5,2), (3,4)]
+    c.observed_motion_model.state_counts.side_effect = lambda _,q,padding: stage_counts[int(q[1])]
+    assert select_feasible_candidate(c) is not None
+    check = c.validation_trace[-1]['candidates'][0]
+    assert check['approach_deep_arm_points'] == 4 and check['arm_occluder_points'] == 5
+    assert check['total_occluder_points'] == 9 and check['retreat_occluder_points'] == 4
+    assert check['selection_score'] == pytest.approx(.9-.015*9-.015*3-.035*4-.025*5-.03*9)
+    assert check['pregrasp_hand_soft_cost'] == pytest.approx(.015*3)
+
+
+def test_disabled_flags_use_original_scoring_and_local_ik(monkeypatch):
+    from active_grasp.observed_motion_selection import select_feasible_candidate
+    c, _ = validation_scene(monkeypatch)
+    c.approach_occluder_soft_rank = c.policy.voi_early_stop = c.policy.voi_mode = False
+    c.action_feasibility_model.evaluate.return_value.update(deep_arm_points=4, pregrasp_deep_hand_points=3)
+    c.arm_configuration_model.sample.return_value = []
+    c._transit_obstacles.surfaces = Mock(side_effect=AssertionError)
+    assert select_feasible_candidate(c) is not None
+    event = c.validation_trace[-1]
+    check = event['candidates'][0]
+    assert check['selection_score'] == pytest.approx(.9-.015*4)
+    assert 'strictly_clear' not in check and 'early_only_validation' not in event
+    assert not c.arm_configuration_model.sample.call_args.kwargs
+    c.observed_motion_model.state_counts.assert_not_called()
+
+
+def test_v33_gate_and_stage_registration(multi400):
+    import register_voi_v3_3_multi400 as reg
+    suite = reg.read(reg.HERE/'multi400.json')
+    preset = reg.read(reg.ROOT/'cfg/contact_regions/approach_repair.json')['runtime_overrides']
+    stages = reg.schedule(suite, preset)
+    assert list(stages) == [f'to_{n:03d}' for n in range(50,401,50)]
+    gate = reg.schedule(suite, preset, gate=True)
+    assert list(gate) == ['to_024']
+    assert [r['case_id'] for r in gate['to_024']] == list(reg.GATE_IDS)
+    old_stages, _ = multi400.schedule(suite, preset)
+    frozen = {r['case_id']:r for rows in old_stages.values() for r in rows if r['ablation_arm'] == reg.VOI}
+    assert [r['case_id'] for rows in stages.values() for r in rows] == list(frozen)
+    for rows in [*stages.values(), gate['to_024']]:
+        assert len(rows) in (24,50)
+        for i, row in enumerate(rows, 1):
+            assert row == dict(frozen[row['case_id']], global_trial=i)
+
+
+@pytest.mark.parametrize('gate', [False, True])
+def test_v33_report_joins_matched_cases(multi400, tmp_path, monkeypatch, gate):
+    import report_voi_v3_3_multi400 as report
+    ids = list(report.GATE_IDS) if gate else [10, 2, 399]
+    def result(case_id, picked):
+        return dict(case_id=case_id, physical=picked, clean_task_success=False, task_s=float(case_id))
+    current = {(report.VOI,cid):result(cid,True) for cid in ids}
+    previous = {(arm,cid):result(cid,arm == report.RANDOM) for cid in reversed(ids) for arm in (report.VOI,report.RANDOM)}
+    monkeypatch.setattr(report, 'audited', lambda out,*_:current if out == tmp_path else previous)
+    report.report(tmp_path, gate=gate, partial=not gate)
+    output = (tmp_path/'report.md').read_text()
+    assert f'| VOI-TAMP v3.3 | {len(ids)} | 0 |' in output
+    if gate:
+        assert all(f'| {cid} | 1 / 0 / {cid:.2f} | 0 / 0 / {cid:.2f} | 1 / 0 / {cid:.2f} |' in output for cid in ids)
+    else:
+        frozen = multi400.read(multi400.REFERENCE)
+        for name in ('geometry','region','coupled','focused'):
+            pickups = sum(r['physical_success'] for r in frozen[name] if r['case_id'] in ids)
+            assert f'| {name} | {pickups} | — |' in output

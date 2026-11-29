@@ -98,6 +98,13 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
         impossible. The same quality/history/part checks still apply to backups.
         """
         if getattr(self, 'observation_protocol', None) == 'voi_g4':
+            if getattr(self, 'validation_terminal_reason', None) == 'early_stop_deferred_for_clearance':
+                frame = len(self.policy.views)
+                self.validation_after = max(frame + 2, self.policy.T)
+                self.validation_terminal_reason = self.stop_reason = None
+                self.feedback_trace.append(dict(action='voi_early_defer_to_full_window', frame=frame,
+                                                resume_at_frame=self.validation_after))
+                return True
             last_cands = self.validation_trace[-1].get('candidates', []) if self.validation_trace else []
             if self.voi_recovery_cycles >= 1 and last_cands and all(
                     c.get('result') == 'known_geometry_blocked' for c in last_cands):
@@ -193,7 +200,8 @@ class FeedbackGraspController(GraspValidation,PlannedCameraController):
     def validate_candidates(self):
         if self.grasp_execution_profile=='activegrasp':
             result = self.select_author_candidate()
-            if result is None and getattr(self, 'observation_protocol', None) == 'voi_g4':
+            if (result is None and getattr(self, 'observation_protocol', None) == 'voi_g4'
+                    and getattr(self, 'validation_terminal_reason', None) != 'early_stop_deferred_for_clearance'):
                 from .voi_recovery import record_rejections
                 record_rejections(self)
             return result

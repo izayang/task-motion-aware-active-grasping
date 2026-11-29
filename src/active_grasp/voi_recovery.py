@@ -2,7 +2,9 @@
 from itertools import product
 
 import numpy as np
+from robot_helpers.spatial import Transform
 from scipy.spatial import cKDTree
+from scipy.spatial.transform import Rotation
 
 from .candidate_readiness import observed_readiness
 from .corridor_observation import camera_intrinsics, seen_free
@@ -97,15 +99,31 @@ def should_stay_and_confirm(controller):
             tree = cKDTree(obstacle_map(controller).surfaces(p))
         if np.any(tree.query(probes)[0] <= .008):
             continue
-        if recovery or free_samples(p, probes).mean() >= .60:
-            return True
+        if not recovery:
+            if free_samples(p, probes).mean() < .60:
+                continue
+            if hasattr(controller, 'observed_motion_model') and len(p.joint_frames):
+                target = Transform.from_matrix(author_postprocessed_pose(to_vgn_pose(row['pose']))) * p.T_grasp_ee
+                qpre = p.solve_ee_ik(p.joint_frames[-1], target * Transform.t_[0, 0, -.06])
+                qgoal = None if qpre is None else p.solve_ee_ik(qpre, target)
+                if qgoal is not None and len(tree.data) and any(
+                        np.any(controller.observed_motion_model.state_counts(tree.data, q) > 0)
+                        for q in (qpre, qgoal)):
+                    continue
+        return True
     return False
 
 
 def voi_readiness(policy, row, table_blocked):
-    history = row['history'][-7:]
-    if len(policy.views) < 8 or len(history) < 7 or min(history) < .78 or np.mean(history) < .84:
+    history = row['history'][-8:]
+    if len(policy.views) < 9 or len(history) < 8 or min(history) < .78 or np.mean(history) < .84:
         return dict(ready=False, reason='quality_history')
+    if len(policy.views) < 12:
+        frames = policy.camera_frames
+        if not any(np.linalg.norm(f[:3, 3] - frames[0][:3, 3]) >= .06 or
+                   Rotation.from_matrix(f[:3, :3] @ frames[0][:3, :3].T).magnitude() >= np.deg2rad(15)
+                   for f in frames[1:]):
+            return dict(ready=False, reason='insufficient_stereo_baseline')
     if table_blocked:
         return dict(ready=False, reason='known_hand_goal_below_table')
     if policy.support_height is None:
@@ -118,6 +136,6 @@ def voi_readiness(policy, row, table_blocked):
     free = float(free_samples(policy, probes).mean()) if len(probes) else 0.
     obstacles = policy.voi_obstacles.surfaces(policy)
     near = int(np.count_nonzero(cKDTree(obstacles).query(probes)[0] <= .008)) if len(obstacles) else 0
-    ready = free >= .65 and near == 0
+    ready = free >= .72 and near == 0
     return dict(check, ready=ready, free_fraction=free, occluder_intrusions=near,
                 reason='verified_approach' if ready else 'unverified_approach')

@@ -28,10 +28,11 @@ def available_trials(run):
     return min(len(records), len(metadata))
 
 
-def verified_pair_rows(run, partial=False):
+def verified_rows(run, partial=False, paired=True):
     plan = read(run/'experiment_plan.json')
     n = available_trials(run) if partial else len(plan['trials'])
-    n -= n % 2
+    if paired:
+        n -= n % 2
     if not n:
         return []
     verify(run, prefix=n if partial else None)
@@ -42,8 +43,11 @@ def verified_pair_rows(run, partial=False):
     assert not params['bt_sim']['gui'] and read(run/'compute.json')['cuda_available']
     assert params['nbv_grasp']['max_views'] == 80 and plan['seed'] == PROCESS_SEED
     records = read(run/'trial_records.json')[:n]
-    for record, outcome in zip(records, rows):
+    for record, outcome, expected in zip(records, rows, plan['trials']):
         arm = record['ablation_arm']
+        if not paired:
+            assert arm == 'voi_g4_full' and record['voi_early_stop'] and record['approach_occluder_soft_rank']
+            assert all(record[k] == v for k, v in expected.items())
         method = arm_protocol(arm)
         assert outcome['arm'] == arm and record['observation_protocol'] == method
         assert record['method'] == 'focused' and record['strict_audit']
@@ -54,10 +58,15 @@ def verified_pair_rows(run, partial=False):
         for decision in record['path_decisions']:
             obj = decision['view_objective']
             assert obj['method'] == method and min(obj['order_wall_s'], obj['plan_wall_s']) >= 0
-    for left, right in zip(records[::2], records[1::2]):
-        assert left['ablation_arm'] != right['ablation_arm']
-        assert all(left[k] == right[k] for k in ('case_id', 'pair_number', 'backend_seed', 'task'))
+    if paired:
+        for left, right in zip(records[::2], records[1::2]):
+            assert left['ablation_arm'] != right['ablation_arm']
+            assert all(left[k] == right[k] for k in ('case_id', 'pair_number', 'backend_seed', 'task'))
     return rows
+
+
+def verified_pair_rows(run, partial=False):
+    return verified_rows(run, partial, paired=True)
 
 
 def create_suffix(base, pending, out):
@@ -100,8 +109,10 @@ def launch(run, lock):
         return proc.returncode
 
 
-def run_stage(stage, lock):
-    base = RAW/stage['name']
+def run_stage(stage, lock, *, out=None, auditor=None):
+    out = RAW if out is None else out
+    auditor = verified_pair_rows if auditor is None else auditor
+    base = out/stage['name']
     assert sha(base/'protocol.json') == stage['protocol_sha256']
     assert sha(base/'experiment_plan.json') == stage['plan_sha256']
     target = read(base/'experiment_plan.json')['trials']
@@ -113,7 +124,7 @@ def run_stage(stage, lock):
         index = len(state['parts'])
         if index >= MAX_PARTS:
             raise RuntimeError(f'{base.name} exhausted its four parts with {state["kept"]} trials kept')
-        run = RAW/(f'{base.name}_resume{index}' if index else base.name)
+        run = out/(f'{base.name}_resume{index}' if index else base.name)
         pending = target[state['kept']:]
         if not run.exists():
             create_suffix(base, pending, run)
@@ -125,7 +136,7 @@ def run_stage(stage, lock):
             if code:
                 print('Interrupted', run.name, code, flush=True)
         complete = available_trials(run) == len(pending)
-        rows = verified_pair_rows(run, partial=not complete)
+        rows = auditor(run, partial=not complete)
         audit = 'strict_results.json' if complete else 'prefix_audit.json'
         state['parts'].append(dict(directory=run.name, n=len(rows), audit=audit,
                                    audit_sha256=sha(run/audit) if rows else None,

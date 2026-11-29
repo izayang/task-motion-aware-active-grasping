@@ -159,6 +159,8 @@ class GraspGenPartPolicy(PartTaskPolicy):
             order=diverse_order([r['pose'] for r in ordered],[r['priority'] for r in ordered])
             ordered=[ordered[i] for i in order]
         considered=0;self.evidence_ready_ids=set();readiness=[]
+        voi = getattr(self, 'voi_mode', False)
+        considered_limit, pool_limit = (24, 12) if voi else (16, 8)
         for row in ordered:
             if row['score']<.8 or not row['evidence']['compatible']:continue
             pose=Transform.from_matrix(to_vgn_pose(row['pose']))
@@ -170,7 +172,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             processed=Transform.from_matrix(author_postprocessed_pose(pose.as_matrix()))
             if (self.solve_ee_ik(q,processed*self.T_grasp_ee) is None or
                 self.solve_ee_ik(q,processed*Transform.t_[0,0,-.06]*self.T_grasp_ee) is None):
-                if considered>=16:break
+                if considered>=considered_limit:break
                 continue
             grasp=ParallelJawGrasp(pose,row['evidence']['width'])
             early_ready=False;endpoint_blocked=False
@@ -190,7 +192,7 @@ class GraspGenPartPolicy(PartTaskPolicy):
             candidates.append(dict(grasp=grasp,quality=row['score'],voxel_index=key,
                                    priority=row['priority'],track_id=row['id'],history_stable=self.memory.stable(row),
                                    evidence_ready=early_ready,known_endpoint_blocked=endpoint_blocked))
-            if len(candidates)>=8:break
+            if len(candidates)>=pool_limit or (voi and considered>=considered_limit):break
         if getattr(self, 'voi_early_stop', False):
             from .voi_recovery import voi_readiness
             records = {row['id']: row for row in ordered}

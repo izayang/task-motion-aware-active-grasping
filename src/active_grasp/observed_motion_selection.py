@@ -66,11 +66,17 @@ class ObservedMotionCost:
         self.offsets = np.r_[0, np.cumsum([len(h[4]) for h in self.robot.hulls])]
         self.bounds = np.asarray([[h[2],h[3]] for h in self.robot.hulls])
 
-    def state_counts(self, points, q):
+    def state_counts(self, points, q, padding=0.):
         transforms = self.robot.transforms(q)
         matrices = np.asarray([transforms[name]@offset for name,offset,_,_,_ in self.robot.hulls])
+        equations, bounds = self.equations, self.bounds
+        if padding:
+            equations, bounds = equations.copy(), bounds.copy()
+            equations[:, 3] -= padding
+            bounds[:, 0] -= padding
+            bounds[:, 1] += padding
         return occupied_counts(np.asarray(points, dtype=np.float64), matrices,
-                               self.equations, self.offsets, self.bounds)
+                               equations, self.offsets, bounds)
 
     def warmup(self):
         self.state_counts(np.array([[10.,10.,10.]]), np.array([0.,-1.39,0.,-2.36,0.,1.57,.79]))
@@ -150,16 +156,32 @@ def select_motion_candidate(controller):
     return dict(prepared,execution_profile='author_prepared',grasp=candidate['grasp'])
 
 
-def approach_occluder_points(model, obstacles, trajectory):
+def occluder_penalty(approach_arm, arm_occ, hand_occ):
+    return .035 * min(approach_arm, 30) + .025 * min(arm_occ, 30) + .03 * min(hand_occ, 25)
+
+
+def state_occluder_counts(model, obstacles, q, padding=.002):
     if not len(obstacles):
-        return 0
-    hand = [i for i, name in enumerate(model.names)
-            if name in ('panda_hand', 'panda_leftfinger', 'panda_rightfinger')]
+        return 0, 0
+    counts = model.state_counts(obstacles, q, padding=padding) if padding else model.state_counts(obstacles, q)
+    hand = sum(n for name, n in zip(model.names, counts)
+               if name in ('panda_hand', 'panda_leftfinger', 'panda_rightfinger'))
+    return int(sum(counts) - hand), int(hand)
+
+
+def trajectory_occluder_counts(model, obstacles, trajectory, padding=.002, max_knots=10):
+    if not len(obstacles):
+        return 0, 0
     qs = np.asarray([pt.positions for pt in trajectory.joint_trajectory.points])
     distances = np.r_[0., np.cumsum(np.linalg.norm(np.diff(qs, axis=0), axis=1))]
-    knots = np.linspace(0., distances[-1], 8) if distances[-1] > 0 else [0.]
+    knots = np.linspace(0., distances[-1], max_knots) if distances[-1] > 0 else [0.]
     samples = np.column_stack([np.interp(knots, distances, col) for col in qs.T])
-    return int(max(model.state_counts(obstacles, q)[hand].sum() for q in samples))
+    counts = [state_occluder_counts(model, obstacles, q, padding) for q in samples]
+    return tuple(map(max, zip(*counts)))
+
+
+def approach_occluder_points(model, obstacles, trajectory):
+    return trajectory_occluder_counts(model, obstacles, trajectory, padding=0., max_knots=8)[1]
 
 
 def distinct_backup(primary, other):
@@ -194,6 +216,8 @@ def select_feasible_candidate(controller):
         return candidate.get('known_endpoint_blocked', False)
     if getattr(p, 'voi_mode', False):
         candidates.sort(key=blocked_last)
+    early_only = bool(getattr(p, 'voi_early_stop', False) and len(p.views) < p.T
+                      and not any(c.get('history_stable', False) for c in candidates))
     cloud=np.asarray(p.world_tsdf.get_scene_cloud().points)+p.world_origin
     cloud=cloud[cloud[:,2]>p.support_height+.005]
     soft_rank = getattr(controller, 'approach_occluder_soft_rank', False)
@@ -205,6 +229,8 @@ def select_feasible_candidate(controller):
                result='no_executable_candidate',full_action_preflight=True,
                selection='bounded_action_feasibility',budget_s=budget,
                near_best_count=len(original),stable_backup_count=len(candidates)-len(original))
+    if soft_rank or getattr(p, 'voi_early_stop', False) or getattr(p, 'voi_mode', False):
+        event['early_only_validation'] = early_only
     alternatives=getattr(controller,'arm_configurations',False)
     if alternatives:
         event.update(arm_configurations=True,max_alternatives_per_grasp=2,
@@ -252,30 +278,51 @@ def select_feasible_candidate(controller):
         soft_hand=getattr(controller,'continuation_hand_cost',False)
         hand_points=geometry.get('pregrasp_deep_hand_points',0) if (soft_hand or getattr(controller,'pregrasp_hand_check',False)) else 0
         hand_blocked=getattr(controller,'pregrasp_hand_check',False) and hand_points>=8
-        total_occ = 0
         if soft_rank:
-            for stage, field in (('pre', 'pregrasp_occluder_points'), ('approach', 'approach_occluder_points')):
-                check[field] = approach_occluder_points(controller.observed_motion_model, obstacles, prepared[stage])
-                total_occ += check[field]
-            check['total_occluder_points'] = total_occ
+            arm_occ = total_occ = 0
+            for stage, label, knots in (('pre', 'pregrasp', 10), ('approach', 'approach', 8), ('retreat', 'retreat', 8)):
+                arm, hand = trajectory_occluder_counts(controller.observed_motion_model, obstacles,
+                                                      prepared[stage], max_knots=knots)
+                check[label + '_occluder_points'] = hand
+                arm_occ = max(arm_occ, arm)
+                total_occ += hand
+            approach_arm = max((s['deep_arm_points'] for s in geometry.get('samples', [])
+                                if s['stage'] == 'approach'), default=0)
+            check.update(arm_occluder_points=arm_occ, total_occluder_points=total_occ,
+                         approach_deep_arm_points=approach_arm)
+        transit_contact = controller.executor_log.get('observed_transit_planning', {}).get('soft_contact_cost', 0.)
+        pre_hand = geometry.get('pregrasp_deep_hand_points', 0)
+        if soft_rank or early_only:
+            no_overlap = (geometry['deep_arm_points'] == 0 and pre_hand == 0 and transit_contact == 0.
+                          and (not soft_rank or (arm_occ == 0 and total_occ == 0)))
+            check['strictly_clear'] = (no_overlap and configuration is None and not observed_route
+                                       and geometry['table_severity'] <= .15)
         if geometry['gross_table_blocked'] or hand_blocked:
             check.update(result='known_geometry_blocked',feedback='try_stable_backup_without_new_view')
             check['blocked_component']='pregrasp_hand_path' if hand_blocked else 'known_table'
             blocked+=1
         else:
             hand_cost=hand_interference_cost(hand_points) if soft_hand else .015*hand_points
-            transit_cost=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
             score=action_selection_score(candidate.get('priority',candidate['quality']),
-                geometry['table_severity'],geometry['deep_arm_points'],hand_points,transit_cost,soft_hand)
+                geometry['table_severity'],geometry['deep_arm_points'],hand_points,transit_contact,soft_hand)
             if soft_rank:
-                score -= .03 * min(total_occ, 25)
-            check['transit_contact_soft_cost']=transit_cost
+                score -= occluder_penalty(approach_arm, arm_occ, total_occ)
+                if not soft_hand:
+                    extra_pre_hand = hand_interference_cost(pre_hand)
+                    score -= extra_pre_hand
+                    hand_cost += extra_pre_hand
+                if no_overlap:
+                    score += .06
+                if configuration is not None:
+                    score -= .05
+            check['transit_contact_soft_cost']=transit_contact
             check['pregrasp_hand_soft_cost']=hand_cost
             check['selection_score']=float(score)
             ready.append((score,rank,candidate,prepared,copy.deepcopy(controller.executor_log)))
-        transit_contact=controller.executor_log.get('observed_transit_planning',{}).get('soft_contact_cost',0.)
         clear=geometry['deep_arm_points']<=2 and hand_points<=2 and geometry['table_severity']<=.25 and transit_contact==0.
-        return prepared,clear and (not soft_rank or total_occ == 0),duration,check
+        if soft_rank:
+            clear = clear and arm_occ == 0 and total_occ == 0 and pre_hand == 0 and configuration is None
+        return prepared,check['strictly_clear'] if early_only else clear,duration,check
     def compare_approach_backup(candidate, primary, queue):
         from .observed_obstacles import obstacle_map
         if not queue or not ready or ready[-1][1] != primary[3]['rank']:
@@ -314,6 +361,28 @@ def select_feasible_candidate(controller):
         else:
             status['reason'] = 'keep_primary'
 
+    def sample_configurations(target, reference):
+        pregoal = target * Transform.t_[0, 0, -.06]
+        sampler = controller.arm_configuration_model.sample
+        if not soft_rank:
+            return sampler(pregoal, reference, started+budget-.15)
+
+        def branch_cost(config):
+            pre = np.asarray(config['q'])
+            goal = p.solve_ee_ik(pre, target)
+            if goal is None:
+                return 1e3
+            cost = 0.
+            for q in (pre, .5 * (pre + goal), goal):
+                arm, depths = controller.action_feasibility_model.state(cloud, q, p.known_table_prior)
+                table = max((d / (.012 if 'finger' in n else .008) for n, d in depths.items()), default=0.)
+                arm_occ, _ = state_occluder_counts(controller.observed_motion_model, obstacles, q)
+                cost = max(cost, .015 * arm + .15 * table + .025 * arm_occ)
+            return cost
+
+        configs = sampler(pregoal, reference, started+budget-.15, wide=True)
+        return sorted(configs, key=branch_cost)
+
     def try_alternatives(candidate,grasp_rank,primary):
         prepared,clear,duration,check=primary
         _,terminal_plane=controller.action_feasibility_model.state(
@@ -325,13 +394,10 @@ def select_feasible_candidate(controller):
             check['alternative_ik_skipped']='fixed_hand_goal_below_table'
             return False
         tick=time.monotonic()
-        configurations=controller.arm_configuration_model.sample(
-            prepared['target']*Transform.t_[0,0,-.06],
-            prepared['pre'].joint_trajectory.points[-1].positions,
-            started+budget-.15)
+        configurations=sample_configurations(prepared['target'], prepared['pre'].joint_trajectory.points[-1].positions)
         check.update(alternative_ik_wall_s=time.monotonic()-tick,
                      distinct_ik_configurations=len(configurations))
-        if balanced:
+        if balanced and not soft_rank:
             # Both IK branches are cheap; spend the remaining full-plan slot
             # on the less obstructed pregrasp branch, without adding a new veto.
             def branch_cost(config):
@@ -339,7 +405,7 @@ def select_feasible_candidate(controller):
                 table=max((d/(.012 if 'finger' in n else .008) for n,d in depth.items()),default=0.)
                 return .015*arm+.15*table
             configurations.sort(key=branch_cost)
-        for configuration in configurations:
+        for configuration in configurations[:2] if soft_rank else configurations:
             result=attempt(candidate,grasp_rank,configuration,duration)
             if result is not None and result[1]:return True
         return False
@@ -384,8 +450,11 @@ def select_feasible_candidate(controller):
                 if balanced:
                     primary_limit=primary_plan_quota(primary_count+len(queue),controller.author_candidate_limit)
                     event['primary_plan_quota']=primary_limit
-            if soft_rank and primary and primary[3].get('total_occluder_points', 0) >= 1:
+            arm_interferes = soft_rank and primary is not None and (
+                primary[3]['geometry']['deep_arm_points'] > 0 or primary[3]['arm_occluder_points'] > 0)
+            if soft_rank and primary and primary[3]['total_occluder_points']:
                 queue.sort(key=lambda other: (blocked_last(other), not distinct_backup(candidate, other)))
+            if early_only or (soft_rank and primary and not arm_interferes):
                 primary_limit = controller.author_candidate_limit
             if primary is None:
                 if (event['candidates'] and event['candidates'][-1]['result'] in
@@ -393,25 +462,27 @@ def select_feasible_candidate(controller):
                          'retreat_plan_incomplete','retreat_obstacle_path_blocked')):
                     unplanned.append((candidate,grasp_rank))
                 continue
-            if alternatives and len(event['candidates'])<controller.author_candidate_limit:
+            if (alternatives and not early_only and (not soft_rank or arm_interferes)
+                    and len(event['candidates'])<controller.author_candidate_limit):
                 if balanced:
                     repairable.append((candidate,grasp_rank,primary))
                 elif try_alternatives(candidate,grasp_rank,primary):
                     clear=True
                     break
-        if alternatives and not clear and getattr(controller,'author_grasp_map',None)=='observed_obstacles':
+        if alternatives and not early_only and not clear and getattr(controller,'author_grasp_map',None)=='observed_obstacles':
             # A failed pose-goal plan is not proof that every redundant arm
             # configuration is blocked. Try at most two other IK branches,
             # sharing the original four-plan / 1.5-second budget.
             for candidate,grasp_rank in unplanned:
                 if started+budget-time.monotonic()<.18:break
+                if soft_rank and len(event['candidates']) >= controller.author_candidate_limit:break
                 from .graspgen_geometry import author_postprocessed_pose
                 target=Transform.from_matrix(author_postprocessed_pose(candidate['grasp'].pose.as_matrix()))*p.T_grasp_ee
                 pregoal=target*Transform.t_[0,0,-.06]
                 reference=p.solve_ee_ik(controller.moveit.move_group.get_current_joint_values(),pregoal)
                 if reference is None:continue
-                configs=controller.arm_configuration_model.sample(pregoal,reference,started+budget-.15)
-                for config in configs:
+                configs=sample_configurations(target, reference)
+                for config in configs[:2] if soft_rank else configs:
                     result=attempt(candidate,grasp_rank,config)
                     if result is not None and result[1]:clear=True;break
                 if clear:break
@@ -433,6 +504,11 @@ def select_feasible_candidate(controller):
         controller.grasp_planning_time_s=3.0
         event['wall_s']=time.monotonic()-started
         event['budget_overrun_s']=max(0.,event['wall_s']-budget)
+    if early_only:
+        ready = [r for r in ready if event['candidates'][r[1]]['strictly_clear']]
+        if not ready:
+            event['result'] = controller.validation_terminal_reason = 'early_stop_deferred_for_clearance'
+            return None
     if not ready:
         transit=getattr(controller,'author_grasp_map',None)=='observed_obstacles'
         event['result']=('observed_transit_unresolved' if transit else
