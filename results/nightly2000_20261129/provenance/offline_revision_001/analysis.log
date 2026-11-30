@@ -1,0 +1,89 @@
+pybullet build time: Nov  7 2026 00:10:08
+METRICS voi_teammate 25
+METRICS voi_teammate 50
+METRICS voi_teammate 75
+METRICS voi_teammate 100
+METRICS voi_teammate 125
+METRICS voi_teammate 150
+METRICS voi_teammate 175
+METRICS voi_teammate 200
+METRICS voi_teammate 225
+METRICS voi_teammate 250
+METRICS voi_teammate 275
+METRICS voi_teammate 300
+METRICS voi_teammate 325
+METRICS voi_teammate 350
+METRICS voi_teammate 375
+METRICS voi_teammate 400
+METRICS focused_teammate 25
+METRICS focused_teammate 50
+METRICS focused_teammate 75
+METRICS focused_teammate 100
+METRICS focused_teammate 125
+METRICS focused_teammate 150
+METRICS focused_teammate 175
+METRICS focused_teammate 200
+METRICS focused_teammate 225
+METRICS focused_teammate 250
+METRICS focused_teammate 275
+METRICS focused_teammate 300
+METRICS focused_teammate 325
+METRICS focused_teammate 350
+METRICS focused_teammate 375
+METRICS focused_teammate 400
+METRICS geometry_teammate 25
+METRICS geometry_teammate 50
+METRICS geometry_teammate 75
+METRICS geometry_teammate 100
+METRICS geometry_teammate 125
+METRICS geometry_teammate 150
+METRICS geometry_teammate 175
+METRICS geometry_teammate 200
+METRICS geometry_teammate 225
+METRICS geometry_teammate 250
+METRICS geometry_teammate 275
+METRICS geometry_teammate 300
+METRICS geometry_teammate 325
+METRICS geometry_teammate 350
+METRICS geometry_teammate 375
+METRICS geometry_teammate 400
+METRICS region_teammate 25
+METRICS region_teammate 50
+METRICS region_teammate 75
+METRICS region_teammate 100
+METRICS region_teammate 125
+METRICS region_teammate 150
+METRICS region_teammate 175
+METRICS region_teammate 200
+METRICS region_teammate 225
+METRICS region_teammate 250
+METRICS region_teammate 275
+METRICS region_teammate 300
+METRICS region_teammate 325
+METRICS region_teammate 350
+METRICS region_teammate 375
+METRICS region_teammate 400
+METRICS voi_current 25
+METRICS voi_current 50
+METRICS voi_current 75
+METRICS voi_current 100
+METRICS voi_current 125
+METRICS voi_current 150
+METRICS voi_current 175
+METRICS voi_current 200
+METRICS voi_current 225
+METRICS voi_current 250
+METRICS voi_current 275
+METRICS voi_current 300
+METRICS voi_current 325
+Traceback (most recent call last):
+  File "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/analyze_lizi_score_current400_20261129.py", line 208, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/analyze_lizi_score_current400_20261129.py", line 108, in main
+    a=own_audit(run,local,rec,evaluator,annotations) if previous is None else previous[n]
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/analyze_lizi_score_current400_20261129.py", line 39, in own_audit
+    assert physical==r['physical_success']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,14 @@
+{
+  "teammate_commit": "0084d3b54b0315eb3779449222ebe975baea7cfd",
+  "source_sha256": {
+    "voi_view_selector.py": "bd20fa3262c6f92cca8ba92685d046740fca9f7597478c8092d95b03f5342526",
+    "fast_raycast.py": "ffdf54ba138f4b16b6c45491ad753ee234c68713864a438e186e8c1eae059e9d",
+    "focused_contact.py": "0e9b730810b73d50b33b774949f93750af82f935cd3c0cbe6a0a63db0c19df0b",
+    "corridor_observation.py": "118f96b01af310d72cc436f8935f5ea427f4bd8887b2f3bf590bd22b068bef89",
+    "graspgen_geometry.py": "7d7734a9202a03d080d57b7e995f0f565a81bd32f1e2377f57cbe055b4699bb0",
+    "planned_camera.py": "3cf1bf6ceaca647cae5f7eb388a24445e8070af9be4d6d705eaa38cc98cb9a40",
+    "part_policy.py": "1ceb61472f10a73e8b182cbc2cced6222b404f8fa92cb6f23ab41720945cba6d",
+    "graspgen_policy.py": "6d931c12abc7676636bab3ff0a7a2858734e3e26341365f1ec806679f94d15e7"
+  },
+  "scope": "Exact scoring module copies and exact extracted scoring functions. Wrapper dependencies resolve to the current backend."
+}

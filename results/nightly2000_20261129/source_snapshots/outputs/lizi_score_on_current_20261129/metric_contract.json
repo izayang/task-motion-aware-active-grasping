@@ -1,0 +1,116 @@
+{
+  "scope": "All five nightly arms, 2000 new attempts. Historical reference reported separately.",
+  "source_sha256": {
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/README.md": "96b5aadcd70dacb6cdd93ea5a692851a2dc7fc50ac0709597596d296a446c04f",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/results/voi_v3_3_20261129/multi400/report.md": "d0fa27d4e1ef7cd948cdb877d5b48279ca62db55f769efbd6078c494463ea8ef",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/tools/reporting/summarize_voi_v3.py": "43924f7f0fea62471570d73d758e61fd83b44d9e0df6c0bab550b5a744a41e06",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/tools/reporting/strict_metrics.py": "4ca2ad75cd0af85f626c1acf57f238f45e26a7e0cd2863cc0b685c4383ca5e81",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/tools/reporting/audit_proposal_pilot.py": "5e0052c97bf7acda26b8ddce0c952d8bc2a62abe8dcdf613973ef0731d64a7cc",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/tools/reporting/report_voi_multi400.py": "0afea34534421f2271ec3c9ed56f53d621afbc9dd464afb68464a12fc7977b15",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129/cfg/contact_regions/evaluation.json": "ce7ea9d02a00f88d0c996a7274c4dbeee2c21e29b5fd856457711c97064d5d07"
+  },
+  "required": {
+    "primary_and_task": [
+      "physical",
+      "part_success",
+      "task_success",
+      "clean_task_success",
+      "rate",
+      "wilson95"
+    ],
+    "teammate_all_attempt": [
+      "task_s",
+      "median_task_s",
+      "search_time",
+      "grasp_time",
+      "observation_cm",
+      "moves",
+      "moveit_calls",
+      "order_s",
+      "view_frames",
+      "drop"
+    ],
+    "teammate_own_success": [
+      "mean_s",
+      "median_s",
+      "p90_s",
+      "observation_m",
+      "total_joint_rad",
+      "entered",
+      "post_entry_loss"
+    ],
+    "paired": [
+      "scene_matched_success_difference",
+      "common_physical_success_time",
+      "common_strict_task_success_time",
+      "common_success_motion",
+      "wins_losses_ties",
+      "paired_bootstrap95",
+      "failure_reason_differences"
+    ],
+    "subgroups": [
+      "object_id",
+      "part_label",
+      "band",
+      "obstacle_count"
+    ],
+    "previous_backend_and_demo": [
+      "stage_contacts",
+      "stage_motion",
+      "guard_route_checks",
+      "guard_route_rejections",
+      "guard_online_checks",
+      "guard_online_rejections",
+      "measured_guard_overhead_s",
+      "measured_sweep_overhead_s",
+      "preclosure_max_translation_mm",
+      "preclosure_max_rotation_deg",
+      "observation_max_translation_mm",
+      "observation_max_rotation_deg",
+      "target_occluder_preclosure_contact_frames",
+      "physical_audit",
+      "initial_coverage",
+      "final_coverage",
+      "coverage_gain",
+      "coverage_at_m",
+      "coverage_curve",
+      "maximum_depth_pose_alignment_s"
+    ],
+    "contacts": [
+      "all_cases",
+      "both_entered_execution",
+      "common_physical_success",
+      "stage_and_reached_stage_denominators",
+      "nonfinger_contacts",
+      "peak_normal_force_N",
+      "contact_seconds",
+      "max_penetration_mm",
+      "max_screen_translation_m",
+      "force_shares"
+    ],
+    "explanatory_raw": [
+      "depths",
+      "labels",
+      "poses",
+      "joints",
+      "epochs",
+      "intrinsic",
+      "candidate_and_contact_evidence",
+      "view_scores_and_chosen_pose",
+      "planned_paths",
+      "stopping_reason",
+      "recovery_feedback",
+      "execution_validation",
+      "physics_contact_points",
+      "physics_object_poses",
+      "physics_robot_joints"
+    ]
+  },
+  "rules": [
+    "No silent missing metric or surrogate substitution. Missing raw data is a validation error; fix offline analysis where possible, do not rerun successful simulation cases.",
+    "Physical pickup is primary; strict part and clean success are separate outcomes using the frozen common offline protocol.",
+    "No-execution zero contacts must not be advertised as avoidance superiority. Show all-case, both-entered and common-success paired cohorts.",
+    "All-attempt, own-success and common-success denominators remain separate.",
+    "Same 400 reused development cases; no claim of held-out or repeated-run stability."
+  ]
+}

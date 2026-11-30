@@ -1,0 +1,1 @@
+from active_grasp.observed_obstacles import obstacle_map
