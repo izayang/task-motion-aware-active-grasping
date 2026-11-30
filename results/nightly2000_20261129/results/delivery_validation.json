@@ -1,0 +1,55 @@
+{
+  "valid": true,
+  "verified_utc": "2026-11-30T04:26:21.677597+00:00",
+  "total_simulations": 2000,
+  "groups": {
+    "voi_teammate": {
+      "physical": 317,
+      "strict": 315,
+      "strict_mean_s": 17.60010928651318
+    },
+    "focused_teammate": {
+      "physical": 325,
+      "strict": 323,
+      "strict_mean_s": 17.884039813308075
+    },
+    "geometry_teammate": {
+      "physical": 327,
+      "strict": 325,
+      "strict_mean_s": 18.49673292014891
+    },
+    "region_teammate": {
+      "physical": 323,
+      "strict": 316,
+      "strict_mean_s": 17.842258771146128
+    },
+    "voi_current": {
+      "physical": 318,
+      "strict": 314,
+      "strict_mean_s": 19.849829537862213
+    }
+  },
+  "independent_count_time_rate_Wilson_and_cohort_checks": true,
+  "all_original_source_hashes_unchanged": true,
+  "metric_contract_items": 79,
+  "html_links_valid": true,
+  "original_failure_preserved": true,
+  "simulations_rerun": 0,
+  "files": {
+    "index.html": "fc6d0fc66f405cca039732c703a5f76ac24ff03859427857fd1c87b65f450c83",
+    "summary.json": "d5460ece0ff305d74fb1efae715247579f0514e74de5168ccc09f576ebcd40a1",
+    "paired.json": "6ee843d1d295f43d8d97cacdce256229147c48aa7f03aab4b22b0960194e35d5",
+    "contacts.json": "d0176fdaf0d19c90b0b1a9b3a7abc01c9f647a4905b438dcc49663f85eb86a70",
+    "execution_funnel.json": "49cdc8269bae521ac77c9dc7490ae8dbb6751f583e356b707581119db360aefc",
+    "validation.json": "7b5da9e82ff926a6424bf95e974ef760e31ab3563aab5b39d7c8c86406a90188",
+    "failures.json": "703d4055cdf0cf855110b4f4bc944335e4331fb010abd4be69c3b2acbb1419d9",
+    "cases.json": "468c5d0951045b053b88dec3a0bc63ee46998cb34b285d9a9e4c036b3c25d6a8",
+    "coverage_errors.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "view_decisions.json": "773f02db74fb650d27a5fbb190a85cf0ce321a944acb0fa4c35ff53c48fd459a",
+    "recording_inventory.json": "8207a4a67d01b01d0cb584cf71603104510fa3fbc820df361a5551f5088081c4",
+    "strict_audits.json": "8da75516561af379dbacc8466b62e0fc5d83ce3ca5d7eac2bc8b759a773fd9f0",
+    "metric_acceptance.json": "6004290112efe16044e7bed7fb0736db394dce967248197750103fe143af0b97",
+    "outcome_boundary_discrepancies.json": "25df635a20c443151bed86dc2d3c69dcbe4ec3ca88a89d83bbbff9eb2446bab2"
+  },
+  "verifier_sha256": "867364dc38f4558eef15bda6dc21d983581602ab515bc7e8544ebe224593219a"
+}

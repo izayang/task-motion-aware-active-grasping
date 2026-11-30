@@ -1,0 +1,45 @@
+{
+  "same_400_cases": true,
+  "same_order": true,
+  "same_seeds": true,
+  "same_assets_annotations": true,
+  "same_physics": true,
+  "identical_pinned_runtime": true,
+  "shared_execution": true,
+  "shared_early_stopping": true,
+  "shared_recovery_budget": true,
+  "shared_candidate_generation_filtering": true,
+  "shared_camera_safety": true,
+  "shared_lazy_planning": true,
+  "parameter_difference": "Only view_scoring field. Keep internal method=focused, information=focused and observation_protocol=voi_g4 in every arm because those names gate non-scoring behavior.",
+  "view_difference": "VOI v3.3 uses released mode-dependent ranking. Baselines replace only voi_view_order with the retained geometry/region/focused information score, descending with stable ties; no VOI motion/novelty/escape terms are added to baseline scores.",
+  "baseline_scope": "Historical information scores ported to the common v3.3 control stack. These are not replays of historical full systems.",
+  "common_budgets": "80 observations, common search/recovery limits, <=4 feasible camera-safety checks per decision; same stay-confirm and early-clearance conditions.",
+  "first_arm_scope": "Unmodified branch reproduction; reused here once. No successful completed case is rerun.",
+  "limitations": [
+    "Sequential arms, no runtime randomization; asynchronous planning may vary.",
+    "400 cases are reused development data.",
+    "One run per strategy does not quantify repeated-run variance.",
+    "Published teammate v3.3 per-case raw results are absent; only aggregate reproduction comparison is available."
+  ],
+  "primary": "Physical pickup; obstacle contact alone does not negate pickup.",
+  "time": "Own physical-success search_time+grasp_time plus common-success pairwise time and motion.",
+  "counts": {
+    "object_id": {
+      "043_phillips_screwdriver": 80,
+      "006_mustard_bottle": 80,
+      "025_mug": 80,
+      "polyhaven_wooden_spoon": 80,
+      "040_large_marker": 80
+    },
+    "band": {
+      "light": 133,
+      "heavy": 134,
+      "moderate": 133
+    },
+    "obstacle_count": {
+      "3": 200,
+      "2": 200
+    }
+  }
+}

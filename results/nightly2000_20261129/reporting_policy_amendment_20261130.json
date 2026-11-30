@@ -1,0 +1,53 @@
+{
+  "recorded_utc": "2026-11-30T01:32:49.126896+00:00",
+  "user_request": "确认成功率要求正确抓到特定部位；抓错部位不能算成功。",
+  "scope": "Reporting priority only; retain the existing frozen evaluator and raw outcomes; no simulation, algorithm, threshold, or physics changes.",
+  "primary_outcome": "task_success",
+  "primary_definition": "Stable physical pickup AND requested-part contact audit passes; requested direction also passes when applicable.",
+  "secondary_outcomes": [
+    "physical_success explicitly labeled physical pickup",
+    "clean_task_success"
+  ],
+  "part_metric_id": "part_contact_v3_finger_scale_dominant",
+  "protocol_sha256": "ce7ea9d02a00f88d0c996a7274c4dbeee2c21e29b5fd856457711c97064d5d07",
+  "part_criterion": "Each finger has at least 0.5 of its recorded target-contact force in the requested region or existing finger-scale surface boundary neighborhood, aggregated over final 30 physics frames.",
+  "reporting_requirements": [
+    "Lead final HTML and summary with strict task success count/rate/Wilson intervals.",
+    "Lead time and motion with own strict task successes and paired common strict task successes; keep physical-success statistics separately labeled.",
+    "Retain all previously contracted metrics and physical/both-entered/common-physical collision cohorts; also provide strict-success cohorts where used for main comparisons.",
+    "Preserve earlier physical-pickup notifications as such; do not relabel them task successes.",
+    "During active timing, do not rerun analysis or edit frozen runtime/analysis/metric-contract files.",
+    "After all simulations, apply and register any offline reporting revision needed to put strict task success first, retaining original contract and before hashes.",
+    "If a running milestone has not yet been strictly audited, label physical pickup explicitly and state strict task success pending; never infer part success from physical pickup."
+  ],
+  "verified_completed1600": {
+    "voi_v33": {
+      "n": 400,
+      "physical_pickups": 317,
+      "strict_task_successes": 315,
+      "strict_task_rate": 0.7875,
+      "physical_but_not_strict": 2
+    },
+    "focused": {
+      "n": 400,
+      "physical_pickups": 325,
+      "strict_task_successes": 323,
+      "strict_task_rate": 0.8075,
+      "physical_but_not_strict": 2
+    },
+    "geometry": {
+      "n": 400,
+      "physical_pickups": 327,
+      "strict_task_successes": 325,
+      "strict_task_rate": 0.8125,
+      "physical_but_not_strict": 2
+    },
+    "region": {
+      "n": 400,
+      "physical_pickups": 323,
+      "strict_task_successes": 316,
+      "strict_task_rate": 0.79,
+      "physical_but_not_strict": 7
+    }
+  }
+}

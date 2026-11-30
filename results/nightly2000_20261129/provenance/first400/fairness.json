@@ -1,0 +1,147 @@
+{
+  "same_fixture_assets_annotations": true,
+  "same_case_order": true,
+  "same_case_seeds": true,
+  "counts": {
+    "object_id": {
+      "043_phillips_screwdriver": 80,
+      "006_mustard_bottle": 80,
+      "025_mug": 80,
+      "polyhaven_wooden_spoon": 80,
+      "040_large_marker": 80
+    },
+    "band": {
+      "light": 133,
+      "heavy": 134,
+      "moderate": 133
+    },
+    "obstacle_count": {
+      "3": 200,
+      "2": 200
+    }
+  },
+  "task_counts": {
+    "043_phillips_screwdriver/handle": 40,
+    "006_mustard_bottle/body": 40,
+    "025_mug/body": 40,
+    "025_mug/handle": 40,
+    "polyhaven_wooden_spoon/bowl": 40,
+    "040_large_marker/body": 40,
+    "040_large_marker/cap": 40,
+    "043_phillips_screwdriver/metal": 40,
+    "006_mustard_bottle/cap": 40,
+    "polyhaven_wooden_spoon/handle": 40
+  },
+  "preserved_fields": [
+    "case_id",
+    "scene_id",
+    "backend_seed",
+    "object_id",
+    "target_index",
+    "part_task",
+    "part_task_name",
+    "allowed_parts",
+    "task",
+    "band",
+    "obstacle_count"
+  ],
+  "configuration": "Unmodified released register_voi_v3_3_multi400.schedule and materialize_rows; 8x50 stages, fresh ROS, GUI false, full strict recording.",
+  "differences_vs_prior_focused": {
+    "strict_audit": {
+      "focused": null,
+      "v33": true
+    },
+    "approach_occluder_soft_rank": {
+      "focused": null,
+      "v33": true
+    },
+    "cohort": {
+      "focused": null,
+      "v33": "multi400"
+    },
+    "voi_early_stop": {
+      "focused": null,
+      "v33": true
+    },
+    "ablation_arm": {
+      "focused": "conditional_candidates",
+      "v33": "voi_g4_full"
+    },
+    "check_final_approach": {
+      "focused": null,
+      "v33": false
+    },
+    "pair_number": {
+      "focused": null,
+      "v33": 1
+    },
+    "observation_protocol": {
+      "focused": null,
+      "v33": "voi_g4"
+    },
+    "run_seed": {
+      "focused": null,
+      "v33": 1125286
+    },
+    "approach_backup": {
+      "focused": null,
+      "v33": false
+    }
+  },
+  "changed_files_vs_prior_focused": [
+    "benchmarks/occlusion/g4_v2_pilot.py",
+    "benchmarks/occlusion/observation_comparison.py",
+    "benchmarks/occlusion/prepare.py",
+    "benchmarks/occlusion/proposal_failure_diagnostics.py",
+    "benchmarks/occlusion/proposal_pilot.py",
+    "benchmarks/occlusion/random_comparison.py",
+    "benchmarks/occlusion/register_voi_multi400.py",
+    "benchmarks/occlusion/register_voi_v3_3_multi400.py",
+    "benchmarks/occlusion/run_voi_multi400.py",
+    "benchmarks/occlusion/run_voi_v3_3_gate.py",
+    "benchmarks/occlusion/run_voi_v3_3_multi400.py",
+    "benchmarks/occlusion/strict_main.py",
+    "benchmarks/occlusion/voi_v3_pilot.py",
+    "runtime/efficiency/record_sim.py",
+    "runtime/efficiency/run_trials.py",
+    "scripts/part_grasp/gcn_view_worker.py",
+    "scripts/part_grasp/run_trials.py",
+    "src/active_grasp/__init__.py",
+    "src/active_grasp/arm_configurations.py",
+    "src/active_grasp/author_execution.py",
+    "src/active_grasp/candidate_screening.py",
+    "src/active_grasp/corridor_observation.py",
+    "src/active_grasp/expanded_map.py",
+    "src/active_grasp/fast_raycast.py",
+    "src/active_grasp/feedback_controller.py",
+    "src/active_grasp/focused_contact.py",
+    "src/active_grasp/gcn_ranker.py",
+    "src/active_grasp/graspgen_geometry.py",
+    "src/active_grasp/graspgen_policy.py",
+    "src/active_grasp/lazy_contact_view.py",
+    "src/active_grasp/nbv.py",
+    "src/active_grasp/observation_protocol.py",
+    "src/active_grasp/observed_motion_selection.py",
+    "src/active_grasp/observed_obstacles.py",
+    "src/active_grasp/part_controller.py",
+    "src/active_grasp/part_policy.py",
+    "src/active_grasp/planned_camera.py",
+    "src/active_grasp/random_nbv.py",
+    "src/active_grasp/recovery_observation.py",
+    "src/active_grasp/strict_recording.py",
+    "src/active_grasp/task_contact_nbv.py",
+    "src/active_grasp/voi_recovery.py",
+    "src/active_grasp/voi_view_selector.py"
+  ],
+  "scope": "Full VOI-TAMP v3.3 system reproduction. View selection, stopping, candidate screening, full-arm scoring and IK repair differ; not a view-only ablation.",
+  "primary": "Physical pickup; obstacle contact alone is not failure.",
+  "secondary": "Strict part/direction success and clean task success using branch released offline audit.",
+  "time": "Own physical-success search_time+grasp_time; historical focused common-success paired time also reported.",
+  "limitations": [
+    "One new 400-case run does not estimate repeated-run variance.",
+    "Teammate v3.3 public repository contains aggregate summaries, not its per-case raw records; aggregate replication can be checked but per-case repeat agreement cannot be computed without those records.",
+    "Historical focused per-case pairing is a system comparison, not same-version repeatability.",
+    "The shared 400-case benchmark is reused development data.",
+    "Async MoveIt planning and hardware/runtime differences can affect timings and outcomes."
+  ]
+}

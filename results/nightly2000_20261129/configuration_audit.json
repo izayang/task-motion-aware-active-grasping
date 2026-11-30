@@ -1,0 +1,3199 @@
+{
+  "audited_utc": "2026-11-30T14:04:50.624907+00:00",
+  "total_cases": 2000,
+  "method": "Read every registered/executed plan, completed trial record and exact frozen source; no simulation rerun.",
+  "teammate_commit": "0084d3b54b0315eb3779449222ebe975baea7cfd",
+  "current_backend_commit": "3bc7cfcd273dab02629aeff19af9e4326e5ee7fd",
+  "arms": {
+    "voi_teammate": {
+      "n": 400,
+      "declared_values": {
+        "observation_protocol": {
+          "\"voi_g4\"": 400
+        },
+        "voi_early_stop": {
+          "true": 400
+        },
+        "approach_occluder_soft_rank": {
+          "true": 400
+        }
+      },
+      "plan_files": [
+        {
+          "path": "plans/voi_teammate/to_050/experiment_plan.json",
+          "sha256": "10beceda2bca085a7a1c349dbcbf25c8d29bdd568b796e3ff090f5fe5376efbe",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_100/experiment_plan.json",
+          "sha256": "66664c41823ad99552236a3b82472e322f3ec8318c3e12a09deb0e95555edb43",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_150/experiment_plan.json",
+          "sha256": "c3b9f270a54eb3e3476c3d94d1091a7dd970dfd555334256b2382476bb767e55",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_200/experiment_plan.json",
+          "sha256": "3bb18b414df6c8f98527e92beed68c3c757c520bc0f4db90a5cba4ac62aeaee4",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_250/experiment_plan.json",
+          "sha256": "58e11f64a403a4b8f4237649dbaf191f053533082321d80ca76bbd20f577a7fb",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_300/experiment_plan.json",
+          "sha256": "b65c1b14c2ac4d7e2527b771a2cc27d921c2042e5e373c295c07579440fb15bd",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_350/experiment_plan.json",
+          "sha256": "81b056046f51f2551790b87e9b8fd59c445e20712ab28586427446ae3b5ba6c1",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_400/experiment_plan.json",
+          "sha256": "060cd62fab421fbf2ef7137f787d8a255f58d5f68f2afec90af3a121ef8ebae5",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_050/attempt_002/experiment_plan.json",
+          "sha256": "5af58f8e704c8d6e144557a51e7011243f59c8fad9e4d2f70c23364f5e7de529",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_100/attempt_001/experiment_plan.json",
+          "sha256": "00c01f4fd7805aa4c16fc2c407aa34a04075e46dcad1899bda51f6884a9f23fc",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_150/attempt_001/experiment_plan.json",
+          "sha256": "03ef95afbf639f70992a6d90a7043038d5fa4da3f0e6076e63cd6e0327be3ed3",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_200/attempt_001/experiment_plan.json",
+          "sha256": "5cc628d819919d82f574620da635e8b9f2de195aa36813a643c1a47ccd897ce6",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_250/attempt_001/experiment_plan.json",
+          "sha256": "c971ad66e240460503cb79047691a85e7a19442e2620d06655b79087b1843349",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_300/attempt_001/experiment_plan.json",
+          "sha256": "48b6c2729f023bba208e279434ad7680cc29ee3ca974affea130bac096ba8da6",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_350/attempt_001/experiment_plan.json",
+          "sha256": "c6d5e7515bdfb923c7d0bdc939eea56316ea304145e23b5c86b01da1dbebaa42",
+          "trials": 50
+        },
+        {
+          "path": "plans/voi_teammate/to_400/attempt_001/experiment_plan.json",
+          "sha256": "769ea03f549257a50dc2ba79302986d8385abc5a4f5900a3f3384e1276f13744",
+          "trials": 50
+        }
+      ],
+      "clearance_deferred_cases": 58,
+      "clearance_deferred_events": 58,
+      "matching_recovery_events": 58,
+      "all_deferred_reached_resume_frame": true,
+      "deferred_events": [
+        {
+          "case_id": 125,
+          "global_trial": 2,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 395,
+          "global_trial": 13,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 284,
+          "global_trial": 18,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 106,
+          "global_trial": 20,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 283,
+          "global_trial": 26,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 15,
+          "subsequent_validation_frames": [
+            15
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 226,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 19,
+          "subsequent_validation_frames": [
+            19
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 224,
+          "global_trial": 37,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 5,
+          "global_trial": 42,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 223,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 297,
+          "global_trial": 47,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 145,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 105,
+          "global_trial": 5,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 150,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 42,
+          "subsequent_validation_frames": [
+            42
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 234,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 65,
+          "global_trial": 35,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 16,
+          "subsequent_validation_frames": [
+            16
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 126,
+          "global_trial": 39,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 294,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 237,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 393,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 281,
+          "global_trial": 5,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 44,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 332,
+          "global_trial": 16,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 394,
+          "global_trial": 28,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 93,
+          "global_trial": 30,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 303,
+          "global_trial": 32,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 241,
+          "global_trial": 38,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 398,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 233,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 399,
+          "global_trial": 1,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 16,
+          "subsequent_validation_frames": [
+            16
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 228,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 353,
+          "global_trial": 15,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 19,
+          "subsequent_validation_frames": [
+            19
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 389,
+          "global_trial": 23,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 19,
+          "subsequent_validation_frames": [
+            19
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 296,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 14,
+          "subsequent_validation_frames": [
+            14
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 396,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 14,
+          "subsequent_validation_frames": [
+            14
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 239,
+          "global_trial": 3,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 345,
+          "global_trial": 17,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 115,
+          "global_trial": 24,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 397,
+          "global_trial": 27,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 41,
+          "global_trial": 1,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 385,
+          "global_trial": 2,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 251,
+          "global_trial": 8,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 12,
+          "global_trial": 10,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 34,
+          "global_trial": 31,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 25,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 230,
+          "global_trial": 43,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 73,
+          "global_trial": 48,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 16,
+          "subsequent_validation_frames": [
+            16
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 307,
+          "global_trial": 49,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 74,
+          "global_trial": 20,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 62,
+          "global_trial": 34,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 235,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 24,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 310,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 392,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 390,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 43,
+          "global_trial": 30,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 19,
+          "subsequent_validation_frames": [
+            19
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 222,
+          "global_trial": 31,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 391,
+          "global_trial": 37,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 16,
+          "subsequent_validation_frames": [
+            16
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 91,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        }
+      ],
+      "resume_histogram": {
+        "12": 56,
+        "13": 2
+      },
+      "effective_behavior": "configure assigns voi_g4 / true / true independently; early clearance rejection routes through VOI recovery to max(frame + 2, T=12)."
+    },
+    "focused_teammate": {
+      "n": 400,
+      "declared_values": {
+        "observation_protocol": {
+          "\"voi_g4\"": 400
+        },
+        "voi_early_stop": {
+          "true": 400
+        },
+        "approach_occluder_soft_rank": {
+          "true": 400
+        }
+      },
+      "plan_files": [
+        {
+          "path": "plans/focused_teammate/to_050/experiment_plan.json",
+          "sha256": "81529cd3af2ffc6e4d460e015cd4c3d617a9c5f7f91426ddadc68ae7d637a821",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_100/experiment_plan.json",
+          "sha256": "c4003b43225044ed2a523323db40b532fe05aa92ca4047e9aee8155603fa038f",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_150/experiment_plan.json",
+          "sha256": "bfd1caab28246a390b119a28849bf99e92b282290ad2a11d72e4544ba1c95bcc",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_200/experiment_plan.json",
+          "sha256": "ccf43317bbf50fe9354e35af70472030ed8134b849a071ac41de857043203b8a",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_250/experiment_plan.json",
+          "sha256": "0a7c9ec8c6afc360722d73e45cff08054ba09b2cb97248fd0ae1f3a2faa84b2b",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_300/experiment_plan.json",
+          "sha256": "9bee3d91d47ee11d03dad717f64a081e79079210b4ee7ddcabc15a496001fcd7",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_350/experiment_plan.json",
+          "sha256": "e17b660aec285ef768b9816d38982279175fc24ba49beea3a1330102d9ea78a8",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_400/experiment_plan.json",
+          "sha256": "45772079570f5cda39519aa0f8f2123e25bdbdef92ad8a5e22b21ac5a9ceecea",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_050/attempt_001/experiment_plan.json",
+          "sha256": "c1c781cfa178dc75eabf9a97ab741107d92352612b67c777007c076409e8f649",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_100/attempt_001/experiment_plan.json",
+          "sha256": "76b88236d0adba9e1000e2b760357ae6ed719f306f54cd74f1e2f1697b6d80ef",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_150/attempt_001/experiment_plan.json",
+          "sha256": "cc3ccc623523b92809c8a3a4572ca237a477397660202a54c6c8297781b2b77d",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_200/attempt_001/experiment_plan.json",
+          "sha256": "23c9ef06f7b8ebb7c3136746d6f9422070d21d913e48b4ddc4c50bba1e14b4c6",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_250/attempt_001/experiment_plan.json",
+          "sha256": "2ee12e75aa7ca7b059440bcff99f4bb8b2058812b59cb2753df6a99bfa0b6cea",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_300/attempt_001/experiment_plan.json",
+          "sha256": "a9e9cf085ebd89fc4efe7d318020bfc8cd68118d37bbb13bfaf7af4f9cd929cc",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_350/attempt_001/experiment_plan.json",
+          "sha256": "880ec65dbc1fd6d54e47fb680ac915ff9b2dd7c184d5b1fff68084bbcfaf6b5b",
+          "trials": 50
+        },
+        {
+          "path": "plans/focused_teammate/to_400/attempt_001/experiment_plan.json",
+          "sha256": "613a6e9eff6e2f2e785addd160fd86706466ef435683b5ef60c96cb7026104ef",
+          "trials": 50
+        }
+      ],
+      "clearance_deferred_cases": 60,
+      "clearance_deferred_events": 60,
+      "matching_recovery_events": 60,
+      "all_deferred_reached_resume_frame": true,
+      "deferred_events": [
+        {
+          "case_id": 286,
+          "global_trial": 1,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 231,
+          "global_trial": 6,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 395,
+          "global_trial": 13,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 284,
+          "global_trial": 18,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 106,
+          "global_trial": 20,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 384,
+          "global_trial": 25,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 283,
+          "global_trial": 26,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 226,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            26,
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 224,
+          "global_trial": 37,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 223,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 34,
+          "subsequent_validation_frames": [
+            34
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 11,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 86,
+          "global_trial": 19,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 234,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 65,
+          "global_trial": 35,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 126,
+          "global_trial": 39,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 294,
+          "global_trial": 46,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 237,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 14,
+          "subsequent_validation_frames": [
+            14
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 393,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 42,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 394,
+          "global_trial": 28,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 93,
+          "global_trial": 30,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 113,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 398,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 233,
+          "global_trial": 48,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 302,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 399,
+          "global_trial": 1,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 228,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 45,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 353,
+          "global_trial": 15,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 300,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 389,
+          "global_trial": 23,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 19,
+          "subsequent_validation_frames": [
+            19
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 229,
+          "global_trial": 25,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 296,
+          "global_trial": 36,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 396,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 239,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 290,
+          "global_trial": 15,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 115,
+          "global_trial": 24,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 48,
+          "subsequent_validation_frames": [
+            42,
+            44,
+            46,
+            48
+          ],
+          "final_stop_reason": "observed_transit_unresolved"
+        },
+        {
+          "case_id": 282,
+          "global_trial": 25,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 397,
+          "global_trial": 27,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 92,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 163,
+          "global_trial": 42,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 87,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 288,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 385,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 34,
+          "global_trial": 31,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 25,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 230,
+          "global_trial": 43,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 45,
+          "subsequent_validation_frames": [
+            45
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 101,
+          "global_trial": 46,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 275,
+          "global_trial": 5,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 38,
+          "subsequent_validation_frames": [
+            38
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 240,
+          "global_trial": 17,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 387,
+          "global_trial": 26,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 62,
+          "global_trial": 34,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 235,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 117,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 46,
+          "subsequent_validation_frames": [
+            46
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 24,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 310,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 392,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 301,
+          "global_trial": 19,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 390,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 222,
+          "global_trial": 31,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        }
+      ],
+      "resume_histogram": {
+        "12": 58,
+        "13": 2
+      },
+      "effective_behavior": "configure assigns voi_g4 / true / true independently; early clearance rejection routes through VOI recovery to max(frame + 2, T=12)."
+    },
+    "geometry_teammate": {
+      "n": 400,
+      "declared_values": {
+        "observation_protocol": {
+          "\"voi_g4\"": 400
+        },
+        "voi_early_stop": {
+          "true": 400
+        },
+        "approach_occluder_soft_rank": {
+          "true": 400
+        }
+      },
+      "plan_files": [
+        {
+          "path": "plans/geometry_teammate/to_050/experiment_plan.json",
+          "sha256": "447811843a177a0cd661f902bce5e89b3f7242656cfc44d8edc9a1b016f90d87",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_100/experiment_plan.json",
+          "sha256": "5d3674c6a956a663795efad17580449d41a966a3d15b5d6d3c25c8ae6077c3ff",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_150/experiment_plan.json",
+          "sha256": "4b8f82eb0f9405bf4df9dc21c9c037853e7164525ee52d965dfb41b1d4b702de",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_200/experiment_plan.json",
+          "sha256": "4789ceac763c5fc0fbea2d22a70285286c2e94af6e5937f648a2865c5c4c2efa",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_250/experiment_plan.json",
+          "sha256": "d4c1bddd287d6d2c3f0d6257f97858b4a72cc2dbdd0fea4f5098142c66ac1597",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_300/experiment_plan.json",
+          "sha256": "3d46bbdbee148f51dc967eb6bdeea32d5b6e8f1cd8322a2e7d351020381f07ad",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_350/experiment_plan.json",
+          "sha256": "4da57b54b761a8a108fa44f4e6a2ddb3fce1607f152e06970d0041afa14ca5f9",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_400/experiment_plan.json",
+          "sha256": "c5ebdb5c5a366193821c2112b4222c5e172641e63f539b82ccbb02b12706b2d5",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_050/attempt_001/experiment_plan.json",
+          "sha256": "5a15ab05e9aaabfeed43fe2bff45c62f214a9ab46c852f123ad0eb1ad787fea3",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_100/attempt_001/experiment_plan.json",
+          "sha256": "212595d1c662d363c976b78d408816313d894638eb335097a583c1710f8a6c5f",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_150/attempt_001/experiment_plan.json",
+          "sha256": "6466a13388aa025ec65540d4a8dddf9e4f2e855fc08a2d08229057e41bf42bfc",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_200/attempt_001/experiment_plan.json",
+          "sha256": "b04f0355074bb8b24605074d9c8051e39b272208ea24a3919dbfe6ad12d4f356",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_250/attempt_001/experiment_plan.json",
+          "sha256": "d78e5a5c607a5a323600b1744397095a4c66df26753b01892642bfcbdd17b962",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_300/attempt_001/experiment_plan.json",
+          "sha256": "b60480aea69368ecc37464a32c0e4ede21e23ee345e3f52f77f7ae4fc7111787",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_350/attempt_001/experiment_plan.json",
+          "sha256": "4536180014c48aee8c2b787ed3b748845189cccb5cb8d62940d2c1d2a922e883",
+          "trials": 50
+        },
+        {
+          "path": "plans/geometry_teammate/to_400/attempt_001/experiment_plan.json",
+          "sha256": "7206d18300d40eb4f7bfd4e7a6f92e2aa618d3e17fdbc3c70a128220da481ac2",
+          "trials": 50
+        }
+      ],
+      "clearance_deferred_cases": 60,
+      "clearance_deferred_events": 60,
+      "matching_recovery_events": 60,
+      "all_deferred_reached_resume_frame": true,
+      "deferred_events": [
+        {
+          "case_id": 125,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 32,
+          "subsequent_validation_frames": [
+            32
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 395,
+          "global_trial": 13,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 284,
+          "global_trial": 18,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 106,
+          "global_trial": 20,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 384,
+          "global_trial": 25,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 226,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 285,
+          "global_trial": 32,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 224,
+          "global_trial": 37,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 223,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 145,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 44,
+          "subsequent_validation_frames": [
+            44
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 11,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 65,
+          "global_trial": 35,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 126,
+          "global_trial": 39,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 294,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 237,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 393,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 281,
+          "global_trial": 5,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 44,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 42,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 394,
+          "global_trial": 28,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 93,
+          "global_trial": 30,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 113,
+          "global_trial": 40,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            27,
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 398,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 233,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 302,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 228,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 45,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 388,
+          "global_trial": 18,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 300,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 389,
+          "global_trial": 23,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 58,
+          "subsequent_validation_frames": [
+            58
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 147,
+          "global_trial": 38,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 396,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 61,
+          "global_trial": 49,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 123,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 61,
+          "subsequent_validation_frames": [
+            55,
+            57,
+            59,
+            61
+          ],
+          "final_stop_reason": "observed_transit_unresolved"
+        },
+        {
+          "case_id": 397,
+          "global_trial": 27,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 92,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 75,
+          "global_trial": 49,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 31,
+          "subsequent_validation_frames": [
+            31
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 385,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 251,
+          "global_trial": 8,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 39,
+          "subsequent_validation_frames": [
+            39
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 25,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 225,
+          "global_trial": 38,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            26,
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 230,
+          "global_trial": 43,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 101,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 31,
+          "subsequent_validation_frames": [
+            31
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 275,
+          "global_trial": 5,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 34,
+          "subsequent_validation_frames": [
+            34
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 295,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 240,
+          "global_trial": 17,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 74,
+          "global_trial": 20,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 178,
+          "global_trial": 22,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 387,
+          "global_trial": 26,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 62,
+          "global_trial": 34,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 235,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 131,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 32,
+          "subsequent_validation_frames": [
+            32
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 24,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 310,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 392,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 390,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 304,
+          "global_trial": 26,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 43,
+          "global_trial": 30,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 222,
+          "global_trial": 31,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 391,
+          "global_trial": 37,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        }
+      ],
+      "resume_histogram": {
+        "12": 56,
+        "13": 4
+      },
+      "effective_behavior": "configure assigns voi_g4 / true / true independently; early clearance rejection routes through VOI recovery to max(frame + 2, T=12)."
+    },
+    "region_teammate": {
+      "n": 400,
+      "declared_values": {
+        "observation_protocol": {
+          "\"voi_g4\"": 400
+        },
+        "voi_early_stop": {
+          "true": 400
+        },
+        "approach_occluder_soft_rank": {
+          "true": 400
+        }
+      },
+      "plan_files": [
+        {
+          "path": "plans/region_teammate/to_050/experiment_plan.json",
+          "sha256": "2e4a40bd4d2a2191b88a16dcf72fdde833beec6f5c2d729fb76e23a1fa36338e",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_100/experiment_plan.json",
+          "sha256": "64f929808952efa5b6baf4652e4683b2f94a3bd460b8763394453f925416cf98",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_150/experiment_plan.json",
+          "sha256": "6472bb011f6e22e4d6a7729009e736deec5c994f26896a6247bda06f81ef7a3a",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_200/experiment_plan.json",
+          "sha256": "8b052710835bea248257a41c586b8200d49388b360fbd273d30ebf62e0054edc",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_250/experiment_plan.json",
+          "sha256": "234eb7a3cdc9dc394d251be9ec9c49d59aaf731a5a4e68d0aff37306d31329b9",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_300/experiment_plan.json",
+          "sha256": "78563eda7451df31e8d51de97b9e1b35e76fc7b10c40871b96807459b31b55a6",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_350/experiment_plan.json",
+          "sha256": "67c4aa2f39d254bb69837d7d609d546faa1816c112d12753ab4074a9d3e1a3a8",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_400/experiment_plan.json",
+          "sha256": "c8910a2233bbef1f42bf27f0466a8a9bc4506d99363f8ad6868c589eba467d35",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_050/attempt_001/experiment_plan.json",
+          "sha256": "377ccce5235afb7aee0f8cd03884480884f360f0c1a5441c6e7c0d55f4fc842e",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_100/attempt_001/experiment_plan.json",
+          "sha256": "4c27c3c5f5ca5cc66090f976d480f3ff8b43fb5c113b42c7acdfbd57e8282e9f",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_150/attempt_001/experiment_plan.json",
+          "sha256": "ca9fd034535904490e8880a8fb64fe75ea6e43716d934428a3d0a8cb23c66129",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_200/attempt_001/experiment_plan.json",
+          "sha256": "b2d15c5a3e803d1817768524d5b369c85f62c62bbdca1f82bf4f1269da5495c0",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_250/attempt_001/experiment_plan.json",
+          "sha256": "3df43b95bcdf6a7cc76a6274b9336f9b9fa1fe37951b26c546208281ffb7c663",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_300/attempt_001/experiment_plan.json",
+          "sha256": "a856499e352e920faac9f203890c7eed7a39cb47a58347e8e7c8788206a311ab",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_350/attempt_001/experiment_plan.json",
+          "sha256": "e754cec343d0bdf6521d82e3155fb84b1eb9d219009750ee3358a521f014f5df",
+          "trials": 50
+        },
+        {
+          "path": "plans/region_teammate/to_400/attempt_001/experiment_plan.json",
+          "sha256": "53c19057c267faf1bd67f758ce57f31bfc2a107905fa2beab5e7b0e4cdfd5a9e",
+          "trials": 50
+        }
+      ],
+      "clearance_deferred_cases": 64,
+      "clearance_deferred_events": 64,
+      "matching_recovery_events": 64,
+      "all_deferred_reached_resume_frame": true,
+      "deferred_events": [
+        {
+          "case_id": 125,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 284,
+          "global_trial": 18,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 226,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 9,
+          "global_trial": 33,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 224,
+          "global_trial": 37,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 28,
+          "subsequent_validation_frames": [
+            28
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 72,
+          "global_trial": 39,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 5,
+          "global_trial": 42,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 223,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 145,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 29,
+          "subsequent_validation_frames": [
+            29
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 105,
+          "global_trial": 5,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 11,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 234,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 126,
+          "global_trial": 39,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 294,
+          "global_trial": 46,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 237,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 14,
+          "subsequent_validation_frames": [
+            14
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 393,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 44,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 42,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 25,
+          "subsequent_validation_frames": [
+            25
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 137,
+          "global_trial": 14,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 394,
+          "global_trial": 28,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 15,
+          "subsequent_validation_frames": [
+            15
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 113,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 37,
+          "subsequent_validation_frames": [
+            31,
+            33,
+            35,
+            37
+          ],
+          "final_stop_reason": "observed_transit_unresolved"
+        },
+        {
+          "case_id": 398,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 233,
+          "global_trial": 48,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 399,
+          "global_trial": 1,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 15,
+          "global_trial": 5,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 228,
+          "global_trial": 6,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 45,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 23,
+          "subsequent_validation_frames": [
+            23
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 353,
+          "global_trial": 15,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 389,
+          "global_trial": 23,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 296,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 147,
+          "global_trial": 38,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 396,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 239,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 123,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 70,
+          "subsequent_validation_frames": [
+            64,
+            66,
+            68,
+            70
+          ],
+          "final_stop_reason": "observed_transit_unresolved"
+        },
+        {
+          "case_id": 290,
+          "global_trial": 15,
+          "frame": 11,
+          "resume_at_frame": 13,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 345,
+          "global_trial": 17,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 115,
+          "global_trial": 24,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 397,
+          "global_trial": 27,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 17,
+          "subsequent_validation_frames": [
+            17
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 92,
+          "global_trial": 29,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 299,
+          "global_trial": 35,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 288,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 114,
+          "global_trial": 47,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 38,
+          "subsequent_validation_frames": [
+            38
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 385,
+          "global_trial": 2,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 161,
+          "global_trial": 7,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 25,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 15,
+          "subsequent_validation_frames": [
+            15
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 225,
+          "global_trial": 38,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 50,
+          "subsequent_validation_frames": [
+            50
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 230,
+          "global_trial": 43,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 101,
+          "global_trial": 46,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 73,
+          "global_trial": 48,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 167,
+          "global_trial": 50,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 33,
+          "subsequent_validation_frames": [
+            33
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 275,
+          "global_trial": 5,
+          "frame": 10,
+          "resume_at_frame": 12,
+          "total_frames": 24,
+          "subsequent_validation_frames": [
+            24
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 74,
+          "global_trial": 20,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 62,
+          "global_trial": 34,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 235,
+          "global_trial": 36,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 30,
+          "subsequent_validation_frames": [
+            30
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 117,
+          "global_trial": 40,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 26,
+          "subsequent_validation_frames": [
+            26
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 24,
+          "global_trial": 3,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 310,
+          "global_trial": 8,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 392,
+          "global_trial": 11,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 301,
+          "global_trial": 19,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 21,
+          "subsequent_validation_frames": [
+            21
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 390,
+          "global_trial": 22,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 304,
+          "global_trial": 26,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 22,
+          "subsequent_validation_frames": [
+            22
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 43,
+          "global_trial": 30,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 18,
+          "subsequent_validation_frames": [
+            18
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 222,
+          "global_trial": 31,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 27,
+          "subsequent_validation_frames": [
+            27
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        },
+        {
+          "case_id": 292,
+          "global_trial": 44,
+          "frame": 9,
+          "resume_at_frame": 12,
+          "total_frames": 20,
+          "subsequent_validation_frames": [
+            20
+          ],
+          "final_stop_reason": "executable_grasp_found"
+        }
+      ],
+      "resume_histogram": {
+        "12": 61,
+        "13": 3
+      },
+      "effective_behavior": "configure assigns voi_g4 / true / true independently; early clearance rejection routes through VOI recovery to max(frame + 2, T=12)."
+    },
+    "voi_current": {
+      "n": 400,
+      "declared_values": {
+        "observation_protocol": {
+          "ABSENT": 400
+        },
+        "voi_early_stop": {
+          "ABSENT": 400
+        },
+        "approach_occluder_soft_rank": {
+          "ABSENT": 400
+        }
+      },
+      "plan_files": [
+        {
+          "path": "plans/voi_current/registered/experiment_plan.json",
+          "sha256": "767beaa57c087900091fa531d0330354aa3d53d5feec81bc8e71a16661f51bf4",
+          "trials": 400
+        },
+        {
+          "path": "plans/voi_current/attempt_001/experiment_plan.json",
+          "sha256": "0e238c92598e26f0b868666ea11c58d765e57bf7e9e97e96b28810980e866ac2",
+          "trials": 400
+        }
+      ],
+      "clearance_deferred_cases": 0,
+      "clearance_deferred_events": 0,
+      "matching_recovery_events": 0,
+      "all_deferred_reached_resume_frame": true,
+      "deferred_events": [],
+      "resume_histogram": {},
+      "effective_behavior": "All three fields ABSENT; frozen current backend does not implement these teammate switches. Adapter rejects a truthy voi_early_stop. VOI score only; existing 12-frame history and bounded recovery retained."
+    }
+  },
+  "source_evidence": [
+    {
+      "backend": "teammate",
+      "path": "scripts/part_grasp/run_trials.py",
+      "sha256": "03251646457e46f0f543211365e91f0582086c1804c2c925c22ba2fb0cf36c12",
+      "registration_match": true
+    },
+    {
+      "backend": "teammate",
+      "path": "src/active_grasp/feedback_controller.py",
+      "sha256": "e83c982190501310b616dccda7c66e5548312e96f3519faf79b6bdf40a742e25",
+      "registration_match": true
+    },
+    {
+      "backend": "teammate",
+      "path": "src/active_grasp/observed_motion_selection.py",
+      "sha256": "a1670f96ff55c01a536952ba2e98693f8053dcb1eea507cc49f1c08dcac6589b",
+      "registration_match": true
+    },
+    {
+      "backend": "teammate",
+      "path": "src/active_grasp/graspgen_policy.py",
+      "sha256": "6d931c12abc7676636bab3ff0a7a2858734e3e26341365f1ec806679f94d15e7",
+      "registration_match": true
+    },
+    {
+      "backend": "current",
+      "path": "scripts/part_grasp/run_trials.py",
+      "sha256": "89701d0c31cf26e0b595fa0b947cbf9e3a6cd2c11a25b1558d93f4b19f30445e",
+      "registration_match": true
+    },
+    {
+      "backend": "current",
+      "path": "src/active_grasp/feedback_controller.py",
+      "sha256": "ffacc031e0d906aeace4e12674be605457708f28ad6592e38c43e8e7878b6508",
+      "registration_match": true
+    },
+    {
+      "backend": "current",
+      "path": "src/active_grasp/observed_motion_selection.py",
+      "sha256": "b75c4510e99d886ee17ea7647383cacaa99a4186b12a6d26bf4de7c9f4913b18",
+      "registration_match": true
+    },
+    {
+      "backend": "current",
+      "path": "src/active_grasp/graspgen_policy.py",
+      "sha256": "e5b6d8e5d4e7b753fd7d872fa8fb110b65a77cfe70021e9a63abfa5a542385f8",
+      "registration_match": true
+    }
+  ],
+  "conclusion": "No early-stop-enabled/non-voi_g4 hybrid arm was run in this 2000. All 242 observed clearance deferrals were recovered. This resolves this switch concern, not a claim of universal correctness.",
+  "counterfactual": "In teammate source, early_only validation can emit early_stop_deferred_for_clearance when voi_early_stop=true before T and no history-stable candidate exists. Without voi_g4, begin_candidate_recovery does not handle that reason; search can return None. That combination was not used here."
+}

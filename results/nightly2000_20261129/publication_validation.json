@@ -1,0 +1,73 @@
+{
+  "valid": true,
+  "checked_utc": "2026-11-30T14:09:32.907881+00:00",
+  "total_trials": 3600,
+  "nightly2000_trials": 2000,
+  "historical1600_trials": 1600,
+  "groups": {
+    "voi_teammate": {
+      "n": 400,
+      "strict": 315,
+      "physical": 317,
+      "strict_mean_s": 17.60010928651318,
+      "clearance_deferred_events": 58
+    },
+    "focused_teammate": {
+      "n": 400,
+      "strict": 323,
+      "physical": 325,
+      "strict_mean_s": 17.884039813308075,
+      "clearance_deferred_events": 60
+    },
+    "geometry_teammate": {
+      "n": 400,
+      "strict": 325,
+      "physical": 327,
+      "strict_mean_s": 18.49673292014891,
+      "clearance_deferred_events": 60
+    },
+    "region_teammate": {
+      "n": 400,
+      "strict": 316,
+      "physical": 323,
+      "strict_mean_s": 17.842258771146128,
+      "clearance_deferred_events": 64
+    },
+    "voi_current": {
+      "n": 400,
+      "strict": 314,
+      "physical": 318,
+      "strict_mean_s": 19.849829537862213,
+      "clearance_deferred_events": 0
+    },
+    "historical_geometry": {
+      "n": 400,
+      "physical": 303,
+      "strict": "not independently certified by this historical report"
+    },
+    "historical_region": {
+      "n": 400,
+      "physical": 297,
+      "strict": "not independently certified by this historical report"
+    },
+    "historical_focused": {
+      "n": 400,
+      "physical": 321,
+      "strict": "not independently certified by this historical report"
+    },
+    "historical_coupled": {
+      "n": 400,
+      "physical": 301,
+      "strict": "not independently certified by this historical report"
+    }
+  },
+  "source_byte_hashes_verified": true,
+  "compressed_parts_and_roundtrips_verified": true,
+  "frozen_plan_and_record_switches_verified": true,
+  "shared_400_case_order_verified": true,
+  "documents_local_links_checked": 62,
+  "exported_file_count": 368,
+  "maximum_file_bytes": 45000000,
+  "raw_frame_files_uploaded": false,
+  "manifest_sha256": "9a0855da23734895e0fd7a5b468df182ff81e2eedc68a894550eabd20cb5a560"
+}

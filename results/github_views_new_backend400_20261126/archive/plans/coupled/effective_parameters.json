@@ -1,0 +1,41 @@
+{
+  "policy": {
+    "rate": 4,
+    "window_size": 12
+  },
+  "vgn": {
+    "model": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/.local/ros_ws/src/vgn/assets/models/vgn_conv.pth",
+    "finger_depth": 0.05,
+    "qual_threshold": 0.9
+  },
+  "nbv_grasp": {
+    "max_views": 80,
+    "min_gain": 10,
+    "downsample": 10
+  },
+  "bt_sim": {
+    "gui": true,
+    "gripper_force": 10,
+    "scene": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/github_views_new_backend400_20261126/coupled/multi400_286_043_phillips_screwdriver.yaml"
+  },
+  "grasp_controller": {
+    "base_frame_id": "panda_link0",
+    "ee_grasp_offset": [
+      0.0,
+      0.0,
+      -0.383,
+      0.924,
+      0.0,
+      0.0,
+      0.065
+    ],
+    "control_rate": 30,
+    "linear_vel": 0.05,
+    "camera": {
+      "frame_id": "camera_depth_optical_frame",
+      "info_topic": "/camera/depth/camera_info",
+      "depth_topic": "/camera/depth/image_rect_raw",
+      "min_z_dist": 0.3
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "head": "da3dd2d52dbc5d7d4e3e8df86653031d63a6dcc4",
+  "source_stash": "9eb394ca3541d23144044fc67f9160513ab91924",
+  "changed": {
+    "src/active_grasp/author_execution.py": "c03d3daef5682a84e89be632efd6aad1536fec989d533db4ccf0d14a0ff13b6c",
+    "src/active_grasp/camera_safety.py": "13737ec767337c935993d4a4184846f98c0d6cd827d3f2f2973e470072c5f18e",
+    "src/active_grasp/candidate_screening.py": "8aef3407f1bd550633de38397476dbcb66bededebc429142c2a72aee9fda4ac8",
+    "src/active_grasp/feedback_controller.py": "ffacc031e0d906aeace4e12674be605457708f28ad6592e38c43e8e7878b6508",
+    "src/active_grasp/observed_motion_selection.py": "b75c4510e99d886ee17ea7647383cacaa99a4186b12a6d26bf4de7c9f4913b18",
+    "test/test_author_execution.py": "2e452d4bf0cd2be0b9375b0c79157d6a46665b758cf75e23067d18b9d3e22fb9",
+    "test/test_candidate_screening.py": "26aa681bba5f16828ee89214b1ee3dc71f594976b28f6a0c2db60dd0676c2ae8",
+    "tests/test_candidate_recovery.py": "fcfce7c9c44a5429ad3cfecadf47e68595696d17e3116639f4ee92f8be547efb",
+    "src/active_grasp/observed_obstacles.py": "17d1ae15e0cfb0acc41d2fbd4fbc352c1c7ec72a5080d0cee520f7e9ea797c57",
+    "test/test_observed_obstacles.py": "efe0cb614cdf7f81011f31d4a58a15be9717e6809ae3be3364ff5a0e35c5bb10"
+  },
+  "unchanged_view_files": [
+    "src/active_grasp/observation_action.py",
+    "src/active_grasp/part_controller.py",
+    "src/active_grasp/focused_contact.py",
+    "src/active_grasp/motion_cost.py",
+    "src/active_grasp/action_view.py",
+    "src/active_grasp/graspgen_policy.py",
+    "src/active_grasp/planned_camera.py",
+    "scripts/part_grasp/run_trials.py"
+  ],
+  "identical_to_previous_50": true
+}

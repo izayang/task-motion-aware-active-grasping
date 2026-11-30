@@ -1,0 +1,198 @@
+{
+  "checks": {
+    "primary_and_task": {
+      "physical": true,
+      "part_success": true,
+      "task_success": true,
+      "clean_task_success": true,
+      "rate": true,
+      "wilson95": true
+    },
+    "teammate_all_attempt": {
+      "task_s": true,
+      "median_task_s": true,
+      "search_time": true,
+      "grasp_time": true,
+      "observation_cm": true,
+      "moves": true,
+      "moveit_calls": true,
+      "order_s": true,
+      "view_frames": true,
+      "drop": true
+    },
+    "teammate_own_success": {
+      "mean_s": true,
+      "median_s": true,
+      "p90_s": true,
+      "observation_m": true,
+      "total_joint_rad": true,
+      "entered": true,
+      "post_entry_loss": true
+    },
+    "paired": {
+      "scene_matched_success_difference": true,
+      "common_physical_success_time": true,
+      "common_strict_task_success_time": true,
+      "common_success_motion": true,
+      "wins_losses_ties": true,
+      "paired_bootstrap95": true,
+      "failure_reason_differences": true
+    },
+    "subgroups": {
+      "object_id": true,
+      "part_label": true,
+      "band": true,
+      "obstacle_count": true
+    },
+    "previous_backend_and_demo": {
+      "stage_contacts": true,
+      "stage_motion": true,
+      "guard_route_checks": true,
+      "guard_route_rejections": true,
+      "guard_online_checks": true,
+      "guard_online_rejections": true,
+      "measured_guard_overhead_s": true,
+      "measured_sweep_overhead_s": true,
+      "preclosure_max_translation_mm": true,
+      "preclosure_max_rotation_deg": true,
+      "observation_max_translation_mm": true,
+      "observation_max_rotation_deg": true,
+      "target_occluder_preclosure_contact_frames": true,
+      "physical_audit": true,
+      "initial_coverage": true,
+      "final_coverage": true,
+      "coverage_gain": true,
+      "coverage_at_m": true,
+      "coverage_curve": true,
+      "maximum_depth_pose_alignment_s": true
+    },
+    "contacts": {
+      "all_cases": true,
+      "both_entered_execution": true,
+      "common_physical_success": true,
+      "stage_and_reached_stage_denominators": true,
+      "nonfinger_contacts": true,
+      "peak_normal_force_N": true,
+      "contact_seconds": true,
+      "max_penetration_mm": true,
+      "max_screen_translation_m": true,
+      "force_shares": true
+    },
+    "explanatory_raw": {
+      "depths": true,
+      "labels": true,
+      "poses": true,
+      "joints": true,
+      "epochs": true,
+      "intrinsic": true,
+      "candidate_and_contact_evidence": true,
+      "view_scores_and_chosen_pose": true,
+      "planned_paths": true,
+      "stopping_reason": true,
+      "recovery_feedback": true,
+      "execution_validation": true,
+      "physics_contact_points": true,
+      "physics_object_poses": true,
+      "physics_robot_joints": true
+    }
+  },
+  "evidence": {
+    "primary_and_task": {
+      "physical": "cases.json / summary.groups.*.outcomes",
+      "part_success": "cases.json / summary.groups.*.outcomes",
+      "task_success": "cases.json / summary.groups.*.outcomes",
+      "clean_task_success": "cases.json / summary.groups.*.outcomes",
+      "rate": "cases.json / summary.groups.*.outcomes",
+      "wilson95": "cases.json / summary.groups.*.outcomes"
+    },
+    "teammate_all_attempt": {
+      "task_s": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "median_task_s": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "search_time": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "grasp_time": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "observation_cm": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "moves": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "moveit_calls": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "order_s": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "view_frames": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90",
+      "drop": "summary.groups.*.teammate_all_attempt; all_attempt_distributions adds mean/median/P90"
+    },
+    "teammate_own_success": {
+      "mean_s": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "median_s": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "p90_s": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "observation_m": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "total_joint_rad": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "entered": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles",
+      "post_entry_loss": "summary.groups.*.teammate_physical_pickup_table; outcomes.*.own_success_distributions adds strict and motion quantiles"
+    },
+    "paired": {
+      "scene_matched_success_difference": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "common_physical_success_time": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "common_strict_task_success_time": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "common_success_motion": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "wins_losses_ties": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "paired_bootstrap95": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled",
+      "failure_reason_differences": "paired.json; 10 matched comparisons, 40000 teammate resamples, legacy counts explicitly labeled"
+    },
+    "subgroups": {
+      "object_id": "summary.subgroups.*; physical and strict_task tables for each subgroup",
+      "part_label": "summary.subgroups.*; physical and strict_task tables for each subgroup",
+      "band": "summary.subgroups.*; physical and strict_task tables for each subgroup",
+      "obstacle_count": "summary.subgroups.*; physical and strict_task tables for each subgroup"
+    },
+    "previous_backend_and_demo": {
+      "stage_contacts": "cases.json; legacy fields retained without silently dropping coverage",
+      "stage_motion": "cases.json; legacy fields retained without silently dropping coverage",
+      "guard_route_checks": "cases.json; legacy fields retained without silently dropping coverage",
+      "guard_route_rejections": "cases.json; legacy fields retained without silently dropping coverage",
+      "guard_online_checks": "cases.json; legacy fields retained without silently dropping coverage",
+      "guard_online_rejections": "cases.json; legacy fields retained without silently dropping coverage",
+      "measured_guard_overhead_s": "cases.json; legacy fields retained without silently dropping coverage",
+      "measured_sweep_overhead_s": "cases.json; legacy fields retained without silently dropping coverage",
+      "preclosure_max_translation_mm": "cases.json; legacy fields retained without silently dropping coverage",
+      "preclosure_max_rotation_deg": "cases.json; legacy fields retained without silently dropping coverage",
+      "observation_max_translation_mm": "cases.json; legacy fields retained without silently dropping coverage",
+      "observation_max_rotation_deg": "cases.json; legacy fields retained without silently dropping coverage",
+      "target_occluder_preclosure_contact_frames": "cases.json; legacy fields retained without silently dropping coverage",
+      "physical_audit": "cases.json; legacy fields retained without silently dropping coverage",
+      "initial_coverage": "cases.json; legacy fields retained without silently dropping coverage",
+      "final_coverage": "cases.json; legacy fields retained without silently dropping coverage",
+      "coverage_gain": "cases.json; legacy fields retained without silently dropping coverage",
+      "coverage_at_m": "cases.json; legacy fields retained without silently dropping coverage",
+      "coverage_curve": "cases.json; legacy fields retained without silently dropping coverage",
+      "maximum_depth_pose_alignment_s": "cases.json; legacy fields retained without silently dropping coverage"
+    },
+    "contacts": {
+      "all_cases": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "both_entered_execution": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "common_physical_success": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "stage_and_reached_stage_denominators": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "nonfinger_contacts": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "peak_normal_force_N": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "contact_seconds": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "max_penetration_mm": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "max_screen_translation_m": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added",
+      "force_shares": "contacts.json; cases stage_contacts and summary stage denominators; common_strict_task_success added"
+    },
+    "explanatory_raw": {
+      "depths": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "labels": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "poses": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "joints": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "epochs": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "intrinsic": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "candidate_and_contact_evidence": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "view_scores_and_chosen_pose": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "planned_paths": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "stopping_reason": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "recovery_feedback": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "execution_validation": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "physics_contact_points": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "physics_object_poses": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces",
+      "physics_robot_joints": "recording_inventory.json exact source paths/shapes; view_decisions.json; raw physics and part/backend traces"
+    }
+  },
+  "missing": [],
+  "primary_outcome": "task_success"
+}

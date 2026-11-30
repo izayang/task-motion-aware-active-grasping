@@ -1,0 +1,19 @@
+[
+  {
+    "method": "voi_current",
+    "case_id": 264,
+    "audit_step": 1177,
+    "recording_final_step": 1374,
+    "audit_snapshot_lift_m": 7.387360517291386e-05,
+    "audit_snapshot_physical": false,
+    "recording_tail_physical": true,
+    "discrepancy": true,
+    "post_audit_frames": 197,
+    "post_audit_wall_s": 3.2832446098327637,
+    "post_audit_phases": [
+      "finished"
+    ],
+    "outcome_source": "end-of-controller audit, independently matched physics frame",
+    "part_audit_source": "unchanged final 30 recorded frames; gated by registered physical outcome"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "voi_teammate": {
+    "attempts": 400,
+    "handed_to_executor": 367,
+    "actual_execution_entry": 367,
+    "arm_motion_start_event": 367,
+    "arm_motion_started": 367,
+    "strict_task_successes": 315,
+    "strict_failed_after_entry": 52,
+    "pickups": 317,
+    "failed_after_handoff": 50,
+    "failed_after_entry": 50,
+    "execution_entry_s": {
+      "n": 367,
+      "mean": 7.3161773142437845,
+      "median": 7.089998483657837,
+      "p90": 10.996244955062867,
+      "maximum": 24.018714427947998
+    }
+  },
+  "focused_teammate": {
+    "attempts": 400,
+    "handed_to_executor": 369,
+    "actual_execution_entry": 369,
+    "arm_motion_start_event": 369,
+    "arm_motion_started": 369,
+    "strict_task_successes": 323,
+    "strict_failed_after_entry": 46,
+    "pickups": 325,
+    "failed_after_handoff": 44,
+    "failed_after_entry": 44,
+    "execution_entry_s": {
+      "n": 369,
+      "mean": 7.485906655226296,
+      "median": 6.671668767929077,
+      "p90": 11.97677822113037,
+      "maximum": 22.83286690711975
+    }
+  },
+  "geometry_teammate": {
+    "attempts": 400,
+    "handed_to_executor": 366,
+    "actual_execution_entry": 366,
+    "arm_motion_start_event": 366,
+    "arm_motion_started": 366,
+    "strict_task_successes": 325,
+    "strict_failed_after_entry": 41,
+    "pickups": 327,
+    "failed_after_handoff": 39,
+    "failed_after_entry": 39,
+    "execution_entry_s": {
+      "n": 366,
+      "mean": 7.8008331926794,
+      "median": 7.051657319068909,
+      "p90": 13.096376061439514,
+      "maximum": 27.81804919242859
+    }
+  },
+  "region_teammate": {
+    "attempts": 400,
+    "handed_to_executor": 366,
+    "actual_execution_entry": 366,
+    "arm_motion_start_event": 366,
+    "arm_motion_started": 366,
+    "strict_task_successes": 316,
+    "strict_failed_after_entry": 50,
+    "pickups": 323,
+    "failed_after_handoff": 43,
+    "failed_after_entry": 43,
+    "execution_entry_s": {
+      "n": 366,
+      "mean": 7.365678946828582,
+      "median": 6.787327527999878,
+      "p90": 11.495787024497986,
+      "maximum": 18.938836812973022
+    }
+  },
+  "voi_current": {
+    "attempts": 400,
+    "handed_to_executor": 358,
+    "actual_execution_entry": 358,
+    "arm_motion_start_event": 358,
+    "arm_motion_started": 358,
+    "strict_task_successes": 314,
+    "strict_failed_after_entry": 44,
+    "pickups": 318,
+    "failed_after_handoff": 40,
+    "failed_after_entry": 40,
+    "execution_entry_s": {
+      "n": 358,
+      "mean": 9.876287670774833,
+      "median": 9.289487600326538,
+      "p90": 13.94796419143677,
+      "maximum": 27.697518587112427
+    }
+  }
+}

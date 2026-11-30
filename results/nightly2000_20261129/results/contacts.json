@@ -1,0 +1,1792 @@
+{
+  "voi_teammate__focused_teammate": {
+    "left": "voi_teammate",
+    "right": "focused_teammate",
+    "legacy_argument_names": {
+      "current": "voi_teammate",
+      "original": "focused_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.4775,
+          "current_minus_original": -0.0125,
+          "paired_bootstrap95": [
+            -0.0575,
+            0.0325
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.4775,
+          "current_minus_original": -0.0125,
+          "paired_bootstrap95": [
+            -0.0575,
+            0.03256249999999909
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.435,
+          "original_mean": 0.4575,
+          "current_minus_original": -0.0225,
+          "paired_bootstrap95": [
+            -0.0675,
+            0.0225
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.558541666666667,
+          "original_mean": 1.4931666666666665,
+          "current_minus_original": 0.06537500000000007,
+          "paired_bootstrap95": [
+            -0.16000833333333336,
+            0.28917083333333327
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 356,
+          "current_mean": 0.4943820224719101,
+          "original_mean": 0.5028089887640449,
+          "current_minus_original": -0.008426966292134831,
+          "paired_bootstrap95": [
+            -0.05056179775280899,
+            0.03651685393258427
+          ]
+        },
+        "execution_contact": {
+          "n": 356,
+          "current_mean": 0.4943820224719101,
+          "original_mean": 0.5028089887640449,
+          "current_minus_original": -0.008426966292134831,
+          "paired_bootstrap95": [
+            -0.05337078651685393,
+            0.033707865168539325
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 356,
+          "current_mean": 0.4606741573033708,
+          "original_mean": 0.4803370786516854,
+          "current_minus_original": -0.019662921348314606,
+          "paired_bootstrap95": [
+            -0.06460674157303371,
+            0.02247191011235955
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 356,
+          "current_mean": 1.663014981273408,
+          "original_mean": 1.565308988764045,
+          "current_minus_original": 0.09770599250936329,
+          "paired_bootstrap95": [
+            -0.12905196629213478,
+            0.32219803370786504
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 288,
+          "current_mean": 0.3958333333333333,
+          "original_mean": 0.4201388888888889,
+          "current_minus_original": -0.024305555555555556,
+          "paired_bootstrap95": [
+            -0.07291666666666667,
+            0.024305555555555556
+          ]
+        },
+        "execution_contact": {
+          "n": 288,
+          "current_mean": 0.3958333333333333,
+          "original_mean": 0.4201388888888889,
+          "current_minus_original": -0.024305555555555556,
+          "paired_bootstrap95": [
+            -0.07291666666666667,
+            0.024305555555555556
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 288,
+          "current_mean": 0.3576388888888889,
+          "original_mean": 0.3993055555555556,
+          "current_minus_original": -0.041666666666666664,
+          "paired_bootstrap95": [
+            -0.09027777777777778,
+            0.003472222222222222
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 288,
+          "current_mean": 1.3771412037037036,
+          "original_mean": 1.3465856481481482,
+          "current_minus_original": 0.030555555555555544,
+          "paired_bootstrap95": [
+            -0.18977575231481478,
+            0.25474681712962965
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 285,
+        "current_mean": 0.3929824561403509,
+        "original_mean": 0.42105263157894735,
+        "current_minus_original": -0.028070175438596492,
+        "paired_bootstrap95": [
+          -0.07719298245614035,
+          0.017543859649122806
+        ]
+      },
+      "execution_contact": {
+        "n": 285,
+        "current_mean": 0.3929824561403509,
+        "original_mean": 0.42105263157894735,
+        "current_minus_original": -0.028070175438596492,
+        "paired_bootstrap95": [
+          -0.07719298245614035,
+          0.017543859649122806
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 285,
+        "current_mean": 0.35789473684210527,
+        "original_mean": 0.4,
+        "current_minus_original": -0.042105263157894736,
+        "paired_bootstrap95": [
+          -0.08771929824561403,
+          0.0035087719298245615
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 285,
+        "current_mean": 1.3711695906432748,
+        "original_mean": 1.3423391812865497,
+        "current_minus_original": 0.02883040935672514,
+        "paired_bootstrap95": [
+          -0.19012426900584795,
+          0.25094005847953216
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "voi_teammate__geometry_teammate": {
+    "left": "voi_teammate",
+    "right": "geometry_teammate",
+    "legacy_argument_names": {
+      "current": "voi_teammate",
+      "original": "geometry_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.4975,
+          "current_minus_original": -0.0325,
+          "paired_bootstrap95": [
+            -0.075,
+            0.01
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.4975,
+          "current_minus_original": -0.0325,
+          "paired_bootstrap95": [
+            -0.075,
+            0.0125
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.435,
+          "original_mean": 0.47,
+          "current_minus_original": -0.035,
+          "paired_bootstrap95": [
+            -0.0775,
+            0.0075
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.558541666666667,
+          "original_mean": 1.4488333333333332,
+          "current_minus_original": 0.10970833333333331,
+          "paired_bootstrap95": [
+            -0.12038541666666668,
+            0.3354281249999998
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 353,
+          "current_mean": 0.49291784702549574,
+          "original_mean": 0.5382436260623229,
+          "current_minus_original": -0.0453257790368272,
+          "paired_bootstrap95": [
+            -0.08781869688385269,
+            -0.0028328611898017
+          ]
+        },
+        "execution_contact": {
+          "n": 353,
+          "current_mean": 0.49291784702549574,
+          "original_mean": 0.5382436260623229,
+          "current_minus_original": -0.0453257790368272,
+          "paired_bootstrap95": [
+            -0.08781869688385269,
+            -0.0028328611898017
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 353,
+          "current_mean": 0.45892351274787535,
+          "original_mean": 0.509915014164306,
+          "current_minus_original": -0.05099150141643059,
+          "paired_bootstrap95": [
+            -0.09348441926345609,
+            -0.0084985835694051
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 353,
+          "current_mean": 1.6081680830972618,
+          "original_mean": 1.5475448536355052,
+          "current_minus_original": 0.06062322946175632,
+          "paired_bootstrap95": [
+            -0.16388220018885744,
+            0.2903257790368271
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 288,
+          "current_mean": 0.4027777777777778,
+          "original_mean": 0.4548611111111111,
+          "current_minus_original": -0.052083333333333336,
+          "paired_bootstrap95": [
+            -0.10069444444444445,
+            -0.006944444444444444
+          ]
+        },
+        "execution_contact": {
+          "n": 288,
+          "current_mean": 0.4027777777777778,
+          "original_mean": 0.4548611111111111,
+          "current_minus_original": -0.052083333333333336,
+          "paired_bootstrap95": [
+            -0.10069444444444445,
+            -0.003472222222222222
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 288,
+          "current_mean": 0.375,
+          "original_mean": 0.4375,
+          "current_minus_original": -0.0625,
+          "paired_bootstrap95": [
+            -0.10772569444444442,
+            -0.017361111111111112
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 288,
+          "current_mean": 1.4131365740740742,
+          "original_mean": 1.3600694444444443,
+          "current_minus_original": 0.053067129629629575,
+          "paired_bootstrap95": [
+            -0.17129629629629628,
+            0.27801359953703697
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 286,
+        "current_mean": 0.4020979020979021,
+        "original_mean": 0.45454545454545453,
+        "current_minus_original": -0.05244755244755245,
+        "paired_bootstrap95": [
+          -0.10139860139860139,
+          -0.0034965034965034965
+        ]
+      },
+      "execution_contact": {
+        "n": 286,
+        "current_mean": 0.4020979020979021,
+        "original_mean": 0.45454545454545453,
+        "current_minus_original": -0.05244755244755245,
+        "paired_bootstrap95": [
+          -0.10139860139860139,
+          -0.0034965034965034965
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 286,
+        "current_mean": 0.3741258741258741,
+        "original_mean": 0.4370629370629371,
+        "current_minus_original": -0.06293706293706294,
+        "paired_bootstrap95": [
+          -0.10839160839160839,
+          -0.017482517482517484
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 286,
+        "current_mean": 1.4031468531468532,
+        "original_mean": 1.3504079254079255,
+        "current_minus_original": 0.052738927738927736,
+        "paired_bootstrap95": [
+          -0.16865821678321677,
+          0.2849796037296035
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "voi_teammate__region_teammate": {
+    "left": "voi_teammate",
+    "right": "region_teammate",
+    "legacy_argument_names": {
+      "current": "voi_teammate",
+      "original": "region_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.47,
+          "current_minus_original": -0.005,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0375
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.47,
+          "current_minus_original": -0.005,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.04
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.435,
+          "original_mean": 0.4525,
+          "current_minus_original": -0.0175,
+          "paired_bootstrap95": [
+            -0.06,
+            0.025
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.558541666666667,
+          "original_mean": 1.2833750000000002,
+          "current_minus_original": 0.27516666666666667,
+          "paired_bootstrap95": [
+            0.04753958333333333,
+            0.5013416666666665
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 354,
+          "current_mean": 0.4943502824858757,
+          "original_mean": 0.5,
+          "current_minus_original": -0.005649717514124294,
+          "paired_bootstrap95": [
+            -0.0480225988700565,
+            0.03672316384180791
+          ]
+        },
+        "execution_contact": {
+          "n": 354,
+          "current_mean": 0.4943502824858757,
+          "original_mean": 0.5,
+          "current_minus_original": -0.005649717514124294,
+          "paired_bootstrap95": [
+            -0.0480225988700565,
+            0.03672316384180791
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 354,
+          "current_mean": 0.4604519774011299,
+          "original_mean": 0.480225988700565,
+          "current_minus_original": -0.01977401129943503,
+          "paired_bootstrap95": [
+            -0.059322033898305086,
+            0.01977401129943503
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 354,
+          "current_mean": 1.6160546139359697,
+          "original_mean": 1.341290018832392,
+          "current_minus_original": 0.27476459510357815,
+          "paired_bootstrap95": [
+            0.06707156308851223,
+            0.49727048022598863
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 282,
+          "current_mean": 0.3900709219858156,
+          "original_mean": 0.4078014184397163,
+          "current_minus_original": -0.01773049645390071,
+          "paired_bootstrap95": [
+            -0.06382978723404255,
+            0.028368794326241134
+          ]
+        },
+        "execution_contact": {
+          "n": 282,
+          "current_mean": 0.3900709219858156,
+          "original_mean": 0.4078014184397163,
+          "current_minus_original": -0.01773049645390071,
+          "paired_bootstrap95": [
+            -0.06382978723404255,
+            0.028368794326241134
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 282,
+          "current_mean": 0.35815602836879434,
+          "original_mean": 0.38652482269503546,
+          "current_minus_original": -0.028368794326241134,
+          "paired_bootstrap95": [
+            -0.07092198581560284,
+            0.014184397163120567
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 282,
+          "current_mean": 1.3630614657210403,
+          "original_mean": 1.0959810874704492,
+          "current_minus_original": 0.267080378250591,
+          "paired_bootstrap95": [
+            0.06742760047281324,
+            0.4711111111111109
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 275,
+        "current_mean": 0.38181818181818183,
+        "original_mean": 0.4036363636363636,
+        "current_minus_original": -0.02181818181818182,
+        "paired_bootstrap95": [
+          -0.06909090909090909,
+          0.025454545454545455
+        ]
+      },
+      "execution_contact": {
+        "n": 275,
+        "current_mean": 0.38181818181818183,
+        "original_mean": 0.4036363636363636,
+        "current_minus_original": -0.02181818181818182,
+        "paired_bootstrap95": [
+          -0.06909090909090909,
+          0.02181818181818182
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 275,
+        "current_mean": 0.3490909090909091,
+        "original_mean": 0.38181818181818183,
+        "current_minus_original": -0.03272727272727273,
+        "paired_bootstrap95": [
+          -0.07636363636363637,
+          0.01090909090909091
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 275,
+        "current_mean": 1.322969696969697,
+        "original_mean": 1.0476363636363637,
+        "current_minus_original": 0.2753333333333333,
+        "paired_bootstrap95": [
+          0.07320454545454544,
+          0.48479242424242414
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "voi_teammate__voi_current": {
+    "left": "voi_teammate",
+    "right": "voi_current",
+    "legacy_argument_names": {
+      "current": "voi_teammate",
+      "original": "voi_current"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.0725,
+          "paired_bootstrap95": [
+            -0.12,
+            -0.0225
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.465,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.0725,
+          "paired_bootstrap95": [
+            -0.12,
+            -0.025
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.435,
+          "original_mean": 0.5025,
+          "current_minus_original": -0.0675,
+          "paired_bootstrap95": [
+            -0.1175,
+            -0.02
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.558541666666667,
+          "original_mean": 1.4935416666666665,
+          "current_minus_original": 0.06499999999999999,
+          "paired_bootstrap95": [
+            -0.13837708333333334,
+            0.280459375
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 347,
+          "current_mean": 0.48703170028818443,
+          "original_mean": 0.590778097982709,
+          "current_minus_original": -0.1037463976945245,
+          "paired_bootstrap95": [
+            -0.15273775216138327,
+            -0.05763688760806916
+          ]
+        },
+        "execution_contact": {
+          "n": 347,
+          "current_mean": 0.48703170028818443,
+          "original_mean": 0.590778097982709,
+          "current_minus_original": -0.1037463976945245,
+          "paired_bootstrap95": [
+            -0.15273775216138327,
+            -0.05475504322766571
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 347,
+          "current_mean": 0.45244956772334294,
+          "original_mean": 0.553314121037464,
+          "current_minus_original": -0.10086455331412104,
+          "paired_bootstrap95": [
+            -0.14985590778097982,
+            -0.05187319884726225
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 347,
+          "current_mean": 1.6139769452449566,
+          "original_mean": 1.6183957732949088,
+          "current_minus_original": -0.004418828049951964,
+          "paired_bootstrap95": [
+            -0.20414625360230546,
+            0.19597142170989423
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 281,
+          "current_mean": 0.3914590747330961,
+          "original_mean": 0.5266903914590747,
+          "current_minus_original": -0.13523131672597866,
+          "paired_bootstrap95": [
+            -0.18861209964412812,
+            -0.08185053380782918
+          ]
+        },
+        "execution_contact": {
+          "n": 281,
+          "current_mean": 0.3914590747330961,
+          "original_mean": 0.5266903914590747,
+          "current_minus_original": -0.13523131672597866,
+          "paired_bootstrap95": [
+            -0.18861209964412812,
+            -0.08185053380782918
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 281,
+          "current_mean": 0.35587188612099646,
+          "original_mean": 0.498220640569395,
+          "current_minus_original": -0.1423487544483986,
+          "paired_bootstrap95": [
+            -0.19572953736654805,
+            -0.08896797153024912
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 281,
+          "current_mean": 1.3456109134045078,
+          "original_mean": 1.545729537366548,
+          "current_minus_original": -0.20011862396204036,
+          "paired_bootstrap95": [
+            -0.40890124555160134,
+            0.0073072360616842896
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 278,
+        "current_mean": 0.38848920863309355,
+        "original_mean": 0.5287769784172662,
+        "current_minus_original": -0.14028776978417265,
+        "paired_bootstrap95": [
+          -0.19784172661870503,
+          -0.08633093525179857
+        ]
+      },
+      "execution_contact": {
+        "n": 278,
+        "current_mean": 0.38848920863309355,
+        "original_mean": 0.5287769784172662,
+        "current_minus_original": -0.14028776978417265,
+        "paired_bootstrap95": [
+          -0.19424460431654678,
+          -0.08633093525179857
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 278,
+        "current_mean": 0.35251798561151076,
+        "original_mean": 0.5,
+        "current_minus_original": -0.1474820143884892,
+        "paired_bootstrap95": [
+          -0.19784172661870503,
+          -0.09712230215827339
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 278,
+        "current_mean": 1.3367505995203837,
+        "original_mean": 1.5418465227817746,
+        "current_minus_original": -0.20509592326139092,
+        "paired_bootstrap95": [
+          -0.4166966426858513,
+          0.009475419664268535
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "focused_teammate__geometry_teammate": {
+    "left": "focused_teammate",
+    "right": "geometry_teammate",
+    "legacy_argument_names": {
+      "current": "focused_teammate",
+      "original": "geometry_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.4975,
+          "current_minus_original": -0.02,
+          "paired_bootstrap95": [
+            -0.0625,
+            0.02
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.4975,
+          "current_minus_original": -0.02,
+          "paired_bootstrap95": [
+            -0.0625,
+            0.02
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.4575,
+          "original_mean": 0.47,
+          "current_minus_original": -0.0125,
+          "paired_bootstrap95": [
+            -0.055,
+            0.03
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.4931666666666665,
+          "original_mean": 1.4488333333333332,
+          "current_minus_original": 0.044333333333333357,
+          "paired_bootstrap95": [
+            -0.17188124999999999,
+            0.2595427083333333
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 355,
+          "current_mean": 0.5070422535211268,
+          "original_mean": 0.5352112676056338,
+          "current_minus_original": -0.028169014084507043,
+          "paired_bootstrap95": [
+            -0.0676056338028169,
+            0.014084507042253521
+          ]
+        },
+        "execution_contact": {
+          "n": 355,
+          "current_mean": 0.5070422535211268,
+          "original_mean": 0.5352112676056338,
+          "current_minus_original": -0.028169014084507043,
+          "paired_bootstrap95": [
+            -0.07042253521126761,
+            0.014084507042253521
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 355,
+          "current_mean": 0.48732394366197185,
+          "original_mean": 0.5070422535211268,
+          "current_minus_original": -0.01971830985915493,
+          "paired_bootstrap95": [
+            -0.061971830985915494,
+            0.022535211267605635
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 355,
+          "current_mean": 1.582582159624413,
+          "original_mean": 1.5448826291079814,
+          "current_minus_original": 0.03769953051643193,
+          "paired_bootstrap95": [
+            -0.1821701877934272,
+            0.2595809859154929
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 290,
+          "current_mean": 0.4241379310344828,
+          "original_mean": 0.44482758620689655,
+          "current_minus_original": -0.020689655172413793,
+          "paired_bootstrap95": [
+            -0.06551724137931035,
+            0.02413793103448276
+          ]
+        },
+        "execution_contact": {
+          "n": 290,
+          "current_mean": 0.4241379310344828,
+          "original_mean": 0.44482758620689655,
+          "current_minus_original": -0.020689655172413793,
+          "paired_bootstrap95": [
+            -0.06896551724137931,
+            0.02413793103448276
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 290,
+          "current_mean": 0.4103448275862069,
+          "original_mean": 0.42758620689655175,
+          "current_minus_original": -0.017241379310344827,
+          "paired_bootstrap95": [
+            -0.06551724137931035,
+            0.03103448275862069
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 290,
+          "current_mean": 1.3802298850574712,
+          "original_mean": 1.329367816091954,
+          "current_minus_original": 0.05086206896551722,
+          "paired_bootstrap95": [
+            -0.16977586206896553,
+            0.26930028735632117
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 288,
+        "current_mean": 0.4270833333333333,
+        "original_mean": 0.4444444444444444,
+        "current_minus_original": -0.017361111111111112,
+        "paired_bootstrap95": [
+          -0.0625,
+          0.02786458333333207
+        ]
+      },
+      "execution_contact": {
+        "n": 288,
+        "current_mean": 0.4270833333333333,
+        "original_mean": 0.4444444444444444,
+        "current_minus_original": -0.017361111111111112,
+        "paired_bootstrap95": [
+          -0.0625,
+          0.027777777777777776
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 288,
+        "current_mean": 0.4131944444444444,
+        "original_mean": 0.4270833333333333,
+        "current_minus_original": -0.013888888888888888,
+        "paired_bootstrap95": [
+          -0.0625,
+          0.034722222222222224
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 288,
+        "current_mean": 1.3898148148148148,
+        "original_mean": 1.3293981481481483,
+        "current_minus_original": 0.060416666666666646,
+        "paired_bootstrap95": [
+          -0.16285734953703707,
+          0.27211082175925927
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "focused_teammate__region_teammate": {
+    "left": "focused_teammate",
+    "right": "region_teammate",
+    "legacy_argument_names": {
+      "current": "focused_teammate",
+      "original": "region_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.47,
+          "current_minus_original": 0.0075,
+          "paired_bootstrap95": [
+            -0.03506249999999998,
+            0.05
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.47,
+          "current_minus_original": 0.0075,
+          "paired_bootstrap95": [
+            -0.035,
+            0.05
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.4575,
+          "original_mean": 0.4525,
+          "current_minus_original": 0.005,
+          "paired_bootstrap95": [
+            -0.0375,
+            0.05
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.4931666666666665,
+          "original_mean": 1.2833750000000002,
+          "current_minus_original": 0.20979166666666668,
+          "paired_bootstrap95": [
+            0.005532291666666683,
+            0.41106041666666643
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 356,
+          "current_mean": 0.5056179775280899,
+          "original_mean": 0.5056179775280899,
+          "current_minus_original": 0.0,
+          "paired_bootstrap95": [
+            -0.042134831460674156,
+            0.042134831460674156
+          ]
+        },
+        "execution_contact": {
+          "n": 356,
+          "current_mean": 0.5056179775280899,
+          "original_mean": 0.5056179775280899,
+          "current_minus_original": 0.0,
+          "paired_bootstrap95": [
+            -0.042134831460674156,
+            0.042134831460674156
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 356,
+          "current_mean": 0.48314606741573035,
+          "original_mean": 0.4859550561797753,
+          "current_minus_original": -0.0028089887640449437,
+          "paired_bootstrap95": [
+            -0.0449438202247191,
+            0.03932584269662921
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 356,
+          "current_mean": 1.5948501872659175,
+          "original_mean": 1.3816011235955057,
+          "current_minus_original": 0.21324906367041196,
+          "paired_bootstrap95": [
+            -0.00016385767790261333,
+            0.43235369850187255
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 293,
+          "current_mean": 0.4300341296928328,
+          "original_mean": 0.42662116040955633,
+          "current_minus_original": 0.0034129692832764505,
+          "paired_bootstrap95": [
+            -0.04436860068259386,
+            0.04778156996587031
+          ]
+        },
+        "execution_contact": {
+          "n": 293,
+          "current_mean": 0.4300341296928328,
+          "original_mean": 0.42662116040955633,
+          "current_minus_original": 0.0034129692832764505,
+          "paired_bootstrap95": [
+            -0.04436860068259386,
+            0.051194539249146756
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 293,
+          "current_mean": 0.4129692832764505,
+          "original_mean": 0.4061433447098976,
+          "current_minus_original": 0.006825938566552901,
+          "paired_bootstrap95": [
+            -0.040955631399317405,
+            0.05460750853242321
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 293,
+          "current_mean": 1.4891922639362913,
+          "original_mean": 1.1505119453924915,
+          "current_minus_original": 0.33868031854379976,
+          "paired_bootstrap95": [
+            0.11448378839590442,
+            0.5514234926052332
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 289,
+        "current_mean": 0.4290657439446367,
+        "original_mean": 0.42560553633217996,
+        "current_minus_original": 0.0034602076124567475,
+        "paired_bootstrap95": [
+          -0.04152249134948097,
+          0.04844290657439446
+        ]
+      },
+      "execution_contact": {
+        "n": 289,
+        "current_mean": 0.4290657439446367,
+        "original_mean": 0.42560553633217996,
+        "current_minus_original": 0.0034602076124567475,
+        "paired_bootstrap95": [
+          -0.04152249134948097,
+          0.05190311418685121
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 289,
+        "current_mean": 0.4117647058823529,
+        "original_mean": 0.40484429065743943,
+        "current_minus_original": 0.006920415224913495,
+        "paired_bootstrap95": [
+          -0.03806228373702422,
+          0.05536332179930796
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 289,
+        "current_mean": 1.476470588235294,
+        "original_mean": 1.1240484429065745,
+        "current_minus_original": 0.35242214532871974,
+        "paired_bootstrap95": [
+          0.1499423298731257,
+          0.5669679930795846
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "focused_teammate__voi_current": {
+    "left": "focused_teammate",
+    "right": "voi_current",
+    "legacy_argument_names": {
+      "current": "focused_teammate",
+      "original": "voi_current"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.06,
+          "paired_bootstrap95": [
+            -0.11,
+            -0.01
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.4775,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.06,
+          "paired_bootstrap95": [
+            -0.1125,
+            -0.01
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.4575,
+          "original_mean": 0.5025,
+          "current_minus_original": -0.045,
+          "paired_bootstrap95": [
+            -0.0975,
+            0.0075
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.4931666666666665,
+          "original_mean": 1.4935416666666665,
+          "current_minus_original": -0.00037499999999998754,
+          "paired_bootstrap95": [
+            -0.23021458333333333,
+            0.22847291666666644
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 347,
+          "current_mean": 0.4899135446685879,
+          "original_mean": 0.5936599423631124,
+          "current_minus_original": -0.1037463976945245,
+          "paired_bootstrap95": [
+            -0.15273775216138327,
+            -0.05475504322766571
+          ]
+        },
+        "execution_contact": {
+          "n": 347,
+          "current_mean": 0.4899135446685879,
+          "original_mean": 0.5936599423631124,
+          "current_minus_original": -0.1037463976945245,
+          "paired_bootstrap95": [
+            -0.15561959654178675,
+            -0.05475504322766571
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 347,
+          "current_mean": 0.4697406340057637,
+          "original_mean": 0.553314121037464,
+          "current_minus_original": -0.08357348703170028,
+          "paired_bootstrap95": [
+            -0.13544668587896252,
+            -0.03170028818443804
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 347,
+          "current_mean": 1.5206051873198847,
+          "original_mean": 1.6250240153698363,
+          "current_minus_original": -0.10441882804995198,
+          "paired_bootstrap95": [
+            -0.33425552353506244,
+            0.12536263208453408
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 286,
+          "current_mean": 0.4090909090909091,
+          "original_mean": 0.5209790209790209,
+          "current_minus_original": -0.11188811188811189,
+          "paired_bootstrap95": [
+            -0.16783216783216784,
+            -0.05244755244755245
+          ]
+        },
+        "execution_contact": {
+          "n": 286,
+          "current_mean": 0.4090909090909091,
+          "original_mean": 0.5209790209790209,
+          "current_minus_original": -0.11188811188811189,
+          "paired_bootstrap95": [
+            -0.16783216783216784,
+            -0.055944055944055944
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 286,
+          "current_mean": 0.3951048951048951,
+          "original_mean": 0.493006993006993,
+          "current_minus_original": -0.0979020979020979,
+          "paired_bootstrap95": [
+            -0.15384615384615385,
+            -0.04195804195804196
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 286,
+          "current_mean": 1.340151515151515,
+          "original_mean": 1.446037296037296,
+          "current_minus_original": -0.10588578088578089,
+          "paired_bootstrap95": [
+            -0.3443779137529137,
+            0.1413184731934732
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 283,
+        "current_mean": 0.4098939929328622,
+        "original_mean": 0.519434628975265,
+        "current_minus_original": -0.10954063604240283,
+        "paired_bootstrap95": [
+          -0.1696113074204947,
+          -0.053003533568904596
+        ]
+      },
+      "execution_contact": {
+        "n": 283,
+        "current_mean": 0.4098939929328622,
+        "original_mean": 0.519434628975265,
+        "current_minus_original": -0.10954063604240283,
+        "paired_bootstrap95": [
+          -0.16607773851590105,
+          -0.053003533568904596
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 283,
+        "current_mean": 0.3957597173144876,
+        "original_mean": 0.4911660777385159,
+        "current_minus_original": -0.09540636042402827,
+        "paired_bootstrap95": [
+          -0.1519434628975265,
+          -0.038869257950530034
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 283,
+        "current_mean": 1.3408127208480565,
+        "original_mean": 1.4221436984687867,
+        "current_minus_original": -0.08133097762073027,
+        "paired_bootstrap95": [
+          -0.3248041813898704,
+          0.16162102473498205
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "geometry_teammate__region_teammate": {
+    "left": "geometry_teammate",
+    "right": "region_teammate",
+    "legacy_argument_names": {
+      "current": "geometry_teammate",
+      "original": "region_teammate"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.4975,
+          "original_mean": 0.47,
+          "current_minus_original": 0.0275,
+          "paired_bootstrap95": [
+            -0.015,
+            0.0725
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.4975,
+          "original_mean": 0.47,
+          "current_minus_original": 0.0275,
+          "paired_bootstrap95": [
+            -0.015,
+            0.0725
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.47,
+          "original_mean": 0.4525,
+          "current_minus_original": 0.0175,
+          "paired_bootstrap95": [
+            -0.025,
+            0.06
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.4488333333333332,
+          "original_mean": 1.2833750000000002,
+          "current_minus_original": 0.16545833333333332,
+          "paired_bootstrap95": [
+            -0.040366666666666655,
+            0.36843124999999977
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 357,
+          "current_mean": 0.5350140056022409,
+          "original_mean": 0.5014005602240896,
+          "current_minus_original": 0.03361344537815126,
+          "paired_bootstrap95": [
+            -0.011204481792717087,
+            0.0784313725490196
+          ]
+        },
+        "execution_contact": {
+          "n": 357,
+          "current_mean": 0.5350140056022409,
+          "original_mean": 0.5014005602240896,
+          "current_minus_original": 0.03361344537815126,
+          "paired_bootstrap95": [
+            -0.011204481792717087,
+            0.07563025210084033
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 357,
+          "current_mean": 0.5070028011204482,
+          "original_mean": 0.48179271708683474,
+          "current_minus_original": 0.025210084033613446,
+          "paired_bootstrap95": [
+            -0.01680672268907563,
+            0.0700280112044818
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 357,
+          "current_mean": 1.5277310924369747,
+          "original_mean": 1.3446311858076565,
+          "current_minus_original": 0.1830999066293184,
+          "paired_bootstrap95": [
+            -0.015340802987861814,
+            0.39379084967320255
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 292,
+          "current_mean": 0.4554794520547945,
+          "original_mean": 0.4417808219178082,
+          "current_minus_original": 0.0136986301369863,
+          "paired_bootstrap95": [
+            -0.03424657534246575,
+            0.06164383561643835
+          ]
+        },
+        "execution_contact": {
+          "n": 292,
+          "current_mean": 0.4554794520547945,
+          "original_mean": 0.4417808219178082,
+          "current_minus_original": 0.0136986301369863,
+          "paired_bootstrap95": [
+            -0.03424657534246575,
+            0.06164383561643835
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 292,
+          "current_mean": 0.4383561643835616,
+          "original_mean": 0.4246575342465753,
+          "current_minus_original": 0.0136986301369863,
+          "paired_bootstrap95": [
+            -0.03424657534246575,
+            0.06164383561643835
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 292,
+          "current_mean": 1.3379566210045664,
+          "original_mean": 1.2235730593607306,
+          "current_minus_original": 0.11438356164383563,
+          "paired_bootstrap95": [
+            -0.09948915525114152,
+            0.3280836187214612
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 286,
+        "current_mean": 0.45104895104895104,
+        "original_mean": 0.4405594405594406,
+        "current_minus_original": 0.01048951048951049,
+        "paired_bootstrap95": [
+          -0.035052447552447526,
+          0.05944055944055944
+        ]
+      },
+      "execution_contact": {
+        "n": 286,
+        "current_mean": 0.45104895104895104,
+        "original_mean": 0.4405594405594406,
+        "current_minus_original": 0.01048951048951049,
+        "paired_bootstrap95": [
+          -0.038461538461538464,
+          0.05944055944055944
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 286,
+        "current_mean": 0.43356643356643354,
+        "original_mean": 0.4230769230769231,
+        "current_minus_original": 0.01048951048951049,
+        "paired_bootstrap95": [
+          -0.038461538461538464,
+          0.05944055944055944
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 286,
+        "current_mean": 1.3130536130536132,
+        "original_mean": 1.1891608391608393,
+        "current_minus_original": 0.12389277389277391,
+        "paired_bootstrap95": [
+          -0.09557546620046621,
+          0.34126019813519815
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "geometry_teammate__voi_current": {
+    "left": "geometry_teammate",
+    "right": "voi_current",
+    "legacy_argument_names": {
+      "current": "geometry_teammate",
+      "original": "voi_current"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.4975,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.04,
+          "paired_bootstrap95": [
+            -0.0925,
+            0.015
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.4975,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.04,
+          "paired_bootstrap95": [
+            -0.0925,
+            0.015
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.47,
+          "original_mean": 0.5025,
+          "current_minus_original": -0.0325,
+          "paired_bootstrap95": [
+            -0.0875,
+            0.0225
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.4488333333333332,
+          "original_mean": 1.4935416666666665,
+          "current_minus_original": -0.04470833333333335,
+          "paired_bootstrap95": [
+            -0.2795833333333333,
+            0.193023958333333
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 342,
+          "current_mean": 0.52046783625731,
+          "original_mean": 0.5847953216374269,
+          "current_minus_original": -0.06432748538011696,
+          "paired_bootstrap95": [
+            -0.11695906432748537,
+            -0.011695906432748537
+          ]
+        },
+        "execution_contact": {
+          "n": 342,
+          "current_mean": 0.52046783625731,
+          "original_mean": 0.5847953216374269,
+          "current_minus_original": -0.06432748538011696,
+          "paired_bootstrap95": [
+            -0.11695906432748537,
+            -0.011695906432748537
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 342,
+          "current_mean": 0.49122807017543857,
+          "original_mean": 0.543859649122807,
+          "current_minus_original": -0.05263157894736842,
+          "paired_bootstrap95": [
+            -0.10818713450292397,
+            0.0
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 342,
+          "current_mean": 1.5176413255360623,
+          "original_mean": 1.5980506822612084,
+          "current_minus_original": -0.08040935672514621,
+          "paired_bootstrap95": [
+            -0.32276072124756333,
+            0.1602363547758284
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 283,
+          "current_mean": 0.4416961130742049,
+          "original_mean": 0.5265017667844523,
+          "current_minus_original": -0.08480565371024736,
+          "paired_bootstrap95": [
+            -0.14487632508833923,
+            -0.024734982332155476
+          ]
+        },
+        "execution_contact": {
+          "n": 283,
+          "current_mean": 0.4416961130742049,
+          "original_mean": 0.5265017667844523,
+          "current_minus_original": -0.08480565371024736,
+          "paired_bootstrap95": [
+            -0.14487632508833923,
+            -0.024734982332155476
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 283,
+          "current_mean": 0.4275618374558304,
+          "original_mean": 0.5017667844522968,
+          "current_minus_original": -0.07420494699646643,
+          "paired_bootstrap95": [
+            -0.13427561837455831,
+            -0.014134275618374558
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 283,
+          "current_mean": 1.3248527679623086,
+          "original_mean": 1.4555948174322733,
+          "current_minus_original": -0.13074204946996468,
+          "paired_bootstrap95": [
+            -0.3815709658421672,
+            0.12185659599528846
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 280,
+        "current_mean": 0.4392857142857143,
+        "original_mean": 0.5321428571428571,
+        "current_minus_original": -0.09285714285714286,
+        "paired_bootstrap95": [
+          -0.15357142857142858,
+          -0.02857142857142857
+        ]
+      },
+      "execution_contact": {
+        "n": 280,
+        "current_mean": 0.4392857142857143,
+        "original_mean": 0.5321428571428571,
+        "current_minus_original": -0.09285714285714286,
+        "paired_bootstrap95": [
+          -0.15357142857142858,
+          -0.03571428571428571
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 280,
+        "current_mean": 0.425,
+        "original_mean": 0.5071428571428571,
+        "current_minus_original": -0.08214285714285714,
+        "paired_bootstrap95": [
+          -0.14285714285714285,
+          -0.02142857142857143
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 280,
+        "current_mean": 1.3152976190476189,
+        "original_mean": 1.4711904761904764,
+        "current_minus_original": -0.15589285714285714,
+        "paired_bootstrap95": [
+          -0.4019151785714286,
+          0.10013392857142837
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  },
+  "region_teammate__voi_current": {
+    "left": "region_teammate",
+    "right": "voi_current",
+    "legacy_argument_names": {
+      "current": "region_teammate",
+      "original": "voi_current"
+    },
+    "cohorts": {
+      "all_cases": {
+        "any_contact": {
+          "n": 400,
+          "current_mean": 0.47,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.0675,
+          "paired_bootstrap95": [
+            -0.12,
+            -0.01743750000000091
+          ]
+        },
+        "execution_contact": {
+          "n": 400,
+          "current_mean": 0.47,
+          "original_mean": 0.5375,
+          "current_minus_original": -0.0675,
+          "paired_bootstrap95": [
+            -0.1175,
+            -0.0175
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 400,
+          "current_mean": 0.4525,
+          "original_mean": 0.5025,
+          "current_minus_original": -0.05,
+          "paired_bootstrap95": [
+            -0.1025,
+            0.0
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 400,
+          "current_mean": 1.2833750000000002,
+          "original_mean": 1.4935416666666665,
+          "current_minus_original": -0.21016666666666667,
+          "paired_bootstrap95": [
+            -0.42616770833333334,
+            0.0088489583333331
+          ]
+        }
+      },
+      "both_entered": {
+        "any_contact": {
+          "n": 345,
+          "current_mean": 0.4956521739130435,
+          "original_mean": 0.5884057971014492,
+          "current_minus_original": -0.0927536231884058,
+          "paired_bootstrap95": [
+            -0.14492753623188406,
+            -0.04057971014492753
+          ]
+        },
+        "execution_contact": {
+          "n": 345,
+          "current_mean": 0.4956521739130435,
+          "original_mean": 0.5884057971014492,
+          "current_minus_original": -0.0927536231884058,
+          "paired_bootstrap95": [
+            -0.14492753623188406,
+            -0.043478260869565216
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 345,
+          "current_mean": 0.4753623188405797,
+          "original_mean": 0.5507246376811594,
+          "current_minus_original": -0.07536231884057971,
+          "paired_bootstrap95": [
+            -0.12753623188405797,
+            -0.02318840579710145
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 345,
+          "current_mean": 1.3411594202898551,
+          "original_mean": 1.6169082125603866,
+          "current_minus_original": -0.2757487922705314,
+          "paired_bootstrap95": [
+            -0.4916256038647343,
+            -0.050136473429951804
+          ]
+        }
+      },
+      "common_success": {
+        "any_contact": {
+          "n": 281,
+          "current_mean": 0.4092526690391459,
+          "original_mean": 0.5338078291814946,
+          "current_minus_original": -0.12455516014234876,
+          "paired_bootstrap95": [
+            -0.18149466192170818,
+            -0.06761565836298933
+          ]
+        },
+        "execution_contact": {
+          "n": 281,
+          "current_mean": 0.4092526690391459,
+          "original_mean": 0.5338078291814946,
+          "current_minus_original": -0.12455516014234876,
+          "paired_bootstrap95": [
+            -0.18149466192170818,
+            -0.06761565836298933
+          ]
+        },
+        "nonfinger_contact": {
+          "n": 281,
+          "current_mean": 0.3879003558718861,
+          "original_mean": 0.505338078291815,
+          "current_minus_original": -0.11743772241992882,
+          "paired_bootstrap95": [
+            -0.17437722419928825,
+            -0.06405693950177936
+          ]
+        },
+        "contact_sample_seconds": {
+          "n": 281,
+          "current_mean": 1.0740213523131672,
+          "original_mean": 1.4881969157769872,
+          "current_minus_original": -0.4141755634638197,
+          "paired_bootstrap95": [
+            -0.6324466192170818,
+            -0.2023635824436537
+          ]
+        }
+      }
+    },
+    "common_strict_task_success": {
+      "any_contact": {
+        "n": 278,
+        "current_mean": 0.4064748201438849,
+        "original_mean": 0.5323741007194245,
+        "current_minus_original": -0.12589928057553956,
+        "paired_bootstrap95": [
+          -0.18345323741007194,
+          -0.0683453237410072
+        ]
+      },
+      "execution_contact": {
+        "n": 278,
+        "current_mean": 0.4064748201438849,
+        "original_mean": 0.5323741007194245,
+        "current_minus_original": -0.12589928057553956,
+        "paired_bootstrap95": [
+          -0.18345323741007194,
+          -0.0683453237410072
+        ]
+      },
+      "nonfinger_contact": {
+        "n": 278,
+        "current_mean": 0.38489208633093525,
+        "original_mean": 0.5035971223021583,
+        "current_minus_original": -0.11870503597122302,
+        "paired_bootstrap95": [
+          -0.17625899280575538,
+          -0.06474820143884892
+        ]
+      },
+      "contact_sample_seconds": {
+        "n": 278,
+        "current_mean": 1.0526378896882493,
+        "original_mean": 1.4650479616306955,
+        "current_minus_original": -0.412410071942446,
+        "paired_bootstrap95": [
+          -0.6354406474820145,
+          -0.18326888489208643
+        ]
+      }
+    },
+    "bootstrap_replicates": 5000
+  }
+}

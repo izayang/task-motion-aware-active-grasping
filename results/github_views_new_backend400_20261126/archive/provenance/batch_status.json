@@ -1,0 +1,30 @@
+{
+  "state": "complete",
+  "completed": [
+    {
+      "method": "geometry",
+      "n": 400,
+      "success": 303
+    },
+    {
+      "method": "region",
+      "n": 400,
+      "success": 297
+    },
+    {
+      "method": "focused",
+      "n": 400,
+      "success": 321
+    },
+    {
+      "method": "coupled",
+      "n": 400,
+      "success": 301
+    }
+  ],
+  "completed_trials": 1600,
+  "analysis_complete": true,
+  "updated_utc": "2026-11-26T20:15:24.023732+00:00",
+  "runner_pid": 3065856,
+  "total_trials": 1600
+}

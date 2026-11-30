@@ -1,0 +1,25 @@
+{
+  "same_original_400_cases_order_seeds_assets_annotations": true,
+  "unchanged_current_candidate_generation": true,
+  "unchanged_current_execution": true,
+  "unchanged_current_stop_and_quality_history_part_gates": true,
+  "unchanged_current_observation_safety_and_exhaustive_path_planning": true,
+  "unchanged_obstacle_sizes_and_physics": true,
+  "no_source_installation": true,
+  "view_scoring": "Pinned teammate VOI v3.3 A/B/C1/C2 utilities, including motion, novelty, shadow, contact verification and six midpoint refinements. Replace current final view score, including its motion/corridor terms, without adding these twice.",
+  "feedback_bridge": "Current blocked_until mapped to rejected tracks/approach axes; current bounded recovery state mapped to the VOI recovery indicator. No teammate rejection, recovery-budget or early-stop mechanism is installed.",
+  "candidates_and_maps": "Score sees current candidate priorities, compatible contact hypotheses, measured maps, and current camera IK results. Generation and actual planning/execution are unchanged.",
+  "stage_schedule": "One 400-case current-backend run with fresh ROS; a failure resumes only the remaining prefix in a new attempt. Teammate-backend groups use their released eight 50-case stages.",
+  "primary": "Physical pickup; incidental obstacle contact does not negate pickup.",
+  "time": "Own physical-success search_time+grasp_time and common-success paired time/motion.",
+  "comparisons": [
+    "New VOI/current versus previously completed focused/current: same current backend, different scoring, historical sequential comparison.",
+    "New VOI/current versus VOI/teammate in preceding 1600: shared scoring rules, backend and available feedback/candidates/stopping/planning differ. Not a single executor-function ablation."
+  ],
+  "limitations": [
+    "Reused development cases, not held-out validation.",
+    "One run does not estimate repeated-run variance.",
+    "Read-only feedback bridge makes this an explicit score port, not an unmodified teammate system.",
+    "Sequential runtime and stage schedules differ; do not attribute every timing difference to one algorithm component."
+  ]
+}

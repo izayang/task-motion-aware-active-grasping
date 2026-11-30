@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-29T15:21:00.867619+00:00",
+  "issue": "Isolated checkout omitted ignored pretrained GraspGen checkpoint files; worker exited before any START/result.",
+  "completed_cases_before_repair": 0,
+  "repair": "Copied exact existing pretrained model files from main checkout; SHA256 verified. No algorithm/config/threshold changes.",
+  "added_checkpoint_sha256": {
+    "data/graspgen/checkpoints/graspgen_franka_panda_gen.pth": "0597583b89b322d42ceb4e596967d6ed68d1b56cba4039895909ccd5bdc66eff",
+    "data/graspgen/checkpoints/graspgen_franka_panda_dis.pth": "e47d703c63b54c2d11fbc1effd43898f251b4147250888541e3b16e9c0d19e1c"
+  },
+  "retained_attempt": "to_050/attempt_001",
+  "resume_attempt": "to_050/attempt_002"
+}

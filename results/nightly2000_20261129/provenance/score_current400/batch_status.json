@@ -1,0 +1,18 @@
+{
+  "updated_utc": "2026-11-30T04:26:59.679312+00:00",
+  "runner_pid": 4078429,
+  "total_trials": 400,
+  "total_nightly_trials": 2000,
+  "state": "complete",
+  "completed_trials": 400,
+  "analysis_state": "offline_revision_001_complete",
+  "simulations_complete": true,
+  "analysis_script": "outputs/analyze_lizi_score_current400_20261130_revision1.py",
+  "analysis_log": "outputs/lizi_score_current400_20261129/analysis_revision1.log",
+  "original_failure_preserved": "offline_revision_001/batch_status.json",
+  "total_nightly_completed": 2000,
+  "analysis_complete": true,
+  "delivery_valid": true,
+  "metric_contract_items": 79,
+  "primary_outcome": "task_success"
+}

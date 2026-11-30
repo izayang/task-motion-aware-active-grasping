@@ -1,0 +1,23 @@
+{
+  "encoding": "gzip stream split into ordered binary parts",
+  "source_sha256": "773f02db74fb650d27a5fbb190a85cf0ce321a944acb0fa4c35ff53c48fd459a",
+  "compressed_sha256": "779bd679f800df76e088403c4d761fe95f733c58e1b1245efa2b9267dbc2ed27",
+  "parts": [
+    {
+      "file": "view_decisions.json.gz.part001",
+      "bytes": 45000000,
+      "sha256": "aa4000781b515402b72f15308ac716bd17057a70d869c714d90804353da72575"
+    },
+    {
+      "file": "view_decisions.json.gz.part002",
+      "bytes": 45000000,
+      "sha256": "8ce9ecacd524ec7d7030782b3b2a91b966da5d3c0dcda80dc736806961f874fe"
+    },
+    {
+      "file": "view_decisions.json.gz.part003",
+      "bytes": 9348435,
+      "sha256": "2c64dc11875b7ee1218e5ec8b7100766f01497b894ed45ef8c708dfa30d1234d"
+    }
+  ],
+  "restore": "cat view_decisions.json.gz.part* | gzip -dc > view_decisions.json"
+}

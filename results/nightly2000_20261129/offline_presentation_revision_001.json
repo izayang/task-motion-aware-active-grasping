@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-11-30T04:26:16.783915+00:00",
+  "scope": "presentation only, read accepted JSON metrics",
+  "source": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/render_lizi_2000_metrics_20261130.py",
+  "source_sha256": "5a21653a989c3b3cb06fef033f113f5bf51ac1223b636eedda4204579fc4aeec",
+  "index_sha256": "fc6d0fc66f405cca039732c703a5f76ac24ff03859427857fd1c87b65f450c83",
+  "prior_index": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/lizi_score_current400_20261129/offline_revision_001/index.before_presentation_revision.html",
+  "data_changed": false
+}

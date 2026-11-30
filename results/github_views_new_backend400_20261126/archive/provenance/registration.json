@@ -1,0 +1,35 @@
+{
+  "total_trials": 1600,
+  "total_cases": 400,
+  "method_order": [
+    "geometry",
+    "region",
+    "focused",
+    "coupled"
+  ],
+  "ports": {
+    "geometry": 11870,
+    "region": 11871,
+    "focused": 11872,
+    "coupled": 11873
+  },
+  "outputs": {
+    "geometry": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/github_views_new_backend400_20261126/geometry",
+    "region": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/github_views_new_backend400_20261126/region",
+    "focused": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/github_views_new_backend400_20261126/focused",
+    "coupled": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/github_views_new_backend400_20261126/coupled"
+  },
+  "case_order_sha256": "d8f4c33ca924f3dd6bde0cf2024c0348e14f652e6c19daa5f1976e7f6ef67ff1",
+  "view_commit": "da3dd2d52dbc5d7d4e3e8df86653031d63a6dcc4",
+  "backend_stash": "9eb394ca3541d23144044fc67f9160513ab91924",
+  "registered_utc": "2026-11-26T09:27:49.265320+00:00",
+  "expected_result_files": [
+    "index.html",
+    "summary.json",
+    "paired.json",
+    "validation.json",
+    "failures.json",
+    "cases.json",
+    "execution_funnel.json"
+  ]
+}

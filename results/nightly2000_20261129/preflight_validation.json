@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "checks": [
+    "exact_released_scoring_modules",
+    "grasp_pose_conventions_identical",
+    "scoring_facade_does_not_mutate_backend_policy",
+    "current_rejections_translate_without_backend_mutation",
+    "negative_utilities_keep_order",
+    "stable_ties",
+    "infeasible_views_excluded",
+    "no_feasible_view_returns_none",
+    "execution_generation_stop_recovery_and_camera_checks_untouched",
+    "existing_camera_safety_can_reject_highest_score",
+    "existing_four_check_safety_budget_preserved",
+    "pure_scoring_numba_warmup",
+    "runtime_imports_current_backend",
+    "common_offline_part_metric"
+  ],
+  "simulations_started": 0
+}

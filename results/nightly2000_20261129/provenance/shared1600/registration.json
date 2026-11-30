@@ -1,0 +1,244 @@
+{
+  "commit": "0084d3b54b0315eb3779449222ebe975baea7cfd",
+  "branch": "origin/lizi-voi-v3",
+  "checkout": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_lizi_voi_v3_repro_20261129",
+  "registered_utc": "2026-11-29T15:25:07.304709+00:00",
+  "total_trials": 1600,
+  "method_order": [
+    "voi_v33",
+    "focused",
+    "geometry",
+    "region"
+  ],
+  "arms": {
+    "voi_v33": {
+      "directory": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/lizi_voi_v3_repro400_20261129",
+      "existing_run": true,
+      "stages": [
+        {
+          "name": "to_050",
+          "n": 50,
+          "plan_sha256": "10beceda2bca085a7a1c349dbcbf25c8d29bdd568b796e3ff090f5fe5376efbe",
+          "protocol_sha256": "0492c9839ee8c323b4acbf3fb9699b9076ddc6effb928704a7c5dcce0229f6fd"
+        },
+        {
+          "name": "to_100",
+          "n": 50,
+          "plan_sha256": "66664c41823ad99552236a3b82472e322f3ec8318c3e12a09deb0e95555edb43",
+          "protocol_sha256": "552f7ed794337db3386ed4c4a9e896cc0b5b41fb9c20156cfb742c577b161be3"
+        },
+        {
+          "name": "to_150",
+          "n": 50,
+          "plan_sha256": "c3b9f270a54eb3e3476c3d94d1091a7dd970dfd555334256b2382476bb767e55",
+          "protocol_sha256": "0820d555d73369386673c54798390fe3784878410ee09c1fd0a0b22770bcdd38"
+        },
+        {
+          "name": "to_200",
+          "n": 50,
+          "plan_sha256": "3bb18b414df6c8f98527e92beed68c3c757c520bc0f4db90a5cba4ac62aeaee4",
+          "protocol_sha256": "dc74f207ea78f503e97516f3c804c13e532038d3a248bbe33dfa67612c9f35e2"
+        },
+        {
+          "name": "to_250",
+          "n": 50,
+          "plan_sha256": "58e11f64a403a4b8f4237649dbaf191f053533082321d80ca76bbd20f577a7fb",
+          "protocol_sha256": "26e45354d5d10c7f24f74784ec50a5caac106ccc8095527732b403c4f3002fbe"
+        },
+        {
+          "name": "to_300",
+          "n": 50,
+          "plan_sha256": "b65c1b14c2ac4d7e2527b771a2cc27d921c2042e5e373c295c07579440fb15bd",
+          "protocol_sha256": "65460b4eaa0e84a6d92103cafb193f3f6866325db9ee937fc2ae004c87a3c525"
+        },
+        {
+          "name": "to_350",
+          "n": 50,
+          "plan_sha256": "81b056046f51f2551790b87e9b8fd59c445e20712ab28586427446ae3b5ba6c1",
+          "protocol_sha256": "f629bfb1fef0a30b20c654108ecf194c689024f41c956084c0765dffa2773218"
+        },
+        {
+          "name": "to_400",
+          "n": 50,
+          "plan_sha256": "060cd62fab421fbf2ef7137f787d8a255f58d5f68f2afec90af3a121ef8ebae5",
+          "protocol_sha256": "662e615f56550ad4430a4d96e531bacf5456f8847a2b0ea24ce3bd75c290fdd2"
+        }
+      ]
+    },
+    "focused": {
+      "directory": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/lizi_backend_views1600_20261129/focused",
+      "stages": [
+        {
+          "name": "to_050",
+          "n": 50,
+          "plan_sha256": "81529cd3af2ffc6e4d460e015cd4c3d617a9c5f7f91426ddadc68ae7d637a821",
+          "protocol_sha256": "09bb61e30b86f853596b72b00ab87c13dce13946d9b7f1f39a5b4912bed73759"
+        },
+        {
+          "name": "to_100",
+          "n": 50,
+          "plan_sha256": "c4003b43225044ed2a523323db40b532fe05aa92ca4047e9aee8155603fa038f",
+          "protocol_sha256": "b25363e7bb7bfa1b26344b8d689e26735ca721010eeea58fe85fabd8dabb1091"
+        },
+        {
+          "name": "to_150",
+          "n": 50,
+          "plan_sha256": "bfd1caab28246a390b119a28849bf99e92b282290ad2a11d72e4544ba1c95bcc",
+          "protocol_sha256": "a0712b0b3e9a73c8a832b2d5f05742be350487433392543f6d399c5beaa3544a"
+        },
+        {
+          "name": "to_200",
+          "n": 50,
+          "plan_sha256": "ccf43317bbf50fe9354e35af70472030ed8134b849a071ac41de857043203b8a",
+          "protocol_sha256": "787da230b685d0e9df3cd0904291e1575042f1c0e935c7353ac9148906688a4e"
+        },
+        {
+          "name": "to_250",
+          "n": 50,
+          "plan_sha256": "0a7c9ec8c6afc360722d73e45cff08054ba09b2cb97248fd0ae1f3a2faa84b2b",
+          "protocol_sha256": "4d6b2c47b280737e7d1d45fa3d4bb96a7a04b1d394bc2b73d923d49f6a44cb41"
+        },
+        {
+          "name": "to_300",
+          "n": 50,
+          "plan_sha256": "9bee3d91d47ee11d03dad717f64a081e79079210b4ee7ddcabc15a496001fcd7",
+          "protocol_sha256": "105d5e699494aa253614b622dea2a7e3840b4c22d83ce133db1239652390a1e0"
+        },
+        {
+          "name": "to_350",
+          "n": 50,
+          "plan_sha256": "e17b660aec285ef768b9816d38982279175fc24ba49beea3a1330102d9ea78a8",
+          "protocol_sha256": "976e0460e7cd207bf44900439d0aa1f433015152e43eab84a2ddbf1b605ebbeb"
+        },
+        {
+          "name": "to_400",
+          "n": 50,
+          "plan_sha256": "45772079570f5cda39519aa0f8f2123e25bdbdef92ad8a5e22b21ac5a9ceecea",
+          "protocol_sha256": "d4e203033d1f5b9069b399396d0b3fad2546555d851241e9f50ad54028caa2d3"
+        }
+      ]
+    },
+    "geometry": {
+      "directory": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/lizi_backend_views1600_20261129/geometry",
+      "stages": [
+        {
+          "name": "to_050",
+          "n": 50,
+          "plan_sha256": "447811843a177a0cd661f902bce5e89b3f7242656cfc44d8edc9a1b016f90d87",
+          "protocol_sha256": "c77b55ed4129ca1f81f034782fbf72721036398dbb016704c1f8d484212841e8"
+        },
+        {
+          "name": "to_100",
+          "n": 50,
+          "plan_sha256": "5d3674c6a956a663795efad17580449d41a966a3d15b5d6d3c25c8ae6077c3ff",
+          "protocol_sha256": "4b4409531dc94bf573914b5d8378ecbe15963a01aa5d006a389c075a4e22fd04"
+        },
+        {
+          "name": "to_150",
+          "n": 50,
+          "plan_sha256": "4b8f82eb0f9405bf4df9dc21c9c037853e7164525ee52d965dfb41b1d4b702de",
+          "protocol_sha256": "9e302ea4af3875e1baa2a7399dd9a1d1e08be9d2de355e42b457ceb49bab0549"
+        },
+        {
+          "name": "to_200",
+          "n": 50,
+          "plan_sha256": "4789ceac763c5fc0fbea2d22a70285286c2e94af6e5937f648a2865c5c4c2efa",
+          "protocol_sha256": "65eebb6964f05b72317a47b8ebcc405ad90c2df4354b1252211da578c6b28aac"
+        },
+        {
+          "name": "to_250",
+          "n": 50,
+          "plan_sha256": "d4c1bddd287d6d2c3f0d6257f97858b4a72cc2dbdd0fea4f5098142c66ac1597",
+          "protocol_sha256": "a65fb2ed2774c3341b92f3e389a9cd08d799e20962bf2879a3ddf76960aa5a62"
+        },
+        {
+          "name": "to_300",
+          "n": 50,
+          "plan_sha256": "3d46bbdbee148f51dc967eb6bdeea32d5b6e8f1cd8322a2e7d351020381f07ad",
+          "protocol_sha256": "749a4db693d7a395921b15c9a8ac5aeb0d51907621f9d8621f3b35a6bada972d"
+        },
+        {
+          "name": "to_350",
+          "n": 50,
+          "plan_sha256": "4da57b54b761a8a108fa44f4e6a2ddb3fce1607f152e06970d0041afa14ca5f9",
+          "protocol_sha256": "6900fc577c0628359624c6bb803f92c9c73e2b39014385aa7b71bed09cda019c"
+        },
+        {
+          "name": "to_400",
+          "n": 50,
+          "plan_sha256": "c5ebdb5c5a366193821c2112b4222c5e172641e63f539b82ccbb02b12706b2d5",
+          "protocol_sha256": "03bb006eab9d033d45e430298d3573c78c5dca6fa848497791ae4390fd79027b"
+        }
+      ]
+    },
+    "region": {
+      "directory": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/lizi_backend_views1600_20261129/region",
+      "stages": [
+        {
+          "name": "to_050",
+          "n": 50,
+          "plan_sha256": "2e4a40bd4d2a2191b88a16dcf72fdde833beec6f5c2d729fb76e23a1fa36338e",
+          "protocol_sha256": "39f441da53b71ef3833fd9cb35e9d0f79f8493c0820ee325748751bb7d7e7b4a"
+        },
+        {
+          "name": "to_100",
+          "n": 50,
+          "plan_sha256": "64f929808952efa5b6baf4652e4683b2f94a3bd460b8763394453f925416cf98",
+          "protocol_sha256": "08926fadedbde39d70c5eb770519835804674ae78e012246f99246c9df333e23"
+        },
+        {
+          "name": "to_150",
+          "n": 50,
+          "plan_sha256": "6472bb011f6e22e4d6a7729009e736deec5c994f26896a6247bda06f81ef7a3a",
+          "protocol_sha256": "73681bebe9f02d740797dde972486c46b93cc58907b49a4499e4fbafab99c922"
+        },
+        {
+          "name": "to_200",
+          "n": 50,
+          "plan_sha256": "8b052710835bea248257a41c586b8200d49388b360fbd273d30ebf62e0054edc",
+          "protocol_sha256": "dbc5a8d8f31d879a7b12559c02793dfc42937b4c3a33106e3a69a786ea00cf68"
+        },
+        {
+          "name": "to_250",
+          "n": 50,
+          "plan_sha256": "234eb7a3cdc9dc394d251be9ec9c49d59aaf731a5a4e68d0aff37306d31329b9",
+          "protocol_sha256": "ad5bb2539464c85e0b3f6ffbcbe12d5b48f49c1c1c5babe7960d1a54b89ad552"
+        },
+        {
+          "name": "to_300",
+          "n": 50,
+          "plan_sha256": "78563eda7451df31e8d51de97b9e1b35e76fc7b10c40871b96807459b31b55a6",
+          "protocol_sha256": "a21878aab87e3b85cd145c8b3ee90558f4740bb023771c50866d2f8d37e57208"
+        },
+        {
+          "name": "to_350",
+          "n": 50,
+          "plan_sha256": "67c4aa2f39d254bb69837d7d609d546faa1816c112d12753ab4074a9d3e1a3a8",
+          "protocol_sha256": "223f368b3faa590335702bd45ba865b28af6fcd82b5c2ed715311b4deec48dc4"
+        },
+        {
+          "name": "to_400",
+          "n": 50,
+          "plan_sha256": "c8910a2233bbef1f42bf27f0466a8a9bc4506d99363f8ad6868c589eba467d35",
+          "protocol_sha256": "b0acda2e31fc7b5aee4738ca5f5a69dc7cc6e4389593bd926c307220f8f4dce3"
+        }
+      ]
+    }
+  },
+  "adapter_sha256": "ca48379a6a86d440416c1e07e98d1fcde386e0ccde7d7afb185ad91bc181d5b4",
+  "suite_sha256": "64871f04816c76ad3e51deabf04289c012cdf664ba319559de1eded6051caab9",
+  "orchestration_sha256": {
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/run_lizi_backend_views1600_20261129.py": "ef21955e57b59919377440386ef50ac8da8a4d86844ea69b95a0f53c52fca4c3",
+    "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/analyze_lizi_backend_views1600_20261129.py": "36c628ff4747292afdb61f6d28764263c5e913039af4fcb7c4b37e770c4b7277"
+  },
+  "expected_results": [
+    "index.html",
+    "summary.json",
+    "paired.json",
+    "cases.json",
+    "validation.json",
+    "failures.json",
+    "execution_funnel.json",
+    "contacts.json"
+  ]
+}

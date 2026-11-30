@@ -1,0 +1,18 @@
+{
+  "encoding": "gzip stream split into ordered binary parts",
+  "source_sha256": "ed3a6299c0bdf78a54cbcffd54bd4d63b8ed79475e6446477e676cdb0727a895",
+  "compressed_sha256": "6c0b7c2ef5239181a8169809df99b6a23ec75e78d12d1a5baf4983b10c3e555d",
+  "parts": [
+    {
+      "file": "voi_current.json.gz.part001",
+      "bytes": 45000000,
+      "sha256": "85e6ab7e2ad96ad00865fc528dbb8c9a22800daf521a196908cfb0eec718dece"
+    },
+    {
+      "file": "voi_current.json.gz.part002",
+      "bytes": 946855,
+      "sha256": "54811b2a87ce44a62e07dbeabbf22f893a34b268d93b48139eefabfaffe1f5f1"
+    }
+  ],
+  "restore": "cat voi_current.json.gz.part* | gzip -dc > trial_records.json"
+}

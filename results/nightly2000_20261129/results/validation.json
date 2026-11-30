@@ -1,0 +1,50 @@
+{
+  "valid": true,
+  "all_2000_records_present": true,
+  "raw_files_and_observation_counts_verified": true,
+  "frozen_part_metric_verified": true,
+  "all_contract_fields_present": true,
+  "coverage_errors": 0,
+  "source_hashes_unchanged": true,
+  "analysis_sha256": "7bf73d123eab5cc91f3f40c73b3a5d2ea595e9f445def684bb819da9c4533029",
+  "metric_contract_sha256": "e58d8252a5174d8f7d90ec82f931a2fb9930c212f098081a6157d13d2f0fb7e1",
+  "all_contract_items_verified": true,
+  "metric_acceptance_file": "metric_acceptance.json",
+  "recording_counts": {
+    "voi_teammate": {
+      "observation_frames": 8548,
+      "cases": 400,
+      "physics_frames": 456592,
+      "view_decisions": 693
+    },
+    "focused_teammate": {
+      "observation_frames": 8569,
+      "cases": 400,
+      "physics_frames": 460252,
+      "view_decisions": 646
+    },
+    "geometry_teammate": {
+      "observation_frames": 8910,
+      "cases": 400,
+      "physics_frames": 474100,
+      "view_decisions": 688
+    },
+    "region_teammate": {
+      "observation_frames": 8689,
+      "cases": 400,
+      "physics_frames": 458932,
+      "view_decisions": 687
+    },
+    "voi_current": {
+      "observation_frames": 8198,
+      "cases": 400,
+      "physics_frames": 547600,
+      "view_decisions": 683
+    }
+  },
+  "primary_outcome": "task_success",
+  "common_strict_collision_verified": true,
+  "outcome_boundary_discrepancy_count": 1,
+  "outcome_boundary_discrepancies_documented": true,
+  "supplementary_analysis_sha256": "19fc1d4d6a1757672a15e22e67b818e6c266d1a50639a575f2496b359b0c8265"
+}

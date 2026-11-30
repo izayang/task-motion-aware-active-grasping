@@ -1,0 +1,9 @@
+{
+  "updated_utc": "2026-11-30T03:58:38.336322+00:00",
+  "runner_pid": 4078429,
+  "total_trials": 400,
+  "total_nightly_trials": 2000,
+  "state": "failed",
+  "completed_trials": 400,
+  "error": "CalledProcessError(1, ['bash', '-c', 'source tools/env.sh\\npython -u /home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/analyze_lizi_score_current400_20261129.py'])"
+}

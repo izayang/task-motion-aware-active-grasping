@@ -1,0 +1,5574 @@
+{
+  "voi_teammate__focused_teammate": {
+    "left": "voi_teammate",
+    "right": "focused_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": -0.02,
+        "ci95": [
+          -0.06,
+          0.02
+        ],
+        "wins": 30,
+        "losses": 38,
+        "ties": 332
+      },
+      "clean_task_success": {
+        "delta": -0.01,
+        "ci95": [
+          -0.0475,
+          0.0275
+        ],
+        "wins": 27,
+        "losses": 31,
+        "ties": 342
+      },
+      "physical": {
+        "delta": -0.02,
+        "ci95": [
+          -0.06,
+          0.02
+        ],
+        "wins": 29,
+        "losses": 37,
+        "ties": 334
+      },
+      "part_success": {
+        "delta": -0.02,
+        "ci95": [
+          -0.06,
+          0.02
+        ],
+        "wins": 30,
+        "losses": 38,
+        "ties": 332
+      },
+      "task_s": {
+        "delta": -0.1433525345043745,
+        "ci95": [
+          -0.5612008335879073,
+          0.2697544456042815
+        ],
+        "wins": 200,
+        "losses": 200,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": 0.10159210138954222,
+        "ci95": [
+          -0.5356466233148239,
+          0.6413842926267534
+        ],
+        "wins": 200,
+        "losses": 200,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": 0.02901482806308195,
+        "ci95": [
+          -0.35273458513471995,
+          0.4076206603980394
+        ],
+        "wins": 191,
+        "losses": 209,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": -0.17236736256745644,
+        "ci95": [
+          -0.4963830714984215,
+          0.15408423706513716
+        ],
+        "wins": 196,
+        "losses": 184,
+        "ties": 20
+      },
+      "observation_cm": {
+        "delta": -0.44303593544354847,
+        "ci95": [
+          -3.2233287718057784,
+          2.3406830245282833
+        ],
+        "wins": 208,
+        "losses": 192,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.12,
+        "ci95": [
+          0.025,
+          0.215
+        ],
+        "wins": 59,
+        "losses": 91,
+        "ties": 250
+      },
+      "moveit_calls": {
+        "delta": 0.13,
+        "ci95": [
+          0.02,
+          0.24
+        ],
+        "wins": 61,
+        "losses": 93,
+        "ties": 246
+      },
+      "order_s": {
+        "delta": 0.03935806753463112,
+        "ci95": [
+          0.03186376007809304,
+          0.04747930284397444
+        ],
+        "wins": 47,
+        "losses": 353,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": -0.0525,
+        "ci95": [
+          -1.035,
+          0.95
+        ],
+        "wins": 155,
+        "losses": 159,
+        "ties": 86
+      },
+      "drop": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.02,
+          0.025
+        ],
+        "wins": 11,
+        "losses": 12,
+        "ties": 377
+      }
+    },
+    "common_physical_success_time": {
+      "n": 288,
+      "left": 17.374558333414218,
+      "right": 17.602410146232515,
+      "difference": {
+        "delta": -0.22785181281829459,
+        "ci95": [
+          -0.6797227742726843,
+          0.21935198430534608
+        ],
+        "wins": 141,
+        "losses": 147,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 285,
+      "left": 17.34414956484382,
+      "right": 17.56846403157698,
+      "difference": {
+        "delta": -0.2243144667331587,
+        "ci95": [
+          -0.6750915981178467,
+          0.22482126339142658
+        ],
+        "wins": 140,
+        "losses": 145,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.010203896097486684,
+        "ci95": [
+          -0.03426684904647767,
+          0.013393305487422513
+        ],
+        "wins": 151,
+        "losses": 137,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.361868477145927,
+        "ci95": [
+          -0.5433338949053259,
+          -0.18434669881360466
+        ],
+        "wins": 168,
+        "losses": 120,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.02,
+          0.025
+        ],
+        "wins": 10,
+        "losses": 11,
+        "ties": 379
+      },
+      "candidate_recovery_time_limit": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.015,
+          0.0075
+        ],
+        "wins": 3,
+        "losses": 2,
+        "ties": 395
+      },
+      "failed": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0225,
+          0.0325
+        ],
+        "wins": 15,
+        "losses": 17,
+        "ties": 368
+      },
+      "maximum_observations": {
+        "delta": 0.01,
+        "ci95": [
+          -0.0025,
+          0.025
+        ],
+        "wins": 2,
+        "losses": 6,
+        "ties": 392
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.02,
+          0.015
+        ],
+        "wins": 7,
+        "losses": 6,
+        "ties": 387
+      },
+      "part_contact_mismatch": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.0175,
+          0.0225
+        ],
+        "wins": 8,
+        "losses": 9,
+        "ties": 383
+      },
+      "retreat_replan_failed": {
+        "delta": 0.005,
+        "ci95": [
+          0.0,
+          0.0125
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 398
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 29,
+      "second_only_success": 37,
+      "success_difference": -0.02,
+      "success_paired_bootstrap95": [
+        -0.06,
+        0.02
+      ],
+      "both_successes": 288,
+      "first_common_success_time_s": {
+        "n": 288,
+        "mean": 17.374558333414218,
+        "median": 16.689629330299795,
+        "p90": 21.786641987692565,
+        "maximum": 36.919426776934415
+      },
+      "second_common_success_time_s": {
+        "n": 288,
+        "mean": 17.602410146232515,
+        "median": 16.827489342773333,
+        "p90": 23.25139441727661,
+        "maximum": 34.386459552217275
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": -0.0175,
+          "paired_bootstrap95": [
+            -0.0575,
+            0.0225
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.055,
+            0.045
+          ]
+        },
+        "closure": {
+          "first_minus_second": 0.01,
+          "paired_bootstrap95": [
+            -0.0425,
+            0.0625
+          ]
+        },
+        "retreat": {
+          "first_minus_second": -0.0025,
+          "paired_bootstrap95": [
+            -0.0525,
+            0.0475
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.0175,
+          "paired_bootstrap95": [
+            -0.0225,
+            0.0575
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        273,
+        84,
+        376,
+        356,
+        110,
+        259,
+        243,
+        380,
+        316,
+        113,
+        56,
+        123,
+        372,
+        115,
+        75,
+        215,
+        385,
+        27,
+        104,
+        363,
+        351,
+        342,
+        1,
+        141,
+        51,
+        220,
+        68,
+        242,
+        364
+      ],
+      "second_only_case_ids": [
+        322,
+        70,
+        71,
+        212,
+        327,
+        29,
+        370,
+        69,
+        274,
+        80,
+        228,
+        116,
+        193,
+        122,
+        192,
+        347,
+        83,
+        247,
+        147,
+        368,
+        320,
+        276,
+        365,
+        362,
+        261,
+        334,
+        343,
+        52,
+        216,
+        102,
+        272,
+        369,
+        74,
+        338,
+        337,
+        121,
+        67
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 288,
+        "mean": -0.22785181281829459,
+        "median": 0.06110239401459694,
+        "p90": 3.8548160322941847,
+        "maximum": 16.6525554722175,
+        "paired_bootstrap95": [
+          -0.6991158344058123,
+          0.20740998876006153
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 288,
+        "mean": -0.010203529928121078,
+        "median": -0.003822415907563298,
+        "p90": 0.19956712740085938,
+        "maximum": 1.0205134403595932,
+        "paired_bootstrap95": [
+          -0.034072700333949005,
+          0.013458159362865306
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.260658650323228,
+        "median": -0.1967954063631493,
+        "p90": 0.6658198089880483,
+        "maximum": 3.5971055352527275,
+        "paired_bootstrap95": [
+          -0.3666333492275437,
+          -0.15711087233316207
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.36186619172995727,
+        "median": -0.16750524344149564,
+        "p90": 1.2963501670828825,
+        "maximum": 4.258036378700983,
+        "paired_bootstrap95": [
+          -0.5439310078937794,
+          -0.17929875996484176
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.10120754140672925,
+        "median": -0.05559693883804129,
+        "p90": 1.2795977814359818,
+        "maximum": 3.754537364681473,
+        "paired_bootstrap95": [
+          -0.23733086204397086,
+          0.030157534226152072
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.38905246054779274
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.010815034208029352,
+        "ci95": [
+          -0.035071529650964606,
+          0.01264820176236127
+        ],
+        "wins": 150,
+        "losses": 135,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.36086525535515745,
+        "ci95": [
+          -0.5442928546398995,
+          -0.18091633115497818
+        ],
+        "wins": 167,
+        "losses": 118,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.010814670433985747,
+        "ci95": [
+          -0.035071091396904897,
+          0.012648260196743338
+        ],
+        "wins": 150,
+        "losses": 135,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": -0.2622790832173126,
+        "ci95": [
+          -0.3687933549729304,
+          -0.15895762971377664
+        ],
+        "wins": 181,
+        "losses": 104,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": -0.09858392098835594,
+        "ci95": [
+          -0.23195303814654528,
+          0.03487583511998862
+        ],
+        "wins": 159,
+        "losses": 126,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "voi_teammate__geometry_teammate": {
+    "left": "voi_teammate",
+    "right": "geometry_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": -0.025,
+        "ci95": [
+          -0.065,
+          0.015
+        ],
+        "wins": 29,
+        "losses": 39,
+        "ties": 332
+      },
+      "clean_task_success": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.0225,
+          0.0575
+        ],
+        "wins": 37,
+        "losses": 30,
+        "ties": 333
+      },
+      "physical": {
+        "delta": -0.025,
+        "ci95": [
+          -0.065,
+          0.015
+        ],
+        "wins": 29,
+        "losses": 39,
+        "ties": 332
+      },
+      "part_success": {
+        "delta": -0.025,
+        "ci95": [
+          -0.065,
+          0.015
+        ],
+        "wins": 29,
+        "losses": 39,
+        "ties": 332
+      },
+      "task_s": {
+        "delta": -0.7260798957617953,
+        "ci95": [
+          -1.1628745003860677,
+          -0.29020249700915873
+        ],
+        "wins": 218,
+        "losses": 182,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -0.5164842875674367,
+        "ci95": [
+          -1.2578669544425793,
+          0.3030238535371611
+        ],
+        "wins": 218,
+        "losses": 182,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -0.3512244653480593,
+        "ci95": [
+          -0.7427791290320747,
+          0.03318302553697149
+        ],
+        "wins": 199,
+        "losses": 201,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": -0.37485543041373603,
+        "ci95": [
+          -0.7187225733345549,
+          -0.024277732299960796
+        ],
+        "wins": 207,
+        "losses": 173,
+        "ties": 20
+      },
+      "observation_cm": {
+        "delta": -5.513283845670929,
+        "ci95": [
+          -9.153818822224363,
+          -2.1783014203110573
+        ],
+        "wins": 208,
+        "losses": 192,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.07,
+          0.105
+        ],
+        "wins": 65,
+        "losses": 77,
+        "ties": 258
+      },
+      "moveit_calls": {
+        "delta": -0.0925,
+        "ci95": [
+          -0.255,
+          0.0475
+        ],
+        "wins": 78,
+        "losses": 81,
+        "ties": 241
+      },
+      "order_s": {
+        "delta": 0.053902002468239514,
+        "ci95": [
+          0.046117498980776876,
+          0.062274502586078605
+        ],
+        "wins": 10,
+        "losses": 390,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": -0.905,
+        "ci95": [
+          -1.84,
+          0.0425
+        ],
+        "wins": 165,
+        "losses": 133,
+        "ties": 102
+      },
+      "drop": {
+        "delta": -0.005,
+        "ci95": [
+          -0.025,
+          0.015
+        ],
+        "wins": 10,
+        "losses": 8,
+        "ties": 382
+      }
+    },
+    "common_physical_success_time": {
+      "n": 288,
+      "left": 17.371286982293693,
+      "right": 18.125872099034797,
+      "difference": {
+        "delta": -0.7545851167411052,
+        "ci95": [
+          -1.2019878573506302,
+          -0.3066454483588636
+        ],
+        "wins": 166,
+        "losses": 122,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 286,
+      "left": 17.359125177112205,
+      "right": 18.126330183319084,
+      "difference": {
+        "delta": -0.767205006206877,
+        "ci95": [
+          -1.21753271778071,
+          -0.3175857156539544
+        ],
+        "wins": 165,
+        "losses": 121,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.05473364917301842,
+        "ci95": [
+          -0.0943520746998121,
+          -0.020661090402586322
+        ],
+        "wins": 149,
+        "losses": 139,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.5775763683101905,
+        "ci95": [
+          -0.7712554547564958,
+          -0.38345250931299035
+        ],
+        "wins": 187,
+        "losses": 101,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.02,
+          0.025
+        ],
+        "wins": 10,
+        "losses": 11,
+        "ties": 379
+      },
+      "candidate_recovery_time_limit": {
+        "delta": -0.0075,
+        "ci95": [
+          -0.02,
+          0.0025
+        ],
+        "wins": 4,
+        "losses": 1,
+        "ties": 395
+      },
+      "failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.025,
+          0.03
+        ],
+        "wins": 15,
+        "losses": 16,
+        "ties": 369
+      },
+      "maximum_observations": {
+        "delta": 0.01,
+        "ci95": [
+          0.0,
+          0.0225
+        ],
+        "wins": 1,
+        "losses": 5,
+        "ties": 394
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.005,
+        "ci95": [
+          -0.025,
+          0.015
+        ],
+        "wins": 10,
+        "losses": 8,
+        "ties": 382
+      },
+      "part_contact_mismatch": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.015,
+        "ci95": [
+          0.0,
+          0.03
+        ],
+        "wins": 2,
+        "losses": 8,
+        "ties": 390
+      },
+      "retreat_replan_failed": {
+        "delta": 0.005,
+        "ci95": [
+          0.0,
+          0.0125
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 398
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 29,
+      "second_only_success": 39,
+      "success_difference": -0.025,
+      "success_paired_bootstrap95": [
+        -0.065,
+        0.015
+      ],
+      "both_successes": 288,
+      "first_common_success_time_s": {
+        "n": 288,
+        "mean": 17.371286982293693,
+        "median": 16.702773973112926,
+        "p90": 21.731514389626682,
+        "maximum": 36.919426776934415
+      },
+      "second_common_success_time_s": {
+        "n": 288,
+        "mean": 18.125872099034797,
+        "median": 17.066661244025454,
+        "p90": 24.60049728942104,
+        "maximum": 41.01215681433678
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": -0.0225,
+          "paired_bootstrap95": [
+            -0.0675,
+            0.02
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.0525,
+            0.0425
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.055,
+            0.045
+          ]
+        },
+        "retreat": {
+          "first_minus_second": 0.0025,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0525
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.035,
+          "paired_bootstrap95": [
+            -0.0075,
+            0.0775
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        135,
+        4,
+        84,
+        277,
+        110,
+        259,
+        79,
+        380,
+        99,
+        316,
+        260,
+        233,
+        82,
+        123,
+        262,
+        21,
+        114,
+        251,
+        386,
+        217,
+        238,
+        124,
+        34,
+        351,
+        225,
+        252,
+        158,
+        33,
+        120
+      ],
+      "second_only_case_ids": [
+        322,
+        218,
+        70,
+        71,
+        212,
+        209,
+        327,
+        108,
+        194,
+        370,
+        130,
+        361,
+        274,
+        111,
+        53,
+        80,
+        228,
+        193,
+        122,
+        247,
+        147,
+        2,
+        39,
+        103,
+        362,
+        261,
+        334,
+        149,
+        216,
+        272,
+        369,
+        74,
+        128,
+        338,
+        28,
+        337,
+        200,
+        121,
+        67
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 288,
+        "mean": -0.7545851167411052,
+        "median": -0.34790239157155156,
+        "p90": 3.4187351279426372,
+        "maximum": 15.715467114001513,
+        "paired_bootstrap95": [
+          -1.1957635625794258,
+          -0.30317199524805744
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 288,
+        "mean": -0.05473324683499322,
+        "median": -0.002661898422419526,
+        "p90": 0.16783825073766712,
+        "maximum": 1.0118231492279475,
+        "paired_bootstrap95": [
+          -0.09330203749096334,
+          -0.0205354093384067
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.32457957902287177,
+        "median": -0.12812101561871148,
+        "p90": 0.6386886643745976,
+        "maximum": 3.5280758149524463,
+        "paired_bootstrap95": [
+          -0.44358188167074386,
+          -0.20991911850570033
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.5775750031669662,
+        "median": -0.34282879597962523,
+        "p90": 1.322087195523016,
+        "maximum": 6.574899168866355,
+        "paired_bootstrap95": [
+          -0.7717128333533393,
+          -0.38392104959546236
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 288,
+        "mean": -0.2529954241440945,
+        "median": -0.1681810002779216,
+        "p90": 1.2599804842962625,
+        "maximum": 5.125528186283939,
+        "paired_bootstrap95": [
+          -0.39286745470215906,
+          -0.11435924431839307
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.2749903961710005
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.0551869894444445,
+        "ci95": [
+          -0.09463745521366623,
+          -0.02104916005123299
+        ],
+        "wins": 148,
+        "losses": 138,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.5799944414885942,
+        "ci95": [
+          -0.7719253514869505,
+          -0.3864761247334179
+        ],
+        "wins": 186,
+        "losses": 100,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.055186584292866686,
+        "ci95": [
+          -0.09463702672854488,
+          -0.021048596935579568
+        ],
+        "wins": 148,
+        "losses": 138,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": -0.3275342108314963,
+        "ci95": [
+          -0.44478515678896224,
+          -0.21432735121014113
+        ],
+        "wins": 179,
+        "losses": 107,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": -0.2524588692912108,
+        "ci95": [
+          -0.3932374951119363,
+          -0.1112754386310405
+        ],
+        "wins": 173,
+        "losses": 113,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "voi_teammate__region_teammate": {
+    "left": "voi_teammate",
+    "right": "region_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0475,
+          0.0425
+        ],
+        "wins": 40,
+        "losses": 41,
+        "ties": 319
+      },
+      "clean_task_success": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0375,
+          0.0375
+        ],
+        "wins": 28,
+        "losses": 28,
+        "ties": 344
+      },
+      "physical": {
+        "delta": -0.015,
+        "ci95": [
+          -0.0575,
+          0.0275
+        ],
+        "wins": 35,
+        "losses": 41,
+        "ties": 324
+      },
+      "part_success": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0475,
+          0.0425
+        ],
+        "wins": 40,
+        "losses": 41,
+        "ties": 319
+      },
+      "task_s": {
+        "delta": -0.09950364634976722,
+        "ci95": [
+          -0.49724494969498484,
+          0.2965822815941359
+        ],
+        "wins": 196,
+        "losses": 204,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": 0.02419944736175239,
+        "ci95": [
+          -0.6984983773145359,
+          0.6922748573531864
+        ],
+        "wins": 196,
+        "losses": 204,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -0.0013163370033726096,
+        "ci95": [
+          -0.3777481721416698,
+          0.35599816793139333
+        ],
+        "wins": 188,
+        "losses": 212,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": -0.09818730934639461,
+        "ci95": [
+          -0.4252103680203145,
+          0.23703853958944118
+        ],
+        "wins": 190,
+        "losses": 189,
+        "ties": 21
+      },
+      "observation_cm": {
+        "delta": -0.1490120797268098,
+        "ci95": [
+          -2.453298758702389,
+          2.1417871892759215
+        ],
+        "wins": 192,
+        "losses": 208,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.015,
+        "ci95": [
+          -0.0725,
+          0.1025
+        ],
+        "wins": 73,
+        "losses": 78,
+        "ties": 249
+      },
+      "moveit_calls": {
+        "delta": -0.005,
+        "ci95": [
+          -0.11,
+          0.095
+        ],
+        "wins": 75,
+        "losses": 79,
+        "ties": 246
+      },
+      "order_s": {
+        "delta": 0.054375327682355416,
+        "ci95": [
+          0.04657709748667548,
+          0.0627743535283953
+        ],
+        "wins": 5,
+        "losses": 395,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": -0.3525,
+        "ci95": [
+          -1.23,
+          0.5225
+        ],
+        "wins": 157,
+        "losses": 142,
+        "ties": 101
+      },
+      "drop": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0275,
+          0.0225
+        ],
+        "wins": 13,
+        "losses": 12,
+        "ties": 375
+      }
+    },
+    "common_physical_success_time": {
+      "n": 282,
+      "left": 17.25414131639413,
+      "right": 17.41229958004642,
+      "difference": {
+        "delta": -0.15815826365228822,
+        "ci95": [
+          -0.5749851707395922,
+          0.2506635359106982
+        ],
+        "wins": 142,
+        "losses": 140,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 275,
+      "left": 17.17268987919458,
+      "right": 17.360314474024555,
+      "difference": {
+        "delta": -0.18762459482997657,
+        "ci95": [
+          -0.6056194451612167,
+          0.22750020656374909
+        ],
+        "wins": 140,
+        "losses": 135,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.0015688558504000783,
+        "ci95": [
+          -0.022292321433702977,
+          0.01906093049050571
+        ],
+        "wins": 135,
+        "losses": 147,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.29382824017860765,
+        "ci95": [
+          -0.4788427022583707,
+          -0.11003798592894898
+        ],
+        "wins": 158,
+        "losses": 124,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0275,
+          0.0225
+        ],
+        "wins": 13,
+        "losses": 12,
+        "ties": 375
+      },
+      "candidate_recovery_time_limit": {
+        "delta": -0.005,
+        "ci95": [
+          -0.015,
+          0.005
+        ],
+        "wins": 3,
+        "losses": 1,
+        "ties": 396
+      },
+      "failed": {
+        "delta": 0.015,
+        "ci95": [
+          -0.0125,
+          0.0425
+        ],
+        "wins": 12,
+        "losses": 18,
+        "ties": 370
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": 0.0075,
+        "ci95": [
+          -0.0075,
+          0.0225
+        ],
+        "wins": 3,
+        "losses": 6,
+        "ties": 391
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.005,
+        "ci95": [
+          -0.025,
+          0.015
+        ],
+        "wins": 9,
+        "losses": 7,
+        "ties": 384
+      },
+      "part_contact_mismatch": {
+        "delta": -0.0125,
+        "ci95": [
+          -0.025,
+          0.0
+        ],
+        "wins": 6,
+        "losses": 1,
+        "ties": 393
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.0175,
+          0.0225
+        ],
+        "wins": 7,
+        "losses": 8,
+        "ties": 385
+      },
+      "retreat_replan_failed": {
+        "delta": 0.005,
+        "ci95": [
+          0.0,
+          0.0125
+        ],
+        "wins": 0,
+        "losses": 2,
+        "ties": 398
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 35,
+      "second_only_success": 41,
+      "success_difference": -0.015,
+      "success_paired_bootstrap95": [
+        -0.0575,
+        0.0275
+      ],
+      "both_successes": 282,
+      "first_common_success_time_s": {
+        "n": 282,
+        "mean": 17.25414131639413,
+        "median": 16.64146889699623,
+        "p90": 21.683455463219435,
+        "maximum": 36.919426776934415
+      },
+      "second_common_success_time_s": {
+        "n": 282,
+        "mean": 17.41229958004642,
+        "median": 16.481419331859797,
+        "p90": 22.59706981414929,
+        "maximum": 31.16941103944555
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0375
+          ]
+        },
+        "approach": {
+          "first_minus_second": 0.0275,
+          "paired_bootstrap95": [
+            -0.0225,
+            0.0775
+          ]
+        },
+        "closure": {
+          "first_minus_second": 0.035,
+          "paired_bootstrap95": [
+            -0.015,
+            0.0875
+          ]
+        },
+        "retreat": {
+          "first_minus_second": 0.0325,
+          "paired_bootstrap95": [
+            -0.0175,
+            0.085
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.055,
+          "paired_bootstrap95": [
+            0.015,
+            0.0975
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        344,
+        4,
+        84,
+        348,
+        356,
+        110,
+        268,
+        243,
+        394,
+        350,
+        316,
+        113,
+        30,
+        20,
+        312,
+        82,
+        123,
+        248,
+        236,
+        311,
+        75,
+        251,
+        104,
+        263,
+        124,
+        1,
+        51,
+        158,
+        269,
+        33,
+        220,
+        68,
+        364,
+        120,
+        54
+      ],
+      "second_only_case_ids": [
+        322,
+        218,
+        31,
+        70,
+        71,
+        212,
+        209,
+        108,
+        69,
+        274,
+        111,
+        53,
+        80,
+        228,
+        45,
+        193,
+        122,
+        192,
+        83,
+        247,
+        2,
+        368,
+        320,
+        276,
+        103,
+        365,
+        362,
+        261,
+        334,
+        149,
+        52,
+        369,
+        35,
+        74,
+        331,
+        338,
+        28,
+        337,
+        211,
+        200,
+        67
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 282,
+        "mean": -0.15815826365228822,
+        "median": -0.02969572856090963,
+        "p90": 3.6707169452216486,
+        "maximum": 11.871942753903568,
+        "paired_bootstrap95": [
+          -0.5678548901365387,
+          0.23544026482478755
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 282,
+        "mean": -0.0015684311501622387,
+        "median": 0.0021652054425025102,
+        "p90": 0.18481458317920474,
+        "maximum": 0.7083635969675837,
+        "paired_bootstrap95": [
+          -0.022234820653087208,
+          0.018882854949278414
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 282,
+        "mean": -0.16801658556631535,
+        "median": -0.09543389266898927,
+        "p90": 0.8318130537959272,
+        "maximum": 2.2619428442126974,
+        "paired_bootstrap95": [
+          -0.26654473098223724,
+          -0.06736869762018138
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 282,
+        "mean": -0.29382478035087295,
+        "median": -0.16627078392822048,
+        "p90": 1.5757278327704198,
+        "maximum": 6.595837618981532,
+        "paired_bootstrap95": [
+          -0.4739477894061961,
+          -0.09889746379252508
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 282,
+        "mean": -0.12580819478455763,
+        "median": -0.04047172088022677,
+        "p90": 1.2994632095260548,
+        "maximum": 5.125470658432745,
+        "paired_bootstrap95": [
+          -0.270628121009586,
+          0.017241473812217595
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.5665734423986847
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.004113254447888459,
+        "ci95": [
+          -0.025328700870495817,
+          0.016730675206095988
+        ],
+        "wins": 132,
+        "losses": 143,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.2970124582671438,
+        "ci95": [
+          -0.48536422661688206,
+          -0.10806321888946087
+        ],
+        "wins": 154,
+        "losses": 121,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.0041128254140986075,
+        "ci95": [
+          -0.025328345068128595,
+          0.016731204777509452
+        ],
+        "wins": 132,
+        "losses": 143,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": -0.17479265586878767,
+        "ci95": [
+          -0.2791423217055211,
+          -0.0731753515114795
+        ],
+        "wins": 164,
+        "losses": 111,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": -0.12221713177978813,
+        "ci95": [
+          -0.2670924784054025,
+          0.021129154571710492
+        ],
+        "wins": 146,
+        "losses": 129,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "voi_teammate__voi_current": {
+    "left": "voi_teammate",
+    "right": "voi_current",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.04,
+          0.045
+        ],
+        "wins": 37,
+        "losses": 36,
+        "ties": 327
+      },
+      "clean_task_success": {
+        "delta": 0.06,
+        "ci95": [
+          0.0225,
+          0.1
+        ],
+        "wins": 44,
+        "losses": 20,
+        "ties": 336
+      },
+      "physical": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.045,
+          0.04
+        ],
+        "wins": 36,
+        "losses": 37,
+        "ties": 327
+      },
+      "part_success": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.04,
+          0.045
+        ],
+        "wins": 37,
+        "losses": 36,
+        "ties": 327
+      },
+      "task_s": {
+        "delta": -1.853485487633152,
+        "ci95": [
+          -2.2883574997140386,
+          -1.4010298329132491
+        ],
+        "wins": 292,
+        "losses": 108,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -1.9720716360025108,
+        "ci95": [
+          -2.550022627657745,
+          -1.2326748970663175
+        ],
+        "wins": 292,
+        "losses": 108,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -2.1868470139987766,
+        "ci95": [
+          -2.5493686956832535,
+          -1.8154542148801556
+        ],
+        "wins": 312,
+        "losses": 88,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.3333615263656247,
+        "ci95": [
+          0.001957551921019332,
+          0.6704645093428554
+        ],
+        "wins": 159,
+        "losses": 219,
+        "ties": 22
+      },
+      "observation_cm": {
+        "delta": 2.703679493720317,
+        "ci95": [
+          0.30828946319318384,
+          5.228847498821548
+        ],
+        "wins": 227,
+        "losses": 173,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.025,
+        "ci95": [
+          -0.07,
+          0.1225
+        ],
+        "wins": 108,
+        "losses": 91,
+        "ties": 201
+      },
+      "moveit_calls": {
+        "delta": -39.14,
+        "ci95": [
+          -40.97,
+          -37.3475
+        ],
+        "wins": 400,
+        "losses": 0,
+        "ties": 0
+      },
+      "order_s": {
+        "delta": -0.01576287371921353,
+        "ci95": [
+          -0.022597552429651842,
+          -0.008658080249093474
+        ],
+        "wins": 239,
+        "losses": 161,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": 0.875,
+        "ci95": [
+          0.0675,
+          1.7325
+        ],
+        "wins": 195,
+        "losses": 146,
+        "ties": 59
+      },
+      "drop": {
+        "delta": 0.0075,
+        "ci95": [
+          -0.0175,
+          0.0325
+        ],
+        "wins": 11,
+        "losses": 14,
+        "ties": 375
+      }
+    },
+    "common_physical_success_time": {
+      "n": 281,
+      "left": 17.242196714527097,
+      "right": 19.546134526054193,
+      "difference": {
+        "delta": -2.303937811527096,
+        "ci95": [
+          -2.6625423398624948,
+          -1.9516104714253508
+        ],
+        "wins": 225,
+        "losses": 56,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 278,
+      "left": 17.2131216826249,
+      "right": 19.483119964644835,
+      "difference": {
+        "delta": -2.2699982820199334,
+        "ci95": [
+          -2.625564076314746,
+          -1.9097096396834596
+        ],
+        "wins": 222,
+        "losses": 56,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.020012001709552762,
+        "ci95": [
+          -0.03462150834231507,
+          -0.005825319681420151
+        ],
+        "wins": 175,
+        "losses": 106,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.06195131168955111,
+        "ci95": [
+          -0.06923890963751234,
+          0.1933292975587742
+        ],
+        "wins": 141,
+        "losses": 140,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.015,
+        "ci95": [
+          -0.0075,
+          0.0375
+        ],
+        "wins": 8,
+        "losses": 14,
+        "ties": 378
+      },
+      "candidate_recovery_time_limit": {
+        "delta": 0.0275,
+        "ci95": [
+          0.0125,
+          0.045
+        ],
+        "wins": 0,
+        "losses": 11,
+        "ties": 389
+      },
+      "failed": {
+        "delta": 0.005,
+        "ci95": [
+          -0.02,
+          0.03
+        ],
+        "wins": 12,
+        "losses": 14,
+        "ties": 374
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": 0.0125,
+        "ci95": [
+          0.0,
+          0.025
+        ],
+        "wins": 1,
+        "losses": 6,
+        "ties": 393
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0625,
+        "ci95": [
+          -0.0925,
+          -0.035
+        ],
+        "wins": 30,
+        "losses": 5,
+        "ties": 365
+      },
+      "part_contact_mismatch": {
+        "delta": -0.005,
+        "ci95": [
+          -0.015,
+          0.005
+        ],
+        "wins": 3,
+        "losses": 1,
+        "ties": 396
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.015,
+          0.02
+        ],
+        "wins": 6,
+        "losses": 7,
+        "ties": 387
+      },
+      "retreat_replan_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.005,
+          0.0125
+        ],
+        "wins": 1,
+        "losses": 2,
+        "ties": 397
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 36,
+      "second_only_success": 37,
+      "success_difference": -0.0025,
+      "success_paired_bootstrap95": [
+        -0.045,
+        0.04
+      ],
+      "both_successes": 281,
+      "first_common_success_time_s": {
+        "n": 281,
+        "mean": 17.242196714527097,
+        "median": 16.678740576375276,
+        "p90": 21.551079061813653,
+        "maximum": 36.919426776934415
+      },
+      "second_common_success_time_s": {
+        "n": 281,
+        "mean": 19.546134526054193,
+        "median": 18.885813804809004,
+        "p90": 23.83214455889538,
+        "maximum": 34.7989107449539
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0375
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.0575,
+          "paired_bootstrap95": [
+            -0.11,
+            -0.0075
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.06,
+          "paired_bootstrap95": [
+            -0.1125,
+            -0.01
+          ]
+        },
+        "retreat": {
+          "first_minus_second": -0.0525,
+          "paired_bootstrap95": [
+            -0.105,
+            -0.005
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.045,
+          "paired_bootstrap95": [
+            0.005,
+            0.085
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        201,
+        231,
+        344,
+        84,
+        348,
+        277,
+        356,
+        110,
+        259,
+        77,
+        214,
+        48,
+        380,
+        113,
+        30,
+        207,
+        66,
+        267,
+        123,
+        345,
+        115,
+        92,
+        114,
+        215,
+        251,
+        263,
+        101,
+        141,
+        264,
+        117,
+        33,
+        249,
+        49,
+        357,
+        279,
+        54
+      ],
+      "second_only_case_ids": [
+        191,
+        70,
+        71,
+        212,
+        327,
+        127,
+        47,
+        370,
+        130,
+        69,
+        274,
+        53,
+        228,
+        45,
+        116,
+        193,
+        83,
+        247,
+        147,
+        55,
+        368,
+        320,
+        39,
+        365,
+        362,
+        149,
+        52,
+        216,
+        369,
+        74,
+        338,
+        28,
+        90,
+        337,
+        76,
+        315,
+        67
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 281,
+        "mean": -2.303937811527096,
+        "median": -2.548673013225198,
+        "p90": 1.3487804899923503,
+        "maximum": 7.844725247938186,
+        "paired_bootstrap95": [
+          -2.648077098155532,
+          -1.9636775308919596
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 281,
+        "mean": -0.020012145720201494,
+        "median": -0.018139311172108374,
+        "p90": 0.13813352239389814,
+        "maximum": 0.46067975209656653,
+        "paired_bootstrap95": [
+          -0.034505199270441704,
+          -0.005921325659394712
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 281,
+        "mean": -0.052170658877374196,
+        "median": -0.05970797241153747,
+        "p90": 0.733794927856939,
+        "maximum": 3.01256133535053,
+        "paired_bootstrap95": [
+          -0.12309975017661517,
+          0.018831749594808815
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 281,
+        "mean": 0.06198997165864013,
+        "median": -0.00041964455838572334,
+        "p90": 1.4096511512243053,
+        "maximum": 5.133356687144342,
+        "paired_bootstrap95": [
+          -0.06934289166580497,
+          0.19464430308895905
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 281,
+        "mean": 0.11416063053601432,
+        "median": 0.059948132878427485,
+        "p90": 1.270777043000753,
+        "maximum": 4.838193160309173,
+        "paired_bootstrap95": [
+          -0.005684917772325915,
+          0.24206720154987438
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 1.0
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.01889805025711883,
+        "ci95": [
+          -0.033215185424803964,
+          -0.004810039883990529
+        ],
+        "wins": 173,
+        "losses": 105,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.06372109677432687,
+        "ci95": [
+          -0.07099537527964112,
+          0.19731139484747537
+        ],
+        "wins": 139,
+        "losses": 139,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.01889819582183931,
+        "ci95": [
+          -0.03321541484477368,
+          -0.004810154023805527
+        ],
+        "wins": 173,
+        "losses": 105,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": -0.04955510195097597,
+        "ci95": [
+          -0.11985013121732721,
+          0.022252576891059524
+        ],
+        "wins": 170,
+        "losses": 108,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": 0.11331488821836894,
+        "ci95": [
+          -0.013044304233361472,
+          0.23894068388702663
+        ],
+        "wins": 122,
+        "losses": 156,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "focused_teammate__geometry_teammate": {
+    "left": "focused_teammate",
+    "right": "geometry_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": -0.005,
+        "ci95": [
+          -0.045,
+          0.035
+        ],
+        "wins": 35,
+        "losses": 37,
+        "ties": 328
+      },
+      "clean_task_success": {
+        "delta": 0.0275,
+        "ci95": [
+          -0.01,
+          0.065
+        ],
+        "wins": 35,
+        "losses": 24,
+        "ties": 341
+      },
+      "physical": {
+        "delta": -0.005,
+        "ci95": [
+          -0.0475,
+          0.035
+        ],
+        "wins": 35,
+        "losses": 37,
+        "ties": 328
+      },
+      "part_success": {
+        "delta": -0.005,
+        "ci95": [
+          -0.045,
+          0.035
+        ],
+        "wins": 35,
+        "losses": 37,
+        "ties": 328
+      },
+      "task_s": {
+        "delta": -0.5827273612574209,
+        "ci95": [
+          -1.0436560965082606,
+          -0.1301400320365792
+        ],
+        "wins": 208,
+        "losses": 192,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -0.6180763889569789,
+        "ci95": [
+          -1.2656570163788274,
+          0.20921119426493553
+        ],
+        "wins": 208,
+        "losses": 192,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -0.38023929341114127,
+        "ci95": [
+          -0.7904750947508438,
+          0.022344006743835142
+        ],
+        "wins": 202,
+        "losses": 198,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": -0.2024880678462796,
+        "ci95": [
+          -0.5585933482683031,
+          0.15711900451255498
+        ],
+        "wins": 197,
+        "losses": 183,
+        "ties": 20
+      },
+      "observation_cm": {
+        "delta": -5.070247910227381,
+        "ci95": [
+          -8.678543203856899,
+          -1.7038394684742535
+        ],
+        "wins": 213,
+        "losses": 187,
+        "ties": 0
+      },
+      "moves": {
+        "delta": -0.1025,
+        "ci95": [
+          -0.195,
+          -0.01
+        ],
+        "wins": 77,
+        "losses": 55,
+        "ties": 268
+      },
+      "moveit_calls": {
+        "delta": -0.2225,
+        "ci95": [
+          -0.375,
+          -0.08
+        ],
+        "wins": 85,
+        "losses": 56,
+        "ties": 259
+      },
+      "order_s": {
+        "delta": 0.014543934933608399,
+        "ci95": [
+          0.01286169750985573,
+          0.01631052295654081
+        ],
+        "wins": 47,
+        "losses": 353,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": -0.8525,
+        "ci95": [
+          -1.7875,
+          0.10256250000000364
+        ],
+        "wins": 160,
+        "losses": 132,
+        "ties": 108
+      },
+      "drop": {
+        "delta": -0.0075,
+        "ci95": [
+          -0.0325,
+          0.0175
+        ],
+        "wins": 14,
+        "losses": 11,
+        "ties": 375
+      }
+    },
+    "common_physical_success_time": {
+      "n": 290,
+      "left": 17.54130085101351,
+      "right": 18.06770943323279,
+      "difference": {
+        "delta": -0.5264085822192759,
+        "ci95": [
+          -0.995281253202441,
+          -0.05794086417070842
+        ],
+        "wins": 157,
+        "losses": 133,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 288,
+      "left": 17.511896597252214,
+      "right": 18.073034662531832,
+      "difference": {
+        "delta": -0.5611380652796166,
+        "ci95": [
+          -1.0240782339040582,
+          -0.09631840915175809
+        ],
+        "wins": 156,
+        "losses": 132,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.0411015657834432,
+        "ci95": [
+          -0.07942413473160563,
+          -0.007474723038583231
+        ],
+        "wins": 157,
+        "losses": 133,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.21419396102020138,
+        "ci95": [
+          -0.40211576027218454,
+          -0.026709761426604677
+        ],
+        "wins": 157,
+        "losses": 133,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.02,
+          0.02
+        ],
+        "wins": 8,
+        "losses": 8,
+        "ties": 384
+      },
+      "candidate_recovery_time_limit": {
+        "delta": -0.005,
+        "ci95": [
+          -0.0175,
+          0.0075
+        ],
+        "wins": 4,
+        "losses": 2,
+        "ties": 394
+      },
+      "failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0325,
+          0.025
+        ],
+        "wins": 18,
+        "losses": 17,
+        "ties": 365
+      },
+      "maximum_observations": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0125,
+          0.0125
+        ],
+        "wins": 3,
+        "losses": 3,
+        "ties": 394
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0225,
+          0.0175
+        ],
+        "wins": 8,
+        "losses": 7,
+        "ties": 385
+      },
+      "part_contact_mismatch": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.0075,
+          0.0325
+        ],
+        "wins": 6,
+        "losses": 11,
+        "ties": 383
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 35,
+      "second_only_success": 37,
+      "success_difference": -0.005,
+      "success_paired_bootstrap95": [
+        -0.0475,
+        0.0375
+      ],
+      "both_successes": 290,
+      "first_common_success_time_s": {
+        "n": 290,
+        "mean": 17.54130085101351,
+        "median": 16.7956341332756,
+        "p90": 22.978551804134625,
+        "maximum": 34.386459552217275
+      },
+      "second_common_success_time_s": {
+        "n": 290,
+        "mean": 18.06770943323279,
+        "median": 17.129582811146975,
+        "p90": 24.417146323248748,
+        "maximum": 41.01215681433678
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": -0.005,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0375
+          ]
+        },
+        "approach": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            -0.0475,
+            0.0475
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.015,
+          "paired_bootstrap95": [
+            -0.065,
+            0.035
+          ]
+        },
+        "retreat": {
+          "first_minus_second": 0.005,
+          "paired_bootstrap95": [
+            -0.045,
+            0.055
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.0175,
+          "paired_bootstrap95": [
+            -0.0225,
+            0.0575
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        135,
+        4,
+        277,
+        79,
+        29,
+        69,
+        99,
+        260,
+        233,
+        116,
+        192,
+        347,
+        83,
+        82,
+        368,
+        320,
+        262,
+        21,
+        276,
+        365,
+        114,
+        251,
+        343,
+        386,
+        217,
+        238,
+        124,
+        52,
+        34,
+        225,
+        252,
+        102,
+        158,
+        33,
+        120
+      ],
+      "second_only_case_ids": [
+        273,
+        218,
+        376,
+        356,
+        209,
+        243,
+        108,
+        194,
+        130,
+        361,
+        111,
+        113,
+        53,
+        56,
+        2,
+        372,
+        39,
+        115,
+        103,
+        75,
+        215,
+        385,
+        27,
+        104,
+        149,
+        363,
+        342,
+        1,
+        141,
+        51,
+        128,
+        28,
+        220,
+        68,
+        242,
+        364,
+        200
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 290,
+        "mean": -0.5264085822192759,
+        "median": -0.16263712756335735,
+        "p90": 3.4974451370071677,
+        "maximum": 15.816822834312916,
+        "paired_bootstrap95": [
+          -0.9940183016582761,
+          -0.03829844138147505
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 290,
+        "mean": -0.04110162811232024,
+        "median": -0.003155494905675474,
+        "p90": 0.17777748376182906,
+        "maximum": 1.1888489622256868,
+        "paired_bootstrap95": [
+          -0.07907143778124416,
+          -0.008119362180008144
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 290,
+        "mean": -0.07821683763729369,
+        "median": -8.634116854600027e-05,
+        "p90": 0.8999690839768143,
+        "maximum": 5.095308026624687,
+        "paired_bootstrap95": [
+          -0.19102242531168184,
+          0.03312517470544209
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 290,
+        "mean": -0.21419562940791753,
+        "median": -0.09406834414104748,
+        "p90": 1.5923333895974876,
+        "maximum": 5.753377666117801,
+        "paired_bootstrap95": [
+          -0.4002216930460251,
+          -0.019971552065187425
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 290,
+        "mean": -0.13597879177062389,
+        "median": -0.031916804764543505,
+        "p90": 1.1635242586801495,
+        "maximum": 3.522471684968129,
+        "paired_bootstrap95": [
+          -0.27169087731388636,
+          -0.0030030111674321574
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.9062943247030809
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.042387645134689185,
+        "ci95": [
+          -0.08038975923616162,
+          -0.008770040333744736
+        ],
+        "wins": 157,
+        "losses": 131,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": -0.2199805143362947,
+        "ci95": [
+          -0.4055061219797594,
+          -0.032726046233598934
+        ],
+        "wins": 156,
+        "losses": 132,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.042387689342494955,
+        "ci95": [
+          -0.08038997702398809,
+          -0.008769988834855266
+        ],
+        "wins": 157,
+        "losses": 131,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": -0.08250810799654672,
+        "ci95": [
+          -0.19517344911053006,
+          0.031050487760111243
+        ],
+        "wins": 147,
+        "losses": 141,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": -0.13747399783339043,
+        "ci95": [
+          -0.2713250856538204,
+          -0.004248760604556021
+        ],
+        "wins": 152,
+        "losses": 136,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "focused_teammate__region_teammate": {
+    "left": "focused_teammate",
+    "right": "region_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.02,
+          0.055
+        ],
+        "wins": 34,
+        "losses": 27,
+        "ties": 339
+      },
+      "clean_task_success": {
+        "delta": 0.01,
+        "ci95": [
+          -0.0275,
+          0.0475
+        ],
+        "wins": 32,
+        "losses": 28,
+        "ties": 340
+      },
+      "physical": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0325,
+          0.045
+        ],
+        "wins": 32,
+        "losses": 30,
+        "ties": 338
+      },
+      "part_success": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.02,
+          0.055
+        ],
+        "wins": 34,
+        "losses": 27,
+        "ties": 339
+      },
+      "task_s": {
+        "delta": 0.04384888815460727,
+        "ci95": [
+          -0.3585404537484865,
+          0.4436886172971865
+        ],
+        "wins": 198,
+        "losses": 202,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -0.07739265402778983,
+        "ci95": [
+          -0.6717110421508551,
+          0.5810129605466502
+        ],
+        "wins": 198,
+        "losses": 202,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -0.03033116506645456,
+        "ci95": [
+          -0.4375397564880259,
+          0.36735839081116156
+        ],
+        "wins": 191,
+        "losses": 209,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.07418005322106183,
+        "ci95": [
+          -0.2689182170094282,
+          0.4261010033278727
+        ],
+        "wins": 206,
+        "losses": 173,
+        "ties": 21
+      },
+      "observation_cm": {
+        "delta": 0.29402385571673834,
+        "ci95": [
+          -2.3482019709199924,
+          2.884427224335955
+        ],
+        "wins": 202,
+        "losses": 198,
+        "ties": 0
+      },
+      "moves": {
+        "delta": -0.105,
+        "ci95": [
+          -0.2,
+          -0.01
+        ],
+        "wins": 79,
+        "losses": 54,
+        "ties": 267
+      },
+      "moveit_calls": {
+        "delta": -0.135,
+        "ci95": [
+          -0.2475,
+          -0.0225
+        ],
+        "wins": 85,
+        "losses": 54,
+        "ties": 261
+      },
+      "order_s": {
+        "delta": 0.0150172601477243,
+        "ci95": [
+          0.013301440208480926,
+          0.01681618744149455
+        ],
+        "wins": 36,
+        "losses": 364,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": -0.3,
+        "ci95": [
+          -1.22,
+          0.625
+        ],
+        "wins": 155,
+        "losses": 140,
+        "ties": 105
+      },
+      "drop": {
+        "delta": -0.005,
+        "ci95": [
+          -0.03,
+          0.02
+        ],
+        "wins": 15,
+        "losses": 13,
+        "ties": 372
+      }
+    },
+    "common_physical_success_time": {
+      "n": 293,
+      "left": 17.578686514039724,
+      "right": 17.603742401849846,
+      "difference": {
+        "delta": -0.025055887810123047,
+        "ci95": [
+          -0.44556847443246306,
+          0.3999191821828159
+        ],
+        "wins": 148,
+        "losses": 145,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 289,
+      "left": 17.53457022182624,
+      "right": 17.57895160521216,
+      "difference": {
+        "delta": -0.04438138338592174,
+        "ci95": [
+          -0.458015621060773,
+          0.3701663638367223
+        ],
+        "wins": 147,
+        "losses": 142,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": 0.004516554943299479,
+        "ci95": [
+          -0.018657432600826696,
+          0.027993639716942187
+        ],
+        "wins": 145,
+        "losses": 148,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.03766386140886115,
+        "ci95": [
+          -0.14032013961090173,
+          0.21573442630273434
+        ],
+        "wins": 136,
+        "losses": 157,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": -0.005,
+        "ci95": [
+          -0.025,
+          0.015
+        ],
+        "wins": 10,
+        "losses": 8,
+        "ties": 382
+      },
+      "candidate_recovery_time_limit": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0125,
+          0.0075
+        ],
+        "wins": 3,
+        "losses": 2,
+        "ties": 395
+      },
+      "failed": {
+        "delta": 0.01,
+        "ci95": [
+          -0.0175,
+          0.0375
+        ],
+        "wins": 13,
+        "losses": 17,
+        "ties": 370
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0125,
+          0.0075
+        ],
+        "wins": 3,
+        "losses": 2,
+        "ties": 395
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.02,
+          0.015
+        ],
+        "wins": 7,
+        "losses": 6,
+        "ties": 387
+      },
+      "part_contact_mismatch": {
+        "delta": -0.0125,
+        "ci95": [
+          -0.025,
+          0.0
+        ],
+        "wins": 6,
+        "losses": 1,
+        "ties": 393
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0225,
+          0.0225
+        ],
+        "wins": 10,
+        "losses": 10,
+        "ties": 380
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 32,
+      "second_only_success": 30,
+      "success_difference": 0.005,
+      "success_paired_bootstrap95": [
+        -0.0325,
+        0.0425
+      ],
+      "both_successes": 293,
+      "first_common_success_time_s": {
+        "n": 293,
+        "mean": 17.578686514039724,
+        "median": 16.903308757580817,
+        "p90": 23.123170724790544,
+        "maximum": 34.386459552217275
+      },
+      "second_common_success_time_s": {
+        "n": 293,
+        "mean": 17.603742401849846,
+        "median": 16.846097919158638,
+        "p90": 23.0756488586776,
+        "maximum": 30.849879893939942
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": 0.0125,
+          "paired_bootstrap95": [
+            -0.0325,
+            0.0575
+          ]
+        },
+        "approach": {
+          "first_minus_second": 0.0325,
+          "paired_bootstrap95": [
+            -0.015,
+            0.08
+          ]
+        },
+        "closure": {
+          "first_minus_second": 0.025,
+          "paired_bootstrap95": [
+            -0.025,
+            0.075
+          ]
+        },
+        "retreat": {
+          "first_minus_second": 0.035,
+          "paired_bootstrap95": [
+            -0.015,
+            0.085
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.0375,
+          "paired_bootstrap95": [
+            0.0,
+            0.0775
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        344,
+        4,
+        348,
+        268,
+        327,
+        29,
+        370,
+        394,
+        350,
+        30,
+        20,
+        116,
+        347,
+        312,
+        147,
+        82,
+        248,
+        236,
+        311,
+        251,
+        343,
+        263,
+        124,
+        216,
+        102,
+        272,
+        158,
+        269,
+        33,
+        121,
+        120,
+        54
+      ],
+      "second_only_case_ids": [
+        273,
+        218,
+        31,
+        376,
+        259,
+        209,
+        108,
+        380,
+        111,
+        53,
+        45,
+        56,
+        2,
+        372,
+        115,
+        103,
+        215,
+        385,
+        27,
+        149,
+        363,
+        351,
+        342,
+        141,
+        35,
+        331,
+        28,
+        242,
+        211,
+        200
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 293,
+        "mean": -0.025055887810123047,
+        "median": -0.027494851499795914,
+        "p90": 4.543465636484326,
+        "maximum": 11.264773797243834,
+        "paired_bootstrap95": [
+          -0.44591171489472253,
+          0.39768839206943
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 293,
+        "mean": 0.004516573394671606,
+        "median": 2.5231065675479503e-05,
+        "p90": 0.21632144932677108,
+        "maximum": 0.9686015542166841,
+        "paired_bootstrap95": [
+          -0.019166265712217526,
+          0.02754586970394305
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 293,
+        "mean": 0.059031650761812555,
+        "median": 0.03139045187052103,
+        "p90": 1.0027568152266053,
+        "maximum": 3.332423229237756,
+        "paired_bootstrap95": [
+          -0.04011487483816752,
+          0.16378016543236226
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 293,
+        "mean": 0.03766383092335286,
+        "median": 0.0552428515253216,
+        "p90": 2.0283319908255013,
+        "maximum": 4.6971092444757225,
+        "paired_bootstrap95": [
+          -0.1418086784378395,
+          0.21523937285813102
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 293,
+        "mean": -0.02136781983845974,
+        "median": 0.011115176098237534,
+        "p90": 1.4439688154991974,
+        "maximum": 3.805078910922149,
+        "paired_bootstrap95": [
+          -0.15941253294768318,
+          0.1128132290234625
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.899076313652859
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": 0.00411118965578228,
+        "ci95": [
+          -0.018819954812301923,
+          0.02753576131329921
+        ],
+        "wins": 144,
+        "losses": 145,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.030754932523519296,
+        "ci95": [
+          -0.14504236220805639,
+          0.20900687801809423
+        ],
+        "wins": 135,
+        "losses": 154,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": 0.004111220689012209,
+        "ci95": [
+          -0.018819904311528073,
+          0.027535601505170957
+        ],
+        "wins": 144,
+        "losses": 145,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": 0.06131094118744125,
+        "ci95": [
+          -0.03968470983508889,
+          0.162058191899428
+        ],
+        "wins": 129,
+        "losses": 160,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": -0.03055611942866439,
+        "ci95": [
+          -0.16442962950032416,
+          0.10365953790858291
+        ],
+        "wins": 142,
+        "losses": 147,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "focused_teammate__voi_current": {
+    "left": "focused_teammate",
+    "right": "voi_current",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.0225,
+        "ci95": [
+          -0.0175,
+          0.065
+        ],
+        "wins": 40,
+        "losses": 31,
+        "ties": 329
+      },
+      "clean_task_success": {
+        "delta": 0.07,
+        "ci95": [
+          0.0275,
+          0.1125
+        ],
+        "wins": 51,
+        "losses": 23,
+        "ties": 326
+      },
+      "physical": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.0225,
+          0.0575
+        ],
+        "wins": 39,
+        "losses": 32,
+        "ties": 329
+      },
+      "part_success": {
+        "delta": 0.0225,
+        "ci95": [
+          -0.0175,
+          0.065
+        ],
+        "wins": 40,
+        "losses": 31,
+        "ties": 329
+      },
+      "task_s": {
+        "delta": -1.7101329531287774,
+        "ci95": [
+          -2.20443097542075,
+          -1.2100081806929954
+        ],
+        "wins": 279,
+        "losses": 121,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -2.073663737392053,
+        "ci95": [
+          -2.5226446001790466,
+          -1.2809677222510794
+        ],
+        "wins": 279,
+        "losses": 121,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -2.2158618420618588,
+        "ci95": [
+          -2.627414281875739,
+          -1.7973518743444292
+        ],
+        "wins": 303,
+        "losses": 97,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.5057288889330812,
+        "ci95": [
+          0.14858193127051345,
+          0.867521289009601
+        ],
+        "wins": 161,
+        "losses": 219,
+        "ties": 20
+      },
+      "observation_cm": {
+        "delta": 3.1467154291638644,
+        "ci95": [
+          0.2881751391234627,
+          6.0686915137575355
+        ],
+        "wins": 219,
+        "losses": 181,
+        "ties": 0
+      },
+      "moves": {
+        "delta": -0.095,
+        "ci95": [
+          -0.1925,
+          0.005
+        ],
+        "wins": 138,
+        "losses": 85,
+        "ties": 177
+      },
+      "moveit_calls": {
+        "delta": -39.27,
+        "ci95": [
+          -41.115,
+          -37.4575
+        ],
+        "wins": 400,
+        "losses": 0,
+        "ties": 0
+      },
+      "order_s": {
+        "delta": -0.055120941253844646,
+        "ci95": [
+          -0.06252013708936284,
+          -0.04796559551611426
+        ],
+        "wins": 332,
+        "losses": 68,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": 0.9275,
+        "ci95": [
+          0.0125,
+          1.88
+        ],
+        "wins": 197,
+        "losses": 140,
+        "ties": 63
+      },
+      "drop": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0175,
+          0.0275
+        ],
+        "wins": 10,
+        "losses": 12,
+        "ties": 378
+      }
+    },
+    "common_physical_success_time": {
+      "n": 286,
+      "left": 17.546869443395742,
+      "right": 19.53657870692481,
+      "difference": {
+        "delta": -1.9897092635290685,
+        "ci95": [
+          -2.4873570263428513,
+          -1.4861648180379963
+        ],
+        "wins": 212,
+        "losses": 74,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 283,
+      "left": 17.488972306243298,
+      "right": 19.461334229899446,
+      "difference": {
+        "delta": -1.9723619236561467,
+        "ci95": [
+          -2.467567934459914,
+          -1.4745158711697186
+        ],
+        "wins": 210,
+        "losses": 73,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.007337386744791252,
+        "ci95": [
+          -0.03122316083518749,
+          0.017340347760827622
+        ],
+        "wins": 171,
+        "losses": 115,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.4322126424407101,
+        "ci95": [
+          0.2472812215578138,
+          0.6195186621024075
+        ],
+        "wins": 127,
+        "losses": 159,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.0075,
+          0.0325
+        ],
+        "wins": 6,
+        "losses": 11,
+        "ties": 383
+      },
+      "candidate_recovery_time_limit": {
+        "delta": 0.03,
+        "ci95": [
+          0.015,
+          0.0475
+        ],
+        "wins": 0,
+        "losses": 12,
+        "ties": 388
+      },
+      "failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.025,
+          0.025
+        ],
+        "wins": 14,
+        "losses": 14,
+        "ties": 372
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.01,
+          0.015
+        ],
+        "wins": 3,
+        "losses": 4,
+        "ties": 393
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.06,
+        "ci95": [
+          -0.0875,
+          -0.0325
+        ],
+        "wins": 29,
+        "losses": 5,
+        "ties": 366
+      },
+      "part_contact_mismatch": {
+        "delta": -0.005,
+        "ci95": [
+          -0.015,
+          0.005
+        ],
+        "wins": 3,
+        "losses": 1,
+        "ties": 396
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0175,
+          0.0175
+        ],
+        "wins": 7,
+        "losses": 7,
+        "ties": 386
+      },
+      "retreat_replan_failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 39,
+      "second_only_success": 32,
+      "success_difference": 0.0175,
+      "success_paired_bootstrap95": [
+        -0.025,
+        0.0575
+      ],
+      "both_successes": 286,
+      "first_common_success_time_s": {
+        "n": 286,
+        "mean": 17.546869443395742,
+        "median": 16.868964058812708,
+        "p90": 23.500904087210074,
+        "maximum": 30.989212301559746
+      },
+      "second_common_success_time_s": {
+        "n": 286,
+        "mean": 19.53657870692481,
+        "median": 18.891333650564775,
+        "p90": 23.71123751695268,
+        "maximum": 35.496016692370176
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": 0.0125,
+          "paired_bootstrap95": [
+            -0.0325,
+            0.0575
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.0525,
+          "paired_bootstrap95": [
+            -0.1075,
+            0.0
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.07,
+          "paired_bootstrap95": [
+            -0.125,
+            -0.0175
+          ]
+        },
+        "retreat": {
+          "first_minus_second": -0.05,
+          "paired_bootstrap95": [
+            -0.105,
+            0.0025
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.0275,
+          "paired_bootstrap95": [
+            -0.0175,
+            0.0725
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        201,
+        231,
+        322,
+        344,
+        348,
+        277,
+        77,
+        214,
+        29,
+        48,
+        30,
+        80,
+        207,
+        66,
+        122,
+        192,
+        347,
+        267,
+        345,
+        92,
+        276,
+        261,
+        114,
+        334,
+        251,
+        343,
+        263,
+        101,
+        102,
+        272,
+        264,
+        117,
+        33,
+        249,
+        49,
+        121,
+        357,
+        279,
+        54
+      ],
+      "second_only_case_ids": [
+        273,
+        191,
+        376,
+        243,
+        127,
+        47,
+        130,
+        316,
+        53,
+        45,
+        56,
+        55,
+        372,
+        39,
+        75,
+        385,
+        27,
+        104,
+        149,
+        363,
+        351,
+        342,
+        1,
+        51,
+        28,
+        220,
+        68,
+        242,
+        90,
+        76,
+        364,
+        315
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 286,
+        "mean": -1.9897092635290685,
+        "median": -2.549342879327014,
+        "p90": 4.088797517120838,
+        "maximum": 11.65723660774529,
+        "paired_bootstrap95": [
+          -2.4932504856203916,
+          -1.4899817959098978
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 286,
+        "mean": -0.007337959246620867,
+        "median": -0.03719627785084986,
+        "p90": 0.2717786981447192,
+        "maximum": 0.9701599585185785,
+        "paired_bootstrap95": [
+          -0.031002492203104928,
+          0.01703041657665048
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 286,
+        "mean": 0.19967201791503367,
+        "median": -0.0006359784388625389,
+        "p90": 1.5211615471188227,
+        "maximum": 4.088323538314684,
+        "paired_bootstrap95": [
+          0.09340392006735374,
+          0.3015920712731021
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 286,
+        "mean": 0.43223578776576804,
+        "median": 0.16242174520938923,
+        "p90": 2.593305479664912,
+        "maximum": 5.862865958447518,
+        "paired_bootstrap95": [
+          0.2469219467363826,
+          0.6219866987383221
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 286,
+        "mean": 0.23256376985073443,
+        "median": 0.15613897901272544,
+        "p90": 1.86586708458875,
+        "maximum": 3.6354891377503575,
+        "paired_bootstrap95": [
+          0.09169708496534278,
+          0.37696657260297073
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.4766877934342755
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.007395108908627665,
+        "ci95": [
+          -0.031953944193475116,
+          0.017052649972541637
+        ],
+        "wins": 169,
+        "losses": 114,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.42910747537301125,
+        "ci95": [
+          0.2408975090068449,
+          0.6183980754325021
+        ],
+        "wins": 126,
+        "losses": 157,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.00739568746725579,
+        "ci95": [
+          -0.03195433700346267,
+          0.017052085376360562
+        ],
+        "wins": 169,
+        "losses": 114,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": 0.2039446385934165,
+        "ci95": [
+          0.09917317659666258,
+          0.31090617776163343
+        ],
+        "wins": 142,
+        "losses": 141,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": 0.22518623106232577,
+        "ci95": [
+          0.08326030111536684,
+          0.36652048459508657
+        ],
+        "wins": 110,
+        "losses": 173,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "geometry_teammate__region_teammate": {
+    "left": "geometry_teammate",
+    "right": "region_teammate",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.0225,
+        "ci95": [
+          -0.0175,
+          0.0625
+        ],
+        "wins": 39,
+        "losses": 30,
+        "ties": 331
+      },
+      "clean_task_success": {
+        "delta": -0.0175,
+        "ci95": [
+          -0.0575,
+          0.0225
+        ],
+        "wins": 28,
+        "losses": 35,
+        "ties": 337
+      },
+      "physical": {
+        "delta": 0.01,
+        "ci95": [
+          -0.03,
+          0.05
+        ],
+        "wins": 35,
+        "losses": 31,
+        "ties": 334
+      },
+      "part_success": {
+        "delta": 0.0225,
+        "ci95": [
+          -0.0175,
+          0.0625
+        ],
+        "wins": 39,
+        "losses": 30,
+        "ties": 331
+      },
+      "task_s": {
+        "delta": 0.6265762494120282,
+        "ci95": [
+          0.2121698958289053,
+          1.0445077754345258
+        ],
+        "wins": 177,
+        "losses": 223,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": 0.5406837349291891,
+        "ci95": [
+          -0.3138493498088792,
+          1.253558574942872
+        ],
+        "wins": 177,
+        "losses": 223,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": 0.3499081283446867,
+        "ci95": [
+          0.007878547664091457,
+          0.7004420289175178
+        ],
+        "wins": 191,
+        "losses": 209,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.2766681210673414,
+        "ci95": [
+          -0.026963979850435863,
+          0.5800592998325301
+        ],
+        "wins": 181,
+        "losses": 194,
+        "ties": 25
+      },
+      "observation_cm": {
+        "delta": 5.364271765944119,
+        "ci95": [
+          2.2536991844964667,
+          8.799691497276715
+        ],
+        "wins": 183,
+        "losses": 217,
+        "ties": 0
+      },
+      "moves": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0775,
+          0.075
+        ],
+        "wins": 67,
+        "losses": 63,
+        "ties": 270
+      },
+      "moveit_calls": {
+        "delta": 0.0875,
+        "ci95": [
+          -0.0225,
+          0.2075
+        ],
+        "wins": 69,
+        "losses": 72,
+        "ties": 259
+      },
+      "order_s": {
+        "delta": 0.00047332521411590277,
+        "ci95": [
+          -0.00023609392959042454,
+          0.0011772872022120285
+        ],
+        "wins": 185,
+        "losses": 215,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": 0.5525,
+        "ci95": [
+          -0.285,
+          1.4175
+        ],
+        "wins": 136,
+        "losses": 158,
+        "ties": 106
+      },
+      "drop": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.02,
+          0.025
+        ],
+        "wins": 11,
+        "losses": 12,
+        "ties": 377
+      }
+    },
+    "common_physical_success_time": {
+      "n": 292,
+      "left": 18.233894329408045,
+      "right": 17.53450787350797,
+      "difference": {
+        "delta": 0.6993864559000741,
+        "ci95": [
+          0.25897310784003663,
+          1.1541080167778603
+        ],
+        "wins": 128,
+        "losses": 164,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 286,
+      "left": 18.191920980781813,
+      "right": 17.517445535680697,
+      "difference": {
+        "delta": 0.6744754451011158,
+        "ci95": [
+          0.2232399051148083,
+          1.1361992564370655
+        ],
+        "wins": 125,
+        "losses": 161,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": 0.058373455577437186,
+        "ci95": [
+          0.027000725802003293,
+          0.09507783583815306
+        ],
+        "wins": 128,
+        "losses": 164,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.3296972942718992,
+        "ci95": [
+          0.15039975414799323,
+          0.5121713240047021
+        ],
+        "wins": 127,
+        "losses": 165,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": -0.005,
+        "ci95": [
+          -0.03,
+          0.02
+        ],
+        "wins": 13,
+        "losses": 11,
+        "ties": 376
+      },
+      "candidate_recovery_time_limit": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.01,
+          0.015
+        ],
+        "wins": 3,
+        "losses": 4,
+        "ties": 393
+      },
+      "failed": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.0125,
+          0.0375
+        ],
+        "wins": 10,
+        "losses": 15,
+        "ties": 375
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0125,
+          0.0075
+        ],
+        "wins": 3,
+        "losses": 2,
+        "ties": 395
+      },
+      "observed_transit_unresolved": {
+        "delta": 0.0,
+        "ci95": [
+          -0.015,
+          0.015
+        ],
+        "wins": 4,
+        "losses": 4,
+        "ties": 392
+      },
+      "part_contact_mismatch": {
+        "delta": -0.0125,
+        "ci95": [
+          -0.025,
+          0.0
+        ],
+        "wins": 6,
+        "losses": 1,
+        "ties": 393
+      },
+      "pregrasp_execution_failed": {
+        "delta": -0.0125,
+        "ci95": [
+          -0.0275,
+          0.0025
+        ],
+        "wins": 7,
+        "losses": 2,
+        "ties": 391
+      },
+      "terminal_pickup_failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 35,
+      "second_only_success": 31,
+      "success_difference": 0.01,
+      "success_paired_bootstrap95": [
+        -0.03,
+        0.05
+      ],
+      "both_successes": 292,
+      "first_common_success_time_s": {
+        "n": 292,
+        "mean": 18.233894329408045,
+        "median": 17.298456586431712,
+        "p90": 24.588671130593866,
+        "maximum": 41.01215681433678
+      },
+      "second_common_success_time_s": {
+        "n": 292,
+        "mean": 17.53450787350797,
+        "median": 16.73553819092922,
+        "p90": 22.575859085004776,
+        "maximum": 31.16941103944555
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": 0.0175,
+          "paired_bootstrap95": [
+            -0.025,
+            0.06
+          ]
+        },
+        "approach": {
+          "first_minus_second": 0.0325,
+          "paired_bootstrap95": [
+            -0.015062499999999942,
+            0.08
+          ]
+        },
+        "closure": {
+          "first_minus_second": 0.04,
+          "paired_bootstrap95": [
+            -0.0075,
+            0.09
+          ]
+        },
+        "retreat": {
+          "first_minus_second": 0.03,
+          "paired_bootstrap95": [
+            -0.02,
+            0.08
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.02,
+          "paired_bootstrap95": [
+            -0.0175,
+            0.0575
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        344,
+        348,
+        356,
+        268,
+        327,
+        243,
+        194,
+        370,
+        130,
+        361,
+        394,
+        350,
+        113,
+        30,
+        20,
+        312,
+        147,
+        248,
+        39,
+        236,
+        311,
+        75,
+        104,
+        263,
+        216,
+        1,
+        272,
+        51,
+        128,
+        269,
+        220,
+        68,
+        364,
+        121,
+        54
+      ],
+      "second_only_case_ids": [
+        135,
+        31,
+        277,
+        259,
+        79,
+        380,
+        69,
+        99,
+        260,
+        233,
+        45,
+        192,
+        83,
+        368,
+        320,
+        262,
+        21,
+        276,
+        365,
+        114,
+        386,
+        217,
+        238,
+        52,
+        34,
+        351,
+        225,
+        252,
+        35,
+        331,
+        211
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 292,
+        "mean": 0.6993864559000741,
+        "median": 0.24406230822205544,
+        "p90": 5.440807230910289,
+        "maximum": 18.434445447288454,
+        "paired_bootstrap95": [
+          0.2507350246524454,
+          1.1541771509782297
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 292,
+        "mean": 0.05837349297659955,
+        "median": 0.010556898665644271,
+        "p90": 0.3026164501115136,
+        "maximum": 3.2377156104937206,
+        "paired_bootstrap95": [
+          0.02672736803067849,
+          0.09502188873084855
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 292,
+        "mean": 0.18515674530078932,
+        "median": 0.0446907300191694,
+        "p90": 1.43972022630566,
+        "maximum": 4.573703682124117,
+        "paired_bootstrap95": [
+          0.0762075373925484,
+          0.29371481602105076
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 292,
+        "mean": 0.3296990061550306,
+        "median": 0.11496635459853555,
+        "p90": 2.34794093026615,
+        "maximum": 5.855102210262424,
+        "paired_bootstrap95": [
+          0.15207803023281705,
+          0.5064647623111058
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 292,
+        "mean": 0.14454226085424127,
+        "median": 0.014652717695709416,
+        "p90": 1.5111403009908517,
+        "maximum": 4.735697798321283,
+        "paired_bootstrap95": [
+          0.014382922703975308,
+          0.27617072765296385
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.7122308826373508
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": 0.05666911633399309,
+        "ci95": [
+          0.024972358653436815,
+          0.0941703933371527
+        ],
+        "wins": 125,
+        "losses": 161,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.32468687680120567,
+        "ci95": [
+          0.1430844723184873,
+          0.5086105395508507
+        ],
+        "wins": 124,
+        "losses": 162,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": 0.05666916696152917,
+        "ci95": [
+          0.02497257258934709,
+          0.09417035810471894
+        ],
+        "wins": 125,
+        "losses": 161,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": 0.1823020880558772,
+        "ci95": [
+          0.07205532843120516,
+          0.2972106679008256
+        ],
+        "wins": 125,
+        "losses": 161,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": 0.1423858500987591,
+        "ci95": [
+          0.01197308781016015,
+          0.275118328608591
+        ],
+        "wins": 137,
+        "losses": 149,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "geometry_teammate__voi_current": {
+    "left": "geometry_teammate",
+    "right": "voi_current",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.0275,
+        "ci95": [
+          -0.015,
+          0.07
+        ],
+        "wins": 45,
+        "losses": 34,
+        "ties": 321
+      },
+      "clean_task_success": {
+        "delta": 0.0425,
+        "ci95": [
+          -0.0025,
+          0.0875
+        ],
+        "wins": 49,
+        "losses": 32,
+        "ties": 319
+      },
+      "physical": {
+        "delta": 0.0225,
+        "ci95": [
+          -0.02,
+          0.065
+        ],
+        "wins": 44,
+        "losses": 35,
+        "ties": 321
+      },
+      "part_success": {
+        "delta": 0.0275,
+        "ci95": [
+          -0.015,
+          0.07
+        ],
+        "wins": 45,
+        "losses": 34,
+        "ties": 321
+      },
+      "task_s": {
+        "delta": -1.1274055918713566,
+        "ci95": [
+          -1.6372349458201207,
+          -0.6060609820848039
+        ],
+        "wins": 258,
+        "losses": 142,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -1.455587348435074,
+        "ci95": [
+          -2.2619343582948206,
+          -0.6047337330761365
+        ],
+        "wins": 258,
+        "losses": 142,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -1.8356225486507174,
+        "ci95": [
+          -2.2693609268680737,
+          -1.3873425169327818
+        ],
+        "wins": 294,
+        "losses": 106,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.7082169567793608,
+        "ci95": [
+          0.32262803672862356,
+          1.0956839903453368
+        ],
+        "wins": 148,
+        "losses": 234,
+        "ties": 18
+      },
+      "observation_cm": {
+        "delta": 8.216963339391246,
+        "ci95": [
+          4.559445075380252,
+          12.141338249079697
+        ],
+        "wins": 212,
+        "losses": 188,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.0075,
+        "ci95": [
+          -0.09,
+          0.1075
+        ],
+        "wins": 120,
+        "losses": 94,
+        "ties": 186
+      },
+      "moveit_calls": {
+        "delta": -39.0475,
+        "ci95": [
+          -40.877562499999996,
+          -37.257437499999995
+        ],
+        "wins": 400,
+        "losses": 0,
+        "ties": 0
+      },
+      "order_s": {
+        "delta": -0.06966487618745304,
+        "ci95": [
+          -0.0772195895955374,
+          -0.06244086164623149
+        ],
+        "wins": 390,
+        "losses": 10,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": 1.78,
+        "ci95": [
+          0.81,
+          2.7725
+        ],
+        "wins": 195,
+        "losses": 151,
+        "ties": 54
+      },
+      "drop": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.0125,
+          0.0375
+        ],
+        "wins": 11,
+        "losses": 16,
+        "ties": 373
+      }
+    },
+    "common_physical_success_time": {
+      "n": 283,
+      "left": 17.996028504579563,
+      "right": 19.535200904831026,
+      "difference": {
+        "delta": -1.5391724002514653,
+        "ci95": [
+          -2.031652145963014,
+          -1.0365051986149827
+        ],
+        "wins": 201,
+        "losses": 82,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 280,
+      "left": 17.97968344900125,
+      "right": 19.48675259629963,
+      "difference": {
+        "delta": -1.5070691472983786,
+        "ci95": [
+          -2.0066306204786604,
+          -1.001882567790869
+        ],
+        "wins": 199,
+        "losses": 81,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": 0.04174878324771072,
+        "ci95": [
+          0.006008981276943039,
+          0.0837793617315896
+        ],
+        "wins": 162,
+        "losses": 121,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.6435033446359357,
+        "ci95": [
+          0.4485804958977858,
+          0.8463364941675159
+        ],
+        "wins": 98,
+        "losses": 185,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.005,
+          0.0325
+        ],
+        "wins": 5,
+        "losses": 10,
+        "ties": 385
+      },
+      "candidate_recovery_time_limit": {
+        "delta": 0.035,
+        "ci95": [
+          0.0175,
+          0.055
+        ],
+        "wins": 0,
+        "losses": 14,
+        "ties": 386
+      },
+      "failed": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.025,
+          0.03
+        ],
+        "wins": 15,
+        "losses": 16,
+        "ties": 369
+      },
+      "grasp_pose_not_reached": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "maximum_observations": {
+        "delta": 0.0025,
+        "ci95": [
+          -0.01,
+          0.015
+        ],
+        "wins": 3,
+        "losses": 4,
+        "ties": 393
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0575,
+        "ci95": [
+          -0.0875,
+          -0.0275
+        ],
+        "wins": 31,
+        "losses": 8,
+        "ties": 361
+      },
+      "part_contact_mismatch": {
+        "delta": -0.005,
+        "ci95": [
+          -0.015,
+          0.005
+        ],
+        "wins": 3,
+        "losses": 1,
+        "ties": 396
+      },
+      "pregrasp_execution_failed": {
+        "delta": -0.0125,
+        "ci95": [
+          -0.03,
+          0.005
+        ],
+        "wins": 9,
+        "losses": 4,
+        "ties": 387
+      },
+      "retreat_replan_failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 44,
+      "second_only_success": 35,
+      "success_difference": 0.0225,
+      "success_paired_bootstrap95": [
+        -0.02,
+        0.065
+      ],
+      "both_successes": 283,
+      "first_common_success_time_s": {
+        "n": 283,
+        "mean": 17.996028504579563,
+        "median": 17.027203854639083,
+        "p90": 24.399947834759953,
+        "maximum": 41.01215681433678
+      },
+      "second_common_success_time_s": {
+        "n": 283,
+        "mean": 19.535200904831026,
+        "median": 18.909077900927514,
+        "p90": 23.826728858519346,
+        "maximum": 34.7989107449539
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": 0.0175,
+          "paired_bootstrap95": [
+            -0.030062499999999943,
+            0.0675
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.0525,
+          "paired_bootstrap95": [
+            -0.11,
+            0.005
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.055,
+          "paired_bootstrap95": [
+            -0.115,
+            0.005
+          ]
+        },
+        "retreat": {
+          "first_minus_second": -0.055,
+          "paired_bootstrap95": [
+            -0.115,
+            0.005
+          ]
+        },
+        "hold": {
+          "first_minus_second": 0.01,
+          "paired_bootstrap95": [
+            -0.0325,
+            0.0525
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        201,
+        231,
+        322,
+        344,
+        218,
+        348,
+        356,
+        209,
+        77,
+        214,
+        108,
+        194,
+        48,
+        361,
+        111,
+        113,
+        30,
+        80,
+        207,
+        66,
+        122,
+        267,
+        2,
+        345,
+        115,
+        92,
+        103,
+        261,
+        334,
+        215,
+        263,
+        101,
+        141,
+        272,
+        264,
+        128,
+        117,
+        249,
+        200,
+        49,
+        121,
+        357,
+        279,
+        54
+      ],
+      "second_only_case_ids": [
+        135,
+        191,
+        4,
+        79,
+        127,
+        47,
+        69,
+        99,
+        316,
+        260,
+        233,
+        45,
+        116,
+        83,
+        82,
+        55,
+        368,
+        320,
+        262,
+        21,
+        365,
+        386,
+        217,
+        238,
+        124,
+        52,
+        34,
+        351,
+        225,
+        252,
+        158,
+        90,
+        76,
+        315,
+        120
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 283,
+        "mean": -1.5391724002514653,
+        "median": -2.030411144718528,
+        "p90": 4.313227200787515,
+        "maximum": 21.531106408219784,
+        "paired_bootstrap95": [
+          -2.041877139406855,
+          -1.0376190588451257
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 283,
+        "mean": 0.041748312629117476,
+        "median": -0.02525018734630563,
+        "p90": 0.30589453831864727,
+        "maximum": 3.7050309319376593,
+        "paired_bootstrap95": [
+          0.006292342228778006,
+          0.08265489534242917
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 283,
+        "mean": 0.29033888308103983,
+        "median": 0.03024256826456484,
+        "p90": 1.6259111244550015,
+        "maximum": 7.210324082727675,
+        "paired_bootstrap95": [
+          0.16933598244462802,
+          0.41218326664327143
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 283,
+        "mean": 0.6435365606949239,
+        "median": 0.355561910026835,
+        "p90": 2.712121811010022,
+        "maximum": 8.987886234449656,
+        "paired_bootstrap95": [
+          0.44416545462073054,
+          0.840708600865482
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 283,
+        "mean": 0.35319767761388404,
+        "median": 0.24465541006317348,
+        "p90": 1.969440335488458,
+        "maximum": 4.281563962741892,
+        "paired_bootstrap95": [
+          0.2175022363542324,
+          0.4966250530226002
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.3681876338306308
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": 0.043973707095840205,
+        "ci95": [
+          0.007701586586884393,
+          0.0858034715671223
+        ],
+        "wins": 160,
+        "losses": 120,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.6438560189641008,
+        "ci95": [
+          0.4445201015050285,
+          0.84517063309173
+        ],
+        "wins": 97,
+        "losses": 183,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": 0.043973237796249724,
+        "ci95": [
+          0.007701072491312265,
+          0.08580300300376444
+        ],
+        "wins": 160,
+        "losses": 120,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": 0.2983194239591844,
+        "ci95": [
+          0.1751138135859098,
+          0.42437598083605305
+        ],
+        "wins": 132,
+        "losses": 148,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": 0.345570203579255,
+        "ci95": [
+          0.20314818715471827,
+          0.4884309494726367
+        ],
+        "wins": 105,
+        "losses": 175,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  },
+  "region_teammate__voi_current": {
+    "left": "region_teammate",
+    "right": "voi_current",
+    "teammate_metrics": {
+      "task_success": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0375,
+          0.0475
+        ],
+        "wins": 38,
+        "losses": 36,
+        "ties": 326
+      },
+      "clean_task_success": {
+        "delta": 0.06,
+        "ci95": [
+          0.0175,
+          0.1025
+        ],
+        "wins": 48,
+        "losses": 24,
+        "ties": 328
+      },
+      "physical": {
+        "delta": 0.0125,
+        "ci95": [
+          -0.03,
+          0.055
+        ],
+        "wins": 42,
+        "losses": 37,
+        "ties": 321
+      },
+      "part_success": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0375,
+          0.0475
+        ],
+        "wins": 38,
+        "losses": 36,
+        "ties": 326
+      },
+      "task_s": {
+        "delta": -1.7539818412833847,
+        "ci95": [
+          -2.224792644988018,
+          -1.2732917994697925
+        ],
+        "wins": 273,
+        "losses": 127,
+        "ties": 0
+      },
+      "median_task_s": {
+        "delta": -1.9962710833642632,
+        "ci95": [
+          -2.608054102631286,
+          -1.1772956211993004
+        ],
+        "wins": 273,
+        "losses": 127,
+        "ties": 0
+      },
+      "search_time": {
+        "delta": -2.185530676995404,
+        "ci95": [
+          -2.5807594983700257,
+          -1.7758887144681939
+        ],
+        "wins": 314,
+        "losses": 86,
+        "ties": 0
+      },
+      "grasp_time": {
+        "delta": 0.43154883571201935,
+        "ci95": [
+          0.06231806435593171,
+          0.8000425014261565
+        ],
+        "wins": 169,
+        "losses": 210,
+        "ties": 21
+      },
+      "observation_cm": {
+        "delta": 2.8526915734471263,
+        "ci95": [
+          0.2428565457135991,
+          5.6179339378349376
+        ],
+        "wins": 225,
+        "losses": 175,
+        "ties": 0
+      },
+      "moves": {
+        "delta": 0.01,
+        "ci95": [
+          -0.085,
+          0.1075
+        ],
+        "wins": 111,
+        "losses": 94,
+        "ties": 195
+      },
+      "moveit_calls": {
+        "delta": -39.135,
+        "ci95": [
+          -40.965,
+          -37.34
+        ],
+        "wins": 400,
+        "losses": 0,
+        "ties": 0
+      },
+      "order_s": {
+        "delta": -0.07013820140156896,
+        "ci95": [
+          -0.07766641291673294,
+          -0.0630063902028487
+        ],
+        "wins": 400,
+        "losses": 0,
+        "ties": 0
+      },
+      "view_frames": {
+        "delta": 1.2275,
+        "ci95": [
+          0.35,
+          2.1325
+        ],
+        "wins": 192,
+        "losses": 146,
+        "ties": 62
+      },
+      "drop": {
+        "delta": 0.01,
+        "ci95": [
+          -0.015,
+          0.035
+        ],
+        "wins": 12,
+        "losses": 16,
+        "ties": 372
+      }
+    },
+    "common_physical_success_time": {
+      "n": 281,
+      "left": 17.515495318921076,
+      "right": 19.53488003865905,
+      "difference": {
+        "delta": -2.0193847197379746,
+        "ci95": [
+          -2.450490522116971,
+          -1.580709558315956
+        ],
+        "wins": 213,
+        "losses": 68,
+        "ties": 0
+      }
+    },
+    "common_strict_task_success_time": {
+      "n": 278,
+      "left": 17.460752465520994,
+      "right": 19.450592104454437,
+      "difference": {
+        "delta": -1.9898396389334456,
+        "ci95": [
+          -2.422607184333598,
+          -1.5475045207858993
+        ],
+        "wins": 210,
+        "losses": 68,
+        "ties": 0
+      }
+    },
+    "common_success_motion": {
+      "observation_m": {
+        "delta": -0.00899838974134631,
+        "ci95": [
+          -0.03148989936942884,
+          0.014087923712316848
+        ],
+        "wins": 173,
+        "losses": 108,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.33588354339914334,
+        "ci95": [
+          0.15376688806818198,
+          0.5234181697774959
+        ],
+        "wins": 129,
+        "losses": 152,
+        "ties": 0
+      }
+    },
+    "failure_reason_differences": {
+      "approach_execution_failed": {
+        "delta": 0.0175,
+        "ci95": [
+          -0.005,
+          0.04
+        ],
+        "wins": 8,
+        "losses": 15,
+        "ties": 377
+      },
+      "candidate_recovery_time_limit": {
+        "delta": 0.0325,
+        "ci95": [
+          0.0175,
+          0.05
+        ],
+        "wins": 0,
+        "losses": 13,
+        "ties": 387
+      },
+      "failed": {
+        "delta": -0.01,
+        "ci95": [
+          -0.035,
+          0.015
+        ],
+        "wins": 15,
+        "losses": 11,
+        "ties": 374
+      },
+      "grasp_pose_not_reached": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0075,
+          0.0075
+        ],
+        "wins": 1,
+        "losses": 1,
+        "ties": 398
+      },
+      "maximum_observations": {
+        "delta": 0.005,
+        "ci95": [
+          -0.0075,
+          0.0175
+        ],
+        "wins": 2,
+        "losses": 4,
+        "ties": 394
+      },
+      "observed_transit_unresolved": {
+        "delta": -0.0575,
+        "ci95": [
+          -0.09,
+          -0.0275
+        ],
+        "wins": 32,
+        "losses": 9,
+        "ties": 359
+      },
+      "part_contact_mismatch": {
+        "delta": 0.0075,
+        "ci95": [
+          -0.0075,
+          0.0225
+        ],
+        "wins": 3,
+        "losses": 6,
+        "ties": 391
+      },
+      "pregrasp_execution_failed": {
+        "delta": 0.0,
+        "ci95": [
+          -0.0225,
+          0.0225
+        ],
+        "wins": 10,
+        "losses": 10,
+        "ties": 380
+      },
+      "retreat_replan_failed": {
+        "delta": -0.0025,
+        "ci95": [
+          -0.0075,
+          0.0
+        ],
+        "wins": 1,
+        "losses": 0,
+        "ties": 399
+      },
+      "terminal_pickup_failed": {
+        "delta": 0.0025,
+        "ci95": [
+          0.0,
+          0.0075
+        ],
+        "wins": 0,
+        "losses": 1,
+        "ties": 399
+      }
+    },
+    "legacy_metrics": {
+      "first_only_success": 42,
+      "second_only_success": 37,
+      "success_difference": 0.0125,
+      "success_paired_bootstrap95": [
+        -0.0325,
+        0.055
+      ],
+      "both_successes": 281,
+      "first_common_success_time_s": {
+        "n": 281,
+        "mean": 17.515495318921076,
+        "median": 16.598203568253666,
+        "p90": 22.599220752716064,
+        "maximum": 31.16941103944555
+      },
+      "second_common_success_time_s": {
+        "n": 281,
+        "mean": 19.53488003865905,
+        "median": 18.896853496320546,
+        "p90": 23.80506605701521,
+        "maximum": 35.496016692370176
+      },
+      "contact_rate_differences": {
+        "observation": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "grasp_planning": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            0.0,
+            0.0
+          ]
+        },
+        "pregrasp": {
+          "first_minus_second": 0.0,
+          "paired_bootstrap95": [
+            -0.045,
+            0.045
+          ]
+        },
+        "approach": {
+          "first_minus_second": -0.085,
+          "paired_bootstrap95": [
+            -0.1375,
+            -0.03
+          ]
+        },
+        "closure": {
+          "first_minus_second": -0.095,
+          "paired_bootstrap95": [
+            -0.1525,
+            -0.04
+          ]
+        },
+        "retreat": {
+          "first_minus_second": -0.085,
+          "paired_bootstrap95": [
+            -0.14,
+            -0.03
+          ]
+        },
+        "hold": {
+          "first_minus_second": -0.01,
+          "paired_bootstrap95": [
+            -0.0525,
+            0.0325
+          ]
+        }
+      },
+      "difference_direction": "first minus second",
+      "first_only_case_ids": [
+        201,
+        231,
+        322,
+        218,
+        31,
+        277,
+        259,
+        209,
+        77,
+        214,
+        108,
+        48,
+        380,
+        111,
+        80,
+        207,
+        66,
+        122,
+        192,
+        267,
+        2,
+        345,
+        115,
+        92,
+        276,
+        103,
+        261,
+        114,
+        334,
+        215,
+        101,
+        141,
+        35,
+        331,
+        264,
+        117,
+        249,
+        211,
+        200,
+        49,
+        357,
+        279
+      ],
+      "second_only_case_ids": [
+        191,
+        4,
+        268,
+        327,
+        243,
+        127,
+        47,
+        370,
+        130,
+        394,
+        350,
+        316,
+        20,
+        116,
+        312,
+        147,
+        82,
+        55,
+        248,
+        39,
+        236,
+        311,
+        75,
+        104,
+        124,
+        216,
+        1,
+        51,
+        158,
+        269,
+        220,
+        68,
+        90,
+        76,
+        364,
+        315,
+        120
+      ],
+      "common_success_total_time_s_difference": {
+        "n": 281,
+        "mean": -2.0193847197379746,
+        "median": -2.6896415199153125,
+        "p90": 3.124853542074561,
+        "maximum": 12.755232483148575,
+        "paired_bootstrap95": [
+          -2.442855254024577,
+          -1.5916596919430333
+        ]
+      },
+      "common_success_observation_camera_m_difference": {
+        "n": 281,
+        "mean": -0.008998978979753382,
+        "median": -0.04637569570153771,
+        "p90": 0.24110162068137897,
+        "maximum": 0.8227691342143052,
+        "paired_bootstrap95": [
+          -0.03228963675925879,
+          0.013358838149730032
+        ]
+      },
+      "common_success_observation_joint_rad_difference": {
+        "n": 281,
+        "mean": 0.1331586204464599,
+        "median": -0.026886759436036467,
+        "p90": 1.362966647937713,
+        "maximum": 4.409087111063926,
+        "paired_bootstrap95": [
+          0.027917824515053605,
+          0.24304602003332
+        ]
+      },
+      "common_success_total_joint_rad_difference": {
+        "n": 281,
+        "mean": 0.3359097666700968,
+        "median": 0.10305776641195674,
+        "p90": 2.5815463586926066,
+        "maximum": 5.108299752221145,
+        "paired_bootstrap95": [
+          0.15328396765948626,
+          0.5276459537096694
+        ]
+      },
+      "common_success_execution_joint_rad_difference": {
+        "n": 281,
+        "mean": 0.2027511462236369,
+        "median": 0.061835437317337094,
+        "p90": 1.7543064227427738,
+        "maximum": 4.213661066320045,
+        "paired_bootstrap95": [
+          0.05684961468174212,
+          0.3514895708490449
+        ]
+      },
+      "mcnemar_exact_two_sided_p": 0.6529643755164596
+    },
+    "common_strict_success_motion": {
+      "observation_m": {
+        "delta": -0.0069437403549904315,
+        "ci95": [
+          -0.029899507351795442,
+          0.016298250303486445
+        ],
+        "wins": 170,
+        "losses": 108,
+        "ties": 0
+      },
+      "total_joint_rad": {
+        "delta": 0.32985784542994423,
+        "ci95": [
+          0.14634474252938026,
+          0.5138508248125817
+        ],
+        "wins": 127,
+        "losses": 151,
+        "ties": 0
+      },
+      "observation_camera_m": {
+        "delta": -0.0069443487663051265,
+        "ci95": [
+          -0.029900175306212574,
+          0.016297799278686846
+        ],
+        "wins": 170,
+        "losses": 108,
+        "ties": 0
+      },
+      "observation_joint_rad": {
+        "delta": 0.13859181519991912,
+        "ci95": [
+          0.03341592338857285,
+          0.24478486738883376
+        ],
+        "wins": 145,
+        "losses": 133,
+        "ties": 0
+      },
+      "execution_joint_rad": {
+        "delta": 0.19129161171876052,
+        "ci95": [
+          0.05271950503233504,
+          0.33141589054829257
+        ],
+        "wins": 127,
+        "losses": 151,
+        "ties": 0
+      }
+    },
+    "bootstrap_replicates": {
+      "teammate": 40000,
+      "legacy_motion": 5000,
+      "legacy_binary_and_stage_contact": 10000
+    }
+  }
+}
