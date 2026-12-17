@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "043_phillips_screwdriver",
-  "name": "螺丝刀",
+  "name": "Screwdriver",
   "status": "accepted_by_user",
   "source_obj": "data/contact_regions/raw/043_phillips_screwdriver/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,28 +12,28 @@
   "units": "metres",
   "labels_file": "043_phillips_screwdriver.npz",
   "parts": {
-    "1": "握柄",
-    "2": "金属杆",
-    "3": "十字刀头"
+    "1": "Handle",
+    "2": "Metal shaft",
+    "3": "Phillips tip"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "仅握柄",
+      "name": "Handle only",
       "allowed_parts": [
         1
       ],
-      "note": "夹持塑料／橡胶握柄",
+      "note": "Grasp the plastic or rubber handle.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "metal",
-      "name": "握柄以外的金属部分",
+      "name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
       ],
-      "note": "允许金属长杆与刀头，不包含握柄",
+      "note": "The metal shaft and tip are allowed. Exclude the handle.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

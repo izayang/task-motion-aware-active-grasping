@@ -755,7 +755,7 @@
       }
     },
     "part_label": {
-      "木勺（替换模型）/仅勺头": {
+      "Wooden spoon/Spoon bowl only": {
         "geometry": {
           "n": 40,
           "pickups": 15,
@@ -787,7 +787,7 @@
           "mean_s": 23.67496872317376
         }
       },
-      "木勺（替换模型）/仅勺柄": {
+      "Wooden spoon/Spoon handle only": {
         "geometry": {
           "n": 40,
           "pickups": 38,
@@ -819,7 +819,7 @@
           "mean_s": 17.2410720154447
         }
       },
-      "杯子/杯柄": {
+      "Mug/Mug handle": {
         "geometry": {
           "n": 40,
           "pickups": 21,
@@ -851,7 +851,7 @@
           "mean_s": 22.747367592159815
         }
       },
-      "杯子/杯身": {
+      "Mug/Mug body": {
         "geometry": {
           "n": 40,
           "pickups": 40,
@@ -883,7 +883,7 @@
           "mean_s": 14.912424333216041
         }
       },
-      "瓶子/仅瓶盖／出料嘴": {
+      "Bottle/Cap and nozzle only": {
         "geometry": {
           "n": 40,
           "pickups": 39,
@@ -915,7 +915,7 @@
           "mean_s": 16.073685960972828
         }
       },
-      "瓶子/仅瓶身": {
+      "Bottle/Bottle body only": {
         "geometry": {
           "n": 40,
           "pickups": 19,
@@ -947,7 +947,7 @@
           "mean_s": 19.56075253196911
         }
       },
-      "粗记号笔/仅笔帽": {
+      "Large marker/Marker cap only": {
         "geometry": {
           "n": 40,
           "pickups": 27,
@@ -979,7 +979,7 @@
           "mean_s": 17.729763118626682
         }
       },
-      "粗记号笔/仅笔身": {
+      "Large marker/Marker body only": {
         "geometry": {
           "n": 40,
           "pickups": 37,
@@ -1011,7 +1011,7 @@
           "mean_s": 15.61900909273236
         }
       },
-      "螺丝刀/仅握柄": {
+      "Screwdriver/Handle only": {
         "geometry": {
           "n": 40,
           "pickups": 40,
@@ -1043,7 +1043,7 @@
           "mean_s": 15.320091667134339
         }
       },
-      "螺丝刀/握柄以外的金属部分": {
+      "Screwdriver/Metal shaft and tip": {
         "geometry": {
           "n": 40,
           "pickups": 27,

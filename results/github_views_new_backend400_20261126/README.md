@@ -1,67 +1,67 @@
-# 同一400场景 × 四种评分：新后端实验
+# Four view scores and one backend on 400 scenes
 
-1600次全部完成；每组400次，全部保留。视角源码为 `da3dd2d`，四组使用同一登记的新后端。当前发布默认是 **focused 针对性信息评分，不启用观察执行耦合**。这不是旧 `a6c841d` 整套冻结系统，也不包含后来统一耦合的150次开发试验。
+1600 trials completed, 400 per arm. View code at `da3dd2d`. All arms share one registered backend. The default is **focused contact scoring without observation-action coupling**. This differs from the earlier `a6c841d` frozen system and excludes the subsequent 150-trial development pilot.
 
-## 指标口径
+## Metric definitions
 
-- 主成功是物理抓起；碰遮挡物本身不扣成功。在线部位约束启用，但这些数字不是额外独立认证的部位接触成功率。
-- 时间为各方法自己成功任务的 `search_time + grasp_time`，不含重置与失败耗时。运动量同样以各自成功任务为样本；共同成功配对另报。
-- 相机移动为观察阶段实际路程；关节运动为七关节相邻配置差的L2范数累加，单位rad，不是能耗。
-- 进入执行指实际出现执行事件，不是仅生成候选。进入执行用时包含感知、观察及动作检查，已经包含在总时间内。
+- The primary endpoint is stable pickup. Screen contact is logged separately. Online part constraints apply without an independent part audit.
+- For each method, successful trials contribute `search_time + grasp_time`, excluding resets and failures. Motion uses the same subset. Matched successes appear separately.
+- Camera travel is measured during observation. Joint travel sums consecutive L2 differences across seven joints in radians. It does not measure energy.
+- An execution event marks entry. Time to entry includes sensing, observation and checks and contributes to total time.
 
-## 成功、时间与运动
+## Success, time and motion
 
-| 方法 | 抓起/400 | 95% Wilson区间 | 均时/s | 中位/s | P90/s | 观察相机/m | 总关节/rad |
+| Method | Pickup/400 | 95% Wilson CI | Mean/s | Median/s | P90/s | Camera path/m | Total joint travel/rad |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 几何 NBV | 303/400（75.75%） | 71.32–79.69% | 19.66 | 18.68 | 25.12 | 0.447 | 4.196 |
-| 任务区域 NBV | 297/400（74.25%） | 69.75–78.29% | 19.66 | 18.85 | 24.69 | 0.444 | 4.044 |
-| 针对性评分（不耦合） | 321/400（80.25%） | 76.07–83.86% | 19.40 | 18.68 | 24.51 | 0.429 | 4.155 |
-| 原耦合评分 | 301/400（75.25%） | 70.79–79.23% | 19.54 | 18.68 | 24.02 | 0.435 | 4.066 |
+| Geometry NBV | 303/400 (75.75%) | 71.32–79.69% | 19.66 | 18.68 | 25.12 | 0.447 | 4.196 |
+| Task region NBV | 297/400 (74.25%) | 69.75–78.29% | 19.66 | 18.85 | 24.69 | 0.444 | 4.044 |
+| Focused (uncoupled) | 321/400 (80.25%) | 76.07–83.86% | 19.40 | 18.68 | 24.51 | 0.429 | 4.155 |
+| Original coupled policy | 301/400 (75.25%) | 70.79–79.23% | 19.54 | 18.68 | 24.02 | 0.435 | 4.066 |
 
-| 方法 | 成功任务搜索/s | 成功任务抓取/s | 观察关节/rad | 执行关节/rad |
+| Method | Search on success/s | Grasp on success/s | Camera joint travel/rad | Execution joint travel/rad |
 | --- | --- | --- | --- | --- |
-| 几何 NBV | 10.157 | 9.498 | 1.746 | 2.450 |
-| 任务区域 NBV | 10.325 | 9.335 | 1.704 | 2.341 |
-| 针对性评分（不耦合） | 10.179 | 9.224 | 1.785 | 2.370 |
-| 原耦合评分 | 10.275 | 9.266 | 1.735 | 2.331 |
+| Geometry NBV | 10.157 | 9.498 | 1.746 | 2.450 |
+| Task region NBV | 10.325 | 9.335 | 1.704 | 2.341 |
+| Focused (uncoupled) | 10.179 | 9.224 | 1.785 | 2.370 |
+| Original coupled policy | 10.275 | 9.266 | 1.735 | 2.331 |
 
-## 进入执行与执行后损失
+## Execution funnel
 
-| 方法 | 进入执行 | 进入前失败 | 进入后失败 | 进入后抓起率 | 进入执行均时/s |
+| Method | Entered execution | Failed before entry | Failed after entry | Pickup rate after entry | Mean time to entry/s |
 | --- | --- | --- | --- | --- | --- |
-| 几何 NBV | 335 | 65 | 32 | 90.45% | 10.36 |
-| 任务区域 NBV | 345 | 55 | 48 | 86.09% | 10.73 |
-| 针对性评分（不耦合） | 352 | 48 | 31 | 91.19% | 10.48 |
-| 原耦合评分 | 350 | 50 | 49 | 86.00% | 10.69 |
+| Geometry NBV | 335 | 65 | 32 | 90.45% | 10.36 |
+| Task region NBV | 345 | 55 | 48 | 86.09% | 10.73 |
+| Focused (uncoupled) | 352 | 48 | 31 | 91.19% | 10.48 |
+| Original coupled policy | 350 | 50 | 49 | 86.00% | 10.69 |
 
-最后一列以该组全部进入执行的任务为样本，包括随后抓取失败者。
+The last column includes every attempt that entered execution, including subsequent failures.
 
-| 方法 | 10s内进入/400 | 15s内进入/400 | 20s内进入/400 | 20s内抓起/400 | 30s内抓起/400 | ≤0.75m且抓起/400 | 一次视角命令且抓起/400 |
+| Method | 10s to entry/400 | 15s to entry/400 | 20s to entry/400 | 20s to pickup/400 | 30s to pickup/400 | ≤0.75m with pickup/400 | Single view command and pickup/400 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 几何 NBV | 194 | 302 | 328 | 193 | 295 | 278 | 225 |
-| 任务区域 NBV | 191 | 303 | 333 | 187 | 290 | 273 | 211 |
-| 针对性评分（不耦合） | 187 | 315 | 346 | 212 | 318 | 307 | 251 |
-| 原耦合评分 | 186 | 309 | 338 | 188 | 294 | 281 | 234 |
+| Geometry NBV | 194 | 302 | 328 | 193 | 295 | 278 | 225 |
+| Task region NBV | 191 | 303 | 333 | 187 | 290 | 273 | 211 |
+| Focused (uncoupled) | 187 | 315 | 346 | 212 | 318 | 307 | 251 |
+| Original coupled policy | 186 | 309 | 338 | 188 | 294 | 281 | 234 |
 
-这些是实测轨迹的事后累计计数，没有另设时间或路程截断实验。一次视角命令仍可能沿途连续观测。
+These cumulative counts describe completed trajectories without hard time or distance limits. One command can produce multiple observations.
 
-![时间、观察路程与进入执行累计曲线](efficiency_curves.png)
+![Cumulative time, travel and execution entry](efficiency_curves.png)
 
-## 同场景配对
+## Matched scenes
 
-| 比较（前−后） | 仅前成功/仅后成功 | 成功率差/百分点 [95%] | 共同成功数 | 共同成功均时前/后/s | 配对时间差/s [95%] |
+| Comparison (first−second) | First only/Second only | Success rate difference/pp [95%] | Shared successes | Shared success times, first/second/s | Paired time difference/s [95%] |
 | --- | --- | --- | --- | --- | --- |
-| 几何 NBV − 针对性评分（不耦合） | 21 / 39 | -4.50 [-8.25, -0.75] | 282 | 19.294 / 18.909 | +0.386 [+0.054, +0.729] |
-| 任务区域 NBV − 针对性评分（不耦合） | 26 / 50 | -6.00 [-10.25, -1.75] | 271 | 19.189 / 18.880 | +0.309 [-0.025, +0.652] |
-| 针对性评分（不耦合） − 原耦合评分 | 42 / 22 | +5.00 [+1.00, +8.75] | 279 | 18.970 / 19.174 | -0.204 [-0.505, +0.093] |
+| Geometry NBV − Focused (uncoupled) | 21 / 39 | -4.50 [-8.25, -0.75] | 282 | 19.294 / 18.909 | +0.386 [+0.054, +0.729] |
+| Task region NBV − Focused (uncoupled) | 26 / 50 | -6.00 [-10.25, -1.75] | 271 | 19.189 / 18.880 | +0.309 [-0.025, +0.652] |
+| Focused (uncoupled) − Original coupled policy | 42 / 22 | +5.00 [+1.00, +8.75] | 279 | 18.970 / 19.174 | -0.204 [-0.505, +0.093] |
 
-针对性评分比几何、区域、耦合分别多抓起18、24、20例。几何对照的共同成功样本中，针对性评分平均快0.386秒；其余两项时间差的95%配对区间包含0，不能据此断言速度提升。配对区间为按场景重采样的bootstrap；全部六组配对、运动差及双侧精确McNemar检验见 [paired.json](paired.json)。这些是未校正多重比较的探索性结果。
+Focused achieved 18, 24 and 20 more pickups than geometry, region and coupling. On shared successes it averaged 0.386 s faster than geometry. The other two paired time intervals included zero. Intervals resample scenes. See all six contrasts, motion differences and two-sided exact McNemar tests in [paired.json](paired.json).These comparisons are exploratory without multiple-testing correction.
 
-## 按物体
+## By object
 
-单元格为“抓起数 / 本组成功均时（秒）”。
+Cells report pickups / mean time on successful trials (s).
 
-| 分组 | 每方法样本数 | 几何 NBV | 任务区域 NBV | 针对性评分（不耦合） | 原耦合评分 |
+| Breakdown | Cases per method | Geometry NBV | Task region NBV | Focused (uncoupled) | Original coupled policy |
 | --- | --- | --- | --- | --- | --- |
 | 006_mustard_bottle | 80 | 58 / 18.14 | 50 / 18.50 | 63 / 19.42 | 57 / 18.99 |
 | 025_mug | 80 | 61 / 19.88 | 62 / 19.54 | 59 / 19.11 | 59 / 20.01 |
@@ -69,45 +69,45 @@
 | 043_phillips_screwdriver | 80 | 67 / 19.64 | 66 / 19.70 | 68 / 18.47 | 67 / 18.82 |
 | polyhaven_wooden_spoon | 80 | 53 / 22.58 | 51 / 21.78 | 59 / 21.28 | 53 / 21.39 |
 
-## 按指定部位
+## By part
 
-单元格为“抓起数 / 本组成功均时（秒）”。
+Cells report pickups / mean time on successful trials (s).
 
-| 分组 | 每方法样本数 | 几何 NBV | 任务区域 NBV | 针对性评分（不耦合） | 原耦合评分 |
+| Breakdown | Cases per method | Geometry NBV | Task region NBV | Focused (uncoupled) | Original coupled policy |
 | --- | --- | --- | --- | --- | --- |
-| 木勺（替换模型）/仅勺头 | 40 | 15 / 25.73 | 11 / 24.25 | 20 / 23.03 | 17 / 24.15 |
-| 木勺（替换模型）/仅勺柄 | 40 | 38 / 21.34 | 40 / 21.11 | 39 / 20.39 | 36 / 20.08 |
-| 杯子/杯柄 | 40 | 21 / 25.39 | 22 / 24.88 | 19 / 23.41 | 19 / 25.75 |
-| 杯子/杯身 | 40 | 40 / 16.99 | 40 / 16.60 | 40 / 17.08 | 40 / 17.29 |
-| 瓶子/仅瓶盖／出料嘴 | 40 | 39 / 17.42 | 37 / 17.49 | 38 / 18.11 | 38 / 18.05 |
-| 瓶子/仅瓶身 | 40 | 19 / 19.62 | 13 / 21.38 | 25 / 21.43 | 19 / 20.88 |
-| 粗记号笔/仅笔帽 | 40 | 27 / 19.29 | 33 / 19.92 | 33 / 20.31 | 31 / 20.43 |
-| 粗记号笔/仅笔身 | 40 | 37 / 17.77 | 35 / 18.11 | 39 / 17.82 | 34 / 17.37 |
-| 螺丝刀/仅握柄 | 40 | 40 / 18.89 | 39 / 18.62 | 40 / 17.53 | 38 / 18.10 |
-| 螺丝刀/握柄以外的金属部分 | 40 | 27 / 20.74 | 27 / 21.28 | 28 / 19.81 | 29 / 19.77 |
+| Wooden spoon/Spoon bowl only | 40 | 15 / 25.73 | 11 / 24.25 | 20 / 23.03 | 17 / 24.15 |
+| Wooden spoon/Spoon handle only | 40 | 38 / 21.34 | 40 / 21.11 | 39 / 20.39 | 36 / 20.08 |
+| Mug/Mug handle | 40 | 21 / 25.39 | 22 / 24.88 | 19 / 23.41 | 19 / 25.75 |
+| Mug/Mug body | 40 | 40 / 16.99 | 40 / 16.60 | 40 / 17.08 | 40 / 17.29 |
+| Bottle/Cap and nozzle only | 40 | 39 / 17.42 | 37 / 17.49 | 38 / 18.11 | 38 / 18.05 |
+| Bottle/Bottle body only | 40 | 19 / 19.62 | 13 / 21.38 | 25 / 21.43 | 19 / 20.88 |
+| Large marker/Marker cap only | 40 | 27 / 19.29 | 33 / 19.92 | 33 / 20.31 | 31 / 20.43 |
+| Large marker/Marker body only | 40 | 37 / 17.77 | 35 / 18.11 | 39 / 17.82 | 34 / 17.37 |
+| Screwdriver/Handle only | 40 | 40 / 18.89 | 39 / 18.62 | 40 / 17.53 | 38 / 18.10 |
+| Screwdriver/Metal shaft and tip | 40 | 27 / 20.74 | 27 / 21.28 | 28 / 19.81 | 29 / 19.77 |
 
-## 按整物体遮挡程度
+## By whole-object occlusion
 
-单元格为“抓起数 / 本组成功均时（秒）”。
+Cells report pickups / mean time on successful trials (s).
 
-| 分组 | 每方法样本数 | 几何 NBV | 任务区域 NBV | 针对性评分（不耦合） | 原耦合评分 |
+| Breakdown | Cases per method | Geometry NBV | Task region NBV | Focused (uncoupled) | Original coupled policy |
 | --- | --- | --- | --- | --- | --- |
 | heavy | 134 | 98 / 20.51 | 94 / 20.20 | 109 / 20.20 | 95 / 20.01 |
 | light | 133 | 102 / 19.01 | 102 / 18.86 | 106 / 18.68 | 102 / 18.84 |
 | moderate | 133 | 103 / 19.49 | 101 / 19.96 | 106 / 19.30 | 104 / 19.80 |
 
-## 按遮挡物数量
+## By occluder count
 
-单元格为“抓起数 / 本组成功均时（秒）”。
+Cells report pickups / mean time on successful trials (s).
 
-| 分组 | 每方法样本数 | 几何 NBV | 任务区域 NBV | 针对性评分（不耦合） | 原耦合评分 |
+| Breakdown | Cases per method | Geometry NBV | Task region NBV | Focused (uncoupled) | Original coupled policy |
 | --- | --- | --- | --- | --- | --- |
 | 2 | 200 | 158 / 19.55 | 151 / 19.37 | 159 / 19.15 | 157 / 19.30 |
 | 3 | 200 | 145 / 19.77 | 146 / 19.96 | 162 / 19.65 | 144 / 19.80 |
 
-## 失败明细
+## Failure details
 
-| 直接停止/执行结果 | 几何 NBV | 任务区域 NBV | 针对性评分（不耦合） | 原耦合评分 |
+| Immediate stop/Execution result | Geometry NBV | Task region NBV | Focused (uncoupled) | Original coupled policy |
 | --- | --- | --- | --- | --- |
 | approach_execution_failed | 11 | 15 | 12 | 18 |
 | contact_without_sustained_lift | 3 | 5 | 1 | 3 |
@@ -120,37 +120,37 @@
 | reported_success_without_target_pickup | 0 | 1 | 0 | 0 |
 | retreat_replan_failed | 2 | 1 | 0 | 1 |
 
-失败代码描述记录到的结果，不能直接当成根因。全部失败案例及物理核验指标见 [failures.json](failures.json)，所有1600条见 [cases.json](cases.json)。
+Stop codes describe outcomes. For failure records and physical checks, see [failures.json](failures.json), All 1,600 rows are in [cases.json](cases.json).
 
-## 信息覆盖与障碍接触
+## Coverage and obstacle contact
 
-| 方法 | 初始覆盖率 | 最终覆盖率 | 0.25m覆盖率 | 0.5m覆盖率 | 新增覆盖率/米 |
+| Method | Initial coverage | Final coverage | 0.25m Coverage | 0.5m Coverage | Coverage gain/m |
 | --- | --- | --- | --- | --- | --- |
-| 几何 NBV | 9.52% | 42.57% | 30.88% | 39.52% | 0.653 |
-| 任务区域 NBV | 9.52% | 42.73% | 31.37% | 40.11% | 0.675 |
-| 针对性评分（不耦合） | 9.52% | 44.36% | 32.88% | 41.38% | 0.717 |
-| 原耦合评分 | 9.53% | 43.68% | 31.86% | 41.06% | 0.696 |
+| Geometry NBV | 9.52% | 42.57% | 30.88% | 39.52% | 0.653 |
+| Task region NBV | 9.52% | 42.73% | 31.37% | 40.11% | 0.675 |
+| Focused (uncoupled) | 9.52% | 44.36% | 32.88% | 41.38% | 0.717 |
+| Original coupled policy | 9.53% | 43.68% | 31.86% | 41.06% | 0.696 |
 
-覆盖率以全部400次为样本，为完整指定部位表面面积加权的离线估计。完整几何仅用于评价分母，不输入策略；提前停止后保留停止时覆盖率。新增覆盖率/米为累计新增覆盖率除以累计观察路程。覆盖计算错误为0。
+All 400 attempts contribute. Coverage is area weighted using the entire target part as an offline denominator. The policy sees only observations. Early stops retain their last value. Gain/m divides cumulative gain by camera travel. No coverage errors occurred.
 
-| 方法 | 观察接触/400 | 预抓取接触/到达该阶段 | 接近接触/到达该阶段 | 有障碍接触且抓起 |
+| Method | Observation contact/400 | Pregrasp contact/Reached stage | Approach contact/Reached stage | Pickups with obstacle contact |
 | --- | --- | --- | --- | --- |
-| 几何 NBV | 0 | 83/335 | 171/328 | 166 |
-| 任务区域 NBV | 0 | 95/345 | 183/330 | 169 |
-| 针对性评分（不耦合） | 0 | 102/352 | 169/338 | 180 |
-| 原耦合评分 | 0 | 106/350 | 176/339 | 167 |
+| Geometry NBV | 0 | 83/335 | 171/328 | 166 |
+| Task region NBV | 0 | 95/345 | 183/330 | 169 |
+| Focused (uncoupled) | 0 | 102/352 | 169/338 | 180 |
+| Original coupled policy | 0 | 106/350 | 176/339 | 167 |
 
-接触单独统计，不从物理抓起数扣除；各阶段事件可以发生在同一任务中，不能相加当作任务数。更多接触力、物体扰动及各阶段运动量见 [summary.json](summary.json)。
+Contacts remain separate from pickup. The same trial can appear in several phases. For force, disturbance and motion by stage, see [summary.json](summary.json).
 
-## 数据、版本与解释边界
+## Data, versions and scope
 
-- [400场景benchmark及复跑](../../benchmarks/occlusion/README.md)：轻/中/重133/133/134，20–40%/40–60%/60–80%；五物体各80、十部位各40；2/3遮挡物各200。保留原100例和新增300例，原顺序、种子、资产及标注均不变。
-- [执行顺序](case_order.json) · [登记来源与哈希](provenance.json) · [运行校验](validation.json) · [发布参数核对](release_validation.json) · [执行漏斗](execution_funnel.json)。原始日志、轨迹与source zip保留在本机study目录；这里导出全部案例的指标，不是原始帧记录的替代品。
-- 前三组是共享后端的信息评分对照；耦合组还包含已发布的合格参考抓法优先规则，四组不能统称单公式消融。与旧1600次的差异属于后端系统比较。
-- 400例扩大的是场景样本量；同场景未重复多轮，异步仿真与规划仍有波动。已使用的物体和场景不是独立留出泛化验证。
+- [400 Scenes and reproduction](../../benchmarks/occlusion/README.md) · Light/moderate/heavy 133/133/134, 20–40%/40–60%/60–80%. Five objects with 80 scenes each and ten parts with 40 each. 2/3 occluders, 200 each. The 100 original and 300 extra scenes retain order, seeds, assets and labels.
+- [Run order](case_order.json) · [Registration and hashes](provenance.json) · [Runtime validation](validation.json) · [Release settings](release_validation.json) · [Execution funnel](execution_funnel.json). Logs, trajectories and source archives remain in the study workspace. The published per-case metrics summarize those recordings.
+- The first three variants change information scores on the same executor. Coupling also favors eligible reference grasps. Comparing against the earlier 1,600 trials changes the backend.
+- 400 scenes expand coverage without repeated tests. Asynchronous simulation and planning vary. These are development objects and layouts.
 
-针对性评分的优势同时体现在更多任务进入执行（352）和较少的执行后损失（31）；重遮挡、三个遮挡物及部分细小任务区域的收益更明显。更高的单位观察路程覆盖收益与这一结果一致，但这些统计不能单独证明某个评分项的因果贡献。
+Focused entered execution 352 times and lost 31 attempts after entry. Gains were larger under heavy occlusion, with three screens and on some small parts. Higher coverage gain per meter is consistent with this pattern but does not isolate any single score term.
 
-## 2026-11-30 数据归档补充
+## Complete archive
 
-[完整原始汇总记录、计划与未删字段的分析](archive/README.md) 已追加，保留以上历史物理抓起口径；没有重跑仿真。另批 [2000 次五组实验](../nightly2000_20261129/README.md) 以严格任务成功为主，后端和成功定义分别说明，不与本批混排。
+The [full records and plans](archive/README.md) preserve the original pickup criterion. The [five-policy study](../nightly2000_20261129/README.md) uses an independent task audit and different backends.

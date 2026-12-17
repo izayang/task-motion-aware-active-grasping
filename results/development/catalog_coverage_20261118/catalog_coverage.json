@@ -1,0 +1,141 @@
+[
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "body",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "body_inner",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "metal",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "048_hammer",
+    "name": "Hammer",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "048_hammer",
+    "name": "Hammer",
+    "task": "head",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "paddle",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "bowl",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "body",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "cap",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4
+  }
+]

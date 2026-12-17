@@ -100,12 +100,11 @@ On the 30 layouts where both current arms succeeded, mean task time was 16.45 s 
 
 ## Audit and sources
 
-- [stage1 strict results](stage1/strict_results.json) cover 50 trials, 50 reset checks, and 0 replayed rejection snapshots.
+- [Stage 1 audit totals](summary.json) cover 50 trials, 50 reset checks, and 0 replayed rejection snapshots.
   - voi_g4_full achieved 16/25 strict successes and 4/25 clean successes.
   - random_nbv achieved 17/25 strict successes and 3/25 clean successes.
-- [stage2 strict results](stage2/strict_results.json) cover 50 trials, 50 reset checks, and 0 replayed rejection snapshots.
+- [Stage 2 audit totals](summary.json) cover 50 trials, 50 reset checks, and 0 replayed rejection snapshots.
   - voi_g4_full achieved 21/25 strict successes and 8/25 clean successes.
   - random_nbv achieved 18/25 strict successes and 9/25 clean successes.
-- [Frozen layout and counterbalance check](registration_check.txt)
-- [Four development-case diagnostic results](../voi_v3_2_diag4/diagnostic_report.md)
-- [Historical trial export](/home/liizi/task-motion-aware-active-grasping/baseline/view_comparison/lazy_random_200/trials.json)
+- The counterbalance check and four-case diagnostics are local run artifacts. The published summary includes stage totals.
+- [Historical trial export](../../../baseline/view_comparison/lazy_random_200/trials.json)

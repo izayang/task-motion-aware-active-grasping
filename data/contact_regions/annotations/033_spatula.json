@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "033_spatula",
-  "name": "锅铲",
+  "name": "Spatula",
   "status": "accepted_by_user",
   "source_obj": "data/contact_regions/raw/033_spatula/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,37 +12,37 @@
   "units": "metres",
   "labels_file": "033_spatula.npz",
   "parts": {
-    "1": "握柄",
-    "2": "连接杆",
-    "3": "铲面"
+    "1": "Handle",
+    "2": "Stem",
+    "3": "Blade"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "仅握柄",
+      "name": "Handle only",
       "allowed_parts": [
         1
       ],
-      "note": "只允许手握的柄部，不包含连接杆",
+      "note": "Only the handgrip is allowed. Exclude the stem.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "paddle",
-      "name": "仅铲面",
+      "name": "Blade only",
       "allowed_parts": [
         3
       ],
-      "note": "只允许宽铲面",
+      "note": "Only the wide blade is allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "handle_stem",
-      "name": "握柄＋连接杆",
+      "name": "Handle and stem",
       "allowed_parts": [
         1,
         2
       ],
-      "note": "允许柄部与连接杆，不包含宽铲面",
+      "note": "The handle and stem are allowed. Exclude the blade.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

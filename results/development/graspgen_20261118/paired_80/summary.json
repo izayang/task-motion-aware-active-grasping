@@ -1,0 +1,72 @@
+{
+  "gg_part_contact": {
+    "trials": 16,
+    "pickups": 7,
+    "task_successes": 4,
+    "mean_task_seconds": 16.635746086016297,
+    "mean_frames": 20.1875,
+    "mean_decisions": 1.25,
+    "failures": {
+      "Execution phase no_motion_plan_found": 8,
+      "Pickup with unresolved contact labels": 2,
+      "Pickup with contact on a disallowed part": 1,
+      "Execution phase succeeded": 1
+    }
+  },
+  "gg_part_region": {
+    "trials": 16,
+    "pickups": 5,
+    "task_successes": 3,
+    "mean_task_seconds": 16.289057086512912,
+    "mean_frames": 19.6875,
+    "mean_decisions": 1.25,
+    "failures": {
+      "Pickup with contact on a disallowed part": 1,
+      "Execution phase no_motion_plan_found": 9,
+      "Execution phase failed": 2,
+      "Pickup with unresolved contact labels": 1
+    }
+  },
+  "gg_part_geometry": {
+    "trials": 16,
+    "pickups": 3,
+    "task_successes": 1,
+    "mean_task_seconds": 14.672228245006409,
+    "mean_frames": 19.0,
+    "mean_decisions": 1.1875,
+    "failures": {
+      "Execution phase no_motion_plan_found": 12,
+      "Pickup with unresolved contact labels": 2,
+      "Execution phase failed": 1
+    }
+  },
+  "gg_diffusion_region": {
+    "trials": 16,
+    "pickups": 5,
+    "task_successes": 2,
+    "mean_task_seconds": 18.024039241252467,
+    "mean_frames": 28.8125,
+    "mean_decisions": 1.5625,
+    "failures": {
+      "Pickup with contact on a disallowed part": 1,
+      "Pickup with unresolved contact labels": 2,
+      "No stable, reachable part grasp found. Reason maximum_observations": 2,
+      "Execution phase no_motion_plan_found": 7,
+      "Execution phase succeeded": 1,
+      "Execution phase failed": 1
+    }
+  },
+  "vgn_region": {
+    "trials": 16,
+    "pickups": 5,
+    "task_successes": 4,
+    "mean_task_seconds": 24.12448633767781,
+    "mean_frames": 56.9375,
+    "mean_decisions": 3.0,
+    "failures": {
+      "No stable, reachable part grasp found. Reason maximum_observations": 9,
+      "Pickup with contact on a disallowed part": 1,
+      "Execution phase failed": 2
+    }
+  }
+}

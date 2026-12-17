@@ -63,7 +63,7 @@ def register(out):
                     task=direction,part_task=task_part,backend_seed=seed+parent['case_id'],
                     repeat=int(cohort=='repeat')+1,ablation_arm=arm,cohort=cohort)
                 if task_part=='body':
-                    row.update(allowed_parts=[2],part_task_name='杯身')
+                    row.update(allowed_parts=[2],part_task_name='Mug body')
                 method, information, weight = ARMS[arm]
                 overrides.append(dict(method=method, information=information,
                     motion_objective=dict(row['motion_objective'],weight=weight),

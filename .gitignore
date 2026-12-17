@@ -158,7 +158,7 @@ third_party/GraspGen/runs/
 cfg/local.*
 repository-audit.local.json
 
-# Small baseline network retained; large networks are private Release assets.
+# Small baseline network retained; large networks use verified upstream downloads.
 !third_party/vgn/assets/models/vgn_conv.pth
 
 # Redundant source archive/formats; retain marker OBJ, MTL, texture and provenance.
@@ -167,9 +167,9 @@ data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/*.d
 data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/nontextured.*
 data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/kinbody.xml
 
-# Current review/demo recordings stay local, per the user's repository scope.
-demos/approach_repair_20261119/
-demos/contact_failure_review_20261118/
+# Keep local recordings out of Git. Retain the showcase and curated replays.
 *.mp4
+!docs/media/active-grasping.mp4
+!docs/media/archive/*/*.mp4
 *.webm
 *.mov

@@ -14,6 +14,7 @@ from pathlib import Path
 import re
 import statistics
 from urllib.parse import unquote, urlsplit
+from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 NEW = ROOT / 'results/nightly2000_20261129'
@@ -37,13 +38,38 @@ class Links(HTMLParser):
         self.links.extend(v for k, v in attrs if k in ('href', 'src') and v)
 
 
+def original_files(manifest):
+    """Check the English editions and recover the exact bytes in the original manifest."""
+    index = NEW / 'provenance/english_files.json'
+    if not index.exists():
+        return {}  # A fresh export may have no translations.
+    translations = read(index)
+    hashes = translations['english_sha256']
+    archive = index.with_name('original_publication.zip')
+    assert digest(archive.read_bytes()) == translations['archive_sha256'], archive
+    assert hashes.keys() <= {item['published'] for item in manifest['items']}
+    originals = {}
+    with ZipFile(archive) as source:
+        assert sorted(source.namelist()) == sorted(hashes)
+        for name, expected in hashes.items():
+            assert digest((ROOT / name).read_bytes()) == expected, name
+            originals[name] = source.read(name)
+    return originals
+
+
 def verify():
     manifest = read(NEW / 'publication_manifest.json')
+    originals = original_files(manifest)
+
+    def published_bytes(path):
+        name = path.relative_to(ROOT).as_posix()
+        return originals[name] if name in originals else path.read_bytes()
+
     full_records = {}
     view_data = None
     for item in manifest['items']:
         path = ROOT / item['published']
-        data = path.read_bytes()
+        data = published_bytes(path)
         assert len(data) == item['published_bytes'] and digest(data) == item['published_sha256'], path
         if item['encoding'] == 'gzip_parts':
             chunks = []
@@ -93,7 +119,7 @@ def verify():
         registered_ids = set()
         for plan_info in audit['arms'][arm]['plan_files']:
             plan_path = NEW / plan_info['path']
-            assert digest(plan_path.read_bytes()) == plan_info['sha256']
+            assert digest(published_bytes(plan_path)) == plan_info['sha256']
             plan_rows = read(plan_path)['trials']
             assert len(plan_rows) == plan_info['trials']
             record_by_case = {r['case_id']: r for r in rows}
@@ -135,6 +161,7 @@ def verify():
             checked += 1
     return dict(valid=True, checked_utc=datetime.now(timezone.utc).isoformat(), total_trials=3600,
                 nightly2000_trials=2000, historical1600_trials=1600, groups=groups,
+                english_files_verified=len(originals),
                 source_byte_hashes_verified=True, compressed_parts_and_roundtrips_verified=True,
                 frozen_plan_and_record_switches_verified=True, shared_400_case_order_verified=True,
                 documents_local_links_checked=checked, exported_file_count=len(files),

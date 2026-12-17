@@ -12,8 +12,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 RAW = ROOT / 'outputs/view_comparison_20261127/formal'
-LABELS = dict(stationary='初始机位多帧', fixed_early='固定圆弧 · 早停', fixed_full='固定圆弧 · 扫完',
-              focused='接触证据（G4）', geometry='遮挡几何（G2）', region='指定区域信息', gcn='GCNGrasp-VP 视角模块')
+LABELS = dict(stationary='Fixed wrist', fixed_early='Fixed arc · early stop', fixed_full='Fixed arc · full sweep',
+              focused='Contact evidence (G4)', geometry='Occlusion geometry (G2)', region='Part information', gcn='GCNGrasp-VP')
 COLORS = dict(stationary='#84949c', fixed_early='#527787', fixed_full='#527787', focused='#00786f',
               geometry='#42618d', region='#7880a0', gcn='#945f29')
 
@@ -108,12 +108,12 @@ def paired(rows, left, right):
 
 
 def plot(arms, title, note, dest):
-    plt.rcParams.update({'font.family':['Noto Sans CJK SC','Noto Sans CJK JP'],'axes.unicode_minus':False})
+    plt.rcParams.update({'font.family':['DejaVu Sans'],'axes.unicode_minus':False})
     fig,(a,b)=plt.subplots(1,2,figsize=(11,5),sharey=True,gridspec_kw={'wspace':.22})
     y=np.arange(len(arms))
     names=list(arms)
     colors=[COLORS[n] for n in names]
-    for ax,k,label in [(a,'task_success','指定任务成功率（%）'),(b,'observation_m','平均观察路程（cm）')]:
+    for ax,k,label in [(a,'task_success','Task success (%)'),(b,'observation_m','Mean camera travel (cm)')]:
         values=[100*arms[n][k]/arms[n]['n'] if k=='task_success' else 100*arms[n][k] for n in names]
         ax.barh(y,values,color=colors,height=.57)
         ax.set_xlim(0,125 if k=='task_success' else max(max(values)*1.25,1))
@@ -131,7 +131,7 @@ def plot(arms, title, note, dest):
     fig.text(.04,.90,title,fontsize=18,weight='bold')
     fig.text(.04,.075,note,fontsize=9,color='#41505a')
     if 'gcn' in arms:
-        fig.text(.04,.032,'GCN 六次均抓对柄部。其中一次实测接近角 30.000169°，超过预设上限 30°，该次指定任务计为失败。',
+        fig.text(.04,.032,'GCN reached the handle in all six trials. One approach measured 30.000169° and exceeded the 30° limit.',
                  fontsize=9,color='#41505a')
     fig.savefig(dest,dpi=220)
     plt.close(fig)
@@ -139,10 +139,10 @@ def plot(arms, title, note, dest):
 
 def plot_differences(summary, dest):
     comparisons = [
-        ('focused-stationary', 'G4 − 初始机位'), ('fixed_early-fixed_full', '固定早停 − 固定扫完'),
-        ('focused-fixed_early', 'G4 − 固定早停'), ('focused-geometry', 'G4 − 遮挡几何'),
-        ('focused-region', 'G4 − 指定区域')]
-    measures = [('task_success', '指定任务成功率差（百分点）'), ('observation_m', '平均观察路程差（cm）')]
+        ('focused-stationary', 'G4 − Initial pose'), ('fixed_early-fixed_full', 'Early stop − Full sweep'),
+        ('focused-fixed_early', 'G4 − Fixed, early stop'), ('focused-geometry', 'G4 − Occlusion geometry'),
+        ('focused-region', 'G4 − Target region')]
+    measures = [('task_success', 'Task success difference (pp)'), ('observation_m', 'Camera travel difference (cm)')]
     fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
     fig.subplots_adjust(left=.23, right=.96, bottom=.23, top=.80, wspace=.20)
     for ax, (metric, label) in zip(axes, measures):
@@ -161,9 +161,9 @@ def plot_differences(summary, dest):
         ax.margins(x=.09, y=.13)
     axes[0].set(yticks=range(len(comparisons)), yticklabels=[n for _, n in comparisons])
     axes[0].invert_yaxis()
-    fig.text(.05, .90, '相同布局和种子下，两种策略相差多少？', fontsize=18, weight='bold')
-    fig.text(.05, .095, '点为左侧方法减去右侧方法的配对均值，横线为按布局重采样的 95% 区间。', fontsize=10)
-    fig.text(.05, .045, '成功率差为正表示成功更多；路程差为负表示移动更少。所有失败试次均计入。', fontsize=10)
+    fig.text(.05, .90, 'Paired changes in success and wrist travel', fontsize=18, weight='bold')
+    fig.text(.05, .095, 'Dots show paired means (left minus right). Lines show 95% intervals from resampling layouts.', fontsize=10)
+    fig.text(.05, .045, 'Positive success differences favor the left policy. Negative travel differences indicate shorter paths. All failures count.', fontsize=10)
     fig.savefig(dest, dpi=220)
     plt.close(fig)
 
@@ -179,8 +179,8 @@ def main():
         rows=[r for r in read(HERE/'final_trials.json') if (r['case_id'],r['seed']) in keys and r['arm'] in ('focused','geometry')]+gcn
         names=['gcn','focused','geometry']
         contrasts=[('focused','gcn'),('geometry','gcn')]
-        title='螺丝刀柄 · 同一抓取后端下的视角选择'
-        note='3 个布局 × 2 个种子，按开发集热点对齐选定。GCN 使用类别、动词和可见目标点云，G4 使用可见部位标签。'
+        title='Screwdriver handle · Shared grasp backend'
+        note='3 selected layouts × 2 seeds. GCN uses class, verb and visible points. G4 uses visible part labels.'
         tag='external'
     else:
         rows=rows_for('1',schedule)
@@ -189,9 +189,9 @@ def main():
         names=list(LABELS)[:-1]
         contrasts=[('focused','stationary'),('fixed_early','fixed_full'),('focused','fixed_early'),
                    ('focused','geometry'),('focused','region'),('focused','fixed_full')]
-        title='遮挡下的腕部观察策略'
+        title='Wrist camera policies under occlusion'
         tag='batch1' if stage=='1' else 'final'
-        note=f'30 个布局 × {stage} 个种子。路程取全部尝试的腕部相机实走轨迹。固定圆弧最多 3 个航点，所有组共用观测上限。'
+        note=f'30 layouts × {stage} seed(s). Travel includes failures. Up to three arc waypoints and a shared frame budget.'
     arms={name:stats([r for r in rows if r['arm']==name]) for name in names}
     resets = {}
     max_joint = max_object = max_angle = 0.

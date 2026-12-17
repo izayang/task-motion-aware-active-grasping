@@ -1,0 +1,70 @@
+{
+  "vgn_region_nomap": {
+    "trials": 16,
+    "pickups": 5,
+    "task_successes": 4,
+    "mean_task_seconds": 24.648323194123805,
+    "mean_frames": 57.5,
+    "mean_decisions": 3.125,
+    "failures": {
+      "No stable, reachable part grasp found. Reason maximum_observations": 9,
+      "Execution phase failed": 2,
+      "Pickup with unresolved contact labels": 1
+    }
+  },
+  "gg_verify_nomap": {
+    "trials": 16,
+    "pickups": 7,
+    "task_successes": 6,
+    "mean_task_seconds": 19.99214210230275,
+    "mean_frames": 18.4375,
+    "mean_decisions": 1.5,
+    "failures": {
+      "Execution phase failed": 1,
+      "Execution phase approach_execution_failed": 7,
+      "Execution phase grasp_pose_not_reached": 1,
+      "Pickup with contact on a disallowed part": 1
+    }
+  },
+  "gg_contact_feedback": {
+    "trials": 16,
+    "pickups": 7,
+    "task_successes": 4,
+    "mean_task_seconds": 69.53006418302539,
+    "mean_frames": 40.8125,
+    "mean_decisions": 4.0625,
+    "failures": {
+      "Pickup with unresolved contact labels": 3,
+      "No executable part grasp after planning feedback. Reason maximum_observations": 2,
+      "Execution phase grasp_pose_not_reached": 4,
+      "No executable part grasp after planning feedback. Reason maximum_decisions": 3
+    }
+  },
+  "gg_region_nomap": {
+    "trials": 16,
+    "pickups": 8,
+    "task_successes": 6,
+    "mean_task_seconds": 20.917611120647052,
+    "mean_frames": 19.5625,
+    "mean_decisions": 1.625,
+    "failures": {
+      "Pickup with contact on a disallowed part": 1,
+      "Execution phase approach_execution_failed": 6,
+      "Execution phase grasp_pose_not_reached": 2,
+      "Pickup with unresolved contact labels": 1
+    }
+  },
+  "gg_contact_nomap": {
+    "trials": 16,
+    "pickups": 9,
+    "task_successes": 7,
+    "mean_task_seconds": 20.85734297937597,
+    "mean_frames": 19.6875,
+    "mean_decisions": 1.6875,
+    "failures": {
+      "Execution phase approach_execution_failed": 6,
+      "Pickup with unresolved contact labels": 2,
+      "Execution phase grasp_pose_not_reached": 1
+    }
+  }
+}

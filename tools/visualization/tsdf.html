@@ -1,10 +1,10 @@
 <div id="grasp-tsdf-growth">
-  <h3>三维表面怎样融合，哪些空间仍然未知</h3>
-  <div class="viz-controls"><label class="form-label">观测案例<select class="form-select" data-case aria-label="TSDF案例"></select></label><label class="form-label">表面显示<select class="form-select" data-mode><option value="mesh">融合网格</option><option value="points">表面点云</option></select></label></div>
-  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>播放</button><span class="text-small text-muted">逐帧融合回放</span></div>
-  <label class="form-label"><span class="sr-only">融合帧</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="TSDF融合帧"></label>
-  <div class="tsdf-panels"><div><div class="text-small">局部融合网格 · 灰色为目标观测之外的表面</div><canvas data-surface role="img" aria-label="由真实深度重融合得到的TSDF表面，包含部分桌面和遮挡板"></canvas></div><div><label class="form-label">水平切片高度 <span data-height class="tabular-nums"></span><input class="form-range" data-z type="range" min="0" max="39" value="13" aria-label="切片高度"></label><canvas data-slice role="img" aria-label="TSDF水平切片，区分未观测、表面前方和后方"></canvas></div></div>
-  <div class="viz-row"><span class="tsdf-key unknown"><i></i>未观测</span><span class="tsdf-key front"><i></i>表面前方</span><span class="tsdf-key near"><i></i>表面附近</span><span class="tsdf-key behind"><i></i>表面后方截断带</span></div>
+  <h3>Surface fusion and unknown space</h3>
+  <div class="viz-controls"><label class="form-label">Observation case<select class="form-select" data-case aria-label="TSDF Cases"></select></label><label class="form-label">Surface view<select class="form-select" data-mode><option value="mesh">Fused mesh</option><option value="points">Surface cloud</option></select></label></div>
+  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>Play</button><span class="text-small text-muted">Frame-by-frame fusion</span></div>
+  <label class="form-label"><span class="sr-only">Fused frames</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="TSDF Fused frames"></label>
+  <div class="tsdf-panels"><div><div class="text-small">Local mesh · Gray marks surfaces outside the observed target</div><canvas data-surface role="img" aria-label="TSDF from measured depth, including parts of the table and screens"></canvas></div><div><label class="form-label">Horizontal slice height <span data-height class="tabular-nums"></span><input class="form-range" data-z type="range" min="0" max="39" value="13" aria-label="Slice height"></label><canvas data-slice role="img" aria-label="TSDF Horizontal section showing unknown space and both sides of the surface"></canvas></div></div>
+  <div class="viz-row"><span class="tsdf-key unknown"><i></i>Unobserved</span><span class="tsdf-key front"><i></i>In front</span><span class="tsdf-key near"><i></i>Near surface</span><span class="tsdf-key behind"><i></i>Truncation band behind surface</span></div>
   <div data-detail class="text-small tabular-nums" aria-live="polite"></div>
   <script type="application/octet-stream" data-payload>__DATA__</script>
 </div>
@@ -29,7 +29,7 @@ function draw(){
   if(!data)return;const d=data[caseIndex],f=d.frames[frameIndex];
   if(previousCase!==caseIndex){zSlider.value=Math.max(0,Math.min(39,Math.floor((d.center[2]-d.origin[2])/7.5)));previousCase=caseIndex;}
   const z=Number(zSlider.value),height=d.origin[2]+(z+.5)*7.5;
-  $('[data-height]').textContent=(height/10).toFixed(1)+' cm（基座坐标）';
+  $('[data-height]').textContent=(height/10).toFixed(1)+' cm (base frame)';
   const isMesh=$('[data-mode]').value==='mesh';
   const view=view3d(surface,isMesh?[]:f.surface,{...d,allowed:[1]});
   if(isMesh){
@@ -61,8 +61,8 @@ function draw(){
   c.fillText('X / cm',left+size/2,top+size+42);c.textAlign='right';
   for(const v of [0,20,40]){c.fillText(((d.origin[1]+v*7.5)/10).toFixed(0),left-8,top+(40-v)*cell+4);}
   c.save();c.translate(12,top+size/2);c.rotate(-Math.PI/2);c.textAlign='center';c.fillText('Y / cm',0,0);c.restore();
-  $('[data-detail]').textContent=`试验 ${d.trial} · 7.5 mm 体素 · 已更新 ${f.observed} / 64000 单元 · ${f.surface.length} 个显示表面点`;
+  $('[data-detail]').textContent=`Trial ${d.trial} · 7.5 mm voxels · Updated ${f.observed} / 64000 cells · ${f.surface.length} surface points displayed`;
 }
 zSlider.addEventListener('input',draw);$('[data-mode]').addEventListener('change',draw);setupOrbit(surface);update();
-})().catch(e=>{document.getElementById('grasp-tsdf-growth').append('加载失败：'+e.message);});
+})().catch(e=>{document.getElementById('grasp-tsdf-growth').append('Could not load '+e.message);});
 </script>

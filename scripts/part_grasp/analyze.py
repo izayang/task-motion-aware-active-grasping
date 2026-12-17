@@ -31,10 +31,10 @@ def main():
             max_candidates=max(t['candidate_count'] for t in row['observation_trace']),
             max_stable_candidates=max(t.get('stable_candidates',0) for t in row['observation_trace']))
         item['state_sha256']=hashlib.sha256(Path(item['source_state_file']).read_bytes()).hexdigest()
-        if success:reason='抓起且实际两指接触符合部位要求'
-        elif row['physical_success']:reason='抓起，但接触了其他部位或接触标签未确定'
-        elif not row['validation_trace']:reason='未找到稳定且部位合规的候选'
-        else:reason='已进入抓取，未稳定抬起：'+row['official']['result']
+        if success:reason='Pickup with both fingers on the requested part'
+        elif row['physical_success']:reason='Pickup with off-target or unknown contact'
+        elif not row['validation_trace']:reason='No stable part-compliant grasp'
+        else:reason='Grasp started without a stable lift. Reason '+row['official']['result']
         item['failure_reason']=reason;results.append(item)
         print(row['global_trial'],row['part_task_name'],row['occlusion'],row['method'],
             'pickup',row['physical_success'],'part-task',success,contact['finger_parts'],flush=True)
@@ -47,23 +47,23 @@ def main():
             mean_total_time_s=float(np.mean([r['total_task_s'] for r in rs])),
             mean_frames=float(np.mean([r['vgn_calls'] for r in rs])))
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
-    lines=['# 指定部位主动抓取：闭环诊断','',
-        '方向默认不限。所有方法共享可见标签输入、累积地图、部位筛选、抓取后端与原版抓取执行流程；只比较视角信息评分。此文件中的 task_success 来自执行后真实接触核验，不是共享运行器历史日志中的仅方向成功字段。','',
-        '部位输入属于理想可见标注：仿真器为当前 RGB-D 能看到的目标表面提供标签。在线策略没有完整模型、隐藏标签或物体真值位姿；相机位姿来自机器人。过去观察信息保留。','',
-        '| 方法 | 实际抓起 | 指定部位任务成功 | 平均搜索＋执行时间 | 平均融合帧数 |','|---|---:|---:|---:|---:|']
-    names={'part_geometry':'部位筛选＋普通几何 NBV','part_nbv':'部位筛选＋部位加权 NBV'}
+    lines=['# Part-specific active grasping · Closed-loop diagnostics','',
+        'Approach direction is unrestricted by default. All methods share visible labels, fusion, part filtering, grasp generation and execution. Only view scoring differs. Here task_success uses measured contact after execution. Older runtime logs only tested direction.','',
+        'The simulator labels visible target surfaces in each RGB-D frame. The planner retains past observations and uses robot camera poses without access to the complete model, hidden labels or true object pose.','',
+        '| Method | Stable pickups | Task successes | Mean search and execution time | Mean fused frames |','|---|---:|---:|---:|---:|']
+    names={'part_geometry':'Part filtering + geometry NBV','part_nbv':'Part filtering + region score NBV'}
     for method,s in summary.items():lines.append(f"| {names[method]} | {s['physical_successes']}/{s['trials']} | {s['task_successes']}/{s['trials']} | {s['mean_total_time_s']:.1f} s | {s['mean_frames']:.1f} |")
-    lines+=['','## 逐次结果','','| 编号 | 场景 | 指令 | 方法 | 实际抓起 / 部位成功 | 帧数 | 耗时 | 起始可见指定部位像素 | 结果 |','|---:|---|---|---|---|---:|---:|---:|---|']
+    lines+=['','## Individual trials','','| ID | Scenes | Instruction | Method | Stable pickups / Part success | Frames | Time | Initially visible part pixels | Outcome |','|---:|---|---|---|---|---:|---:|---:|---|']
     for r in results:
         lines.append(f"| {r['global_trial']} | {r['scene_id']} | {r['part_task_name']} | {names[r['method']]} | {r['physical_success']} / {r['task_success']} | {r['vgn_calls']} | {r['total_task_s']:.1f}s | {r['semantic_first']['visible_allowed_pixels']} | {r['failure_reason']} |")
-    lines+=['','## 核验与限制','',
-        '- 成功要求物体抬高超过 2 cm、最终两指接触且连续保持至少 0.5 秒；另外，最终 0.5 秒全部显著手指接触点必须落在指定允许区域并集。',
-        '- 物理接触点到原视觉网格超过 3 mm 时记为未确定，不强行算部位成功。碰撞网格采用 VHACD，与视觉表面存在近似误差。',
-        '- 在线接触预测是 VGN 姿态和宽度对应的双指接触近似，不是执行后接触保证。',
-        '- self 表示没有额外遮挡物，仍有物体自身遮挡；external 表示加入固定外部挡块。实际初始部位可见度需看 visibility.json，不能仅凭场景名称宣称遮挡程度。',
-        '- 80 帧是上限，不要求先看满；获得稳定、部位合规候选后即可执行。帧数不等于独立相机位置数。',
-        '- 不增加抓取碰撞门槛；物理碰撞开启，碰桌/碰挡块记录仍保留在原始 audit 中。',
-        '- 少量固定场景用于开发诊断，不能声称部位加权 NBV 已普遍优于几何 NBV。','']
+    lines+=['','## Evaluation and limits','',
+        '- A lift must exceed 2 cm with both fingers in contact at termination and a hold of at least 0.5 s. All significant finger contacts in the last 0.5 s must lie in the allowed union.',
+        '- Contacts over 3 mm from the visual mesh remain unresolved. VHACD collision geometry approximates the visual surface.',
+        '- Predicted contacts based on the VGN pose and width approximate actual finger contact.',
+        '- self denotes self-occlusion only. External scenes add fixed screens. Check visibility.json for measured visibility in the first frame.',
+        '- 80 frames is the maximum. A stable permitted grasp may execute earlier. Multiple frames can share a viewpoint.',
+        '- No extra grasp collision threshold applies. Physics stays active. Table/screen contacts remain in the audit.',
+        '- These fixed development scenes cannot establish a general advantage for region-weighted NBV over geometry.','']
     (out/'report.md').write_text('\n'.join(lines))
 
 

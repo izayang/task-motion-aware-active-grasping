@@ -1,0 +1,2988 @@
+{
+  "completed": 100,
+  "audited": true,
+  "summary": {
+    "n": 100,
+    "pickups": 81,
+    "parts": 81,
+    "successful_mean_s": 19.006697570134737,
+    "successful_median_s": 18.13969729281962,
+    "successful_search_mean_s": 10.110780215230022,
+    "successful_execution_mean_s": 8.895917354904713,
+    "successful_views_mean": 18.28395061728395,
+    "all_views_mean": 19.63,
+    "failures": {
+      "approach_execution_failed": 6,
+      "known_geometry_blocked": 7,
+      "grasp_pose_not_reached": 1,
+      "maximum_observations": 2,
+      "failed": 3
+    },
+    "checks": 98,
+    "check_mean_s": 0.19428220692527842,
+    "check_max_s": 1.1535451291128993,
+    "check_budget_overruns": 0,
+    "full_plans": 156,
+    "screen_triggers": 33,
+    "screen_mean_s": 0.07592022972124995,
+    "screen_max_s": 0.13801050279289484
+  },
+  "by_band": {
+    "light": {
+      "n": 33,
+      "pickups": 28,
+      "parts": 28,
+      "successful_mean_s": 18.48960310147543,
+      "successful_median_s": 17.494848203845322,
+      "successful_search_mean_s": 9.595390884122546,
+      "successful_execution_mean_s": 8.894212217352885,
+      "successful_views_mean": 16.821428571428573,
+      "all_views_mean": 18.636363636363637,
+      "failures": {
+        "known_geometry_blocked": 3,
+        "approach_execution_failed": 1,
+        "maximum_observations": 1
+      },
+      "checks": 32,
+      "check_mean_s": 0.20274174110090826,
+      "check_max_s": 1.1535451291128993,
+      "check_budget_overruns": 0,
+      "full_plans": 50,
+      "screen_triggers": 11,
+      "screen_mean_s": 0.07446987605230375,
+      "screen_max_s": 0.12667198572307825
+    },
+    "moderate": {
+      "n": 33,
+      "pickups": 26,
+      "parts": 26,
+      "successful_mean_s": 18.74075547931716,
+      "successful_median_s": 18.145984401227906,
+      "successful_search_mean_s": 9.898200278904719,
+      "successful_execution_mean_s": 8.84255520041244,
+      "successful_views_mean": 18.153846153846153,
+      "all_views_mean": 20.272727272727273,
+      "failures": {
+        "approach_execution_failed": 3,
+        "known_geometry_blocked": 3,
+        "maximum_observations": 1
+      },
+      "checks": 32,
+      "check_mean_s": 0.19019246676180046,
+      "check_max_s": 0.5819291309453547,
+      "check_budget_overruns": 0,
+      "full_plans": 52,
+      "screen_triggers": 11,
+      "screen_mean_s": 0.07083794732832095,
+      "screen_max_s": 0.10827490733936429
+    },
+    "heavy": {
+      "n": 34,
+      "pickups": 27,
+      "parts": 27,
+      "successful_mean_s": 19.799036069531684,
+      "successful_median_s": 19.567195593379438,
+      "successful_search_mean_s": 10.849964645432514,
+      "successful_execution_mean_s": 8.949071424099168,
+      "successful_views_mean": 19.925925925925927,
+      "all_views_mean": 19.970588235294116,
+      "failures": {
+        "grasp_pose_not_reached": 1,
+        "approach_execution_failed": 2,
+        "failed": 3,
+        "known_geometry_blocked": 1
+      },
+      "checks": 34,
+      "check_mean_s": 0.1901694596197237,
+      "check_max_s": 0.5906418468803167,
+      "check_budget_overruns": 0,
+      "full_plans": 54,
+      "screen_triggers": 11,
+      "screen_mean_s": 0.08245286578312516,
+      "screen_max_s": 0.13801050279289484
+    }
+  },
+  "by_object": {
+    "Wooden spoon": {
+      "n": 20,
+      "pickups": 12,
+      "parts": 12,
+      "successful_mean_s": 21.923229608490754,
+      "successful_median_s": 19.139291600789875,
+      "successful_search_mean_s": 12.285871009691618,
+      "successful_execution_mean_s": 9.637358598799134,
+      "successful_views_mean": 16,
+      "all_views_mean": 16.85,
+      "failures": {
+        "known_geometry_blocked": 6,
+        "approach_execution_failed": 2
+      },
+      "checks": 20,
+      "check_mean_s": 0.33052157233469187,
+      "check_max_s": 0.5906418468803167,
+      "check_budget_overruns": 0,
+      "full_plans": 51,
+      "screen_triggers": 13,
+      "screen_mean_s": 0.08688072949791184,
+      "screen_max_s": 0.13801050279289484
+    },
+    "Mug": {
+      "n": 20,
+      "pickups": 17,
+      "parts": 17,
+      "successful_mean_s": 18.832481722758317,
+      "successful_median_s": 18.13969729281962,
+      "successful_search_mean_s": 9.728376682464253,
+      "successful_execution_mean_s": 9.104105040294064,
+      "successful_views_mean": 20.176470588235293,
+      "all_views_mean": 26.75,
+      "failures": {
+        "maximum_observations": 2,
+        "failed": 1
+      },
+      "checks": 18,
+      "check_mean_s": 0.10419879429456261,
+      "check_max_s": 0.13995319278910756,
+      "check_budget_overruns": 0,
+      "full_plans": 18,
+      "screen_triggers": 1,
+      "screen_mean_s": 0.02311123488470912,
+      "screen_max_s": 0.02311123488470912
+    },
+    "Bottle": {
+      "n": 20,
+      "pickups": 17,
+      "parts": 17,
+      "successful_mean_s": 18.60504821082577,
+      "successful_median_s": 17.787086613010615,
+      "successful_search_mean_s": 9.638541208087084,
+      "successful_execution_mean_s": 8.966507002738688,
+      "successful_views_mean": 18.88235294117647,
+      "all_views_mean": 17.9,
+      "failures": {
+        "failed": 2,
+        "known_geometry_blocked": 1
+      },
+      "checks": 20,
+      "check_mean_s": 0.17228694413788617,
+      "check_max_s": 1.1535451291128993,
+      "check_budget_overruns": 0,
+      "full_plans": 25,
+      "screen_triggers": 3,
+      "screen_mean_s": 0.08230395211527745,
+      "screen_max_s": 0.12667198572307825
+    },
+    "Large marker": {
+      "n": 20,
+      "pickups": 18,
+      "parts": 18,
+      "successful_mean_s": 17.763518448039477,
+      "successful_median_s": 17.874879880342633,
+      "successful_search_mean_s": 9.22219111941134,
+      "successful_execution_mean_s": 8.541327328628135,
+      "successful_views_mean": 17.333333333333332,
+      "all_views_mean": 17.6,
+      "failures": {
+        "approach_execution_failed": 1,
+        "grasp_pose_not_reached": 1
+      },
+      "checks": 20,
+      "check_mean_s": 0.15547121996060015,
+      "check_max_s": 0.5175071437843144,
+      "check_budget_overruns": 0,
+      "full_plans": 29,
+      "screen_triggers": 6,
+      "screen_mean_s": 0.053395878756418824,
+      "screen_max_s": 0.0902506043203175
+    },
+    "Screwdriver": {
+      "n": 20,
+      "pickups": 17,
+      "parts": 17,
+      "successful_mean_s": 18.840141584904973,
+      "successful_median_s": 18.26658293697983,
+      "successful_search_mean_s": 10.370923589915037,
+      "successful_execution_mean_s": 8.469217994989936,
+      "successful_views_mean": 18.41176470588235,
+      "all_views_mean": 19.05,
+      "failures": {
+        "approach_execution_failed": 3
+      },
+      "checks": 20,
+      "check_mean_s": 0.19992416263557972,
+      "check_max_s": 0.5367897469550371,
+      "check_budget_overruns": 0,
+      "full_plans": 33,
+      "screen_triggers": 10,
+      "screen_mean_s": 0.07855197335593403,
+      "screen_max_s": 0.10827490733936429
+    }
+  },
+  "by_task": {
+    "Wooden spoon / Spoon bowl only": {
+      "n": 10,
+      "pickups": 3,
+      "parts": 3,
+      "successful_mean_s": 27.89666072946663,
+      "successful_median_s": 27.593183290213346,
+      "successful_search_mean_s": 17.447437580054004,
+      "successful_execution_mean_s": 10.449223149412623,
+      "successful_views_mean": 24,
+      "all_views_mean": 20.5,
+      "failures": {
+        "known_geometry_blocked": 6,
+        "approach_execution_failed": 1
+      },
+      "checks": 10,
+      "check_mean_s": 0.4391975361853838,
+      "check_max_s": 0.5819291309453547,
+      "check_budget_overruns": 0,
+      "full_plans": 35,
+      "screen_triggers": 9,
+      "screen_mean_s": 0.08582813096129233,
+      "screen_max_s": 0.13801050279289484
+    },
+    "Wooden spoon / Spoon handle only": {
+      "n": 10,
+      "pickups": 9,
+      "parts": 9,
+      "successful_mean_s": 19.932085901498795,
+      "successful_median_s": 18.494962468277663,
+      "successful_search_mean_s": 10.565348819570822,
+      "successful_execution_mean_s": 9.366737081927972,
+      "successful_views_mean": 13.333333333333334,
+      "all_views_mean": 13.2,
+      "failures": {
+        "approach_execution_failed": 1
+      },
+      "checks": 10,
+      "check_mean_s": 0.22184560848399998,
+      "check_max_s": 0.5906418468803167,
+      "check_budget_overruns": 0,
+      "full_plans": 16,
+      "screen_triggers": 4,
+      "screen_mean_s": 0.08924907620530576,
+      "screen_max_s": 0.11204179329797626
+    },
+    "Mug / Mug handle only": {
+      "n": 7,
+      "pickups": 4,
+      "parts": 4,
+      "successful_mean_s": 22.614067340502515,
+      "successful_median_s": 21.440011836588383,
+      "successful_search_mean_s": 13.492838934645988,
+      "successful_execution_mean_s": 9.121228405856527,
+      "successful_views_mean": 34.25,
+      "all_views_mean": 47,
+      "failures": {
+        "maximum_observations": 2,
+        "failed": 1
+      },
+      "checks": 5,
+      "check_mean_s": 0.1141239520162344,
+      "check_max_s": 0.13995319278910756,
+      "check_budget_overruns": 0,
+      "full_plans": 5,
+      "screen_triggers": 1,
+      "screen_mean_s": 0.02311123488470912,
+      "screen_max_s": 0.02311123488470912
+    },
+    "Mug / Outer wall only": {
+      "n": 7,
+      "pickups": 7,
+      "parts": 7,
+      "successful_mean_s": 16.996246705962612,
+      "successful_median_s": 17.1087235622108,
+      "successful_search_mean_s": 7.703610045702329,
+      "successful_execution_mean_s": 9.292636660260282,
+      "successful_views_mean": 15.571428571428571,
+      "all_views_mean": 15.571428571428571,
+      "failures": {},
+      "checks": 7,
+      "check_mean_s": 0.10088160121813416,
+      "check_max_s": 0.12546220794320107,
+      "check_budget_overruns": 0,
+      "full_plans": 7,
+      "screen_triggers": 0,
+      "screen_mean_s": null,
+      "screen_max_s": 0.0
+    },
+    "Mug / Outer and inner walls": {
+      "n": 6,
+      "pickups": 6,
+      "parts": 6,
+      "successful_mean_s": 18.453698830523837,
+      "successful_median_s": 18.295810031238943,
+      "successful_search_mean_s": 9.580962923898673,
+      "successful_execution_mean_s": 8.872735906625167,
+      "successful_views_mean": 16.166666666666668,
+      "all_views_mean": 16.166666666666668,
+      "failures": {},
+      "checks": 6,
+      "check_mean_s": 0.0997978881156693,
+      "check_max_s": 0.13468323228880763,
+      "check_budget_overruns": 0,
+      "full_plans": 6,
+      "screen_triggers": 0,
+      "screen_mean_s": null,
+      "screen_max_s": 0.0
+    },
+    "Bottle / Cap and nozzle only": {
+      "n": 10,
+      "pickups": 8,
+      "parts": 8,
+      "successful_mean_s": 16.362119413272012,
+      "successful_median_s": 16.35766616067849,
+      "successful_search_mean_s": 8.262098030536436,
+      "successful_execution_mean_s": 8.100021382735576,
+      "successful_views_mean": 17.5,
+      "all_views_mean": 16.5,
+      "failures": {
+        "failed": 2
+      },
+      "checks": 10,
+      "check_mean_s": 0.1196516411844641,
+      "check_max_s": 0.31720640789717436,
+      "check_budget_overruns": 0,
+      "full_plans": 11,
+      "screen_triggers": 1,
+      "screen_mean_s": 0.12667198572307825,
+      "screen_max_s": 0.12667198572307825
+    },
+    "Bottle / Bottle body only": {
+      "n": 10,
+      "pickups": 9,
+      "parts": 9,
+      "successful_mean_s": 20.598762697540224,
+      "successful_median_s": 20.683524896856397,
+      "successful_search_mean_s": 10.86204625479877,
+      "successful_execution_mean_s": 9.736716442741454,
+      "successful_views_mean": 20.11111111111111,
+      "all_views_mean": 19.3,
+      "failures": {
+        "known_geometry_blocked": 1
+      },
+      "checks": 10,
+      "check_mean_s": 0.22492224709130823,
+      "check_max_s": 1.1535451291128993,
+      "check_budget_overruns": 0,
+      "full_plans": 14,
+      "screen_triggers": 2,
+      "screen_mean_s": 0.06011993531137705,
+      "screen_max_s": 0.08663711277768016
+    },
+    "Large marker / Marker cap only": {
+      "n": 10,
+      "pickups": 9,
+      "parts": 9,
+      "successful_mean_s": 17.756802981150233,
+      "successful_median_s": 18.035712501499802,
+      "successful_search_mean_s": 9.555679820064041,
+      "successful_execution_mean_s": 8.201123161086192,
+      "successful_views_mean": 19.77777777777778,
+      "all_views_mean": 20.2,
+      "failures": {
+        "approach_execution_failed": 1
+      },
+      "checks": 10,
+      "check_mean_s": 0.18153407787904144,
+      "check_max_s": 0.5175071437843144,
+      "check_budget_overruns": 0,
+      "full_plans": 17,
+      "screen_triggers": 4,
+      "screen_mean_s": 0.041591054527089,
+      "screen_max_s": 0.07696585915982723
+    },
+    "Large marker / Marker body only": {
+      "n": 10,
+      "pickups": 9,
+      "parts": 9,
+      "successful_mean_s": 17.770233914928717,
+      "successful_median_s": 16.9736911742948,
+      "successful_search_mean_s": 8.888702418758637,
+      "successful_execution_mean_s": 8.88153149617008,
+      "successful_views_mean": 14.88888888888889,
+      "all_views_mean": 15,
+      "failures": {
+        "grasp_pose_not_reached": 1
+      },
+      "checks": 10,
+      "check_mean_s": 0.12940836204215883,
+      "check_max_s": 0.268962767906487,
+      "check_budget_overruns": 0,
+      "full_plans": 12,
+      "screen_triggers": 2,
+      "screen_mean_s": 0.07700552721507847,
+      "screen_max_s": 0.0902506043203175
+    },
+    "Screwdriver / Handle only": {
+      "n": 10,
+      "pickups": 10,
+      "parts": 10,
+      "successful_mean_s": 17.13114904295653,
+      "successful_median_s": 16.564610114786774,
+      "successful_search_mean_s": 8.861668843962253,
+      "successful_execution_mean_s": 8.269480198994279,
+      "successful_views_mean": 13.2,
+      "all_views_mean": 13.2,
+      "failures": {},
+      "checks": 10,
+      "check_mean_s": 0.12708717985078694,
+      "check_max_s": 0.32278174720704556,
+      "check_budget_overruns": 0,
+      "full_plans": 12,
+      "screen_triggers": 2,
+      "screen_mean_s": 0.08812131802551448,
+      "screen_max_s": 0.10827490733936429
+    },
+    "Screwdriver / Metal shaft and tip": {
+      "n": 10,
+      "pickups": 7,
+      "parts": 7,
+      "successful_mean_s": 21.28155950197418,
+      "successful_median_s": 20.998142736963928,
+      "successful_search_mean_s": 12.527001798419017,
+      "successful_execution_mean_s": 8.754557703555163,
+      "successful_views_mean": 25.857142857142858,
+      "all_views_mean": 24.9,
+      "failures": {
+        "approach_execution_failed": 3
+      },
+      "checks": 10,
+      "check_mean_s": 0.2727611454203725,
+      "check_max_s": 0.5367897469550371,
+      "check_budget_overruns": 0,
+      "full_plans": 21,
+      "screen_triggers": 8,
+      "screen_mean_s": 0.07615963718853891,
+      "screen_max_s": 0.09752363292500377
+    }
+  },
+  "rescued_selected": 9,
+  "rescued_pickups": 8,
+  "rescued_trials": [
+    1,
+    9,
+    10,
+    32,
+    44,
+    51,
+    75,
+    83,
+    92
+  ],
+  "historical_reference": {
+    "scope": "Historical run, not rerun. Same scene IDs but changed bounded execution/feasibility and conditional candidates; not an isolated NBV or candidate-screening ablation.",
+    "n": 100,
+    "pickups": 68,
+    "parts": 66,
+    "successful_mean_s": 21.189980225363637,
+    "both_success": 66,
+    "new_only": [
+      45,
+      41,
+      93,
+      4,
+      7,
+      73,
+      55,
+      36,
+      33,
+      26,
+      96,
+      75,
+      92,
+      16,
+      24
+    ],
+    "old_only": [
+      85,
+      19
+    ],
+    "both_success_time_delta_s": -2.0043746823176853
+  },
+  "hashes_verified": {
+    "source": true,
+    "scenes": true,
+    "plan": true,
+    "evaluation": true
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "case_id": 45,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.905018975492567,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.3217842262238264,
+          "selected_rank": 1,
+          "selected_quality": 0.9335099458694458,
+          "selected_score": 0.9335099458694458,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "case_id": 59,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 17.607348347082734,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10484637413173914,
+          "selected_rank": 0,
+          "selected_quality": 0.9733700156211853,
+          "selected_score": 0.9733700156211853,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "case_id": 95,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 16.41276184981689,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.07492844481021166,
+          "selected_rank": 0,
+          "selected_quality": 0.9775142669677734,
+          "selected_score": 0.9775142669677734,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 4,
+      "case_id": 20,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 15.398610126692802,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09421178605407476,
+          "selected_rank": 0,
+          "selected_quality": 0.9317663908004761,
+          "selected_score": 0.9317663908004761,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 5,
+      "case_id": 65,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 23.70310594001785,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.12372312555089593,
+          "selected_rank": 0,
+          "selected_quality": 0.9168972969055176,
+          "selected_score": 0.9168972969055176,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 6,
+      "case_id": 41,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 18.494962468277663,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.31605485873296857,
+          "selected_rank": 1,
+          "selected_quality": 0.88100665807724,
+          "selected_score": 0.88100665807724,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 7,
+      "case_id": 32,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 13.108228470664471,
+      "reason": "approach_execution_failed",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.26968667889013886,
+          "selected_rank": 1,
+          "selected_quality": 0.824622631072998,
+          "selected_score": 0.6589420238613193,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 8,
+      "case_id": 99,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 16.9736911742948,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.1165746496990323,
+          "selected_rank": 0,
+          "selected_quality": 0.9655846357345581,
+          "selected_score": 0.9655846357345581,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 9,
+      "case_id": 93,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 17.875171532854438,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.268962767906487,
+          "selected_rank": 1,
+          "selected_quality": 0.9363846182823181,
+          "selected_score": 0.9363846182823181,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 10,
+      "case_id": 76,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 20.65470807161182,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.31720640789717436,
+          "selected_rank": 1,
+          "selected_quality": 0.9161242246627808,
+          "selected_score": 0.7161242993887683,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 11,
+      "case_id": 58,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 14.815039788372815,
+      "reason": "known_geometry_blocked",
+      "views": 17,
+      "checks": [
+        {
+          "frame": 17,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5819291309453547,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 12,
+      "case_id": 27,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.103307996876538,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08472002111375332,
+          "selected_rank": 0,
+          "selected_quality": 0.9729250073432922,
+          "selected_score": 0.9729250073432922,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 13,
+      "case_id": 54,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "light",
+      "success": false,
+      "part": false,
+      "seconds": 16.505294449161738,
+      "reason": "known_geometry_blocked",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.4758854960091412,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 14,
+      "case_id": 9,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 18.661261066794395,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10552767477929592,
+          "selected_rank": 0,
+          "selected_quality": 0.9556640982627869,
+          "selected_score": 0.9556640982627869,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 15,
+      "case_id": 86,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 13.940232037100941,
+      "reason": "approach_execution_failed",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5175071437843144,
+          "selected_rank": 0,
+          "selected_quality": 0.8772341012954712,
+          "selected_score": -0.7975088038793028,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 16,
+      "case_id": 4,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 23.437397681642324,
+      "reason": "succeeded",
+      "views": 35,
+      "checks": [
+        {
+          "frame": 35,
+          "result": "ready",
+          "plans": 1,
+          "screened": true,
+          "wall_s": 0.13995319278910756,
+          "selected_rank": 0,
+          "selected_quality": 0.8158464431762695,
+          "selected_score": 0.48084644317626957,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 17,
+      "case_id": 78,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 16.98969150800258,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09144890867173672,
+          "selected_rank": 0,
+          "selected_quality": 0.8343864679336548,
+          "selected_score": 0.8343864679336548,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 18,
+      "case_id": 71,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 24.81452539935708,
+      "reason": "succeeded",
+      "views": 28,
+      "checks": [
+        {
+          "frame": 28,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11814019130542874,
+          "selected_rank": 0,
+          "selected_quality": 0.9270691275596619,
+          "selected_score": 0.9270691275596619,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 19,
+      "case_id": 22,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 15.322149993851781,
+      "reason": "approach_execution_failed",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2640081066638231,
+          "selected_rank": 1,
+          "selected_quality": 0.907919704914093,
+          "selected_score": 0.907919704914093,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 20,
+      "case_id": 8,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 17.602228538133204,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08780244691297412,
+          "selected_rank": 0,
+          "selected_quality": 0.95332270860672,
+          "selected_score": 0.95332270860672,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 21,
+      "case_id": 89,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 16.4476898945868,
+      "reason": "succeeded",
+      "views": 14,
+      "checks": [
+        {
+          "frame": 14,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.0740692880935967,
+          "selected_rank": 0,
+          "selected_quality": 0.9718152284622192,
+          "selected_score": 0.9718152284622192,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 22,
+      "case_id": 82,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 19.609871981665492,
+      "reason": "succeeded",
+      "views": 22,
+      "checks": [
+        {
+          "frame": 22,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.43958455231040716,
+          "selected_rank": 0,
+          "selected_quality": 0.9343436360359192,
+          "selected_score": 0.3440952968003128,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 23,
+      "case_id": 91,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 14.338946694973856,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.07687092525884509,
+          "selected_rank": 0,
+          "selected_quality": 0.9821387529373169,
+          "selected_score": 0.9821387529373169,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 24,
+      "case_id": 50,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "light",
+      "success": false,
+      "part": false,
+      "seconds": 23.986702249851078,
+      "reason": "approach_execution_failed",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.512004682328552,
+          "selected_rank": 0,
+          "selected_quality": 0.8425376415252686,
+          "selected_score": 0.6925376415252685,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 25,
+      "case_id": 52,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 32.35633980296552,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10002574184909463,
+          "selected_rank": 0,
+          "selected_quality": 0.8203340768814087,
+          "selected_score": 0.8203340768814087,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 26,
+      "case_id": 11,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 17.1087235622108,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09139531617984176,
+          "selected_rank": 0,
+          "selected_quality": 0.9482689499855042,
+          "selected_score": 0.9482689499855042,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 27,
+      "case_id": 23,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 16.113159822300076,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10646518832072616,
+          "selected_rank": 0,
+          "selected_quality": 0.9695655107498169,
+          "selected_score": 0.9695655107498169,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 28,
+      "case_id": 69,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 20.683524896856397,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09110693307593465,
+          "selected_rank": 0,
+          "selected_quality": 0.8946054577827454,
+          "selected_score": 0.8946054577827454,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 29,
+      "case_id": 85,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 13.925904476549476,
+      "reason": "grasp_pose_not_reached",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11774639412760735,
+          "selected_rank": 0,
+          "selected_quality": 0.9299572706222534,
+          "selected_score": 0.9149572706222534,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 30,
+      "case_id": 15,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 15.860473461449146,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09499753313139081,
+          "selected_rank": 0,
+          "selected_quality": 0.9707423448562622,
+          "selected_score": 0.9707423448562622,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 31,
+      "case_id": 7,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 19.271487685851753,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10603334801271558,
+          "selected_rank": 0,
+          "selected_quality": 0.8068947792053223,
+          "selected_score": 0.6068947793905495,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 32,
+      "case_id": 73,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.859037240035832,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2254046075977385,
+          "selected_rank": 1,
+          "selected_quality": 0.8840731978416443,
+          "selected_score": 0.8840731978416443,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 33,
+      "case_id": 34,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 18.26658293697983,
+      "reason": "succeeded",
+      "views": 21,
+      "checks": [
+        {
+          "frame": 21,
+          "result": "ready",
+          "plans": 3,
+          "screened": true,
+          "wall_s": 0.3727449579164386,
+          "selected_rank": 0,
+          "selected_quality": 0.9682779312133789,
+          "selected_score": 0.4382779312133801,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 34,
+      "case_id": 13,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 19.44262599153444,
+      "reason": "succeeded",
+      "views": 27,
+      "checks": [
+        {
+          "frame": 27,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11582054803147912,
+          "selected_rank": 0,
+          "selected_quality": 0.8612063527107239,
+          "selected_score": 0.661612238837983,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 35,
+      "case_id": 1,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "light",
+      "success": false,
+      "part": false,
+      "seconds": 28.523060095962137,
+      "reason": "maximum_observations",
+      "views": 80,
+      "checks": []
+    },
+    {
+      "trial": 36,
+      "case_id": 100,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 14.554304248187691,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09502677898854017,
+          "selected_rank": 0,
+          "selected_quality": 0.9290056824684143,
+          "selected_score": 0.9290056824684143,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 37,
+      "case_id": 57,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 19.296625488903373,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11495014000684023,
+          "selected_rank": 0,
+          "selected_quality": 0.9785956740379333,
+          "selected_score": 0.9785956740379333,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 38,
+      "case_id": 66,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 15.113832426723093,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11029948713257909,
+          "selected_rank": 0,
+          "selected_quality": 0.8149054050445557,
+          "selected_score": 0.8149054050445557,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 39,
+      "case_id": 14,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 18.13969729281962,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11937362514436245,
+          "selected_rank": 0,
+          "selected_quality": 0.9527970552444458,
+          "selected_score": 0.9527970552444458,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 40,
+      "case_id": 55,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 18.16745392140001,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11207723524421453,
+          "selected_rank": 0,
+          "selected_quality": 0.9501126408576965,
+          "selected_score": 0.9501126408576965,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 41,
+      "case_id": 49,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 18.216907917987555,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.12912693712860346,
+          "selected_rank": 0,
+          "selected_quality": 0.9697861075401306,
+          "selected_score": 0.9397861075401306,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 42,
+      "case_id": 31,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.536093103233725,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09235768113285303,
+          "selected_rank": 0,
+          "selected_quality": 0.9775393009185791,
+          "selected_score": 0.9775393009185791,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 43,
+      "case_id": 19,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 30.424772061873227,
+      "reason": "maximum_observations",
+      "views": 80,
+      "checks": []
+    },
+    {
+      "trial": 44,
+      "case_id": 43,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 16.233938385732472,
+      "reason": "approach_execution_failed",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5906418468803167,
+          "selected_rank": 1,
+          "selected_quality": 0.9342613220214844,
+          "selected_score": 0.8142613220214844,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 45,
+      "case_id": 36,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 24.40673781046644,
+      "reason": "succeeded",
+      "views": 30,
+      "checks": [
+        {
+          "frame": 30,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08367738919332623,
+          "selected_rank": 0,
+          "selected_quality": 0.8072612881660461,
+          "selected_score": 0.8072612881660461,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 46,
+      "case_id": 64,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 14.348422284703702,
+      "reason": "failed",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09346095286309719,
+          "selected_rank": 0,
+          "selected_quality": 0.829925000667572,
+          "selected_score": 0.829925000667572,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 47,
+      "case_id": 46,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 27.593183290213346,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5084861707873642,
+          "selected_rank": 1,
+          "selected_quality": 0.8440457582473755,
+          "selected_score": 0.4790457582474887,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 48,
+      "case_id": 56,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 23.740459095221013,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.27897319523617625,
+          "selected_rank": 1,
+          "selected_quality": 0.8057460784912109,
+          "selected_score": 0.6793219667254994,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 49,
+      "case_id": 33,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 16.09647510293871,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2249016179703176,
+          "selected_rank": 1,
+          "selected_quality": 0.9827473163604736,
+          "selected_score": 0.9827473163604736,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 50,
+      "case_id": 48,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 13.013739522080868,
+      "reason": "known_geometry_blocked",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.47448447858914733,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 51,
+      "case_id": 40,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 21.57897586422041,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2587234782986343,
+          "selected_rank": 1,
+          "selected_quality": 0.8372021913528442,
+          "selected_score": 0.6775814949517753,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 52,
+      "case_id": 28,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 23.68215717980638,
+      "reason": "succeeded",
+      "views": 32,
+      "checks": [
+        {
+          "frame": 32,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08424801984801888,
+          "selected_rank": 0,
+          "selected_quality": 0.871330738067627,
+          "selected_score": 0.8350768886832233,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 53,
+      "case_id": 39,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 22.58089191094041,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.0868697939440608,
+          "selected_rank": 0,
+          "selected_quality": 0.9775745272636414,
+          "selected_score": 0.9775745272636414,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 54,
+      "case_id": 84,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 17.874588227830827,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09096945216879249,
+          "selected_rank": 0,
+          "selected_quality": 0.921198308467865,
+          "selected_score": 0.921198308467865,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 55,
+      "case_id": 62,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 14.078034546226263,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.102243822067976,
+          "selected_rank": 0,
+          "selected_quality": 0.8927878737449646,
+          "selected_score": 0.8927878737449646,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 56,
+      "case_id": 79,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "light",
+      "success": false,
+      "part": false,
+      "seconds": 7.039223390631378,
+      "reason": "known_geometry_blocked",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 1.1535451291128993,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 57,
+      "case_id": 26,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 19.567195593379438,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.32210662588477135,
+          "selected_rank": 1,
+          "selected_quality": 0.8056002855300903,
+          "selected_score": 0.8056002855300903,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 58,
+      "case_id": 10,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 21.519056051038206,
+      "reason": "failed",
+      "views": 32,
+      "checks": [
+        {
+          "frame": 32,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09698595199733973,
+          "selected_rank": 0,
+          "selected_quality": 0.8373475670814514,
+          "selected_score": 0.6373475673076885,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 59,
+      "case_id": 17,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 20.02218604274094,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.12546220794320107,
+          "selected_rank": 0,
+          "selected_quality": 0.9488722085952759,
+          "selected_score": 0.9488722085952759,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 60,
+      "case_id": 44,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "light",
+      "success": false,
+      "part": false,
+      "seconds": 8.574493919033557,
+      "reason": "known_geometry_blocked",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.520493668038398,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 61,
+      "case_id": 2,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 15.864082245156169,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08703774493187666,
+          "selected_rank": 0,
+          "selected_quality": 0.9491634368896484,
+          "selected_score": 0.9491634368896484,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 62,
+      "case_id": 63,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 23.44906717352569,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10318675683811307,
+          "selected_rank": 0,
+          "selected_quality": 0.8821253180503845,
+          "selected_score": 0.8821253180503845,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 63,
+      "case_id": 96,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 15.016839125193655,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08094692602753639,
+          "selected_rank": 0,
+          "selected_quality": 0.924226701259613,
+          "selected_score": 0.924226701259613,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 64,
+      "case_id": 6,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 21.776950345840305,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.1097305933944881,
+          "selected_rank": 0,
+          "selected_quality": 0.965295135974884,
+          "selected_score": 0.965295135974884,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 65,
+      "case_id": 98,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 20.87305377749726,
+      "reason": "succeeded",
+      "views": 23,
+      "checks": [
+        {
+          "frame": 23,
+          "result": "ready",
+          "plans": 1,
+          "screened": true,
+          "wall_s": 0.10293620219454169,
+          "selected_rank": 0,
+          "selected_quality": 0.9535090923309326,
+          "selected_score": -0.2214909076686915,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 66,
+      "case_id": 75,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 19.27307017194107,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10716692823916674,
+          "selected_rank": 0,
+          "selected_quality": 0.9460596442222595,
+          "selected_score": 0.9460596442222595,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 67,
+      "case_id": 30,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 20.998142736963928,
+      "reason": "succeeded",
+      "views": 30,
+      "checks": [
+        {
+          "frame": 30,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.27945207385346293,
+          "selected_rank": 1,
+          "selected_quality": 0.9445964694023132,
+          "selected_score": 0.7295974754934346,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 68,
+      "case_id": 60,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 18.788480994757265,
+      "reason": "known_geometry_blocked",
+      "views": 28,
+      "checks": [
+        {
+          "frame": 28,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5190589819103479,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 69,
+      "case_id": 35,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 15.260035997722298,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08959525590762496,
+          "selected_rank": 0,
+          "selected_quality": 0.9674041271209717,
+          "selected_score": 0.9674041271209717,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 70,
+      "case_id": 81,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 15.438344282098114,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09193961275741458,
+          "selected_rank": 0,
+          "selected_quality": 0.9896987080574036,
+          "selected_score": 0.9896987080574036,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 71,
+      "case_id": 53,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 18.981957712676376,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10470083774998784,
+          "selected_rank": 0,
+          "selected_quality": 0.9860664010047913,
+          "selected_score": 0.9860664010047913,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 72,
+      "case_id": 12,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 20.223200534004718,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.13468323228880763,
+          "selected_rank": 0,
+          "selected_quality": 0.9713507890701294,
+          "selected_score": 0.9713507890701294,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 73,
+      "case_id": 42,
+      "object": "Wooden spoon",
+      "task": "Spoon bowl only",
+      "band": "moderate",
+      "success": false,
+      "part": false,
+      "seconds": 15.061812293250114,
+      "reason": "known_geometry_blocked",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "known_geometry_blocked",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.42063381616026163,
+          "selected_rank": null,
+          "selected_quality": null,
+          "selected_score": null,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 74,
+      "case_id": 77,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 16.65350160934031,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.12059490103274584,
+          "selected_rank": 0,
+          "selected_quality": 0.9135818481445312,
+          "selected_score": 0.9135818481445312,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 75,
+      "case_id": 83,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 20.284126641228795,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.22267274139449,
+          "selected_rank": 1,
+          "selected_quality": 0.964633584022522,
+          "selected_score": 0.964633584022522,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 76,
+      "case_id": 61,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 22.104337783530354,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10467218793928623,
+          "selected_rank": 0,
+          "selected_quality": 0.9380742311477661,
+          "selected_score": 0.9380742311477661,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 77,
+      "case_id": 51,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 22.352251186501235,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.1402594931423664,
+          "selected_rank": 0,
+          "selected_quality": 0.9845280051231384,
+          "selected_score": 0.9845280051231384,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 78,
+      "case_id": 80,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 13.451489120256156,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11288957390934229,
+          "selected_rank": 0,
+          "selected_quality": 0.8863964676856995,
+          "selected_score": 0.8863964676856995,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 79,
+      "case_id": 67,
+      "object": "Bottle",
+      "task": "Bottle body only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 16.848694063257426,
+      "reason": "succeeded",
+      "views": 13,
+      "checks": [
+        {
+          "frame": 13,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10168171022087336,
+          "selected_rank": 0,
+          "selected_quality": 0.9103401899337769,
+          "selected_score": 0.9103401899337769,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 80,
+      "case_id": 97,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 18.13298882637173,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.1241964683867991,
+          "selected_rank": 0,
+          "selected_quality": 0.95543372631073,
+          "selected_score": 0.95543372631073,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 81,
+      "case_id": 90,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.45360330445692,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09147243434563279,
+          "selected_rank": 0,
+          "selected_quality": 0.9267705678939819,
+          "selected_score": 0.9267705678939819,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 82,
+      "case_id": 18,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 16.269948579370975,
+      "reason": "succeeded",
+      "views": 13,
+      "checks": [
+        {
+          "frame": 13,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.053716654889285564,
+          "selected_rank": 0,
+          "selected_quality": 0.9240725636482239,
+          "selected_score": 0.9240725636482239,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 83,
+      "case_id": 88,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 18.152271509636194,
+      "reason": "succeeded",
+      "views": 13,
+      "checks": [
+        {
+          "frame": 13,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2119259089231491,
+          "selected_rank": 1,
+          "selected_quality": 0.9349291920661926,
+          "selected_score": 0.9219092721944502,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 84,
+      "case_id": 37,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 19.092603464145213,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.32278174720704556,
+          "selected_rank": 0,
+          "selected_quality": 0.9195526242256165,
+          "selected_score": 0.8354177362703881,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 85,
+      "case_id": 92,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 18.035712501499802,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.08313318202272058,
+          "selected_rank": 0,
+          "selected_quality": 0.8429734110832214,
+          "selected_score": 0.8429734110832214,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 86,
+      "case_id": 25,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 15.555008970666677,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09408756997436285,
+          "selected_rank": 0,
+          "selected_quality": 0.9832717776298523,
+          "selected_score": 0.9832717776298523,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 87,
+      "case_id": 87,
+      "object": "Large marker",
+      "task": "Marker body only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 24.028384338133037,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.12612232798710465,
+          "selected_rank": 0,
+          "selected_quality": 0.9331145286560059,
+          "selected_score": 0.9331145286560059,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 88,
+      "case_id": 16,
+      "object": "Mug",
+      "task": "Mug handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 28.304758002981544,
+      "reason": "succeeded",
+      "views": 51,
+      "checks": [
+        {
+          "frame": 51,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11182671925053,
+          "selected_rank": 0,
+          "selected_quality": 0.8376703858375549,
+          "selected_score": 0.637670387879347,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 89,
+      "case_id": 72,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.096472206991166,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09054246125742793,
+          "selected_rank": 0,
+          "selected_quality": 0.8746219277381897,
+          "selected_score": 0.8746219277381897,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 90,
+      "case_id": 29,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.01606040727347,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.0783902732655406,
+          "selected_rank": 0,
+          "selected_quality": 0.9785414338111877,
+          "selected_score": 0.9785414338111877,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 91,
+      "case_id": 3,
+      "object": "Mug",
+      "task": "Outer and inner walls",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 17.93035899568349,
+      "reason": "succeeded",
+      "views": 16,
+      "checks": [
+        {
+          "frame": 16,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10013164021074772,
+          "selected_rank": 0,
+          "selected_quality": 0.9763310551643372,
+          "selected_score": 0.9763310551643372,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 92,
+      "case_id": 24,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 20.47112439200282,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.2561743767000735,
+          "selected_rank": 1,
+          "selected_quality": 0.8273624181747437,
+          "selected_score": 0.5973624181775212,
+          "rescued": true
+        }
+      ]
+    },
+    {
+      "trial": 93,
+      "case_id": 68,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "moderate",
+      "success": true,
+      "part": true,
+      "seconds": 17.787086613010615,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09520308906212449,
+          "selected_rank": 0,
+          "selected_quality": 0.9057960510253906,
+          "selected_score": 0.9057960510253906,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 94,
+      "case_id": 38,
+      "object": "Screwdriver",
+      "task": "Metal shaft and tip",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 18.613030805718154,
+      "reason": "approach_execution_failed",
+      "views": 28,
+      "checks": [
+        {
+          "frame": 28,
+          "result": "ready",
+          "plans": 4,
+          "screened": true,
+          "wall_s": 0.5367897469550371,
+          "selected_rank": 0,
+          "selected_quality": 0.8387044668197632,
+          "selected_score": 0.2387044668197632,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 95,
+      "case_id": 21,
+      "object": "Screwdriver",
+      "task": "Handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 14.957853653468192,
+      "reason": "succeeded",
+      "views": 12,
+      "checks": [
+        {
+          "frame": 12,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.09070264967158437,
+          "selected_rank": 0,
+          "selected_quality": 0.9750942587852478,
+          "selected_score": 0.9750942587852478,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 96,
+      "case_id": 74,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "heavy",
+      "success": false,
+      "part": false,
+      "seconds": 15.393327910918742,
+      "reason": "failed",
+      "views": 13,
+      "checks": [
+        {
+          "frame": 13,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.11060585686936975,
+          "selected_rank": 0,
+          "selected_quality": 0.8241949081420898,
+          "selected_score": 0.8241949081420898,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 97,
+      "case_id": 5,
+      "object": "Mug",
+      "task": "Outer wall only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 14.838199133984745,
+      "reason": "succeeded",
+      "views": 13,
+      "checks": [
+        {
+          "frame": 13,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10088808136060834,
+          "selected_rank": 0,
+          "selected_quality": 0.955581784248352,
+          "selected_score": 0.955581784248352,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 98,
+      "case_id": 70,
+      "object": "Bottle",
+      "task": "Cap and nozzle only",
+      "band": "heavy",
+      "success": true,
+      "part": true,
+      "seconds": 15.725640813354403,
+      "reason": "succeeded",
+      "views": 20,
+      "checks": [
+        {
+          "frame": 20,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.07261585211381316,
+          "selected_rank": 0,
+          "selected_quality": 0.9272608160972595,
+          "selected_score": 0.9272608160972595,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 99,
+      "case_id": 47,
+      "object": "Wooden spoon",
+      "task": "Spoon handle only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 28.366247095167637,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 2,
+          "screened": true,
+          "wall_s": 0.28401413559913635,
+          "selected_rank": 1,
+          "selected_quality": 0.904037594795227,
+          "selected_score": 0.904037594795227,
+          "rescued": false
+        }
+      ]
+    },
+    {
+      "trial": 100,
+      "case_id": 94,
+      "object": "Large marker",
+      "task": "Marker cap only",
+      "band": "light",
+      "success": true,
+      "part": true,
+      "seconds": 18.240982154384255,
+      "reason": "succeeded",
+      "views": 24,
+      "checks": [
+        {
+          "frame": 24,
+          "result": "ready",
+          "plans": 1,
+          "screened": false,
+          "wall_s": 0.10183819802477956,
+          "selected_rank": 0,
+          "selected_quality": 0.9395583271980286,
+          "selected_score": 0.8294241200214729,
+          "rescued": false
+        }
+      ]
+    }
+  ]
+}

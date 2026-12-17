@@ -22,10 +22,10 @@ def module(name, file):
 
 B = module('obstacle_audit', 'analyze_obstacle_ablation_20261124.py')
 M = module('coverage_audit', 'view_mechanism_metrics_20261124.py')
-NAMES = dict(fixed='固定初始视角', geometry='几何 NBV', region='任务区域 NBV',
-    focused_uncoupled='开发对照：接触证据评分，关闭新耦合', full='开发版＋新耦合（完整方法）',
-    no_motion='关闭观察／后续动作的运动代价评分', no_observation_guard='关闭新增观察避障保护',
-    no_sweep_cost='关闭候选接近干涉软评分', neither_obstacle_component='同时关闭上述两项障碍模块')
+NAMES = dict(fixed='Fixed initial view', geometry='Geometry NBV', region='Task region NBV',
+    focused_uncoupled='Development control with contact scoring and no new coupling', full='Development build with coupling (full)',
+    no_motion='No camera or subsequent action cost in ranking', no_observation_guard='No additional observation safeguards',
+    no_sweep_cost='No soft approach interference score', neither_obstacle_component='Both obstacle components disabled')
 VIEWS = ['fixed','geometry','region','focused_uncoupled','full']
 MOTIONS = ['no_motion','full']
 OBSTACLES = ['neither_obstacle_component','no_observation_guard','no_sweep_cost','full']
@@ -179,7 +179,7 @@ def bottle_timelines(folder, records):
     """
     result=[]
     for r in records:
-        if r['physical_success'] or r['object_id']!='006_mustard_bottle' or r['part_task_name']!='仅瓶身':continue
+        if r['physical_success'] or r['object_id']!='006_mustard_bottle' or r['part_task_name']!='Bottle body only':continue
         events=r['executor'].get('execution_events',[]);start=r['phase_events'][0]['epoch_s']
         close=next((e['epoch_s'] for e in events if e['stage']=='closure_start'),float('inf'))
         first={};peak={};target0=None
@@ -271,42 +271,42 @@ def report(rows,summaries,comparisons,checks,factorial):
             c=r['coverage_curve'];i=np.clip(np.searchsorted(c['camera_m'],grid,side='right')-1,0,len(c['coverage'])-1)
             curves.append(np.asarray(c['coverage'])[i])
         axes[2].step(grid,100*np.mean(curves,axis=0),where='post',label=NAMES[name])
-    axes[0].set(xlabel='实际观察路程阈值 / m',ylabel='已完成成功拾取 / 全部 50 次（%）')
-    axes[1].set(xlabel='实际任务耗时阈值 / s',ylabel='已完成成功拾取 / 全部 50 次（%）')
-    axes[2].set(xlabel='已用观察路程 / m',ylabel='平均指定部位表面覆盖率（%）',ylim=(0,60))
+    axes[0].set(xlabel='Camera travel threshold / m',ylabel='Completed pickups / All 50 attempts (%)')
+    axes[1].set(xlabel='Task time threshold / s',ylabel='Completed pickups / All 50 attempts (%)')
+    axes[2].set(xlabel='Camera travel / m',ylabel='Mean target part coverage (%)',ylim=(0,60))
     for ax in axes: ax.grid(alpha=.2)
     axes[0].legend(fontsize=7)
     fig.savefig(OUT/'view_curves.png',dpi=160);plt.close(fig)
     def perf(keys):
-        return table(['方法','抓起 / 50','成功任务平均 s','成功任务观察 m','成功任务全程关节 rad','≤0.75m 后成功 / 50','≤20s 成功 / 50'],
+        return table(['Method','Pickup / 50','Mean on success s','Camera travel on success m','Joint travel on success rad','≤0.75m subsequent successes / 50','≤20s Success / 50'],
           [[NAMES[k],summaries[k]['pickups'],fmt(summaries[k]['successful_time_s']['mean']),fmt(summaries[k]['successful_observation_m']['mean'],3),fmt(summaries[k]['successful_total_joint_rad']['mean']),summaries[k]['success_within_observation_m']['0.75'],summaries[k]['success_within_time_s']['20']] for k in keys])
-    body='<!doctype html><html lang="zh"><meta charset="utf-8"><title>开发版＋新耦合：两类消融</title><style>body{max-width:1300px;margin:30px auto;padding:0 24px;font:16px/1.65 sans-serif;color:#24374b}table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border:1px solid #ccd6df;padding:7px;overflow-wrap:anywhere}pre{white-space:pre-wrap;font-size:13px}img{width:100%}details{margin:20px 0}</style><h1>当前开发版＋新耦合：视角、运动与障碍组件实验</h1>'
-    body+='<p>同一批 50 个既有的 2–3 遮挡物场景，轻／中／重 16／17／17，2 个和 3 个障碍各 25 次，五类物体各 10 次。新增七组共 350 次，逐组串行；完整方法和关闭耦合的开发对照复用紧接此前完成的各 50 次。所有组使用相同抓取后端、部位标注、候选补充、停止规则、执行器和物理拾取判据。</p>'
-    body+='<p><strong>版本身份：</strong>完整方法是计算加速＋旧视角证据复用＋新观察/抓取耦合，额外动作参考反馈关闭。开发对照只关闭新耦合。两者都不是未经修改的冻结版本，也不是原版 ActiveGrasp；之前约 21.5 秒的两个冻结版仍单独保留。</p>'
-    body+='<p><strong>本轮结论：</strong>主动观察相比固定视角有明确的样本内收益。完整方法在几何、区域、开发对照三组之上的成功数分别多 6、4、2 次，但这些配对成功率差的区间均包含零。新增耦合相对开发对照，在共同成功场景多用约 0.54 秒、观察路程多约 2.45 cm，尚不能宣称实现了更快、更省运动的耦合。运动成本项的独立收益也较小。本轮不替换已有冻结基准。</p>'
-    body+='<h2>1. 观察策略</h2>'+perf(VIEWS)
-    body+='<p>固定初始视角继续接收新的 RGB-D 图像以满足共同的质量与稳定性判据，没有主动移动相机；它不是仅用一张图。几何、部位和完整方法是策略级对照：完整策略还包含配对路径排序与近最优参考抓法同分优先。开发对照另用于单独检验新耦合。</p><img src="view_curves.png"><p>前两条曲线是完整运行后的消耗分布，分母包含所有失败，没有另设强制距离／时间预算。表面覆盖使用实测深度做离线评价，不要求先重建完整物体；更多覆盖本身不保证抓取成功。</p>'
-    body+=table(['方法','初始部位覆盖率','0.5m 内累计部位覆盖率','新增覆盖（百分点/m）','通过共同动作检查 / 50'],[[NAMES[k],fmt(100*summaries[k]['coverage']['initial_coverage']['mean'])+'%',fmt(100*summaries[k]['coverage_at_m']['0.5']['mean'])+'%',fmt(None if summaries[k]['pooled_new_coverage_per_m'] is None else 100*summaries[k]['pooled_new_coverage_per_m']),summaries[k]['accepted_actions']] for k in VIEWS])
-    body+='<p>固定视角连续采集深度，实际还存在不到毫米量级的伺服漂移，累计采样覆盖也会增长；这部分不能单独当作主动换视角的收益。覆盖率是保存分辨率下的近似离线测量，不是成功概率。</p>'
-    body+='<h2>2. 运动代价消融</h2>'+perf(MOTIONS)+'<p>仅把观察路径及配对后续动作的运动目标权重从 0.25 改为 0；可达性、碰撞检查、候选执行器中原有的运动选择保持一致。因此这不是“系统内完全不考虑运动”的实验。</p>'
-    body+='<h2>3. 障碍组件消融</h2>'+perf(OBSTACLES)
-    body+='<p>检验新增的观察表面地图／全臂路线保护，以及候选接近干涉软评分，形成 2×2 对照。共享的基础规划检查、耦合中的干涉代理、桌面评分保持不变。仿真物理碰撞一直开启。</p>'
-    body+=table(['方法','观察接触 / 50','预抓取接触 / 50','接近接触 / 50','闭爪接触 / 50','抬升接触 / 50','观察目标位移 P90 mm','闭爪前目标位移 P90 mm'],[[NAMES[k]]+[summaries[k]['stage_contacts'][s]['contact_episodes'] for s in ['observation','pregrasp','approach','closure','retreat']]+[fmt(summaries[k]['disturbance']['observation_max_translation_mm']['p90']),fmt(summaries[k]['disturbance']['preclosure_max_translation_mm']['p90'])] for k in OBSTACLES])
-    body+='<p>这些数值按“有接触的场景”计数，不能相加当作接触次数。任意接触不直接判失败；位移是执行诊断，接触与失败共现也不能单凭统计认定因果。summary.json 同时给出各阶段实际进入的场景数和条件接触率。</p>'
-    body+='<p><strong>观察避障的证据限制：</strong>所有组均未记录到观察阶段的机器人—遮挡物接触。完整组的新增路径检查 72 次、在线剩余路径检查 940 次，均未触发硬拒绝；观察地图仍可能影响规划，但本批无法证明新增保护降低了观察碰撞率。关闭新增保护仍保留共享的基础规划逻辑，不能将本组称为完全关闭避障。</p>'
-    body+=table(['障碍设置','记录的观察保护计算均时 / s','记录的接近干涉评分计算均时 / s'],[[NAMES[k],fmt(summaries[k]['guard_measured_overhead_s']['mean'],3),fmt(summaries[k]['sweep_measured_overhead_s']['mean'],3)] for k in OBSTACLES])
-    body+='<p>上述是日志中对应计算段的累计均时，不是端到端消融时间差，不能直接相减预测系统总耗时。</p>'
-    body+='<h2>4. 配对结果：完整方法减去各对照</h2>'
-    body+=table(['对照','共同成功数','成功率差 / 百分点（95%区间）','共同成功时间差 / s（95%区间）','共同成功观察距离差 / m'],[[NAMES[k],comparisons['full_vs_'+k]['both_successes'],fmt(100*comparisons['full_vs_'+k]['success_difference'])+' '+str([round(100*x,1) for x in comparisons['full_vs_'+k]['success_paired_bootstrap95']]),fmt(comparisons['full_vs_'+k]['common_success_total_time_s_difference']['mean'])+' '+str([round(x,2) for x in comparisons['full_vs_'+k]['common_success_total_time_s_difference']['paired_bootstrap95']]),fmt(comparisons['full_vs_'+k]['common_success_observation_camera_m_difference']['mean'],3)] for k in rows if k!='full'])
-    body+='<p>时间差负值表示完整方法更快。区间来自按场景配对重采样，不包含重复运行的随机波动；次要指标属于探索性结果，不作多重比较校正后的显著性声明。</p>'
-    body+='<h2>5. 失败原因与分部位结果</h2>'+table(['方法','失败直接原因'],[[NAMES[k],json.dumps(s['failures'],ensure_ascii=False)] for k,s in summaries.items()])
+    body='<!doctype html><html lang="en"><meta charset="utf-8"><title>Coupled development build · Two ablation studies</title><style>body{max-width:1300px;margin:30px auto;padding:0 24px;font:16px/1.65 sans-serif;color:#24374b}table{border-collapse:collapse;width:100%;margin:18px 0}td,th{border:1px solid #ccd6df;padding:7px;overflow-wrap:anywhere}pre{white-space:pre-wrap;font-size:13px}img{width:100%}details{margin:20px 0}</style><h1>View, motion and obstacle experiments with coupling</h1>'
+    body+='<p>The same 50 layouts with 2–3 occluders. Light, moderate and heavy counts are 16, 17 and 17. Each occluder count has 25 cases. Each object has 10. Seven new arms ran sequentially for 350 trials. The full and uncoupled arms reuse 50 trials each. All share the grasp backend, labels, recovery, stopping, execution and pickup criterion.</p>'
+    body+='<p><strong>Version</strong>The full system combines faster computation, evidence reuse and observation/grasp coupling without extra reference-action feedback. The control disables coupling. Both differ from upstream ActiveGrasp and the two frozen systems with means around 21.5 s.</p>'
+    body+='<p><strong>Findings</strong>Active viewing outperformed the fixed camera on these scenes. The full system achieved 6, 4 and 2 more pickups than geometry, region and the development control, but all paired intervals included zero. On joint successes coupling added about 0.54 s and 2.45 cm versus the control. The isolated motion term had little effect. The frozen reference remains unchanged.</p>'
+    body+='<h2>1. View policy</h2>'+perf(VIEWS)
+    body+='<p>The fixed camera continues capturing RGB-D frames under the same quality and stability criteria. The full policy also ranks paired paths and breaks near ties using a reference grasp. Only the development control isolates coupling.</p><img src="view_curves.png"><p>The first two curves count all attempts after execution. No travel or time cap was imposed. Coverage uses recorded depth offline. High coverage alone cannot guarantee a pickup.</p>'
+    body+=table(['Method','Initial part coverage','0.5m cumulative part coverage','Added coverage (pp/m)','Shared motion checks passed / 50'],[[NAMES[k],fmt(100*summaries[k]['coverage']['initial_coverage']['mean'])+'%',fmt(100*summaries[k]['coverage_at_m']['0.5']['mean'])+'%',fmt(None if summaries[k]['pooled_new_coverage_per_m'] is None else 100*summaries[k]['pooled_new_coverage_per_m']),summaries[k]['accepted_actions']] for k in VIEWS])
+    body+='<p>Submillimeter servo drift and repeated depth samples can increase even fixed-view coverage. This offline approximation depends on resolution.</p>'
+    body+='<h2>2. Motion cost ablation</h2>'+perf(MOTIONS)+'<p>The weight on camera and subsequent action costs drops from 0.25 to zero. Reachability, collision checks and executor motion selection remain enabled.</p>'
+    body+='<h2>3. Obstacle ablation</h2>'+perf(OBSTACLES)
+    body+='<p>A 2 × 2 comparison varies full-arm checks on observed surfaces and soft approach interference scoring. Basic planning, coupled interference estimates, table scoring and physical collisions remain enabled.</p>'
+    body+=table(['Method','Observation contact / 50','Pregrasp contact / 50','Approach contact / 50','Closure contact / 50','Lift contact / 50','Target shift during observation P90 mm','Target shift before closure P90 mm'],[[NAMES[k]]+[summaries[k]['stage_contacts'][s]['contact_episodes'] for s in ['observation','pregrasp','approach','closure','retreat']]+[fmt(summaries[k]['disturbance']['observation_max_translation_mm']['p90']),fmt(summaries[k]['disturbance']['preclosure_max_translation_mm']['p90'])] for k in OBSTACLES])
+    body+='<p>Counts represent scenes with contact. A contact need not cause a failure. See summary.json for the number of trials reaching each phase and conditional rates.</p>'
+    body+='<p><strong>Limits of the observation safety evidence</strong>No policy recorded arm–occluder contact during observation. The full policy made 72 new-path and 940 remaining-path checks without a hard rejection. The map may have affected planning, but the data cannot establish a reduction in collisions. Shared planning remained enabled.</p>'
+    body+=table(['Obstacle settings','Mean observation check time / s','Mean approach scoring time / s'],[[NAMES[k],fmt(summaries[k]['guard_measured_overhead_s']['mean'],3),fmt(summaries[k]['sweep_measured_overhead_s']['mean'],3)] for k in OBSTACLES])
+    body+='<p>Logged component durations do not predict differences in end-to-end time.</p>'
+    body+='<h2>4. Paired contrasts, full policy minus each control</h2>'
+    body+=table(['Control','Shared successes','Success rate difference / pp (95% CI)','Time difference on shared successes / s (95% CI)','Travel difference on shared successes / m'],[[NAMES[k],comparisons['full_vs_'+k]['both_successes'],fmt(100*comparisons['full_vs_'+k]['success_difference'])+' '+str([round(100*x,1) for x in comparisons['full_vs_'+k]['success_paired_bootstrap95']]),fmt(comparisons['full_vs_'+k]['common_success_total_time_s_difference']['mean'])+' '+str([round(x,2) for x in comparisons['full_vs_'+k]['common_success_total_time_s_difference']['paired_bootstrap95']]),fmt(comparisons['full_vs_'+k]['common_success_observation_camera_m_difference']['mean'],3)] for k in rows if k!='full'])
+    body+='<p>Negative time differences favor the full policy. Intervals resample matched scenes, excluding repeat-run variability. Secondary measures are exploratory and unadjusted for multiple comparisons.</p>'
+    body+='<h2>5. Failures and task breakdown</h2>'+table(['Method','Immediate reason'],[[NAMES[k],json.dumps(s['failures'],ensure_ascii=False)] for k,s in summaries.items()])
     for k in ['full','focused_uncoupled','geometry','region']:
-        body+='<details><summary>'+NAMES[k]+'：分部位</summary>'+table(['任务','成功/总数','成功平均 s','失败原因'],[[p,str(s['pickups'])+'/'+str(s['n']),fmt(s['successful_time_s']['mean']),json.dumps(s['failures'],ensure_ascii=False)] for p,s in summaries[k]['subgroups']['part_label'].items()])+'</details>'
-    body+='<h2>6. 完整方法剩余的执行问题</h2><p>完整方法的 7 次失败中，3 次是瓶身任务（该任务为 2/5 成功）。场景 31、34、35 闭爪前目标最大位移分别约 44.7、149.6、211.4 mm。场景 34 和 35 的记录顺序是机器人接触遮挡物、遮挡物接触瓶子、随后瓶子明显移动；场景 31 还存在手指直接接触瓶子后目标移动，因此不能将三例一概归为同一种原因。</p>'
-    body+='<p><strong>共同执行器的限制：</strong>本轮所有方法仍使用共享的 <code>grasp_map_policy=empty_diagnostic</code> 设置，并在笛卡尔动作阶段清除规划环境。观察阶段的障碍保护没有完整延续到抓取转场，候选软评分和共同动作检查不能保证物理执行无碰撞。这是现有底座的局限，本轮没有改变它以免破坏评分对照。接下来更具体的改进点是抓取转场中的推碰与目标移位，而不是普遍增加观察次数。</p><p><a href="bottle_failure_timelines.json">三例瓶身失败的接触时间线</a> · <a href="execution_map_audit.json">各组实际执行地图设置</a></p>'
-    body+='<details><summary>逐场景结果（包含全部失败）</summary>'+table(['case','任务','遮挡']+[NAMES[k] for k in rows],[[r['case_id'],r['part_label'],r['band']]+[('成功' if rows[k][i]['physical_success'] else rows[k][i]['failure_reason'])+' / '+fmt(rows[k][i]['total_time_s'])+' s' for k in rows] for i,r in enumerate(rows['full'])])+'</details>'
-    body+='<details><summary>控制变量核验</summary><pre>'+html.escape(json.dumps(checks,ensure_ascii=False,indent=2))+'</pre></details><details><summary>障碍两组件的主效应与交互</summary><pre>'+html.escape(json.dumps(factorial,ensure_ascii=False,indent=2))+'</pre></details>'
-    body+='<p>成功口径是实际抓起，部位约束仍在线执行；没有将这些结果声称为新增的逐接触物理部位认证。完整方法复用了刚完成的数据；各组顺序运行，存在运行时漂移与采样随机性，一轮 50 次不能证明稳定领先。</p><p><a href="summary.json">完整汇总</a> · <a href="paired.json">配对统计</a> · <a href="validation.json">核验</a> · <a href="definitions.json">指标定义</a> · <a href="obstacle_factorial.json">2×2 消融</a></p></html>'
+        body+='<details><summary>'+NAMES[k]+' · By part</summary>'+table(['Task','Success/Total','Mean on success s','Failure reason'],[[p,str(s['pickups'])+'/'+str(s['n']),fmt(s['successful_time_s']['mean']),json.dumps(s['failures'],ensure_ascii=False)] for p,s in summaries[k]['subgroups']['part_label'].items()])+'</details>'
+    body+='<h2>6. Remaining execution failures</h2><p>Three of seven failures involve bottle bodies (task result 2/5 success). Maximum shifts before closure for cases 31, 34 and 35 were 44.7, 149.6 and 211.4 mm. In 34 and 35 the robot touched a screen before it displaced the bottle. In 31 a finger also touched the bottle directly.</p>'
+    body+='<p><strong>Shared executor limitations</strong>All arms use the same <code>grasp_map_policy=empty_diagnostic</code> setting and clear the planning scene for Cartesian motion. Observation checks do not fully protect the transfer to pregrasp. Scoring and shared checks cannot guarantee collision-free execution. Target displacement during transfer merits further study.</p><p><a href="bottle_failure_timelines.json">Contact timelines for three bottle failures</a> · <a href="execution_map_audit.json">Execution maps by arm</a></p>'
+    body+='<details><summary>Per-scene outcomes including failures</summary>'+table(['case','Task','Occlusion']+[NAMES[k] for k in rows],[[r['case_id'],r['part_label'],r['band']]+[('Success' if rows[k][i]['physical_success'] else rows[k][i]['failure_reason'])+' / '+fmt(rows[k][i]['total_time_s'])+' s' for k in rows] for i,r in enumerate(rows['full'])])+'</details>'
+    body+='<details><summary>Controlled variables</summary><pre>'+html.escape(json.dumps(checks,ensure_ascii=False,indent=2))+'</pre></details><details><summary>Main and interaction effects of obstacle modules</summary><pre>'+html.escape(json.dumps(factorial,ensure_ascii=False,indent=2))+'</pre></details>'
+    body+='<p>Physical pickup is the endpoint. Part constraints apply online without independent offline certification. The full arm reuses previous runs. Sequential execution and sampling variability limit conclusions from 50 trials.</p><p><a href="summary.json">Full summary</a> · <a href="paired.json">Paired statistics</a> · <a href="validation.json">Verification</a> · <a href="definitions.json">Metric definitions</a> · <a href="obstacle_factorial.json">2×2 Ablation</a></p></html>'
     (OUT/'index.html').write_text(body)
 
 if __name__=='__main__': main()

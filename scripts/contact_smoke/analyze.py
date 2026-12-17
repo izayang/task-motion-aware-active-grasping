@@ -10,8 +10,8 @@ import trimesh
 
 REPO = Path(__file__).resolve().parents[2]
 DATA = REPO/'data/contact_regions'
-METHODS = {'original': '原版 ActiveGrasp', 'current_relaxed': '旧开发版（完整动作检查）',
-           'author_aligned': '新开发版（原版抓取流程）'}
+METHODS = {'original': 'Upstream ActiveGrasp', 'current_relaxed': 'Development · Full checks',
+           'author_aligned': 'Development · Original executor'}
 
 
 def sha(path):
@@ -73,7 +73,7 @@ def audit_contacts(row, physics, tolerance=.003, annotation_provider=None):
             links.append(link); forces.append(force); steps.append(f['step'])
     ids, distances = closest(mesh, points)
     part_ids = np.where(distances <= tolerance, labels[ids], 0).astype(int) if len(ids) else np.empty(0,int)
-    part_names = {int(k):v for k,v in annotation['parts'].items()}; part_names[0]='未确定（距视觉表面超过3mm）'
+    part_names = {int(k):v for k,v in annotation['parts'].items()}; part_names[0]='Unknown (over 3 mm from mesh)'
     finger_parts = {str(link): [part_names[int(x)] for x in sorted(set(part_ids[np.asarray(links)==link]))] for link in (9,10)}
     tasks = {t['id']: dict(name=t['name'], allowed_parts=t['allowed_parts'],
                 posthoc_compatible_success=bool(row['physical_success'] and bilateral_every_frame and
@@ -88,15 +88,15 @@ def audit_contacts(row, physics, tolerance=.003, annotation_provider=None):
 
 
 def failure_reason(row, physics):
-    if row['physical_success']: return '抓起并保持'
+    if row['physical_success']: return 'Lifted and held'
     if row['selected_angle_deg'] is None:
-        return '未选出可执行抓取：'+row['stop_reason']
+        return 'No executable grasp selected. Reason '+row['stop_reason']
     phases={f['phase'] for f in physics}
-    if 'grasp_execution' not in phases: return '执行前停止：'+row['stop_reason']
-    if row['audit']['max_hold_steps'] > 0: return '曾抬起并双指接触，但未保持到结束'
+    if 'grasp_execution' not in phases: return 'Stopped before execution. Reason '+row['stop_reason']
+    if row['audit']['max_hold_steps'] > 0: return 'Lifted with both fingers, then dropped'
     if row['audit']['first_bilateral_contact_angle_deg'] is None:
-        return '进入执行，但未形成双指接触'
-    return '有双指接触，但未完成稳定抬升'
+        return 'Execution started without bilateral contact'
+    return 'Bilateral contact without a stable lift'
 
 
 def main():
@@ -138,42 +138,42 @@ def main():
                 mean_frames=float(np.mean([r['vgn_calls'] for r in rs]))) for m in METHODS
                 if any(r['method']==m for r in result)}
     (out/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
-    lines=['# 已标注物体：无部位约束拾取诊断（2026-11-17）','',
-        '**本轮没有把部位标注输入算法。以下接触区域结果是执行后的核验，不是指定部位抓取成功率。**','',
-        '正式测试每件物体两种固定朝向（0°、90°）；单物体、无额外遮挡；保持原模型尺度。具体本批物体与朝向以逐次表为准。原版源码未改动；共同测试适配器关闭了 reset 阶段的 VGN 可抓取预筛，以免提前排除困难物体。',
-        '', '开发版保留现有反馈检查、接触信息评分和 0.25 运动时间代价，放宽未知区域检查。本轮允许所有接近方向。已知几何、机器人自碰撞和物理接触仍存在。两者是完整系统对比，多处模块不同，不能把差异归因于某一项评分。','',
-        '成功标准：目标最终抬高超过 2 cm，两指最终都在接触，且连续保持至少 30 个 60 Hz 物理帧（0.5 秒）。时间为搜索加执行的墙钟时间，不含重置；帧数是融合 RGB-D / VGN 推理次数，不是独立观察位置数量。','',
-        '## 汇总','', '| 系统 | 抓起成功 | 平均总耗时（全部尝试） | 平均观测帧数 |','|---|---:|---:|---:|']
+    lines=['# Annotated objects · Unconstrained pickup diagnosis (2026-11-17)','',
+        '**Part labels were withheld. Contact regions were evaluated after execution. The results describe unconstrained pickup.**','',
+        'Two fixed orientations per object (0°, 90°), One object, no external occlusion, original scale. See the trial table for poses. Upstream code was unchanged. A shared adapter disabled the reset-time VGN filter to include difficult objects.',
+        '', 'The development build keeps feedback checks, contact scoring and a motion weight of 0.25 with relaxed checks in unknown regions. All directions are allowed. Known geometry, self-collision checks and physical contacts remain active. The systems differ in multiple components.','',
+        'A pickup requires a final lift over 2 cm with bilateral contact held for at least 30 physics frames at 60 Hz (0.5 s). Wall time covers search and execution without reset. Frames count fusion RGB-D / VGN inference steps, including repeated viewpoints.','',
+        '## Summary','', '| System | Successful pickups | Mean time over all trials | Mean frames |','|---|---:|---:|---:|']
     if alignment:
-        lines[6]='两个开发组的相机地图、相机运动规划、VGN、观测评分、0.25 运动时间代价、稳定判据和不限方向任务相同。旧组保留目标几何分离与完整接近/抬升检查；新组选择稳定抓取后直接调用原版抓取流程：局部 TSDF 凸包规划预抓取，然后清除规划地图并执行接近、闭合和抬升。新组沿用开发版 RRTConnect，原版参照组沿用 RRTstar。改变的是整个抓取检查/执行分支，不能归因于某一个距离阈值。实体碰撞一直开启。'
+        lines[6]='Both variants share the camera map, planner, VGN, view scoring, 0.25 motion weight, stability checks and unrestricted direction. The older one separates target geometry and checks the full approach/lift. The newer one uses the original grasp sequence after stable selection. It plans pregrasp against the local TSDF hull, clears the scene, approaches, closes and lifts. Development uses RRTConnect and the reference uses RRTstar. This changes the full verification/execution branch. No single threshold explains the results. Physical collisions stay active.'
     for m,s in summary.items(): lines.append(f"| {METHODS[m]} | {s['successes']}/{s['trials']} | {s['mean_task_time_s']:.1f} s | {s['mean_frames']:.1f} |")
-    lines+=['','## 逐次结果','','| 编号 | 物体与朝向 | 系统 | 结果 | 总耗时 | 帧数 | 手指 9 / 10 接触区域 |','|---:|---|---|---|---:|---:|---|']
+    lines+=['','## Individual trials','','| ID | Object and pose | System | Outcome | Elapsed | Frames | Finger 9 / 10 Contact region |','|---:|---|---|---|---:|---:|---|']
     for r in result:
-        c=r['contact_audit']; parts=' / '.join('、'.join(c['finger_parts'][str(l)]) or '无接触' for l in (9,10))
+        c=r['contact_audit']; parts=' / '.join(', '.join(c['finger_parts'][str(l)]) or 'No contact' for l in (9,10))
         lines.append(f"| {r['global_trial']} | {r['scene_id']} | {METHODS[r['method']]} | {r['failure_reason']} | {r['total_task_s']:.1f}s | {r['vgn_calls']} | {parts} |")
-    lines+=['','## 事后符合哪些接触区域','','两指在成功结束前最后 0.5 秒的所有显著接触点（法向力 >0.01 N）必须属于允许区域的并集。碰撞表面点到原视觉网格的最短距离超过 3 mm 时标成未确定，不强行赋部位。最近面搜索覆盖全部原始三角形；每帧按当时物体姿态转换。','',
-        '| 成功试验 | 事后满足的部位配置 |','|---|---|']
+    lines+=['','## Retrospective contact compliance','','All significant contacts of both fingers during the last 0.5 s (normal force >0.01 N)must belong to the allowed union. Distances over 3 mm from the original visual mesh are unresolved. Nearest faces are queried on the complete mesh in the object frame at each step.','',
+        '| Successful runs | Matching part tasks after execution |','|---|---|']
     for r in result:
         if r['physical_success']:
             names=[x['name'] for x in r['contact_audit']['tasks'].values() if x['posthoc_compatible_success']]
-            lines.append(f"| {r['global_trial']}：{r['scene_id']} | {'、'.join(names) or '无（或接触区域未确定）'} |")
-    lines+=['','## 开发版执行前失败证据','','下表统计检查记录。一个候选可能检查多个夹爪对称姿态和 IK 分支，次数不等于独立抓取次数。known_collision 是规划地图中的碰撞判断，不能据此断言真实几何一定碰撞。target_geometry_unresolved 表示地图中未识别出可给予手指接触许可的目标几何。','',
-        '| 编号 | 物体 | 单帧最多候选 | 检查结果计数 | 动作分支失败原因 |','|---:|---|---:|---|---|']
+            lines.append(f"| {r['global_trial']} · {r['scene_id']} | {', '.join(names) or 'None or unresolved'} |")
+    lines+=['','## Before execution in the development build','','Checks include repeated gripper symmetries and IK branches for the same grasp. known_collision refers to the planning map. target_geometry_unresolved indicates no target geometry could be identified for permitted finger contact.','',
+        '| ID | Object | Peak candidates per frame | Check counts | Motion branch failure |','|---:|---|---:|---|---|']
     for r in result:
         if r['method']!='original' and not r['physical_success']:
             lines.append(f"| {r['global_trial']} | {r['object_name']} | {r['max_candidate_count']} | {dict(r['validation_results'])} | {dict(r['validation_failures'])} |")
-    lines+=['','## 边界与复核入口','',
-        '- 每个物体、每种方法只有 2 次，是能力摸底，不能估计稳定成功率。杯子预跑单独保留在 pilot_mug，不混入本表。固定场景与随机种子不保证异步控制、规划与帧采样逐次完全一致。',
-        ('- 这批试验结束后才渲染视频。时间仍是小样本诊断，不能据此给出普遍加速结论。' if alignment else
-         '- 部分试验期间同时进行了离线视频渲染，时间只作诊断，不作为受控加速比结论。'),
-        '- 按用户后续要求，杯口已并入内、外壁标签；仅重算离线接触核验，原始抓取轨迹和物理成功结果不变。',
-        '- 正式运行环境 compute.json 确认 CUDA 可用（PyTorch 2.7.1+cu128，RTX 5080）。沙箱内单独诊断访问不到 GPU，不代表仿真进程无法使用 GPU；此前 CPU 表述已纠正。',
-        '- 碰撞网格采用 VHACD，质量与转动惯量是公开记录的近似设置，没有做真实物体动力学标定。',
-        '- 锤子和锅铲可能超出作者 0.3 m TSDF 范围。未偷偷缩小模型；逐次 bbox 和越界标记见 records.json。',
-        '- 成功抬起并不代表工具已完成使用任务；部位合规也不代表功能操作成功。',
-        '- 未测试部位条件化 NBV、外部遮挡、自动部位识别或物体姿态估计。',
-        '- 原始输入与源码哈希：../experiment_plan.json、../protocol.json；原始控制日志 ../controller.log；接触逐帧证据 ../physics_trial_*.jsonl。',
-        '- records.json 保留原始状态文件哈希、逐指部位、表面距离和接触点；本分析代码从未参与在线决策。','']
+    lines+=['','## Scope and verification','',
+        '- Two trials per method and object are diagnostic. The mug pilot is separate in pilot_mug. Fixed seeds do not control asynchronous sensing and planning.',
+        ('- Video rendering followed all runs. Timing estimates are diagnostic given the small sample.' if alignment else
+         '- Some runs overlapped with offline video rendering. Treat timing as diagnostic.'),
+        '- The rim was merged into the inner and outer walls. Only contact audits were recomputed. Trajectories and pickup outcomes are unchanged.',
+        '- The run log compute.json confirms CUDA on an RTX 5080 with PyTorch 2.7.1+cu128. A separate CPU diagnostic did not reflect the simulation hardware.',
+        '- VHACD collision meshes use approximate mass and inertia without real-world calibration.',
+        '- The hammer and spatula may exceed the original 0.3 m TSDF. Scale was preserved. See records.json for bounds and flags.',
+        '- Pickup and part compliance do not establish successful tool use.',
+        '- Part-conditioned NBV, external occlusion, automatic part recognition and pose estimation were outside the experiment.',
+        '- Input and source hashes../experiment_plan.json, ../protocol.json, Controller log ../controller.log, Per-frame contact evidence ../physics_trial_*.jsonl.',
+        '- records.json Source hashes, per-finger regions, surface distances and contacts are retained. This analysis was offline.','']
     (out/'report.md').write_text('\n'.join(lines))
 
 

@@ -24,10 +24,10 @@ function remember() {
   window.openai?.setWidgetState({modelContent:{view:root.id,trial:data[caseIndex].trial,frame:frameIndex+1},
     privateContent:{view:root.id,caseIndex,frameIndex,yaw,pitch,zoom}})?.catch(()=>{});
 }
-function halt(){playing=false;clearTimeout(timer);play.textContent='播放';}
+function halt(){playing=false;clearTimeout(timer);play.textContent='Play';}
 function update(){
   select.value=caseIndex;slider.max=data[caseIndex].frames.length-1;slider.value=frameIndex;
-  $('[data-progress]').textContent=`第 ${frameIndex+1} / ${data[caseIndex].frames.length} 帧 · 记录时刻 ${data[caseIndex].elapsed[frameIndex].toFixed(2)} s`;
+  $('[data-progress]').textContent=`Trial  ${frameIndex+1} / ${data[caseIndex].frames.length} frames · Recorded at ${data[caseIndex].elapsed[frameIndex].toFixed(2)} s`;
   draw();
 }
 function step(){
@@ -38,7 +38,7 @@ function step(){
 play.addEventListener('click',()=>{
   if(playing){halt();remember();return;}
   if(frameIndex===data[caseIndex].frames.length-1)frameIndex=0;
-  playing=true;play.textContent='暂停';update();timer=setTimeout(step,430);
+  playing=true;play.textContent='Pause';update();timer=setTimeout(step,430);
 });
 slider.addEventListener('input',()=>{halt();frameIndex=Number(slider.value);update();});
 slider.addEventListener('change',remember);
@@ -84,7 +84,7 @@ function view3d(canvas,points,caseData,opacity=1){
   c.globalAlpha=opacity;
   for(const {p,v} of projected){c.fillStyle=caseData.allowed.includes(p[3])?col.s1:col.s2;
     const r=Math.max(1.4,Math.min(3,1.1*scale));c.beginPath();c.arc(v[0],v[1],r,0,Math.PI*2);c.fill();}
-  c.globalAlpha=1;c.fillStyle=col.muted;c.fillText('显示网格间距 20 mm',8,h-12);
+  c.globalAlpha=1;c.fillStyle=col.muted;c.fillText('Display grid spacing 20 mm',8,h-12);
   return {c,w,h,project,col,scale};
 }
 new ResizeObserver(()=>draw()).observe(root);

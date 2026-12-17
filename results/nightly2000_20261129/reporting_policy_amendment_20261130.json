@@ -1,6 +1,6 @@
 {
   "recorded_utc": "2026-11-30T01:32:49.126896+00:00",
-  "user_request": "确认成功率要求正确抓到特定部位；抓错部位不能算成功。",
+  "user_request": "Success requires grasping the requested part. A pickup on the wrong part counts as a failure.",
   "scope": "Reporting priority only; retain the existing frozen evaluator and raw outcomes; no simulation, algorithm, threshold, or physics changes.",
   "primary_outcome": "task_success",
   "primary_definition": "Stable physical pickup AND requested-part contact audit passes; requested direction also passes when applicable.",

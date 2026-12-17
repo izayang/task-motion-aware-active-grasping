@@ -1,0 +1,144 @@
+{
+  "metric": {
+    "frozen_before_batch": true,
+    "primary": "stable lift AND each finger at each final audit frame has at least 80% recorded normal contact force on requested parts",
+    "mapping_tolerance_m": 0.005,
+    "minimum_force_fraction": 0.8,
+    "audit_scope": "last 30 physics frames / 0.5 seconds of successful lift",
+    "rationale": "User permits secondary contact; prior geometry audit found 3.3-4.6 mm visual/collision mismatch in valid cup-wall contacts. Same operational rule applies to every arm.",
+    "caveat": "Engineering operational definition, not a calibrated universal manipulation metric. Normal-force fraction is not gravity support fraction.",
+    "separately_report": [
+      "stable pickup",
+      "legacy all-contacts 3 mm metric",
+      "5 mm all-contacts metric",
+      "50% and 90% force-fraction sensitivity",
+      "phase-separated unintended environment contacts"
+    ],
+    "time_metrics": [
+      "all-attempt mean (includes failures)",
+      "matched jointly successful completion time",
+      "success within 20/30/45/60 seconds",
+      "observation frames",
+      "view decisions",
+      "compute and path cost"
+    ],
+    "scope": "All six accepted objects and all fifteen part tasks; paired scoring comparison on identical accelerated backend. Fixed yaw fixtures, not broad scene generalization."
+  },
+  "methods": {
+    "gg_contact_support_best_fast_nomap": {
+      "n": 60,
+      "completed": 59,
+      "interrupted": 1,
+      "pickups": 37,
+      "primary_successes": 33,
+      "legacy_strict_successes": 30,
+      "strict_5mm_successes": 33,
+      "force_50_successes": 34,
+      "force_90_successes": 33,
+      "mean_all_s": 17.92489809033035,
+      "mean_frames": 17.28813559322034,
+      "mean_view_decisions": 1.1864406779661016,
+      "deadlines": {
+        "20": 25,
+        "30": 33,
+        "45": 33,
+        "60": 33
+      }
+    },
+    "gg_focus_support_best_fast_nomap": {
+      "n": 60,
+      "completed": 60,
+      "interrupted": 0,
+      "pickups": 39,
+      "primary_successes": 36,
+      "legacy_strict_successes": 33,
+      "strict_5mm_successes": 36,
+      "force_50_successes": 37,
+      "force_90_successes": 36,
+      "mean_all_s": 18.4155904536834,
+      "mean_frames": 18.233333333333334,
+      "mean_view_decisions": 1.1666666666666667,
+      "deadlines": {
+        "20": 26,
+        "30": 35,
+        "45": 36,
+        "60": 36
+      }
+    }
+  },
+  "pairs": [
+    {
+      "left": "gg_contact_support_best_fast_nomap",
+      "right": "gg_focus_support_best_fast_nomap",
+      "matched": 60,
+      "both_success": 24,
+      "left_only": 9,
+      "right_only": 12,
+      "mean_right_minus_left_s": -0.3126703515687647,
+      "max_initial_joint_difference": 0.0,
+      "max_initial_object_component_difference": 0.0,
+      "completed_pairs_checked": 59,
+      "interrupted_pairs": 1,
+      "left_only_completed_pairs": 9,
+      "right_only_completed_pairs": 11,
+      "both_failed_completed_pairs": 15
+    }
+  ],
+  "registered_hashes_verified": 155,
+  "development_commit": "e1bd94aa1b09baca5f74eccd63a4cbaf76058fe6",
+  "attempted": 120,
+  "completed": 119,
+  "interruptions": [
+    {
+      "scheduled_trial": 26,
+      "local_trial": 26,
+      "error": "RuntimeError('Camera trajectory did not stop within 10 seconds')",
+      "block_directory": "outputs/catalog_coverage_20261118/paired_120",
+      "planned": {
+        "global_trial": 26,
+        "scene_id": "048_hammer_yaw090_external",
+        "object_id": "048_hammer",
+        "object_name": "Hammer",
+        "task": "unconstrained",
+        "method": "gg_contact_support_best_fast_nomap",
+        "repeat": 1,
+        "config": "/home/ps/Documents/ChatGPT/467finalproj/active_grasp_project/outputs/catalog_coverage_20261118/paired_120/048_hammer_yaw090_external.yaml",
+        "target_index": 0,
+        "band": "none",
+        "family": "048_hammer",
+        "calibration_occlusion": null,
+        "score_method": "contact",
+        "view_library": "wide",
+        "recovery": true,
+        "lazy_views": false,
+        "event_recovery": false,
+        "stability_window": 12,
+        "motion_objective": {
+          "weight": 0.25,
+          "metric": "trajectory_time",
+          "rule": "normalized_difference"
+        },
+        "collision_profile": "observed_geometry_only",
+        "grasp_execution_profile": "activegrasp",
+        "part_task": "handle",
+        "part_task_name": "Wooden handle only",
+        "allowed_parts": [
+          1
+        ],
+        "occlusion": "external",
+        "backend": "part_obb",
+        "information": "contacts",
+        "backend_seed": 18000,
+        "author_candidate_limit": 4,
+        "author_complete_approach": true,
+        "author_planning_feedback": true,
+        "finger_contact_guard": true,
+        "support_cost_weight": 10.0,
+        "support_best_stable": true,
+        "fast_contacts": true,
+        "contact_path_samples": false,
+        "author_grasp_map": "empty_diagnostic"
+      }
+    }
+  ]
+}

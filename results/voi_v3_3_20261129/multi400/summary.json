@@ -398,7 +398,7 @@
       }
     },
     "part_label": {
-      "木勺（替换模型）/仅勺头": {
+      "Wooden spoon/Spoon bowl only": {
         "geometry": {
           "n": 40,
           "pickups": 15,
@@ -435,7 +435,7 @@
           "mean_s": 23.788222825132486
         }
       },
-      "木勺（替换模型）/仅勺柄": {
+      "Wooden spoon/Spoon handle only": {
         "geometry": {
           "n": 40,
           "pickups": 38,
@@ -472,7 +472,7 @@
           "mean_s": 19.9986034430425
         }
       },
-      "杯子/杯柄": {
+      "Mug/Mug handle": {
         "geometry": {
           "n": 40,
           "pickups": 21,
@@ -509,7 +509,7 @@
           "mean_s": 23.327879308792763
         }
       },
-      "杯子/杯身": {
+      "Mug/Mug body": {
         "geometry": {
           "n": 40,
           "pickups": 40,
@@ -546,7 +546,7 @@
           "mean_s": 15.96789115628344
         }
       },
-      "瓶子/仅瓶盖／出料嘴": {
+      "Bottle/Cap and nozzle only": {
         "geometry": {
           "n": 40,
           "pickups": 39,
@@ -583,7 +583,7 @@
           "mean_s": 16.608798177551
         }
       },
-      "瓶子/仅瓶身": {
+      "Bottle/Bottle body only": {
         "geometry": {
           "n": 40,
           "pickups": 19,
@@ -620,7 +620,7 @@
           "mean_s": 21.035286366701424
         }
       },
-      "粗记号笔/仅笔帽": {
+      "Large marker/Marker cap only": {
         "geometry": {
           "n": 40,
           "pickups": 27,
@@ -657,7 +657,7 @@
           "mean_s": 18.3473123775707
         }
       },
-      "粗记号笔/仅笔身": {
+      "Large marker/Marker body only": {
         "geometry": {
           "n": 40,
           "pickups": 37,
@@ -694,7 +694,7 @@
           "mean_s": 18.356660703981394
         }
       },
-      "螺丝刀/仅握柄": {
+      "Screwdriver/Handle only": {
         "geometry": {
           "n": 40,
           "pickups": 40,
@@ -731,7 +731,7 @@
           "mean_s": 18.52586586192483
         }
       },
-      "螺丝刀/握柄以外的金属部分": {
+      "Screwdriver/Metal shaft and tip": {
         "geometry": {
           "n": 40,
           "pickups": 27,

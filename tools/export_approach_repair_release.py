@@ -17,7 +17,7 @@ def write(path, value):
 
 
 def main():
-    results = ROOT/'results/approach_repair_20261119'
+    results = ROOT/'results/development/approach_repair_20261119'
     inventory = []
     fields = ('global_trial', 'ablation_arm', 'object_id', 'object_name', 'scene_id',
         'part_task', 'part_task_name', 'allowed_parts', 'repeat', 'backend_seed',

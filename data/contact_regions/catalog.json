@@ -4,7 +4,7 @@
     {
       "schema_version": 1,
       "object_id": "025_mug",
-      "name": "杯子",
+      "name": "Mug",
       "status": "accepted_by_user",
       "source_obj": "data/contact_regions/raw/025_mug/textured.obj",
       "source": "YCB · CC BY 4.0",
@@ -15,26 +15,26 @@
       "units": "metres",
       "labels_file": "025_mug.npz",
       "parts": {
-        "1": "杯柄",
-        "2": "杯身"
+        "1": "Mug handle",
+        "2": "Mug body"
       },
       "tasks": [
         {
           "id": "handle",
-          "name": "杯柄",
+          "name": "Mug handle",
           "allowed_parts": [
             1
           ],
-          "note": "两指主要接触杯柄；杯身不属于允许区域，接近方向不限",
+          "note": "Both fingers must primarily contact the handle. Exclude the body. Any approach direction is allowed.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "body",
-          "name": "杯身",
+          "name": "Mug body",
           "allowed_parts": [
             2
           ],
-          "note": "允许杯身内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，接近方向不限",
+          "note": "The inner and outer walls, rim and base are allowed. Exclude the handle. The fingers need not straddle the wall. Any approach direction is allowed.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -75,7 +75,7 @@
     {
       "schema_version": 1,
       "object_id": "043_phillips_screwdriver",
-      "name": "螺丝刀",
+      "name": "Screwdriver",
       "status": "accepted_by_user",
       "source_obj": "data/contact_regions/raw/043_phillips_screwdriver/textured.obj",
       "source": "YCB · CC BY 4.0",
@@ -86,28 +86,28 @@
       "units": "metres",
       "labels_file": "043_phillips_screwdriver.npz",
       "parts": {
-        "1": "握柄",
-        "2": "金属杆",
-        "3": "十字刀头"
+        "1": "Handle",
+        "2": "Metal shaft",
+        "3": "Phillips tip"
       },
       "tasks": [
         {
           "id": "handle",
-          "name": "仅握柄",
+          "name": "Handle only",
           "allowed_parts": [
             1
           ],
-          "note": "夹持塑料／橡胶握柄",
+          "note": "Grasp the plastic or rubber handle.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "metal",
-          "name": "握柄以外的金属部分",
+          "name": "Metal shaft and tip",
           "allowed_parts": [
             2,
             3
           ],
-          "note": "允许金属长杆与刀头，不包含握柄",
+          "note": "The metal shaft and tip are allowed. Exclude the handle.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -140,7 +140,7 @@
     {
       "schema_version": 1,
       "object_id": "polyhaven_wooden_spoon",
-      "name": "木勺（替换模型）",
+      "name": "Wooden spoon",
       "status": "accepted_by_user",
       "source_obj": "data/contact_regions/prepared/polyhaven_wooden_spoon/geometry.obj",
       "source": "Poly Haven · Ronnie Barter · CC0",
@@ -151,26 +151,26 @@
       "units": "metres",
       "labels_file": "polyhaven_wooden_spoon.npz",
       "parts": {
-        "1": "勺柄",
-        "3": "勺头"
+        "1": "Spoon handle",
+        "3": "Spoon bowl"
       },
       "tasks": [
         {
           "id": "handle",
-          "name": "仅勺柄",
+          "name": "Spoon handle only",
           "allowed_parts": [
             1
           ],
-          "note": "勺头以外的全部区域，包含原握柄、颈部及连接处",
+          "note": "The handle includes the neck and joint. Exclude the bowl.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "bowl",
-          "name": "仅勺头",
+          "name": "Spoon bowl only",
           "allowed_parts": [
             3
           ],
-          "note": "允许勺头正反两面；勺头边界保持原标注",
+          "note": "Either side of the bowl is allowed. The original bowl boundary is unchanged.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -204,7 +204,7 @@
     {
       "schema_version": 1,
       "object_id": "006_mustard_bottle",
-      "name": "瓶子",
+      "name": "Bottle",
       "status": "accepted_by_user",
       "source_obj": "data/contact_regions/raw/006_mustard_bottle/textured.obj",
       "source": "YCB · CC BY 4.0",
@@ -215,26 +215,26 @@
       "units": "metres",
       "labels_file": "006_mustard_bottle.npz",
       "parts": {
-        "1": "瓶身",
-        "2": "瓶盖／出料嘴"
+        "1": "Bottle body",
+        "2": "Cap and nozzle"
       },
       "tasks": [
         {
           "id": "body",
-          "name": "仅瓶身",
+          "name": "Bottle body only",
           "allowed_parts": [
             1
           ],
-          "note": "允许瓶身和肩部，不包含瓶盖",
+          "note": "The body and shoulder are allowed. Exclude the cap.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "cap",
-          "name": "仅瓶盖／出料嘴",
+          "name": "Cap and nozzle only",
           "allowed_parts": [
             2
           ],
-          "note": "允许上部瓶盖与出料嘴",
+          "note": "Contact the upper cap or nozzle.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],
@@ -264,7 +264,7 @@
     {
       "schema_version": 1,
       "object_id": "040_large_marker",
-      "name": "粗记号笔",
+      "name": "Large marker",
       "status": "draft_pending_user_review",
       "source_obj": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
       "source": "YCB · CC BY 4.0",
@@ -275,26 +275,26 @@
       "units": "metres",
       "labels_file": "040_large_marker.npz",
       "parts": {
-        "1": "笔身",
-        "2": "笔帽"
+        "1": "Marker body",
+        "2": "Marker cap"
       },
       "tasks": [
         {
           "id": "body",
-          "name": "仅笔身",
+          "name": "Marker body only",
           "allowed_parts": [
             1
           ],
-          "note": "夹持白色笔身及其印刷区域，不包含黑色笔帽",
+          "note": "Grasp the white barrel, including the printed area. Exclude the black cap.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         },
         {
           "id": "cap",
-          "name": "仅笔帽",
+          "name": "Marker cap only",
           "allowed_parts": [
             2
           ],
-          "note": "夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽",
+          "note": "Grasp the black cap. The capped marker is a single rigid body. The task tests pickup without cap removal.",
           "contact_rule": "both_finger_contacts_in_allowed_union"
         }
       ],

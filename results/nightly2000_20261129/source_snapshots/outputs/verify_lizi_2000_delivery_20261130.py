@@ -71,7 +71,7 @@ def main():
   def handle_starttag(self,tag,attrs):
    if tag=='a':self.hrefs.extend(v for k,v in attrs if k=='href')
  parser=Links();page=(OUT/'index.html').read_text();parser.feed(page)
- assert '严格任务成功（主指标）' in page and page.index('严格任务成功（主指标）')<page.index('分开报告的结果口径')
+ assert 'Strict task success (primary)' in page and page.index('Strict task success (primary)')<page.index('Outcome definitions')
  assert all((OUT/h).exists() for h in parser.hrefs if not h.startswith('#'))
  spec=importlib.util.spec_from_file_location('source_verifier',ROOT/'outputs/run_lizi_score_current400_20261129.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module);module.verify()
  restoration=read(BASE/'source_restoration.json');assert restoration['unchanged']

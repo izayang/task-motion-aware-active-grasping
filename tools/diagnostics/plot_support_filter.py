@@ -36,5 +36,5 @@ ax.axhline((lo[2]+.06)*100,color='#bf4242',ls='--',label='Old allowed upper boun
 ax.axhline(lo[2]*100,color='#bf4242',ls=':',label='Search-box bottom: 12.6 cm')
 ax.scatter([palm[0]],[palm[2]*100],marker='x',s=70,c='#cf342e',label='Old selected palm lowest vertex')
 ax.set(xlim=(.15,.85),ylim=(0,42),xlabel='World x (m)',ylabel='World height (cm)',title='Search-box bottom is not the tabletop');ax.legend(fontsize=7,loc='upper right')
-fig.tight_layout();fig.savefig(ROOT/'results/execution_repair_20261118/table_filter_bug.png')
+fig.tight_layout();fig.savefig(ROOT/'results/development/execution_repair_20261118/table_filter_bug.png')
 print(dict(table=info,palm_lowest_vertex=palm.tolist()))

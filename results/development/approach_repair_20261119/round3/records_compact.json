@@ -1,0 +1,2254 @@
+[
+  {
+    "global_trial": 1,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.94683976843953,
+    "vgn_calls": 27,
+    "official": {
+      "result": "succeeded",
+      "view_count": 27,
+      "distance": 0.4797317139672007,
+      "search_time": 12.132502426858991,
+      "tsdf_integration": 0.02257558051496744,
+      "grasp_prediction": 0.19839081401005387,
+      "grasp_selection": 1.8041585078462958,
+      "grasp_time": 7.81433734158054
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.076075462958705
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 2,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.617619254626334,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.46999609194857395,
+      "search_time": 9.733186120633036,
+      "tsdf_integration": 0.020927601028233767,
+      "grasp_prediction": 0.08286786498501897,
+      "grasp_selection": 1.4239342813380063,
+      "grasp_time": 7.884433133993298
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 116,
+      "total_samples": 116,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2894748015289785
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 3,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.29294544411823,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5040047403648148,
+      "search_time": 10.167051311116666,
+      "tsdf_integration": 0.019274262711405754,
+      "grasp_prediction": 0.08689947938546538,
+      "grasp_selection": 3.437488698400557,
+      "grasp_time": 9.125894133001566
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.347353355422776
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 4,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 22.864680762868375,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 0.5571266046714065,
+      "search_time": 13.882332370150834,
+      "tsdf_integration": 0.021498051937669516,
+      "grasp_prediction": 0.0971991759724915,
+      "grasp_selection": 4.488550027366728,
+      "grasp_time": 8.98234839271754
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.432835936476943
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 5,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.873822525143623,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.48723495983609333,
+      "search_time": 10.285284300334752,
+      "tsdf_integration": 0.019800494890660048,
+      "grasp_prediction": 0.07171937823295593,
+      "grasp_selection": 3.6553969765082,
+      "grasp_time": 8.588538224808872
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.683443734944443
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 6,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw000_external",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.601143014151603,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.4939250431189443,
+      "search_time": 10.144928191788495,
+      "tsdf_integration": 0.014859824907034636,
+      "grasp_prediction": 0.07035289658233523,
+      "grasp_selection": 3.5733321313746274,
+      "grasp_time": 9.456214822363108
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.277312330321248
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 7,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.373248087707907,
+    "vgn_calls": 36,
+    "official": {
+      "result": "succeeded",
+      "view_count": 36,
+      "distance": 0.676430339213846,
+      "search_time": 14.379106470849365,
+      "tsdf_integration": 0.02735385438427329,
+      "grasp_prediction": 0.13051457377150655,
+      "grasp_selection": 3.1143990084528923,
+      "grasp_time": 8.994141616858542
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 270,
+      "total_samples": 270,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3930587882840952
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 8,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": false,
+    "total_task_s": 23.694925087038428,
+    "vgn_calls": 33,
+    "official": {
+      "result": "succeeded",
+      "view_count": 33,
+      "distance": 0.6005882854720875,
+      "search_time": 13.868883133865893,
+      "tsdf_integration": 0.027280336245894432,
+      "grasp_prediction": 0.12876307172700763,
+      "grasp_selection": 2.998654226772487,
+      "grasp_time": 9.826041953172535
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.7379336373438623,
+        "10": 0.4349979864650469
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.8204984362708263,
+        "10": 0.4479569103359536
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.8204984362708263,
+        "10": 0.4479569103359536
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 175,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.298445991855325
+    },
+    "failure_reason": "Pickup without sufficient allowed contact on both fingers"
+  },
+  {
+    "global_trial": 9,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.103767121210694,
+    "vgn_calls": 14,
+    "official": {
+      "result": "succeeded",
+      "view_count": 14,
+      "distance": 0.2517264549370322,
+      "search_time": 7.97258578799665,
+      "tsdf_integration": 0.012804549187421799,
+      "grasp_prediction": 0.0530704571865499,
+      "grasp_selection": 2.0302705224603415,
+      "grasp_time": 10.131181333214045
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.290609697673497
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 10,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.53687923355028,
+    "vgn_calls": 14,
+    "official": {
+      "result": "succeeded",
+      "view_count": 14,
+      "distance": 0.22374026129959806,
+      "search_time": 7.315955105237663,
+      "tsdf_integration": 0.01139122899621725,
+      "grasp_prediction": 0.053129876498132944,
+      "grasp_selection": 1.8864516345784068,
+      "grasp_time": 10.220924128312618
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2509150321262714
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 11,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.572668159380555,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.5462890408155232,
+      "search_time": 11.228629664052278,
+      "tsdf_integration": 0.014323056675493717,
+      "grasp_prediction": 0.06707190442830324,
+      "grasp_selection": 4.295602468773723,
+      "grasp_time": 9.344038495328277
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.4481350999447407
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 12,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "scene_id": "025_mug_yaw090_external",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.71236970508471,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.20298429589998213,
+      "search_time": 7.429507791996002,
+      "tsdf_integration": 0.009257120545953512,
+      "grasp_prediction": 0.04406363982707262,
+      "grasp_selection": 1.768779399804771,
+      "grasp_time": 10.28286191308871
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.485618595093232
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 13,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.11797574022785,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.3901073577690562,
+      "search_time": 8.776018714066595,
+      "tsdf_integration": 0.013843118213117123,
+      "grasp_prediction": 0.04680210864171386,
+      "grasp_selection": 2.845601165201515,
+      "grasp_time": 10.341957026161253
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.740591142630812
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 14,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 21.28202662197873,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.38338816121492425,
+      "search_time": 8.53553697699681,
+      "tsdf_integration": 0.010197967756539583,
+      "grasp_prediction": 0.043161371257156134,
+      "grasp_selection": 2.709087618626654,
+      "grasp_time": 12.74648964498192
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7841364015094332
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 15,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 22.098017987329513,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.559946713183119,
+      "search_time": 11.55722110811621,
+      "tsdf_integration": 0.020484926644712687,
+      "grasp_prediction": 0.09754631901159883,
+      "grasp_selection": 2.4037994844838977,
+      "grasp_time": 10.540796879213303
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.0925709717534753
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 16,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 18.939413532149047,
+    "vgn_calls": 24,
+    "official": {
+      "result": "retreat_execution_failed",
+      "view_count": 24,
+      "distance": 0.559954318829027,
+      "search_time": 11.525425001047552,
+      "tsdf_integration": 0.023016751743853092,
+      "grasp_prediction": 0.09161681169643998,
+      "grasp_selection": 2.2619333914481103,
+      "grasp_time": 7.413988531101495
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.0277060614360987
+    },
+    "failure_reason": "Execution phase retreat_execution_failed"
+  },
+  {
+    "global_trial": 17,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.980680035892874,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.41520803370146275,
+      "search_time": 11.749980519060045,
+      "tsdf_integration": 0.01827656151726842,
+      "grasp_prediction": 0.07206263905391097,
+      "grasp_selection": 3.434147152584046,
+      "grasp_time": 8.230699516832829
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.1007661532446247
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 18,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.515436332672834,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.40620344026185096,
+      "search_time": 11.271134797949344,
+      "tsdf_integration": 0.01801810786128044,
+      "grasp_prediction": 0.0732317678630352,
+      "grasp_selection": 3.251089428085834,
+      "grasp_time": 8.24430153472349
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.253910299967444
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 19,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.56519175041467,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5690968979974592,
+      "search_time": 14.28552212100476,
+      "tsdf_integration": 0.024386735633015633,
+      "grasp_prediction": 0.10097107896581292,
+      "grasp_selection": 3.725902653299272,
+      "grasp_time": 9.27966962940991
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9405406566137302
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 20,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 21.953676665667444,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.57437417812822,
+      "search_time": 12.576786771882325,
+      "tsdf_integration": 0.019995597656816244,
+      "grasp_prediction": 0.09132799925282598,
+      "grasp_selection": 3.6446462138555944,
+      "grasp_time": 9.376889893785119
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.8356725593111127
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 21,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 20.184628784656525,
+    "vgn_calls": 12,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 12,
+      "distance": 0.3481132249152282,
+      "search_time": 11.56842173775658,
+      "tsdf_integration": 0.010728608351200819,
+      "grasp_prediction": 0.045325647573918104,
+      "grasp_selection": 2.989124601241201,
+      "grasp_time": 8.616207046899945
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 22,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 25.478416664060205,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.3346034416365258,
+      "search_time": 12.800679664127529,
+      "tsdf_integration": 0.008951466996222734,
+      "grasp_prediction": 0.04573270492255688,
+      "grasp_selection": 2.989874533843249,
+      "grasp_time": 12.677736999932677
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.9538239453873305
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 23,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "allowed_parts": [
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 33.295742500107735,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 1.1001172448293521,
+      "search_time": 23.25884409295395,
+      "tsdf_integration": 0.02046678587794304,
+      "grasp_prediction": 0.09919184446334839,
+      "grasp_selection": 11.118883798830211,
+      "grasp_time": 10.036898407153785
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.1644852195159845
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 24,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "allowed_parts": [
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 30.65754349110648,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.8816391461805846,
+      "search_time": 20.35066074691713,
+      "tsdf_integration": 0.017666842322796583,
+      "grasp_prediction": 0.0787973403930664,
+      "grasp_selection": 8.655403156299144,
+      "grasp_time": 10.306882744189352
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.2168411631799123
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 25,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.143081422429532,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.5140795802283893,
+      "search_time": 13.744055589661002,
+      "tsdf_integration": 0.009881548583507538,
+      "grasp_prediction": 0.04145217360928655,
+      "grasp_selection": 4.625971275381744,
+      "grasp_time": 9.39902583276853
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.113707818849182
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 26,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 23.47447644174099,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.5143739874361933,
+      "search_time": 14.220265530981123,
+      "tsdf_integration": 0.00934533728286624,
+      "grasp_prediction": 0.0426352103240788,
+      "grasp_selection": 4.5072793532162905,
+      "grasp_time": 9.254210910759866
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.445075498110778
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 27,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "allowed_parts": [
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 19.042416541837156,
+    "vgn_calls": 16,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 16,
+      "distance": 0.6661118698359193,
+      "search_time": 13.002617972902954,
+      "tsdf_integration": 0.013738397508859634,
+      "grasp_prediction": 0.05952960625290871,
+      "grasp_selection": 6.5552892200648785,
+      "grasp_time": 6.039798568934202
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 28,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "allowed_parts": [
+      3
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 25.13012328092009,
+    "vgn_calls": 24,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 24,
+      "distance": 0.9140985120256799,
+      "search_time": 20.838369502685964,
+      "tsdf_integration": 0.018121214117854834,
+      "grasp_prediction": 0.08256069151684642,
+      "grasp_selection": 11.409113388042897,
+      "grasp_time": 4.291753778234124
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 29,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": false,
+    "total_task_s": 18.630968258716166,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.20479782771891614,
+      "search_time": 7.139075641985983,
+      "tsdf_integration": 0.011496182531118393,
+      "grasp_prediction": 0.046273764688521624,
+      "grasp_selection": 1.3707450749352574,
+      "grasp_time": 11.491892616730183
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.28814188515984024
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.2885028753231673
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.2885028753231673
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 90,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.551756571928351
+    },
+    "failure_reason": "Pickup without sufficient allowed contact on both fingers"
+  },
+  {
+    "global_trial": 30,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": false,
+    "total_task_s": 21.26086168223992,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.6432110332664304,
+      "search_time": 13.339745304081589,
+      "tsdf_integration": 0.018060543108731508,
+      "grasp_prediction": 0.08339381124824286,
+      "grasp_selection": 4.487810653634369,
+      "grasp_time": 7.921116378158331
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.287190550008359
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.28719885924366284
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.28719885924366284
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 180,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3725017906178185
+    },
+    "failure_reason": "Pickup without sufficient allowed contact on both fingers"
+  },
+  {
+    "global_trial": 31,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.170874860603362,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.2009603681989145,
+      "search_time": 6.775040486827493,
+      "tsdf_integration": 0.008833693340420723,
+      "grasp_prediction": 0.03992823604494333,
+      "grasp_selection": 1.4281785795465112,
+      "grasp_time": 8.39583437377587
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.371848800181249
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 32,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.274118391331285,
+    "vgn_calls": 13,
+    "official": {
+      "result": "succeeded",
+      "view_count": 13,
+      "distance": 0.22024513290979106,
+      "search_time": 7.305779586080462,
+      "tsdf_integration": 0.009648935403674841,
+      "grasp_prediction": 0.04616011679172516,
+      "grasp_selection": 1.844590360764414,
+      "grasp_time": 7.9683388052508235
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3719190097218066
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 33,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.907394863199443,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.18563253390228632,
+      "search_time": 7.194134256336838,
+      "tsdf_integration": 0.010643824003636837,
+      "grasp_prediction": 0.04291315283626318,
+      "grasp_selection": 1.5623742421157658,
+      "grasp_time": 9.713260606862605
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.6000257678683707
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 34,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.56803532456979,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.1509039001418983,
+      "search_time": 6.725040270015597,
+      "tsdf_integration": 0.00917268032208085,
+      "grasp_prediction": 0.03864196361973882,
+      "grasp_selection": 1.4680138248950243,
+      "grasp_time": 9.842995054554194
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.2580540418519766
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 35,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.339355123229325,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.16653272438367123,
+      "search_time": 7.003776309080422,
+      "tsdf_integration": 0.009214006830006838,
+      "grasp_prediction": 0.03901173220947385,
+      "grasp_selection": 1.4742763135582209,
+      "grasp_time": 8.335578814148903
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.263858907415478
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 36,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.35792899224907,
+    "vgn_calls": 15,
+    "official": {
+      "result": "succeeded",
+      "view_count": 15,
+      "distance": 0.28551427560581466,
+      "search_time": 8.16294430801645,
+      "tsdf_integration": 0.01120806485414505,
+      "grasp_prediction": 0.052984383422881365,
+      "grasp_selection": 1.9047323372215033,
+      "grasp_time": 8.194984684232622
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 240,
+      "total_samples": 240,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.634556460104312
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 37,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Marker body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 27.947176040615886,
+    "vgn_calls": 40,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 40,
+      "distance": 0.7699724908552977,
+      "search_time": 22.338675532955676,
+      "tsdf_integration": 0.04093635035678744,
+      "grasp_prediction": 0.19411137141287327,
+      "grasp_selection": 5.2827417347580194,
+      "grasp_time": 5.60850050766021
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 38,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "body",
+    "part_task_name": "Marker body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 22.70973130175844,
+    "vgn_calls": 33,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 33,
+      "distance": 0.5941105436886542,
+      "search_time": 17.201252867933363,
+      "tsdf_integration": 0.0391846364364028,
+      "grasp_prediction": 0.1387100052088499,
+      "grasp_selection": 3.3725819922983646,
+      "grasp_time": 5.508478433825076
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 39,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "part_task_name": "Marker cap only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 27.432722750119865,
+    "vgn_calls": 32,
+    "official": {
+      "result": "succeeded",
+      "view_count": 32,
+      "distance": 0.5381501570989777,
+      "search_time": 17.822927181143314,
+      "tsdf_integration": 0.03392806462943554,
+      "grasp_prediction": 0.14622148917987943,
+      "grasp_selection": 1.520231420174241,
+      "grasp_time": 9.609795568976551
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.3979046212363933
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 40,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw000_external",
+    "part_task": "cap",
+    "part_task_name": "Marker cap only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 22.118271831888705,
+    "vgn_calls": 32,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 32,
+      "distance": 0.5115299666915754,
+      "search_time": 15.44155775103718,
+      "tsdf_integration": 0.03259108169004321,
+      "grasp_prediction": 0.13714734138920903,
+      "grasp_selection": 1.523874589242041,
+      "grasp_time": 6.676714080851525
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 41,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Marker body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 24.817264382727444,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.4716974715106401,
+      "search_time": 16.36001624772325,
+      "tsdf_integration": 0.01757123600691557,
+      "grasp_prediction": 0.07229442149400711,
+      "grasp_selection": 3.790084026288241,
+      "grasp_time": 8.457248135004193
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.5747591680306627
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 42,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "body",
+    "part_task_name": "Marker body only",
+    "allowed_parts": [
+      1
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.338204013649374,
+    "vgn_calls": 14,
+    "official": {
+      "result": "succeeded",
+      "view_count": 14,
+      "distance": 0.4320209631190666,
+      "search_time": 9.265924017876387,
+      "tsdf_integration": 0.016417556907981634,
+      "grasp_prediction": 0.06515428889542818,
+      "grasp_selection": 2.6631968449801207,
+      "grasp_time": 8.072279995772988
+    },
+    "primary_contact_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 240,
+      "total_samples": 240,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.6995907392123408
+    },
+    "failure_reason": "Stable pickup with part audit passed"
+  },
+  {
+    "global_trial": 43,
+    "ablation_arm": "combined_surface_preference",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "part_task_name": "Marker cap only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.29932000534609,
+    "vgn_calls": 24,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 24,
+      "distance": 0.47060561803024087,
+      "search_time": 11.420528643298894,
+      "tsdf_integration": 0.022365242708474398,
+      "grasp_prediction": 0.09652969101443887,
+      "grasp_selection": 1.492665076162666,
+      "grasp_time": 4.878791362047195
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  },
+  {
+    "global_trial": 44,
+    "ablation_arm": "combined_proposals_motion",
+    "object_id": "040_large_marker",
+    "object_name": "Large marker",
+    "scene_id": "040_large_marker_yaw090_external",
+    "part_task": "cap",
+    "part_task_name": "Marker cap only",
+    "allowed_parts": [
+      2
+    ],
+    "repeat": 2,
+    "backend_seed": 19000,
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.904013402294368,
+    "vgn_calls": 25,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 25,
+      "distance": 0.47164303321486634,
+      "search_time": 12.112922040279955,
+      "tsdf_integration": 0.02134080184623599,
+      "grasp_prediction": 0.09828309249132872,
+      "grasp_selection": 1.6887222803197801,
+      "grasp_time": 4.791091362014413
+    },
+    "primary_contact_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached"
+  }
+]

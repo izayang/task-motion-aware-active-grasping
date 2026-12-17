@@ -1,13 +1,13 @@
 <div id="grasp-candidate-evolution">
-  <h3>从候选抓法到稳定候选</h3>
-  <div class="viz-controls"><label class="form-label">观测案例<select class="form-select" data-case aria-label="抓取候选案例"></select></label><label class="form-label">显示候选<select class="form-select" data-track aria-label="候选抓法"></select></label></div>
-  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>播放</button><span class="text-small text-muted">候选示意 · 非执行动作</span></div>
-  <label class="form-label"><span class="sr-only">候选观测帧</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="抓取候选观测帧"></label>
-  <div><canvas data-grasps role="img" aria-label="当前可见点云、日志中的抓取候选和估计接触点"></canvas></div>
-  <div class="viz-row"><span class="cand-key"><i></i>指定部位</span><span class="cand-key other"><i></i>其他已见部位</span><span class="text-small text-muted">U 形：候选夹爪 · 圆点：估计接触</span></div>
+  <h3>From proposals to stable grasps</h3>
+  <div class="viz-controls"><label class="form-label">Observation case<select class="form-select" data-case aria-label="Grasp proposals by trial"></select></label><label class="form-label">Show proposals<select class="form-select" data-track aria-label="Grasp candidates"></select></label></div>
+  <div class="viz-row"><span data-progress class="tabular-nums"></span><button type="button" class="btn btn-primary" data-play>Play</button><span class="text-small text-muted">Candidate preview only</span></div>
+  <label class="form-label"><span class="sr-only">Candidate frame</span><input class="form-range" data-frame type="range" min="0" max="31" value="0" aria-label="Grasp candidate frame"></label>
+  <div><canvas data-grasps role="img" aria-label="Visible points, logged grasps and estimated contacts"></canvas></div>
+  <div class="viz-row"><span class="cand-key"><i></i>Requested part</span><span class="cand-key other"><i></i>Other visible parts</span><span class="text-small text-muted">U shape · Gripper, dots · Estimated contacts</span></div>
   <div data-detail class="tabular-nums" aria-live="polite"></div>
   <div class="text-small" data-decision></div>
-  <div class="table-responsive"><table class="table table-sm"><thead><tr><th>候选视角</th><th class="text-end">信息分</th><th class="text-end">预计运动 / s</th><th class="text-end">最终分</th></tr></thead><tbody data-ranking></tbody></table></div>
+  <div class="table-responsive"><table class="table table-sm"><thead><tr><th>View candidates</th><th class="text-end">Information</th><th class="text-end">Predicted motion / s</th><th class="text-end">Score</th></tr></thead><tbody data-ranking></tbody></table></div>
   <script type="application/octet-stream" data-payload>__DATA__</script>
 </div>
 <style>
@@ -25,25 +25,25 @@ function draw(){
   if(!data)return;const d=data[caseIndex],f=d.frames[frameIndex];
   if(!f.tracks.some(t=>t.id===selectedId))selectedId=f.tracks[0]?.id;
   trackSelect.replaceChildren();
-  for(const t of f.tracks){const o=document.createElement('option');o.value=t.id;o.textContent=`候选 #${t.id} · 质量 ${t.score.toFixed(3)}`;trackSelect.append(o);}
-  if(!f.tracks.length){const o=document.createElement('option');o.textContent='尚无部位兼容候选';trackSelect.append(o);trackSelect.disabled=true;}else{trackSelect.disabled=false;trackSelect.value=selectedId;}
+  for(const t of f.tracks){const o=document.createElement('option');o.value=t.id;o.textContent=`Candidates #${t.id} · Quality ${t.score.toFixed(3)}`;trackSelect.append(o);}
+  if(!f.tracks.length){const o=document.createElement('option');o.textContent='No compatible grasp yet';trackSelect.append(o);trackSelect.disabled=true;}else{trackSelect.disabled=false;trackSelect.value=selectedId;}
   const {c,w,h,project,col}=view3d(canvas,f.points,d,.52);
   const track=f.tracks.find(t=>t.id===selectedId);
   if(track){
     c.lineWidth=3;c.strokeStyle=track.stable?col.s3:col.s4;
     c.beginPath();track.wire.forEach((p,i)=>{const v=project(p);i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]);});c.stroke();
     for(const p of track.contacts){const v=project(p);c.fillStyle=col.s3;c.beginPath();c.arc(v[0],v[1],4.5,0,Math.PI*2);c.fill();}
-    c.fillStyle=col.fg;c.fillText(`候选 #${track.id} · ${track.stable?'已通过稳定判据':'仍在积累证据'}`,8,25);
-    $('[data-detail]').textContent=`质量分 ${track.score.toFixed(3)} · 历史 ${track.history} / 12 帧 · 当前稳定候选 ${f.stable} 个`;
-  }else{$('[data-detail]').textContent=`候选池 ${f.total} 个 · 尚无双侧接触部位兼容候选`;}
+    c.fillStyle=col.fg;c.fillText(`Candidates #${track.id} · ${track.stable?'Stable candidate':'Collecting evidence'}`,8,25);
+    $('[data-detail]').textContent=`Quality ${track.score.toFixed(3)} · History ${track.history} / 12 frames · Stable grasps ${f.stable} candidates`;
+  }else{$('[data-detail]').textContent=`Candidate pool ${f.total} candidates · No compatible pair of contacts`;}
   const dec=d.decisions.filter(x=>x.frame<=frameIndex+1).at(-1);
   $('[data-ranking]').replaceChildren();
   if(dec){
-    $('[data-decision]').textContent=`最近一次视角决策：第 ${dec.frame} 帧 · 已选 #${dec.chosen}${dec.fallback==='geometry_until_part_becomes_visible'?' · 部位未见，先做几何探索':''}`;
+    $('[data-decision]').textContent=`Latest decision at frame ${dec.frame} · Selected #${dec.chosen}${dec.fallback==='geometry_until_part_becomes_visible'?' · Part hidden. Exploring geometry first.':''}`;
     const views=dec.views.filter(x=>x.feasible&&x.score!==null).sort((a,b)=>b.score-a.score).slice(0,3);
-    for(const v of views){const tr=document.createElement('tr');for(const [j,text] of [`#${v.id}${v.id===dec.chosen?'（选中）':''}`,v.information.toFixed(3),v.time?.toFixed(2)??'—',v.score.toFixed(3)].entries()){const td=document.createElement('td');td.textContent=text;if(j)td.className='text-end tabular-nums';tr.append(td);} $('[data-ranking]').append(tr);}
-  }else{$('[data-decision]').textContent='尚无视角决策记录';}
+    for(const v of views){const tr=document.createElement('tr');for(const [j,text] of [`#${v.id}${v.id===dec.chosen?' (Selected)':''}`,v.information.toFixed(3),v.time?.toFixed(2)??'—',v.score.toFixed(3)].entries()){const td=document.createElement('td');td.textContent=text;if(j)td.className='text-end tabular-nums';tr.append(td);} $('[data-ranking]').append(tr);}
+  }else{$('[data-decision]').textContent='No decision yet';}
 }
 trackSelect.addEventListener('change',()=>{selectedId=Number(trackSelect.value);draw();});setupOrbit(canvas);update();
-})().catch(e=>{document.getElementById('grasp-candidate-evolution').append('加载失败：'+e.message);});
+})().catch(e=>{document.getElementById('grasp-candidate-evolution').append('Could not load '+e.message);});
 </script>

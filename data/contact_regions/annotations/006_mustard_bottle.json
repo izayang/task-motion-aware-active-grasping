@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "006_mustard_bottle",
-  "name": "瓶子",
+  "name": "Bottle",
   "status": "accepted_by_user",
   "source_obj": "data/contact_regions/raw/006_mustard_bottle/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,26 +12,26 @@
   "units": "metres",
   "labels_file": "006_mustard_bottle.npz",
   "parts": {
-    "1": "瓶身",
-    "2": "瓶盖／出料嘴"
+    "1": "Bottle body",
+    "2": "Cap and nozzle"
   },
   "tasks": [
     {
       "id": "body",
-      "name": "仅瓶身",
+      "name": "Bottle body only",
       "allowed_parts": [
         1
       ],
-      "note": "允许瓶身和肩部，不包含瓶盖",
+      "note": "The body and shoulder are allowed. Exclude the cap.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "cap",
-      "name": "仅瓶盖／出料嘴",
+      "name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
-      "note": "允许上部瓶盖与出料嘴",
+      "note": "Contact the upper cap or nozzle.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

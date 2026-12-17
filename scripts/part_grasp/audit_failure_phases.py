@@ -29,9 +29,9 @@ def main():
         movement_failed=row['official']['result'] in ('pregrasp_execution_failed','approach_execution_failed',
             'grasp_pose_not_reached','retreat_execution_failed')
         if movement_failed and execution_contacts:
-            explanation='实际执行未完成；该阶段记录到 '+', '.join(
-                ('桌面' if x['kind']=='table' else '非目标遮挡物')+f"—机器人 link {x['link']}" for x in execution_contacts)
-        elif movement_failed:explanation='实际执行未完成，但本阶段没有环境接触记录；需继续排查控制/自碰撞'
+            explanation='Execution incomplete. Recorded in this phase '+', '.join(
+                ('Table' if x['kind']=='table' else 'Occluder')+f"—Robot link {x['link']}" for x in execution_contacts)
+        elif movement_failed:explanation='Execution stopped without recorded scene contact. Check control/self-collision'
         else:explanation=row['failure_reason']
         results.append(dict(trial=row['global_trial'],method=row['method'],scene=row['scene_id'],
             part_task=row['part_task'],task_success=row['task_success'],official_result=row['official']['result'],
@@ -41,15 +41,15 @@ def main():
             grasp_environment_contact=bool(execution_contacts),
             failed_motion_with_environment_contact=bool(movement_failed and execution_contacts)))
     out=base/'analysis';(out/'phase_contact_audit.json').write_text(json.dumps(results,ensure_ascii=False,indent=2)+'\n')
-    lines=['# 失败发生在哪一阶段，实际碰到了什么','',
-        '只使用已经记录的物理接触解释失败。规划器未找到路径不等同于仿真中发生碰撞；执行失败同时出现环境接触则单独列出。阶段标签没有细分到每个控制周期的接近/闭合动作，避免进一步过度归因。',
-        '', '机器人 link 8 是手掌，9/10 是手指，3–6 是臂段；接触帧只统计原记录中法向力大于 0.01 N 的接触。仿真接触力未做实物标定，本文不以力值作物理性能结论。',
-        '', '| 方法 | 总试验 | 观察期间有环境接触 | 抓取执行期间有环境接触 | 动作失败且执行期间有环境接触 |',
+    lines=['# Failure stage and recorded contacts','',
+        'Evidence comes from physics logs. Planning failure alone does not imply contact. Execution failures with environmental contact are listed separately. Logged phases do not resolve approach/closure at each control cycle.',
+        '', 'Robot link 8 is the palm, 9/10 are fingers and 3–6 are arm links. Frames count contacts above 0.01 N normal force. The simulated forces lack physical calibration.',
+        '', '| Method | Trials | Scene contact during observation | Scene contact during grasp | Motion failed with scene contact |',
         '|---|---:|---:|---:|---:|']
     for method in dict.fromkeys(r['method'] for r in results):
         rs=[r for r in results if r['method']==method]
         lines.append(f"| {NAMES[method]} | {len(rs)} | {sum(r['observation_environment_contact'] for r in rs)} | {sum(r['grasp_environment_contact'] for r in rs)} | {sum(r['failed_motion_with_environment_contact'] for r in rs)} |")
-    lines+=['','## 逐次失败','','| 编号 | 方法 | 场景/部位 | 直接证据 |','|---:|---|---|---|']
+    lines+=['','## Failed trials','','| ID | Method | Scenes/Part | Direct evidence |','|---:|---|---|---|']
     for r in results:
         if not r['task_success']:lines.append(f"| {r['trial']} | {NAMES[r['method']]} | {r['scene']}/{r['part_task']} | {r['explanation']} |")
     (out/'failure_phases.md').write_text('\n'.join(lines)+'\n')

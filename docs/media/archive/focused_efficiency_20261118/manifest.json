@@ -1,0 +1,44 @@
+[
+  {
+    "left": 45,
+    "right": 48,
+    "path": "pair_45_48_wall.mp4",
+    "sha256": "727104529965bafbc5f1c2823988297262b3ae799f8b9c93c4b7d3891381e31f",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_45_48_wall.mp4",
+    "original_sha256": "c74acd27d56d23058dd4c39999c6d95120573b655049b20e1b690a474f60e130",
+    "original_commit": "bc0fec95ead8ca9fdd89573b34c315054e074be7",
+    "local_file": "pair_45_48_wall.mp4",
+    "edition": "English captions on the same recorded frames and timeline"
+  },
+  {
+    "left": 44,
+    "right": 43,
+    "path": "pair_44_43_wall.mp4",
+    "sha256": "007f97efde27be286c9eed16159e5b60f5dbb18fbf36272a6a0d80c1b7e7f068",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_44_43_wall.mp4",
+    "original_sha256": "8e80b308d2d1f96c26fce7014bccb61d1fdc702baf18fbce3d1fef2634f2bab5",
+    "original_commit": "bc0fec95ead8ca9fdd89573b34c315054e074be7",
+    "local_file": "pair_44_43_wall.mp4",
+    "edition": "English captions on the same recorded frames and timeline"
+  },
+  {
+    "left": 54,
+    "right": 56,
+    "path": "pair_54_56_wall.mp4",
+    "sha256": "b25e292a1ee6d67d9a7a6d6cebb84f2ee0ebb3a2fbad3225d342cff8c0720f0f",
+    "decode_verified": true,
+    "paired_scene": true,
+    "selection": "Explanatory paired video; shorter trial holds final frame",
+    "source": "outputs/focused_efficiency_20261118/paired_64/videos/pair_54_56_wall.mp4",
+    "original_sha256": "e77c8a37f7be9337f9b1598f2372e3eebe71a41c9f33b5d4d8dab166d22bd260",
+    "original_commit": "bc0fec95ead8ca9fdd89573b34c315054e074be7",
+    "local_file": "pair_54_56_wall.mp4",
+    "edition": "English captions on the same recorded frames and timeline"
+  }
+]

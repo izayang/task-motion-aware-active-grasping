@@ -93,35 +93,35 @@ def plot_outcomes(rows, dest):
     from matplotlib.colors import ListedColormap
     from matplotlib.font_manager import fontManager
 
-    font=Path('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+    font=Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')
     if font.exists():
         fontManager.addfont(font)
-        plt.rcParams['font.family']='Noto Sans CJK JP'
-    arms={'original':'原版 ActiveGrasp','geometry_0':'几何 · λ=0','geometry_025':'几何 · λ=0.25',
-          'focused_0':'针对性 · λ=0','focused_025':'针对性 · λ=0.25',
-          'final_approach':'针对性 + 末段检查','reasoned_recovery':'针对性 + 按原因重试'}
+        plt.rcParams['font.family']='DejaVu Sans'
+    arms={'original':'Upstream ActiveGrasp','geometry_0':'Geometry · λ=0','geometry_025':'Geometry · λ=0.25',
+          'focused_0':'Focused · λ=0','focused_025':'Focused · λ=0.25',
+          'final_approach':'Focused + final check','reasoned_recovery':'Focused + reason-based retries'}
     cases=sorted({(r['case_id'],r['part']) for r in rows})
     outcomes={(r['arm'],r['case_id']):int(r['physical'])+int(r['task_success'])+int(r['clean_task_success'])
               for r in rows}
     matrix=np.array([[outcomes[arm,case] for case,_ in cases] for arm in arms])
-    fig,ax=plt.subplots(figsize=(8.1,4.15))
+    fig,ax=plt.subplots(figsize=(11.8,4.8))
     ax.imshow(matrix,cmap=ListedColormap(['#edf0f1','#cf9478','#518383','#164248']),
               vmin=-.5,vmax=3.5,aspect='auto',interpolation='nearest')
     for i,j in np.ndindex(matrix.shape):
         value=matrix[i,j]
-        ax.text(j,i,['未稳定抓起','部位不符','额外接触','通过'][value],ha='center',va='center',
+        ax.text(j,i,['No stable lift','Wrong part','Extra contact','Pass'][value],ha='center',va='center',
                 fontsize=10,color='white' if value>=2 else '#253338')
     ax.set_yticks(range(len(arms)),arms.values())
-    ax.set_xticks(range(len(cases)),[('杯柄' if part=='handle' else '勺头')+' '+str(case) for case,part in cases])
+    ax.set_xticks(range(len(cases)),[('Mug handle' if part=='handle' else 'Spoon bowl')+' '+str(case) for case,part in cases])
     ax.tick_params(length=0,labelsize=10,pad=6)
     for edge in ax.spines.values():edge.set_visible(False)
     ax.set_xticks(np.arange(.5,len(cases)-.5),minor=True)
     ax.set_yticks(np.arange(.5,len(arms)-.5),minor=True)
     ax.grid(which='minor',color='white',linewidth=2)
     ax.tick_params(which='minor',length=0)
-    fig.suptitle('七种方法在六个布局上的抓取结果',x=.02,ha='left',fontsize=16)
-    fig.text(.02,.03,'“额外接触”和“通过”均已稳定抓对部位。额外接触包括机器人碰桌、碰遮挡物，或非手指部件碰目标。',fontsize=9)
-    fig.subplots_adjust(left=.225,right=.985,top=.86,bottom=.17)
+    fig.suptitle('Seven policies on six layouts',x=.02,ha='left',fontsize=16)
+    fig.text(.02,.03,'Both Pass and Extra contact require a compliant grasp. Extra contact includes the scene or a non-finger link on the target.',fontsize=9)
+    fig.subplots_adjust(left=.26,right=.985,top=.86,bottom=.17)
     fig.savefig(dest/'paired_outcomes.png',dpi=150,facecolor='white')
     plt.close(fig)
 

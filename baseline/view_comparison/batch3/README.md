@@ -1,35 +1,21 @@
-# 同预算随机选点对照
+# G4 and random reachable views
 
-两组按 Batch 2 的共同任务后端运行，G4 使用原接触信息与轨迹时间排序，Random-NBV 均匀打乱当前不同机位列表，惰性规划并执行第一条通过路径与相机净空检查的轨迹。两组都允许沿途早停。受先前运行顺序或系统负载影响的可能性用相邻配对、组间先后精确配平和原始主机负载日志控制。程序顺序启动一个 ROS 实验实例。系统和桌面后台任务仍可能改变负载。[冻结方案](../random_nbv_plan.md) · [120 次排程与哈希](registration.json)
+[Protocol](../random_nbv_plan.md) · [Registration](registration.json) · [Paired results](final_summary.json) · [Recovery record](recovery.json)
 
-3b 原进程在第 5 次试次中途收到 SIGTERM（退出码 143，具体来源未查明）。前 4 次已核验并保留；未完成的第 5 次按原设置从头运行，剩余 56 次沿用原顺序，由新进程执行。恢复前后种子及受验源码一致。120 次计分数据中每个布局、种子、方法只有一条；逐次结果的 run_segment 标明其物理日志目录。[恢复登记与哈希](recovery.json)
+Both policies completed 39 of 60 tasks. They succeeded together 33 times, failed together 15 times and each won six pairs. The 95% layout-bootstrap interval for the success difference spans −11.7 to +11.7 percentage points. Equal observed totals leave substantial uncertainty.
 
-## 正式结果
+![Comparison of task outcomes, time and camera motion](final.png)
 
-120 次物理审计全部完成。随机组和 G4 各抓对 39/60，成功率差 0.0 个百分点，95% 配对区间为 [−11.7, +11.7]。33 对都成功，15 对都失败，双方各独赢 6 对。布局层面 G4 胜 6、平 18、负 6。干净成功为 G4 15/60、随机 13/60，差 +3.3 个百分点 [−5.0, +11.7]。
+| Measure over all attempts | G4 | Random-NBV | G4 minus random, 95% interval |
+| --- | ---: | ---: | ---: |
+| Clean successes | 15/60 | 13/60 | −5.0 to +11.7 percentage points |
+| Mean camera path | 76.4 cm | 64.4 cm | +1.3 to +24.8 cm |
+| Mean time | 22.31 s | 19.03 s | +1.74 to +4.89 s |
 
-- 全部尝试的平均观察路程为 G4 76.4 cm、随机 64.4 cm。G4 平均多走 12.0 cm [+1.3, +24.8]。中位数分别为 55.7、52.8 cm，P90 分别为 100.4、93.5 cm。
-- 平均任务总耗时为 G4 22.31 s、随机 19.03 s。G4 平均多用 3.28 s [+1.74, +4.89]。中位数分别为 19.85、17.70 s，P90 为 30.13、25.87 s。33 对共同成功试次的路程差为 +4.7 cm [−7.1, +25.6]，耗时差为 +2.12 s [+0.44, +4.14]。
-- G4 共下发 109 次换位，随机组为 133 次。已记录选点决策中的 MoveIt 调用分别为 2617 和 139 次，分别反映全候选规划和惰性规划。路程取物理轨迹累计，两组路程均值受长轨迹影响，均值方向不代表每个布局的方向。
-- 按全部 60 次取中位数，G4 与随机组的额外接触峰值仿真法向力分别为 2.48、11.44 N，每次最大遮挡物位移中位数为 0.19、1.37 mm。掉桌下代理事件分别为 1、4 次。条件分布与试次编号详见汇总。
-- G4 从上一轮 44/60 到本轮 39/60，38 次双成、15 次双败、仅本轮成功 1 次、仅上一轮成功 6 次。7 个翻转少于旧轮的 16 个，但本轮净成功数没有落在事先关注的 42–46 区间，相同无界面模式与进程种子下仍有运行波动。第一轮 GUI 或进程种子的独立影响尚未识别。
+On the 33 shared successes, G4 traveled 4.7 cm farther on average and took 2.12 s longer. Planning every candidate consumes time even when only one view is executed. The [200-layout follow-up](../lazy_random_200/report.md) evaluates a lazy variant.
 
-[主图](final.png) · [完整统计及条件子集](final_summary.json) · [第一批试次](1_trials.json) · [第二批试次](2_trials.json) · [可编辑的三页课堂汇报](观察策略与接触审计.pptx)
+## Run continuity
 
-## 判读口径
+The second process terminated during attempt five with exit code 143. Four completed attempts passed audit. The remaining 56, including the interrupted attempt, restarted in the original order with matching source hashes and seeds. Each scored layout, seed and method appears once.
 
-任务成功和干净成功的分母均为所有尝试。干净成功要求在记录阶段没有超过 0.01 N 的非许可接触。对所有尝试的每试次峰力，完全没有记录到额外接触时记 0 N。另外给出记录到接触的试次和不干净成功试次的条件分布。最大位移取该次所有遮挡物、所有记录时刻相对初始位置的最大三维平移，包括掉下桌后的竖直运动。用遮挡物中心曾低于桌面 10 cm 的事件单列掉桌下代理次数。这些量来自 PyBullet。
-
-成功率、路程、耗时与其他均值差按“G4 减 Random-NBV”计算，配对单位为相同布局与原后端种子。布局级胜平负先对同一布局的两个种子求和取符号。95% 区间依照冻结口径按布局有放回抽样 40,000 次，保留布局中实际配对。两组均成功的耗时与路程仅描述这一条件性子集，跨布局样本数按实际共同成功对计权。置信区间跨零表示方向仍不确定。耗时包括全候选规划与惰性规划的不同计算成本。随机组和 G4 的比较检验完整选点实现。
-
-## 演示讲稿与备份页
-
-第二轮 G4 从静止组的 22/60 提高到 44/60。相对固定全扫平均快 4.86 秒，成功率差为 +5.0 个百分点，95% 区间为 [−6.7, +16.7]，实验没有设置非劣界值。第一轮同批 G4 比 Breyer 原版提高 55.0 个百分点，这个数字衡量完整系统。旧 400 布局的 321 与 297 是物理抓起数，新批的 44 与 39 是指定任务成功数，两个指标单独讲述。第二轮 G4 减 Region 的任务成功率差为 +8.3 个百分点，95% 配对区间为 [−1.7, +20.0]。G2 减 G4 的干净成功率差为 +8.3 个百分点，同方法配对区间为 [−5.0, +23.3]。
-
-开发杯子 191、针对性评分、试次 12 的杯身上方抓取可以使用以下旁白：“这次演示中，双指抓住了指定杯身，接近方向符合上方指令，物理日志未记录额外接触。”这个措辞只对应所列试次。历史杯柄 210 的 G4 和 194 的 G2 成功回放均记录了额外接触，应保留各自结局。[开发记录](../../../outputs/proposal_paired_20261127/audited_trials.json) · [两段历史回放来源](../replay_sources.json)
-
-旧 G4 的 38/60 与第二轮 44/60 有 16 次结果翻转。初位、种子层级、GUI 及顺序差异见备份页。第二轮 G4 的 29 次不干净成功中，27 次在抓取执行阶段碰遮挡物。按冻结的掉桌下代理判据重新核对全部 29 次，布局 244 和 362 均达到阈值。接触注意分布和遮挡物碰撞之间的因果关系仍需验证。可在同一布局和种子对比实际进入抓取前的走廊或遮挡物表面覆盖、剩余未知区及后续碰撞。[历史复核](previous_audit.json) · [程序](previous_audit.py)
-
-## 再生成
-
-工作站的原始记录位于项目下 `outputs/random_nbv_20261128/{dev,1,2}`。每个阶段的计划、源文件快照及哈希、主机负载、逐次观测、相机路径、完整物理时间线和独立审计结果均在对应目录。3b 原进程的前缀审计保存在 2/prefix_strict_results.json，恢复段在 2_resume。已存在正式记录时只复算报告。在仓库根目录用 Bash 加载 `tools/env.sh`，依次运行本目录的 `audit.py dev`、`audit.py 1`、`audit.py 2` 与 `report.py 2`。新工作区要先有冻结布局、上轮参考输出和项目环境，使用 `benchmarks/occlusion/random_comparison.py` 生成三阶段计划，再运行开发例、物理核验和 `run.sh`。
+[First seed](1_trials.json) · [Second seed](2_trials.json) · [Earlier contact audit](previous_audit.json)

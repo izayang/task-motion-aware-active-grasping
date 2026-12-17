@@ -1,0 +1,29 @@
+{
+  "gg_contact_nomap": {
+    "trials": 16,
+    "pickups": 9,
+    "task_successes": 8,
+    "mean_task_seconds": 21.477885333966697,
+    "mean_frames": 19.8125,
+    "mean_decisions": 1.75,
+    "failures": {
+      "Pickup with contact on a disallowed part": 1,
+      "Execution phase approach_execution_failed": 6,
+      "Execution phase grasp_pose_not_reached": 1
+    }
+  },
+  "gg_contact_support_nomap": {
+    "trials": 16,
+    "pickups": 11,
+    "task_successes": 10,
+    "mean_task_seconds": 21.392693128989777,
+    "mean_frames": 18.8125,
+    "mean_decisions": 1.3125,
+    "failures": {
+      "Execution phase approach_execution_failed": 1,
+      "Execution phase grasp_pose_not_reached": 3,
+      "Pickup with unresolved contact labels": 1,
+      "Execution phase retreat_execution_failed": 1
+    }
+  }
+}

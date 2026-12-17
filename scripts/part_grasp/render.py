@@ -19,11 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'runtime/occlusion_v2'))
 from replay import Replay
 
-FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 TITLE = ImageFont.truetype(FONT, 23)
 NORMAL = ImageFont.truetype(FONT, 17)
 SMALL = ImageFont.truetype(FONT, 14)
-METHODS = {'part_nbv': '部位加权 NBV', 'part_geometry': '普通几何 NBV（同样限定抓取部位）'}
+METHODS = {'part_nbv': 'Part weighted NBV', 'part_geometry': 'Geometry NBV with part constraints'}
 
 
 def sha(path):
@@ -57,27 +57,27 @@ def render(row, dest, base):
             current_obs = int(np.searchsorted(observed['epochs'], epoch, side='right') - 1)
             canvas = Image.new('RGB', (960, 720), (19, 27, 39))
             draw = ImageDraw.Draw(canvas)
-            draw.text((12, 3), f"{row['object_name']}：{row['part_task_name']}｜方向不限", font=TITLE, fill='white')
-            draw.text((12, 36), METHODS[row['method']] + '｜仅使用可见标签，保留历史观察', font=NORMAL, fill='white')
-            draw.text((12, 60), f"最终抓起 {'成功' if row['physical_success'] else '失败'}；实际部位核验 {'通过' if row.get('primary_part_success', row['task_success']) else '未通过'}"
-                      f"｜{row['vgn_calls']} 帧｜搜索＋执行 {row['total_task_s']:.1f}s", font=NORMAL, fill=(200, 222, 240))
+            draw.text((12, 3), f"{row['object_name']} · {row['part_task_name']} | Any direction", font=TITLE, fill='white')
+            draw.text((12, 36), METHODS[row['method']] + ' | Visible labels and past observations', font=NORMAL, fill='white')
+            draw.text((12, 60), f"Final pickup {'Success' if row['physical_success'] else 'Failure'}, Contact audit {'Pass' if row.get('primary_part_success', row['task_success']) else 'Fail'}"
+                      f" | {row['vgn_calls']} frames | Search + execution {row['total_task_s']:.1f}s", font=NORMAL, fill=(200, 222, 240))
             canvas.paste(Image.fromarray(world.external(640, 390, [.34, 0, .40], 1.20)), (0, 92))
             canvas.paste(Image.fromarray(world.external(320, 390, [.50, 0, .26], .45)), (640, 92))
             canvas.paste(Image.fromarray(world.camera.get_image()[0]), (0, 480))
             if current_obs >= 0:
                 canvas.paste(label_panel(observed['depths'][current_obs], observed['labels'][current_obs], row['allowed_parts']), (320, 480))
             draw = ImageDraw.Draw(canvas)
-            for x, label in [(8, '手腕相机状态回放'), (328, '算法最近一次真实输入')]:
+            for x, label in [(8, 'Wrist camera replay'), (328, 'Latest sensor input')]:
                 draw.rectangle((x - 4, 482, x + 178, 506), fill=(19, 27, 39))
                 draw.text((x, 484), label, font=SMALL, fill='white')
-            draw.text((652, 494), '绿色：当前可见允许接触区域', font=SMALL, fill=(40, 215, 124))
-            draw.text((652, 520), '橙色：当前可见其他部位', font=SMALL, fill=(225, 151, 61))
-            draw.text((652, 546), '灰色：深度；不补画隐藏标签', font=SMALL, fill='white')
-            draw.text((652, 581), f"最近融合帧：{max(current_obs + 1, 0)} / {row['vgn_calls']}", font=SMALL, fill='white')
-            draw.text((652, 608), f"仿真时间 {frame['step']/60:.1f}s；抬高 {frame['target_lift_m']*100:.1f}cm", font=SMALL, fill='white')
+            draw.text((652, 494), 'Green · Allowed', font=SMALL, fill=(40, 215, 124))
+            draw.text((652, 520), 'Orange · Other parts', font=SMALL, fill=(225, 151, 61))
+            draw.text((652, 546), 'Gray · Measured depth', font=SMALL, fill='white')
+            draw.text((652, 581), f"Latest fused frame {max(current_obs + 1, 0)} / {row['vgn_calls']}", font=SMALL, fill='white')
+            draw.text((652, 608), f"Simulation time {frame['step']/60:.1f}s, Lift {frame['target_lift_m']*100:.1f}cm", font=SMALL, fill='white')
             draw.text((652, 635), str(detail.get('phase', 'initialization')), font=SMALL, fill='white')
-            draw.text((652, 677), '真实执行状态回放，1×仿真时间', font=SMALL, fill=(200, 222, 240))
-            draw.text((652, 699), '物理碰撞开启；回放实际执行记录', font=SMALL, fill=(200, 222, 240))
+            draw.text((652, 677), 'Recorded states at 1× simulation speed', font=SMALL, fill=(200, 222, 240))
+            draw.text((652, 699), 'Physics enabled · Recorded states', font=SMALL, fill=(200, 222, 240))
             writer.append_data(np.asarray(canvas))
             if index in (0, len(frames) // 2, len(frames) - 1):
                 thumbnails.append(canvas.copy())

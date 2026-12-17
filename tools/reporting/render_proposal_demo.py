@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'runtime/occlusion_v2'))
 from replay import Replay
 
-FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 TITLE = ImageFont.truetype(FONT,21)
 SMALL = ImageFont.truetype(FONT,15)
 FPS = 8
@@ -52,9 +52,9 @@ def render_cell(run, row, verdict, rec, dest, title=None):
     close,close_xy=camera(frames[0]['objects'][0][0],.37,240,216)
     world=Replay(row['config'])
     if title is None:
-        title='原版 ActiveGrasp' if row['method']=='original' else '针对性评分  ·  运动权重 0.25'
-    part='杯柄' if row['part_task']=='handle' else '杯身'
-    direction={'unconstrained':'','top':'  /  从上方','side':'  /  从侧面'}[row['task']]
+        title='Upstream ActiveGrasp' if row['method']=='original' else 'Focused · motion weight 0.25'
+    part='Mug handle' if row['part_task']=='handle' else 'Mug body'
+    direction={'unconstrained':'','top':'  /  Top approach','side':'  /  Side approach'}[row['task']]
     decisions=[]
     if row['method']!='original':
         motion_starts=[e['epoch_s'] for e in row['phase_events'] if e['phase']=='observation_motion']
@@ -92,14 +92,14 @@ def render_cell(run, row, verdict, rec, dest, title=None):
             draw=ImageDraw.Draw(cell)
             draw.text((8,2),title+'  /  '+part+direction,font=TITLE,fill='#182124')
             cell.paste(wide,(0,36));cell.paste(detail,(320,36))
-            draw.text((8,255),f"任务时间 {epoch-start:.1f} s     实际相机轨迹（青）   双指接触（黄）",font=SMALL,fill='#223438')
+            draw.text((8,255),f"Task time {epoch-start:.1f} s     Camera path (teal) · Finger contacts (yellow)",font=SMALL,fill='#223438')
             if t>=end-start:
-                label=('部位和方向均通过' if direction else '抓对部位') if verdict['task_success'] else '未完成指定抓取'
+                label=('Part and direction passed' if direction else 'Correct part') if verdict['task_success'] else 'Task incomplete'
             else:
-                label={'initialization':'开始','observation':'观察','observation_motion':'观察移动',
-                       'view_planning':'选择视角','grasp_validation':'验证抓法','grasp_execution':'抓取执行',
-                       'finished':'结束'}.get(f['phase'],f['phase'])
-            draw.text((8,276),label+('    选中视角（橙框）' if decisions else '')+'    ·    实测回放 2×',font=SMALL,fill='#223438')
+                label={'initialization':'Start','observation':'Observe','observation_motion':'Move camera',
+                       'view_planning':'Choose view','grasp_validation':'Check grasp','grasp_execution':'Grasp execution',
+                       'finished':'End'}.get(f['phase'],f['phase'])
+            draw.text((8,276),label+('    Selected view (orange)' if decisions else '')+'    ·    Recorded replay 2×',font=SMALL,fill='#223438')
             writer.append_data(np.asarray(cell))
     return (end-start+1)/SPEED
 

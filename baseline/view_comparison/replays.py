@@ -24,7 +24,7 @@ def main():
             work = Path(work)
             p.connect(p.DIRECT)
             try:
-                for arm,label in [('G4','G4 · 接触评分'),('G2','G2 · 几何评分')]:
+                for arm,label in [('G4','G4 · Contact score'),('G2','G2 · Geometry')]:
                     r = next(x for x in records if x['case_id']==case and x['ablation_arm']==arm)
                     index = r['global_trial']
                     lengths.append(render_cell(run,r,audits[index],files[index],work/(arm+'.mp4'),title=label))

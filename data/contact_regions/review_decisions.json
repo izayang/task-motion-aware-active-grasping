@@ -56,8 +56,8 @@
       "bowl_boundary_changed": false,
       "merged_face_count": 185,
       "part_ids": {
-        "1": "勺柄",
-        "3": "勺头"
+        "1": "Spoon handle",
+        "3": "Spoon bowl"
       },
       "retired_part_id": 2,
       "retired_task": "handle_stem"
@@ -68,8 +68,8 @@
       "user_request": "Only handle and body tasks; no separate outer-wall or inner-plus-outer-wall task.",
       "handle_boundary_changed": false,
       "part_ids": {
-        "1": "杯柄",
-        "2": "杯身"
+        "1": "Mug handle",
+        "2": "Mug body"
       },
       "merged_into_body": [
         2,

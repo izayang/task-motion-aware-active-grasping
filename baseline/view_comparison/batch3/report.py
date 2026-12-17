@@ -11,7 +11,7 @@ import numpy as np
 from audit import HERE, ROOT, read, save
 
 ARMS=('random_nbv','focused')
-TITLES={'random_nbv':'随机可达＋早停','focused':'G4 接触评分'}
+TITLES={'random_nbv':'Random NBV','focused':'G4'}
 METRICS=('task_success','clean_task_success','observation_m','task_s','requests','view_frames',
          'peak_N','max_screen_mm','fell_below_table')
 
@@ -71,9 +71,9 @@ def match_outcomes(pairs):
 
 def chart(summary, dest):
     arms=summary['arms']
-    metrics=[('task_success','指定任务成功率','%',100),('clean_task_success','干净任务成功率','%',100),
-             ('observation_m','平均观察路程','cm',100),('task_s','平均总耗时','s',1)]
-    plt.rcParams.update({'font.family':['Noto Sans CJK SC','Noto Sans CJK JP'],'axes.unicode_minus':False})
+    metrics=[('task_success','Task success rate','%',100),('clean_task_success','Clean success rate','%',100),
+             ('observation_m','Mean camera travel','cm',100),('task_s','Mean total time','s',1)]
+    plt.rcParams.update({'font.family':['DejaVu Sans'],'axes.unicode_minus':False})
     fig, axes=plt.subplots(2,2,figsize=(11,6.6))
     fig.subplots_adjust(left=.12,right=.95,top=.80,bottom=.18,wspace=.30,hspace=.92)
     for ax,(k,name,unit,factor) in zip(axes.flat,metrics):
@@ -82,7 +82,7 @@ def chart(summary, dest):
         values=[arms[a][k]/arms[a]['n']*100 if binary else arms[a][k]['mean']*factor for a in ARMS]
         ax.barh([1,0],values,color=['#688299','#087866'],height=.54)
         ax.set_yticks([1,0],[TITLES[a] for a in ARMS],fontsize=10)
-        ax.set_title(name+'（'+unit+'）',loc='left',fontsize=13,weight='bold')
+        ax.set_title(name+' ('+unit+')',loc='left',fontsize=13,weight='bold')
         ax.set_xlim(0,125 if binary else max(values)*1.35)
         if binary:
             ax.set_xticks([0,25,50,75,100])
@@ -91,11 +91,11 @@ def chart(summary, dest):
         for i,(arm,val) in enumerate(zip(ARMS,values)):
             label=f"{val:.1f}  ({arms[arm][k]}/{arms[arm]['n']})" if binary else f'{val:.1f}'
             ax.text(val+max(values)*.025,1-i,label,va='center',fontsize=10)
-        ax.text(0,-.34,f"G4 减随机  {factor*delta['delta']:+.1f}  [{lo:+.1f}, {hi:+.1f}] "+('个百分点' if binary else unit),
+        ax.text(0,-.34,f"G4 minus random  {factor*delta['delta']:+.1f}  [{lo:+.1f}, {hi:+.1f}] "+('pp' if binary else unit),
                 transform=ax.transAxes,color='#414b51',fontsize=9)
-    fig.text(.05,.93,'同一观测预算下的随机选点与 G4',fontsize=21,weight='bold')
-    fig.text(.05,.86,f"每组 {arms['focused']['n']} 次，布局与后端种子逐一配对",fontsize=12)
-    fig.text(.05,.03,'路程和耗时含全部尝试。方括号为按布局重采样的 95% 区间。随机组逐条规划，G4 规划全部候选后排序。',fontsize=10)
+    fig.text(.05,.93,'Random views and G4 under the same budget',fontsize=21,weight='bold')
+    fig.text(.05,.86,f"Per method {arms['focused']['n']} trials paired by layout and generator seed",fontsize=12)
+    fig.text(.05,.03,'All attempts included. Brackets give 95% intervals from resampling layouts.',fontsize=10)
     fig.savefig(dest,dpi=200);plt.close(fig)
 
 

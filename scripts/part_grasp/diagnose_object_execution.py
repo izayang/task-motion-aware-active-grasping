@@ -121,44 +121,44 @@ def main():
                 failed_results=dict(Counter(r['result'] for r in part if not r['physical_success'])),
                 no_table_estimate=sum('height_m' not in r['support_estimate'] for r in part))
                 for oid in dict.fromkeys(r['object_id'] for r in rs)})
-    output=ROOT/'results/object_execution_diagnosis_20261118';output.mkdir(parents=True,exist_ok=True)
+    output=ROOT/'results/development/object_execution_diagnosis_20261118';output.mkdir(parents=True,exist_ok=True)
     result=dict(scope='Offline diagnosis of the existing 104 executions; no new trial or runtime fix.',
         source_records=str(source.relative_to(ROOT)),source_sha256=sha(source),methods=methods,records=details)
     (output/'diagnosis.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     current_rows=[r for r in details if r['method']==current]
-    lines=['# 其他物体为何抓取成功率偏低', '',
-        '分析当前针对性视角评分版本，保留五类物体；同批旧评分作参照。本报告统计真实稳定抓起，与毫米级部位核验无关。使用已有记录，未重新运行仿真。', '',
-        '| 物体 | 当前抓起 | 旧评分抓起 | 当前失败发生在哪 |', '|---|---:|---:|---|']
+    lines=['# Why pickups fail on other objects', '',
+        'This audit compares focused and earlier scoring on five objects using the same recorded batch. The endpoint is stable pickup, independent of millimeter-scale part verification. No new simulation was run.', '',
+        '| Object | Focused pickups | Earlier pickups | Focused failures by stage |', '|---|---:|---:|---|']
     old='gg_contact_support_best_fast_nomap'
-    names={'025_mug':'杯子','043_phillips_screwdriver':'螺丝刀','033_spatula':'锅铲','polyhaven_wooden_spoon':'木勺','006_mustard_bottle':'瓶子'}
+    names={'025_mug':'Mug','043_phillips_screwdriver':'Screwdriver','033_spatula':'Spatula','polyhaven_wooden_spoon':'Wooden spoon','006_mustard_bottle':'Bottle'}
     for oid,s in methods[current]['objects'].items():
         other=methods[old]['objects'][oid]
         lines.append(f"| {names[oid]} | {s['pickups']}/{s['n']} | {other['pickups']}/{other['n']} | {s['failed_results']} |")
-    lines += ['', '## 直接原因与代码对应', '',
-        '1. 这 52 次当前方法运行全部已有 ready 抓取候选，接近和撤离的规划路径比例均为 1。21 次实际抓起失败中，16 次停止在接近、到位检查或撤离，5 次执行到闭合／抬升但没有稳定夹住。排除杯子后，其他物体是 40 次中 21 次抓起、19 次失败（14 次动作未完成，5 次未夹稳）。', '',
-        '2. 锅铲最突出：yaw 0° 的 6 次当前方法运行都没有有效桌面估计。estimate_support 用目标包围盒下缘限定桌面高度；该姿态的包围盒下缘过低，导致真正可见的桌面被滤掉。日志报告 0 个样本，SupportGraspCost 随后返回 0。GraspGenPolicy.integrate 又只在 support_info 为 None 时尝试估计，失败的字典也会阻止后续重试。', '',
-        '3. 即使估计到桌面，软代价只影响排序，不保证选出无明显穿桌的姿态；选择规则是与当前最佳候选接近，而不是保证绝对可执行。末端已有较深穿桌代价的候选仍可能被选中。当前抓取地图为空的诊断设置又没有把桌面、挡板加入执行路径的环境检查；所以路径计算完整，不等于物理机器人能走过去。', '',
-        '4. 螺丝刀金属杆失败的两次到位误差为约 9.3、11.6 mm，接近中机械臂 link 4/5 与挡板持续接触。木勺部分失败既有手掌／手指碰桌，也有机械臂碰挡板。到位门槛目前是 5 mm／5°，但不能仅靠状态码断言放宽就能夹起；记录里还存在实际阻挡。', '',
-        '5. 瓶盖 4/4 抓起，瓶身只有 1/4。瓶身三次失败均到达了要求末端位姿，但没有形成持续双指夹持。第 54 次在手指开始收拢前，手掌已碰到瓶子，瓶子移动约 15 cm、转倒约 94°；第 57 次执行期没有双指同时夹持，第 117 次仅出现 2 个物理帧的双指接触。最终均接近空夹。它们需要检查接近与闭合几何，而不是再降低部位核验标准。', '',
-        '这些是日志直接证据与源码对应；尚未做“只修一个模块”的闭环对照，因此不把相关接触次数直接当作各模块的因果贡献。', '',
-        '## 同一首帧的桌面估计复核', '']
+    lines += ['', '## Linking observations to code', '',
+        '1. All 52 focused trials reached ready with complete approach and retreat paths. Of 21 pickup failures, 16 stopped at approach, arrival or retreat. Five reached closure or lift without a stable hold. Excluding the mug, 21 of 40 succeeded and 19 failed (14 incomplete motions and five unstable grasps).', '',
+        '2. Spatula failure yaw 0° had no valid table estimate in six runs. estimate_support used a bounding box lower edge below the visible tabletop and filtered out all samples. SupportGraspCost returned zero. GraspGenPolicy.integrate checks for None, so a failure dictionary prevented retries.', '',
+        '3. Even with an estimate, the table penalty only ranks grasps. A near-best pose can still penetrate the table. The diagnostic used an empty grasp map, so a complete planned path could intersect the table or a screen.', '',
+        '4. The two failed shaft grasps had position errors of 9.3 and 11.6 mm. Arm links link 4/5 maintained contact with a screen. Spoon failures included hand contact with the table and arm contact with screens. The arrival tolerance is 5 mm / 5°, Relaxing it may leave physical obstructions unresolved.', '',
+        '5. Bottle cap 4/4 pickups, versus only 1/4.All three body failures reached the required pose without sustained bilateral contact. In trial 54 the palm pushed the bottle about 15 cm before closure and tipped it by about 94°, Trial 57 never reached simultaneous contact. Trial 117 sustained it for two physics frames. Both closed nearly empty. Inspect approach and closure geometry before revising the part rule.', '',
+        'These observations link code to logs. Isolating individual causes requires controlled changes and new closed-loop trials.', '',
+        '## Table recheck on the same first frame', '']
     for r in details:
         if 'offline_table_filter_diagnostic' not in r:continue
         t=r['offline_table_filter_diagnostic'];g=t['selected_grasp_geometry_using_recovered_height']
-        lines.append(f"- 第 {r['trial']} 次：原高度窗口 {t['original_z_window_m']} m，保留 {t['original_gated_samples']} 点；取消包围盒高度窗的离线诊断可从同一深度图找到 {t['dominant_height_samples']} 个主平面附近点，高度 {t['dominant_height_without_bbox_z_gate_m']:.4f} m。该已选抓法的手掌最低点 {g['palm_min_z_m']:.4f} m、手指最低点 {g['finger_min_z_m']:.4f} m。")
-    lines += ['', '## 当前方法逐次真实失败', '',
-        '| 编号 | 物体／部位 | 执行返回 | 已选候选分数 | 位置误差 mm | 旋转误差 ° | 接触证据 |', '|---:|---|---|---:|---:|---:|---|']
+        lines.append(f"- Trial  {r['trial']} trial, original height window {t['original_z_window_m']} m, kept {t['original_gated_samples']} points. Removing the bounding-box filter offline recovered {t['dominant_height_samples']} points near the dominant plane at height {t['dominant_height_without_bbox_z_gate_m']:.4f} m.Minimum selected palm height {g['palm_min_z_m']:.4f} m, Minimum finger height {g['finger_min_z_m']:.4f} m.")
+    lines += ['', '## Focused failures by trial', '',
+        '| ID | Object / part | Executor outcome | Selected score | Position error mm | Rotation error ° | Contact evidence |', '|---:|---|---|---:|---:|---:|---|']
     for r in current_rows:
         if r['physical_success']:continue
-        contact='；'.join(f"{x['kind']} / link {x['link']} / {x['contact_steps']} 帧" for x in r['execution_environment_contacts'])
+        contact=', '.join(f"{x['kind']} / link {x['link']} / {x['contact_steps']} frames" for x in r['execution_environment_contacts'])
         fmt=lambda v:'—' if v is None else f'{v:.1f}'
-        lines.append(f"| {r['trial']} | {r['name']}／{r['task_name']} | {r['result']} | {r['selected_quality']:.3f} | {fmt(r['position_error_mm'])} | {fmt(r['rotation_error_deg'])} | {contact} |")
-    lines += ['', '## 下一轮应控制的变量', '',
-        '- 先保持网络、NBV、抓取候选和停止规则相同，只修桌面估计的高度筛选与失败重试；用现有锅铲场景验证桌面代价确实启用。',
-        '- 再把指尖轻触桌面与手掌／机械臂明显穿桌分开处理；评价真实执行结果，不能只看规划返回 ready。',
-        '- 瓶身单独检查从预抓取到闭合期间目标是否被推离，以及双指是否包住目标；共享同一后端后再比较视角评分。',
-        '- 对明确受挡板阻挡的配对场景做受控“有／无挡板”诊断；这只能定位障碍因素，不能把移除障碍后的成功当成遮挡任务改进。', '',
-        '复核脚本：`scripts/part_grasp/diagnose_object_execution.py`。详细逐次字段及原始文件哈希见 diagnosis.json。', '']
+        lines.append(f"| {r['trial']} | {r['name']}/{r['task_name']} | {r['result']} | {r['selected_quality']:.3f} | {fmt(r['position_error_mm'])} | {fmt(r['rotation_error_deg'])} | {contact} |")
+    lines += ['', '## Controls for the next experiment', '',
+        '- Keep the network, NBV, proposals and stopping fixed. Change only the table height filter and retry logic. Verify nonzero table costs on the spatula scenes.',
+        '- Distinguish a fingertip brushing the table from deep palm or arm penetration. Check execution even when planning returns ready.',
+        '- Check whether pregrasp motion displaces the bottle and whether the fingers enclose its body. Compare scores with a common backend.',
+        '- For blocked pairs, remove a screen in a controlled diagnostic. A success without the screen is evidence about the obstruction only.', '',
+        'Audit script`scripts/part_grasp/diagnose_object_execution.py`.See diagnosis.json for per-trial fields and source hashes.', '']
     (output/'README.md').write_text('\n'.join(lines))
     print(json.dumps(methods,ensure_ascii=False,indent=2))
 

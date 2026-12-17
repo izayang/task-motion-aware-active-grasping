@@ -1,19 +1,9 @@
-# Batch 3 同预算随机选点对照 · 2026-11-28
+# Equal-budget random view protocol
 
-正式问题是 G4 整套视角选择规则相对均匀随机可达视角的任务、接触和运动代价差。两组均使用 Batch 2 的 G4 抓取后端、传感器、可见部位、目标框、早停与恢复逻辑。G4 的信息与运动权重为原配置。随机组只以硬可行性选择目的地，保留后端任务验证。全组上限为 8 次换位决策、80 个新观测帧、180 s 搜索时间；沿用 0.8 质量阈值、12 帧窗口、末段附加检查关闭。曝光、路径计算与墙钟时间都真实记录。
+The [view comparison](README.md) allowed up to three fixed waypoints and eight active decisions. This follow-up gives a random policy and G4 the same candidate pool, camera clearance checks, trajectory planning, in-motion exposures, early stopping and task backend.
 
-## 预登记与运行
+G4 ranks feasible views for contact evidence and motion cost. Random-NBV shuffles the distinct candidate views using a seeded permutation, plans in that order and executes the first feasible trajectory. Both policies share ceilings of eight decisions, 80 frames and 180 s of search. Planning effort remains part of measured time.
 
-同一台工作站 headless，ROS 仿真进程种子固定为 270295。开发杯柄 203、螺丝刀柄 11、勺头 352 各一次随机组，验收传感器新帧、实际下发、随机顺序、IK、规划和安全检查记录。其结局不进入正式分母。随后按两个原后端种子批次分别运行 30 对；同布局的两组相邻，每批恰好 15 个布局随机组先行，第二批对同布局反转。逐批核验再开始下一批。记录主机负载与 GPU 进程，顺序运行一套实验。原 Batch 2 的 44/60 仅作复现锚点。配对比较使用本批 G4。发生基础设施中断时保留原记录、使用原种子补缺，算法失败照计。
+For every layout and seed, run the two policies consecutively. Balance which runs first, serialize runs and record host load. Count all audited attempts. Resample whole layouts with both seeds together. Report task success, extra contact, distance and total time, with shared successes as a separate subset.
 
-## 选点与预检
-
-宽机位库有 32 个离散姿态，先走共享的端点 IK 筛选。沿用 G4 当前位姿过滤，平移大于 0.025 m 或旋转大于 0.12 rad 即保留。两组均可在后续决策回访旧机位。浮点姿态及其顺序随状态记录。每个决策按固定前缀 20261128、布局号、后端种子、决策序号初始化 NumPy PCG64，在过滤后的库内无放回洗牌，不消耗后端随机流。
-
-G4 在同一状态规划所有候选，按原规则择优后最多检查 4 条轨迹的相机净空。随机组按排列逐条调用同一 IK、MoveIt 路径与相机净空函数，首条通过即下发。两组的路径试探上限均为本步过滤后的候选数，净空检查均最多 4 条。达到共同期限或用尽候选照原规则退出。任务耗时反映两种实际选点实现，包含随机组惰性规划节省的计算。记录初筛 IK 数、路径阶段再次查询 IK 数、实际 MoveIt 调用数、净空检查数、决策数、发出的运动请求数和曝光帧数。
-
-## 统计与展示
-
-预设终点为严格任务成功与全程无额外接触的任务成功，分母为各方法全部 60 次。报告原始分子、逐对及布局级胜平负。耗时与观察路程取所有尝试的均值、中位数、P90，两组均成功的配对子集另列为条件性描述。连续指标报告每次额外接触峰值仿真法向力、遮挡物最大平移、每类接触和运动请求数。全程取单个遮挡物中心曾低于已知桌面 10 cm 作为落桌下代理事件，单列次数和原始轨迹。估计不代表物体损伤。主要均值差为 G4 减随机组，按布局重采样 40,000 次（种子 20261128），同时保留同一布局两种子与两组。区间为逐指标的 95% 百分位区间。差值区间跨零时报告估计与不确定度，不宣称等效性或非劣性。预留随机组领先的判读。
-
-同条件历史锚点用双成、双败与两个方向翻转数描述；一次新批次不做 GUI 或系统种子的因果归因。课堂对照页同时呈现第二轮与第三轮各自分母和外部 GCN 子集。示例旁白的“本次演示未记录额外接触”仅用于经物理日志证实的干净案例。
+An interrupted run retains completed, audited records. Restart unfinished trials from their initial conditions and compare hashes, seeds and IDs before pooling segments. The [registered order](batch3/registration.json), [recovery log](batch3/recovery.json) and [results](batch3/README.md) document the implementation.

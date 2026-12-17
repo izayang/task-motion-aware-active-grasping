@@ -1,0 +1,323 @@
+[
+  {
+    "object_id": "025_mug",
+    "name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 3,
+        "new_part_successes": 3,
+        "changed_trials": [],
+        "mean_all_s": 19.347427831380628
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 18.365474476944655
+      }
+    }
+  },
+  {
+    "object_id": "025_mug",
+    "name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 1,
+        "new_part_successes": 4,
+        "changed_trials": [
+          10,
+          64,
+          70
+        ],
+        "mean_all_s": 18.5769580808701
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 2,
+        "new_part_successes": 4,
+        "changed_trials": [
+          3,
+          63
+        ],
+        "mean_all_s": 18.36698964005336
+      }
+    }
+  },
+  {
+    "object_id": "025_mug",
+    "name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 3,
+        "new_part_successes": 3,
+        "changed_trials": [],
+        "mean_all_s": 20.555763657204807
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 4,
+        "new_part_successes": 4,
+        "changed_trials": [],
+        "mean_all_s": 19.512086309026927
+      }
+    }
+  },
+  {
+    "object_id": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 3,
+        "new_part_successes": 3,
+        "changed_trials": [],
+        "mean_all_s": 18.382475320715457
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 3,
+        "new_part_successes": 3,
+        "changed_trials": [],
+        "mean_all_s": 18.09709509415552
+      }
+    }
+  },
+  {
+    "object_id": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "old_part_successes": 1,
+        "new_part_successes": 1,
+        "changed_trials": [],
+        "mean_all_s": 19.658959564752877
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 18.24348738323897
+      }
+    }
+  },
+  {
+    "object_id": "033_spatula",
+    "name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 15.359398944419809
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "old_part_successes": 1,
+        "new_part_successes": 1,
+        "changed_trials": [],
+        "mean_all_s": 15.642526937532239
+      }
+    }
+  },
+  {
+    "object_id": "033_spatula",
+    "name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 0,
+        "old_part_successes": 0,
+        "new_part_successes": 0,
+        "changed_trials": [],
+        "mean_all_s": 15.462414841516875
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 0,
+        "old_part_successes": 0,
+        "new_part_successes": 0,
+        "changed_trials": [],
+        "mean_all_s": 15.670607206178829
+      }
+    }
+  },
+  {
+    "object_id": "033_spatula",
+    "name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 16.266762367333286
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 16.083787432755344
+      }
+    }
+  },
+  {
+    "object_id": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 3,
+        "new_part_successes": 3,
+        "changed_trials": [],
+        "mean_all_s": 16.989557507797144
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 15.962198000052013
+      }
+    }
+  },
+  {
+    "object_id": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 18.78944604517892
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 1,
+        "new_part_successes": 2,
+        "changed_trials": [
+          103
+        ],
+        "mean_all_s": 19.7941571517149
+      }
+    }
+  },
+  {
+    "object_id": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 17.370305537828244
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 4,
+        "new_part_successes": 4,
+        "changed_trials": [],
+        "mean_all_s": 18.205934531404637
+      }
+    }
+  },
+  {
+    "object_id": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "old_part_successes": 2,
+        "new_part_successes": 2,
+        "changed_trials": [],
+        "mean_all_s": 17.060011018416844
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "old_part_successes": 1,
+        "new_part_successes": 1,
+        "changed_trials": [],
+        "mean_all_s": 19.18160534184426
+      }
+    }
+  },
+  {
+    "object_id": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 4,
+        "new_part_successes": 4,
+        "changed_trials": [],
+        "mean_all_s": 16.325199204147793
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "old_part_successes": 4,
+        "new_part_successes": 4,
+        "changed_trials": [],
+        "mean_all_s": 15.451187220402062
+      }
+    }
+  }
+]

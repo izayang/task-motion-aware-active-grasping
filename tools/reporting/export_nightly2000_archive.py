@@ -94,7 +94,7 @@ def main():
             copy(src, new_dest / 'results' / (src.name + ('.gz' if compress else '')), compress)
     # Only the HTML download link changes; numerical results remain byte-identical.
     html = new_dest / 'results/index.html'
-    html.write_text(html.read_text().replace('href="view_decisions.json"', 'href="view_decisions.json.download.json"').replace('>view_decisions.json<', '>view_decisions.json（压缩分卷下载）<'))
+    html.write_text(html.read_text().replace('href="view_decisions.json"', 'href="view_decisions.json.download.json"').replace('>view_decisions.json<', '>view_decisions.json (split archive)<'))
     for item in publications:
         if item['published'].endswith('/results/index.html'):
             item.update(encoding='html_link_relocation', published_sha256=sha(html), published_bytes=html.stat().st_size,

@@ -7,8 +7,8 @@ from pathlib import Path
 import statistics
 import numpy as np
 
-NAMES={'restored':'恢复版＋已知桌面','hand_sweep':'再加夹爪接近软评分',
-       'full_motion':'再加整臂路径软评分'}
+NAMES={'restored':'Recovery + known table','hand_sweep':'Add gripper approach cost',
+       'full_motion':'Add full-arm path cost'}
 
 
 def main():
@@ -63,36 +63,36 @@ def main():
         maximum_final_angular_rad_s=max(x['final_max_angular_rad_s'] for x in initialization)),
         protocol_sha256=hashlib.sha256((b/'protocol.json').read_bytes()).hexdigest())
     (b/'analysis/controlled_summary.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
-    lines=['# 接近与闭合失败排查：静止场景配对测试','',
-        '三组都以 GitHub speedup 开发版为基础，加入同一已知桌面及静止初始化。这里的“恢复版”不是论文原版 ActiveGrasp。',
-        '', '## 控制变量','',
-        '5 类物体、11 个指定部位任务、每任务两种有遮挡物的摆放，共 22 个条件；三组轮换顺序运行，共 66 次。每条件一个网络种子，是开发集验证，不代表新物体泛化。',
-        '同一 GraspGen、可见部位标签与累积观测、任务 NBV、观察运动代价 0.25、12 帧候选稳定条件、0.8 质量阈值、最多 4 个动作候选、规划器和执行速度。',
-        '所有物体被动仿真至线速度 <1 mm/s、角速度 <0.01 rad/s 连续 1 秒后，才计算初始目标框并启动观测和计时。机械臂保持重置关节目标，防止继承上次电机命令。没有冻结目标或调整摩擦系数。',
-        '已知桌面属于共享输入；目标框及当前可见部位标签作为提供的任务输入。障碍评分只使用已有深度融合点云与已知机器人模型，不访问隐藏场景几何。',
-        '', '## 改动','',
-        '- 夹爪接近评分：已观测点是否落入张开夹爪及最后 6 cm 接近扫过的实体体积；闭合间隙不算实体。按点数给 0–1 软代价，权重 0.2；不膨胀机器人，不惩罚未知区域。',
-        '- 整臂路径评分：对已有稳定候选预规划的到达及接近轨迹，采样机械臂各连杆位置，计量与观测点的干涉，权重 0.3；最多比较 4 个。遇到几乎无干涉候选可提前停止。不会因这一评分直接否决全部动作。',
-        '- 所有组保留物理接触，抓取规划环境地图沿用恢复版空地图设置；观察规划使用观测地图。新增评分不是完整碰撞规划器，也不是连续路径安全证明。',
-        '', '## 结果','',
-        '| 方法 | 稳定抓起 | 指定部位成功 | 全部尝试均时 | 中位数 | P90 | 平均融合帧 |',
+    lines=['# Approach and closure failures in paired stationary scenes','',
+        'All arms extend the speedup development revision with a shared table plane and settled starts. Recovery differs from upstream ActiveGrasp.',
+        '', '## Shared controls','',
+        '5 object classes and 11 part tasks, each with two occluded layouts. Three arms rotated through 22 conditions for 66 attempts with one seed per condition. This is a development test.',
+        'All arms share GraspGen, observed labels and history, task NBV, motion weight 0.25, 12-frame stability, quality 0.8, up to four actions, planner and speed.',
+        'Objects settle passively until linear speed <1 mm/s, angular speed <0.01 rad/s hold for 1 s. Only then do bounding-box estimation, observation and timing begin. The arm tracks the reset pose. Friction and object dynamics are unchanged.',
+        'Each arm receives the known table, target box and visible part labels. Obstacle costs use fused depth and robot geometry only.',
+        '', '## Changes','',
+        '- Approach scoring counts observed points inside the open gripper or swept solids in the last 6 cm. The finger gap stays free. Counts determine the 0–1 soft cost at weight 0.2 without robot inflation or penalties for unknown space.',
+        '- The full-arm score samples links along planned transfer and approach paths. Measured interference has weight 0.3. Up to four stable candidates are compared with an early exit for low interference. The score alone cannot reject every action.',
+        '- All arms retain physical contact. Recovery uses an empty grasp planning map and a measured observation map. Scores give no continuous collision guarantee.',
+        '', '## Outcome','',
+        '| Method | Stable pickup | Requested part success | Mean over all attempts | Median | P90 | Mean fused frames |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for a,s in stats.items():
         lines.append(f"| {NAMES[a]} | {s['pickups']}/{s['n']} | {s['part_successes']}/{s['n']} | {s['mean_s']:.2f}s | {s['median_s']:.2f}s | {s['p90_s']:.2f}s | {s['mean_frames']:.1f} |")
-    lines+=['','全部尝试时间含观察、推理、评分、规划和执行；不含环境重置和模型暖机。融合帧不是独立观察位置数量。稳定抓起沿用抬高超过 2 cm、最终双指接触且末段连续保持 0.5 秒；部位指标沿用本批冻结的 evaluation_protocol.json，未为提高数字更改阈值。',
-        '', '## 逐次结果和物理证据','',
-        '下列位移是从抓取动作开始到闭合命令前的最大位移；用于排查推移，不能仅凭位移或障碍接触自动判失败。闭合和抬升的正常目标运动单独存于 execution_stage_audit.json。',
-        '', '| ID | 条件/部位 | 设置 | 抓起/部位 | 总时间 | 执行结果 | 闭合前目标位移 |',
+    lines+=['','Wall time includes sensing, inference, scoring, planning and execution, excluding reset and warm-up. Frames can share a viewpoint. Pickup requires a lift over 2 cm and final bilateral contact held for 0.5 s. See the frozen evaluation_protocol.json for part criteria.',
+        '', '## Trials and physical evidence','',
+        'Displacement is the maximum from grasp onset until the close command. Neither shift nor contact alone implies failure. See execution_stage_audit.json for motion during closure and lift.',
+        '', '| ID | Condition/Part | Setting | Pickup/Part | Total time | Execution result | Target displacement before closure |',
         '|---:|---|---|---|---:|---|---:|']
     for r in rows:
         n=r['global_trial'];m=motion[n]['grasp_approach_maximum']
         lines.append(f"| {n} | {r['scene_id']} / {r['part_task']} | {NAMES[r['ablation_arm']]} | {r['physical_success']}/{r['primary_part_success']} | {r['total_task_s']:.2f}s | {r['official']['result']} | {m['translation_m']*1000:.1f} mm / {m['rotation_deg']:.1f}° |")
-    lines+=['','## 原始记录','',
-        '- experiment_plan.json、protocol.json、registered_source.zip：运行前注册及代码快照。',
-        '- scene_initialization.jsonl：每次静止检查，场景设置时间单独记录。',
-        '- trial_records.json、backend_trace_*.json、physics_trial_*.jsonl：候选、执行、60 Hz 接触与物体运动。',
-        '- analysis/records.json：部位离线核验；controlled_summary.json：分组及配对统计。',
-        '- analysis/execution_stage_audit.json：按真实动作命令时间分段的接触与位移；target_motion_audit.json：闭合前目标推移审计。','']
+    lines+=['','## Original record','',
+        '- experiment_plan.json, protocol.json, registered_source.zip · Registration and source snapshot.',
+        '- scene_initialization.jsonl · Settling checks with setup time recorded separately.',
+        '- trial_records.json, backend_trace_*.json, physics_trial_*.jsonl · Candidates, execution, 60 Hz contacts and object motion.',
+        '- analysis/records.json · Offline part audit. See controlled_summary.json for grouped and paired results.',
+        '- analysis/execution_stage_audit.json · Contacts and displacement by command time. See target_motion_audit.json for preclosure shifts.','']
     (b/'analysis/controlled_report.md').write_text('\n'.join(lines))
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

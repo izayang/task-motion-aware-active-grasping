@@ -10,7 +10,6 @@ from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
-import trimesh
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
@@ -24,19 +23,19 @@ def default_protocol():
 
 def describe(metric):
     if metric.get('contact_rule') == 'finger_scale_surface_region':
-        return ('稳定抓起；末段 0.5 秒内，每根手指的主要接触力落在指定部位及其手指尺度边界邻域。'
-                '邻域沿模型表面扩展半个手指宽度，不直接跨越薄壁。每指按整段接触力累计判定（目标占比至少一半），'
-                '允许附带接触和单帧变化；接触点到视觉表面的距离只记录，不作成败门槛。')
+        return ('Stable pickup with most contact force on each finger in the requested part or its boundary neighborhood over the last 0.5 s. '
+                'The neighborhood extends half a finger width along the surface without crossing thin walls. Each finger needs at least 50% of its cumulative contact force on target. '
+                'Incidental contact and frame variation are allowed. Mesh distance is recorded without thresholding.')
     tolerance = metric['mapping_tolerance_m'] * 1000
     fraction = metric['minimum_force_fraction'] * 100
-    text = (f'稳定抓起；末段 0.5 秒每帧、每指至少 {fraction:g}% 已记录法向接触力'
-            f'符合指定部位要求；表面映射容差 {tolerance:g} mm。')
+    text = (f'Stable pickup, with each finger in every frame of the final 0.5 s supplying at least {fraction:g}% of recorded normal force '
+            f'on the requested part. Surface tolerance {tolerance:g} mm.')
     if metric.get('contact_rule') == 'allowed_surface_with_distance_slack':
         slack = metric['part_boundary_slack_m'] * 1000
-        text += (f'接触点到目标部位表面的距离不超过 {tolerance:g} mm，且比到最近表面的'
-                 f'距离最多大 {slack:g} mm，即计入目标接触。')
+        text += (f' A contact counts if its distance to the allowed surface is at most {tolerance:g} mm, and exceeds its nearest-surface '
+                 f'distance by at most {slack:g} mm.')
     else:
-        text += '按最近表面的标签判断部位。'
+        text += ' Use the nearest surface label.'
     return text
 
 
@@ -61,6 +60,7 @@ class ContactSuccessEvaluator:
 
     def _mesh(self, oid):
         if oid not in self.meshes:
+            import trimesh
             asset = json.loads((REPO / 'data/contact_regions/simulation' / oid / 'asset.json').read_text())
             path = REPO / asset['source_obj']
             assert hashlib.sha256(path.read_bytes()).hexdigest() == asset['source_sha256']
@@ -71,6 +71,7 @@ class ContactSuccessEvaluator:
         key = (oid, tuple(sorted(allowed)))
         if key not in self.region_masks:
             if self.region_radius is None:
+                import trimesh
                 finger = trimesh.load(REPO / self.metric['finger_mesh'], process=False, force='mesh')
                 self.region_radius = float(finger.extents[self.metric['finger_width_axis']] / 2)
             if oid not in self.surface_graphs:
@@ -110,6 +111,7 @@ class ContactSuccessEvaluator:
             faces = mesh.faces[np.isin(labels, allowed)]
             if not len(faces):
                 raise ValueError(f'No allowed faces for {key}')
+            import trimesh
             self.allowed_meshes[key] = trimesh.Trimesh(mesh.vertices, faces, process=False)
         return self.allowed_meshes[key]
 
@@ -132,6 +134,7 @@ class ContactSuccessEvaluator:
                 mesh = self._allowed_mesh(oid, allowed)
             for i in indices:
                 point = np.asarray(samples[i]['source_point'])
+                import trimesh
                 closest = trimesh.triangles.closest_point(
                     mesh.triangles, np.broadcast_to(point, (len(mesh.faces), 3)))
                 allowed_distances[i] = np.linalg.norm(closest - point, axis=1).min()

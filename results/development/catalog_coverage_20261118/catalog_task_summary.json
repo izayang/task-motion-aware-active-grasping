@@ -1,0 +1,411 @@
+[
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 19.347427831380628,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 18.365474476944655,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "body",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 1,
+        "mean_s": 18.5769580808701,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 2,
+        "mean_s": 18.36698964005336,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "025_mug",
+    "name": "Mug",
+    "task": "body_inner",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 20.555763657204807,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 19.512086309026927,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 18.382475320715457,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 18.09709509415552,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "043_phillips_screwdriver",
+    "name": "Screwdriver",
+    "task": "metal",
+    "allowed_parts": [
+      2,
+      3
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "part_successes": 1,
+        "mean_s": 19.658959564752877,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 18.24348738323897,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "048_hammer",
+    "name": "Hammer",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 20.611070731965203,
+        "completed": 3,
+        "interrupted": 1
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 22.428632670314983,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "048_hammer",
+    "name": "Hammer",
+    "task": "head",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 18.789263861835934,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 25.22808740963228,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 15.359398944419809,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "part_successes": 1,
+        "mean_s": 15.642526937532239,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "paddle",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 0,
+        "part_successes": 0,
+        "mean_s": 15.462414841516875,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 0,
+        "part_successes": 0,
+        "mean_s": 15.670607206178829,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "033_spatula",
+    "name": "Spatula",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 16.266762367333286,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 16.083787432755344,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 3,
+        "mean_s": 16.989557507797144,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 15.962198000052013,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "bowl",
+    "allowed_parts": [
+      3
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 18.78944604517892,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 1,
+        "mean_s": 19.7941571517149,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "polyhaven_wooden_spoon",
+    "name": "Wooden spoon",
+    "task": "handle_stem",
+    "allowed_parts": [
+      1,
+      2
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 2,
+        "part_successes": 2,
+        "mean_s": 17.370305537828244,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 18.205934531404637,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "body",
+    "allowed_parts": [
+      1
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 3,
+        "part_successes": 2,
+        "mean_s": 17.060011018416844,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 1,
+        "part_successes": 1,
+        "mean_s": 19.18160534184426,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  },
+  {
+    "object": "006_mustard_bottle",
+    "name": "Bottle",
+    "task": "cap",
+    "allowed_parts": [
+      2
+    ],
+    "trials_per_method": 4,
+    "methods": {
+      "gg_contact_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 16.325199204147793,
+        "completed": 4,
+        "interrupted": 0
+      },
+      "gg_focus_support_best_fast_nomap": {
+        "n": 4,
+        "pickups": 4,
+        "part_successes": 4,
+        "mean_s": 15.451187220402062,
+        "completed": 4,
+        "interrupted": 0
+      }
+    }
+  }
+]

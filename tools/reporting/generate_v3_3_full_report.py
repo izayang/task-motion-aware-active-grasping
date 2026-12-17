@@ -25,11 +25,11 @@ from report_voi_multi400 import (
 
 V33 = 'voi_g4_v3_3'
 NAMES = dict(
-    geometry='几何 NBV',
-    region='任务区域 NBV',
-    coupled='原耦合评分',
-    focused='原针对性评分 Focused（默认基线）',
-    random_nbv='Random-NBV（公平随机基线）',
+    geometry='Geometry NBV',
+    region='Task region NBV',
+    coupled='Original coupled policy',
+    focused='Focused (default)',
+    random_nbv='Random-NBV (matched random baseline)',
     voi_g4_full='ActiveGrasp v3.2 (VOI-TAMP)',
     voi_g4_v3_3='ActiveGrasp v3.3 (VOI-TAMP v3.3)',
 )

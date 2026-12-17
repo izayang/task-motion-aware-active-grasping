@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "040_large_marker",
-  "name": "粗记号笔",
+  "name": "Large marker",
   "status": "draft_pending_user_review",
   "source_obj": "data/contact_regions/candidates/040_large_marker/040_large_marker/google_16k/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,26 +12,26 @@
   "units": "metres",
   "labels_file": "040_large_marker.npz",
   "parts": {
-    "1": "笔身",
-    "2": "笔帽"
+    "1": "Marker body",
+    "2": "Marker cap"
   },
   "tasks": [
     {
       "id": "body",
-      "name": "仅笔身",
+      "name": "Marker body only",
       "allowed_parts": [
         1
       ],
-      "note": "夹持白色笔身及其印刷区域，不包含黑色笔帽",
+      "note": "Grasp the white barrel, including the printed area. Exclude the black cap.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "cap",
-      "name": "仅笔帽",
+      "name": "Marker cap only",
       "allowed_parts": [
         2
       ],
-      "note": "夹持黑色笔帽；当前模型是盖帽刚体，仅测试拾取，不测试拔帽",
+      "note": "Grasp the black cap. The capped marker is a single rigid body. The task tests pickup without cap removal.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

@@ -14,12 +14,12 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'runtime/occlusion_v2'))
 from replay import Replay
 
-FONT='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 NORMAL=ImageFont.truetype(FONT,17)
 SMALL=ImageFont.truetype(FONT,14)
 TITLE=ImageFont.truetype(FONT,24)
-LABELS={'original':'原版 ActiveGrasp','current_relaxed':'旧开发版（完整动作检查）',
-        'author_aligned':'新开发版（原版抓取流程）'}
+LABELS={'original':'Upstream ActiveGrasp','current_relaxed':'Development · Full checks',
+        'author_aligned':'Development · Original executor'}
 
 
 def sha(path): return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -37,16 +37,16 @@ def render(row,dest):
             world.apply(f)
             canvas=Image.new('RGB',(640,720),(19,27,39));draw=ImageDraw.Draw(canvas)
             draw.text((12,3),LABELS[row['method']],font=TITLE,fill='white')
-            draw.text((12,34),f"{row['object_name']}  |  {row['scene_id'].split('_yaw')[-1]}°  |  第 {row['global_trial']} 次",font=NORMAL,fill='white')
-            draw.text((12,57),f"最终抓起：{'成功' if row['physical_success'] else '失败'}  |  搜索＋执行 {row['total_task_s']:.1f}s  |  {row['vgn_calls']} 帧",font=NORMAL,fill=(200,222,240))
+            draw.text((12,34),f"{row['object_name']}  |  {row['scene_id'].split('_yaw')[-1]}°  |  Trial  {row['global_trial']} trials",font=NORMAL,fill='white')
+            draw.text((12,57),f"Final pickup {'Success' if row['physical_success'] else 'Failure'}  |  Search + execution {row['total_task_s']:.1f}s  |  {row['vgn_calls']} frames",font=NORMAL,fill=(200,222,240))
             canvas.paste(Image.fromarray(world.external(640,350,[.34,0,.42],1.25)),(0,84))
             canvas.paste(Image.fromarray(world.camera.get_image()[0]),(0,434))
             canvas.paste(Image.fromarray(world.external(320,240,[.50,0,.26],.48)),(320,434))
             draw=ImageDraw.Draw(canvas)
-            for x,label in [(8,'手腕相机'),(328,'抓取近景')]:
+            for x,label in [(8,'Wrist view'),(328,'Grasp detail')]:
                 draw.rectangle((x-3,436,x+112,461),fill=(19,27,39));draw.text((x,437),label,font=SMALL,fill='white')
-            draw.text((8,677),f"仿真 {f['step']/60:.1f}s | {phases.get(f['step'],'initialization')} | 抬高 {f['target_lift_m']*100:.1f}cm",font=SMALL,fill='white')
-            draw.text((8,699),'无部位约束；真实执行状态回放，1×仿真时间',font=SMALL,fill=(200,222,240))
+            draw.text((8,677),f"Sim {f['step']/60:.1f}s | {phases.get(f['step'],'initialization')} | Lift {f['target_lift_m']*100:.1f}cm",font=SMALL,fill='white')
+            draw.text((8,699),'Unconstrained pickup · Recorded states at 1× simulation time',font=SMALL,fill=(200,222,240))
             writer.append_data(np.asarray(canvas))
             if index in (0,len(frames)//2,len(frames)-1):thumbs.append(canvas.copy())
     return len(frames)/10,thumbs

@@ -1,46 +1,24 @@
-# 观察策略正式开跑前的开发预检 · 2026-11-27
+# Observation preflight
 
-## 换位次数与预算
+The preflight joins [recorded outcomes](../results/strict_main_20261127/final_trials.json) by layout, seed and method. A move counts when an observation trajectory enters execution, even if it stops early. An IK check alone contributes no move. Frame counts include exposures in transit.
 
-在两批原始 trial_records.json 中按 case_id、run_seed 和方法关联正式结局。一次换位请求指有 chosen 且进入 execution 的观察运动，途中取消也计一次。仅计算候选或 IK 不算下发。final_trials.json 的 view_frames 包含移动途中的曝光。下表的 P75 用线性分位数，分母包含失败。[逐次计数与开发测量](observation_preflight.json) · [原始配对结果](../results/strict_main_20261127/final_trials.json)
+| Policy | 1 move | 2 | 3 | 4 | 5 | 6 | 7 | 8 | Mean |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| G4 contact | 23 | 28 | 4 | 1 | 3 | 1 | 0 | 0 | 1.93 |
+| G2 geometry | 24 | 25 | 6 | 2 | 0 | 2 | 0 | 1 | 2.00 |
 
-| 方法 | 1 次 | 2 次 | 3 次 | 4 次 | 5 次 | 6 次 | 7 次 | 8 次 | 平均 | 中位数 / P75 / 最大 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| G4 接触 | 23 | 28 | 4 | 1 | 3 | 1 | 0 | 0 | 1.93 | 2 / 2 / 6 |
-| G2 几何 | 24 | 25 | 6 | 2 | 0 | 2 | 0 | 1 | 2.00 | 2 / 2 / 8 |
+Both medians and 75th percentiles were two. Some successful runs used more than three moves, so the comparison retained eight decisions, 80 frames and 180 seconds of search. Truncating logs would miss changes to the stopping policy.
 
-重遮挡每组 20 次，各只有 1 次超过三次换位。G4 全部五次超三次中有三次最终成功，G2 有一次。截断后的成功率需要实际重跑才能得到。本轮保留现行的 8 次决策、80 帧、180 s 搜索上限和原有恢复窗口。G2、G4 在新批次作为并行参照独立重跑。新增横评在每个布局和种子内比较方法，跨批次保留各自的分母。
+## Aligning external task semantics
 
-## 静止机位和固定路线
+The GCNGrasp-VP development check compares the share of high-response points on the handle against the handle fraction among visible points. It uses nine development layouts.
 
-九个开发摆位分别将相机、机器人及物体严格固定，以相同的 PyBullet TinyRenderer 内参和外参重渲染 80 次，每个摆位的 79 次复测深度与首帧逐像素相同。在线标签相机要求关闭附加噪声。在线 GraspGen 每四帧可重新生成候选，种子带帧号，因此几何不变仍可能出现新候选。[相机插件](../scripts/part_grasp/visible_sensor.py) · [候选更新](../src/active_grasp/graspgen_policy.py)
+| Object and verb | Initial hotspot / visible share | Later hotspot / visible share |
+| --- | ---: | ---: |
+| Screwdriver, screw | 94.3% / 73.0% | 80.7% / 74.9% |
+| Mug, pour | 0.0% / 0.5% | 24.3% / 16.1% |
+| Spoon, scoop | 36.7% / 55.5% | 32.1% / 41.7% |
 
-实际启动 ROS、GraspGen、MoveIt 和 PyBullet 后，在开发杯子 203 的同一初始机位进行了独立观测诊断，暂缓提交抓取以记录完整窗口。静止期间有 80 个不同的观测时间戳，采集期间记录到 65 种最新深度消息哈希，相机相对首帧的最大漂移约 2.05 mm。第 30 帧（约 7.36 s）已有稳定且可送入验证的候选。正式静止组应当在这类事件上执行共同验证，等待到预算上限的比例和耗时单列诊断。用其任务成功率衡量换位收益。
+The screwdriver was selected before the closed-loop comparison. The mug tests severe initial occlusion. The spoon exposes ambiguous verb-to-part alignment. The selected subset cannot estimate performance across all objects.
 
-首次设计依次考虑方位角 90°、135°、180°、225°，从离初始方位较近的端点起扫。用共享目标框中心和半高加 0.30 m 的半径，侧面航点为与竖直方向成 60°（相对水平面仰角 30°）。中间 180° 航点用 45° 极角。九布局共 36 个航点，离线 TRAC-IK 与端点外部碰撞检查通过 29 个，6 个无逆解，1 个端点受阻。三个开发杯子都至少有一处可见杯柄的侧面。在线布局 203 从 225° 开始，前两处走完，到 135° 途中已用尽 80 帧。端点可行并不保证能在曝光预算内走完路线。
-
-**修订短弧。** 从初始相机相对共享目标框的方位角取最近 45° 网格作为起点，三个航点依次为「起点、30° 极角」「左右偏 45°、60° 极角」「同侧偏 90°、60° 极角」。半径同上。左右方向按升序布局索引与种子批次交替，同一布局在两个种子下各走一侧，②③严格共用同一顺序，选择过程不读部位标签。每检查一个指定航点记一次决策，IK 无解或碰撞规划失败则记原因并跳至下一点。实际发出运动指令才记一次换位请求。共同的观察安全检查持续生效。正常预算耗尽即在当前可见证据上按共同门槛作最后判断，已完成、受阻、途中中止和因预算未尝试的航点分别记数。路线结束可原地观察至共同门槛。②允许途中早停，③延后到路线结束或硬上限。
-
-**同一杯柄 203 的短弧实走。** 负向依次走完 180°、135°、90°，用了 43 帧，第 28 帧已有可送验候选。正向走完 180°、225°、270°，用了 44 帧，第 21 帧已有可送验候选。两次都实际执行三个 MoveIt 轨迹且未触及 80 帧上限。这一例验证路线和观测，抓取阶段刻意暂缓，成功率留给正式配对。预检支持用这条短弧替换四航点试案。[四次在线探针结果](observation_preflight_live.json)
-
-## GCNGrasp-VP 热点与目标柄部
-
-每类三个开发摆位。杯和勺沿用原先六个开发布局，螺丝刀从旧 100 布局来源的轻、中、重三档各取可用最小编号（11、13、64），排除正式 case_id 与来源编号。使用同一官方权重、三种预先提出的动词。模型只读可见目标点云、类别与动词，离线 GT 用已有可见面标签评估。以四近邻将 256 点的场插值到实际可见目标像素，得分前 ceil(0.2N) 个取作热点，固定种子打散同分。指标是这些点中 GT 柄部的比例，对照是同一画面全部可见目标点中 GT 柄部的比例。表中先按每布局的有效视图平均，再等权平均三个布局。侧面列含首版四航点中的可行非初始视图。无目标像素的视图无分母，逐条保留。初始画面可见物体但完全看不见柄时，热点命中为零。
-
-| 开发任务 | 初始热点命中 / 柄部占比 | 非初始热点命中 / 柄部占比 | 闭环安排 |
-|---|---:|---:|---|
-| 螺丝刀柄 screw | 94.3% / 73.0% | 80.7% / 74.9% | 优先做三布局 × 两种子，与同子集 G4/G2 配对 |
-| 杯柄 pour | 0.0% / 0.5% | 24.3% / 16.1% | 单列初始遮挡挑战，保留失配与失败 |
-| 勺柄 scoop | 36.7% / 55.5% | 32.1% / 41.7% | 开发诊断，暂缓加入主对照 |
-
-杯子 203 的初始帧仅 12/786 个可见目标点在杯柄上，前 158 个高分点命中 0 个。另两只杯子初始帧的杯柄像素为零。勺柄结果说明当前热点对本项目指定柄部缺乏稳定偏好，成因可能包括动词语义、遮挡和模型迁移。用开发结果选出的螺丝刀子集须显式披露，六次外部结果在同布局同种子下解释。
-
-## 两幕汇报及分母
-
-第一幕展示已有 300 次配对的系统结果。G4 到 G5，全部尝试中干净任务成功从 13/60（21.7%）升至 17/60（28.3%），增加 6.7 个百分点，配对 95% 区间为 [−5.0, +20.0]。只在各组已完成指定任务的条件下计算，干净占比从 13/38（34.2%）变为 17/25（68.0%）。末段检查拒绝的是 102/147 次检查（69.4%），一次任务可能产生多次检查。G1 与 G4 的 +55.0 个百分点是整套系统在指定任务上的差值。
-
-[两批运行清单](observation_schedule.json)已列出 360 个计划条件，逐布局复用原种子、打乱组内方法，每批各 15 个布局走左右短弧，两批对调方向。
-
-第二幕用新横评回答“换位、早停、自适应选点”。先完成种子一的 180 次并审计，再做种子二的 180 次。机时紧张时优先补齐核心四组，公布各比较的实际分母。回放可选第一批同为杯柄的 210（种子 270221，G4 第 3 条成功，G2 第 4 条达观测上限）和 194（种子 270205，G4 第 23 条预抓取执行失败，G2 第 24 条成功）。后例的差别发生在执行端，展示时应保留这一事实。[正式端点与失败码](../results/strict_main_20261127/final_trials.json)
-
-离线预检在仓库根目录用 Bash 加载 tools/env.sh 后运行 `.local/baseline/gcngrasp-venv/bin/python -B baseline/preflight_observation.py`。原始开发布局取自本机 outputs，需已初始化模型和相关 ROS 依赖。在线诊断代码仅用于仿真观测，刻意暂缓执行抓取。[离线程序](preflight_observation.py) · [在线探针](preflight_live_observation.py) · [本机轨迹](../outputs/baseline_preflight_20261127/)
+[Measurements](observation_preflight.json) · [Live check](observation_preflight_live.json) · [Schedule](observation_schedule.json)

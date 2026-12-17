@@ -23,7 +23,7 @@
       "global_trial": 1,
       "scene_id": "case_045_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -46,7 +46,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -98,7 +98,7 @@
       "global_trial": 2,
       "scene_id": "case_059_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -121,7 +121,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -173,7 +173,7 @@
       "global_trial": 3,
       "scene_id": "case_095_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -196,7 +196,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -248,7 +248,7 @@
       "global_trial": 4,
       "scene_id": "case_020_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -271,7 +271,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -324,7 +324,7 @@
       "global_trial": 5,
       "scene_id": "case_065_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -347,7 +347,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -399,7 +399,7 @@
       "global_trial": 6,
       "scene_id": "case_041_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -422,7 +422,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -474,7 +474,7 @@
       "global_trial": 7,
       "scene_id": "case_032_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -497,7 +497,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -550,7 +550,7 @@
       "global_trial": 8,
       "scene_id": "case_099_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -573,7 +573,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -625,7 +625,7 @@
       "global_trial": 9,
       "scene_id": "case_093_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -648,7 +648,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -700,7 +700,7 @@
       "global_trial": 10,
       "scene_id": "case_076_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -723,7 +723,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -775,7 +775,7 @@
       "global_trial": 11,
       "scene_id": "case_058_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -798,7 +798,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -850,7 +850,7 @@
       "global_trial": 12,
       "scene_id": "case_027_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -873,7 +873,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -925,7 +925,7 @@
       "global_trial": 13,
       "scene_id": "case_054_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -948,7 +948,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -1000,7 +1000,7 @@
       "global_trial": 14,
       "scene_id": "case_009_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1023,7 +1023,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -1076,7 +1076,7 @@
       "global_trial": 15,
       "scene_id": "case_086_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1099,7 +1099,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -1151,7 +1151,7 @@
       "global_trial": 16,
       "scene_id": "case_004_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1174,7 +1174,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -1227,7 +1227,7 @@
       "global_trial": 17,
       "scene_id": "case_078_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1250,7 +1250,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -1302,7 +1302,7 @@
       "global_trial": 18,
       "scene_id": "case_071_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1325,7 +1325,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -1377,7 +1377,7 @@
       "global_trial": 19,
       "scene_id": "case_022_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1400,7 +1400,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -1453,7 +1453,7 @@
       "global_trial": 20,
       "scene_id": "case_008_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1476,7 +1476,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -1529,7 +1529,7 @@
       "global_trial": 21,
       "scene_id": "case_089_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1552,7 +1552,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -1604,7 +1604,7 @@
       "global_trial": 22,
       "scene_id": "case_082_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1627,7 +1627,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -1679,7 +1679,7 @@
       "global_trial": 23,
       "scene_id": "case_091_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1702,7 +1702,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -1754,7 +1754,7 @@
       "global_trial": 24,
       "scene_id": "case_050_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1777,7 +1777,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -1829,7 +1829,7 @@
       "global_trial": 25,
       "scene_id": "case_052_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1852,7 +1852,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -1904,7 +1904,7 @@
       "global_trial": 26,
       "scene_id": "case_011_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -1927,7 +1927,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -1980,7 +1980,7 @@
       "global_trial": 27,
       "scene_id": "case_023_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2003,7 +2003,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -2055,7 +2055,7 @@
       "global_trial": 28,
       "scene_id": "case_069_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2078,7 +2078,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -2130,7 +2130,7 @@
       "global_trial": 29,
       "scene_id": "case_085_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2153,7 +2153,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -2205,7 +2205,7 @@
       "global_trial": 30,
       "scene_id": "case_015_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2228,7 +2228,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -2281,7 +2281,7 @@
       "global_trial": 31,
       "scene_id": "case_007_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2304,7 +2304,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -2357,7 +2357,7 @@
       "global_trial": 32,
       "scene_id": "case_073_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2380,7 +2380,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -2432,7 +2432,7 @@
       "global_trial": 33,
       "scene_id": "case_034_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2455,7 +2455,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -2508,7 +2508,7 @@
       "global_trial": 34,
       "scene_id": "case_013_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2531,7 +2531,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -2584,7 +2584,7 @@
       "global_trial": 35,
       "scene_id": "case_001_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2607,7 +2607,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -2660,7 +2660,7 @@
       "global_trial": 36,
       "scene_id": "case_100_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2683,7 +2683,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -2735,7 +2735,7 @@
       "global_trial": 37,
       "scene_id": "case_057_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2758,7 +2758,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -2810,7 +2810,7 @@
       "global_trial": 38,
       "scene_id": "case_066_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2833,7 +2833,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -2885,7 +2885,7 @@
       "global_trial": 39,
       "scene_id": "case_014_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2908,7 +2908,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -2961,7 +2961,7 @@
       "global_trial": 40,
       "scene_id": "case_055_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -2984,7 +2984,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -3036,7 +3036,7 @@
       "global_trial": 41,
       "scene_id": "case_049_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3059,7 +3059,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -3111,7 +3111,7 @@
       "global_trial": 42,
       "scene_id": "case_031_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3134,7 +3134,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -3186,7 +3186,7 @@
       "global_trial": 43,
       "scene_id": "case_019_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3209,7 +3209,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -3262,7 +3262,7 @@
       "global_trial": 44,
       "scene_id": "case_043_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3285,7 +3285,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -3337,7 +3337,7 @@
       "global_trial": 45,
       "scene_id": "case_036_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3360,7 +3360,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -3413,7 +3413,7 @@
       "global_trial": 46,
       "scene_id": "case_064_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3436,7 +3436,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -3488,7 +3488,7 @@
       "global_trial": 47,
       "scene_id": "case_046_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3511,7 +3511,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -3563,7 +3563,7 @@
       "global_trial": 48,
       "scene_id": "case_056_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3586,7 +3586,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -3638,7 +3638,7 @@
       "global_trial": 49,
       "scene_id": "case_033_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3661,7 +3661,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -3713,7 +3713,7 @@
       "global_trial": 50,
       "scene_id": "case_048_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3736,7 +3736,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -3788,7 +3788,7 @@
       "global_trial": 51,
       "scene_id": "case_040_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3811,7 +3811,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -3864,7 +3864,7 @@
       "global_trial": 52,
       "scene_id": "case_028_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3887,7 +3887,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -3940,7 +3940,7 @@
       "global_trial": 53,
       "scene_id": "case_039_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -3963,7 +3963,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -4015,7 +4015,7 @@
       "global_trial": 54,
       "scene_id": "case_084_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4038,7 +4038,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -4090,7 +4090,7 @@
       "global_trial": 55,
       "scene_id": "case_062_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4113,7 +4113,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -4165,7 +4165,7 @@
       "global_trial": 56,
       "scene_id": "case_079_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4188,7 +4188,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -4240,7 +4240,7 @@
       "global_trial": 57,
       "scene_id": "case_026_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4263,7 +4263,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -4316,7 +4316,7 @@
       "global_trial": 58,
       "scene_id": "case_010_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4339,7 +4339,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -4392,7 +4392,7 @@
       "global_trial": 59,
       "scene_id": "case_017_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4415,7 +4415,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -4468,7 +4468,7 @@
       "global_trial": 60,
       "scene_id": "case_044_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4491,7 +4491,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -4543,7 +4543,7 @@
       "global_trial": 61,
       "scene_id": "case_002_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4566,7 +4566,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -4619,7 +4619,7 @@
       "global_trial": 62,
       "scene_id": "case_063_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4642,7 +4642,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -4694,7 +4694,7 @@
       "global_trial": 63,
       "scene_id": "case_096_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4717,7 +4717,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -4769,7 +4769,7 @@
       "global_trial": 64,
       "scene_id": "case_006_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4792,7 +4792,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -4845,7 +4845,7 @@
       "global_trial": 65,
       "scene_id": "case_098_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4868,7 +4868,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -4920,7 +4920,7 @@
       "global_trial": 66,
       "scene_id": "case_075_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -4943,7 +4943,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -4995,7 +4995,7 @@
       "global_trial": 67,
       "scene_id": "case_030_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5018,7 +5018,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -5071,7 +5071,7 @@
       "global_trial": 68,
       "scene_id": "case_060_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5094,7 +5094,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -5146,7 +5146,7 @@
       "global_trial": 69,
       "scene_id": "case_035_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5169,7 +5169,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -5221,7 +5221,7 @@
       "global_trial": 70,
       "scene_id": "case_081_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5244,7 +5244,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -5296,7 +5296,7 @@
       "global_trial": 71,
       "scene_id": "case_053_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5319,7 +5319,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -5371,7 +5371,7 @@
       "global_trial": 72,
       "scene_id": "case_012_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5394,7 +5394,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -5447,7 +5447,7 @@
       "global_trial": 73,
       "scene_id": "case_042_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5470,7 +5470,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "bowl",
-      "part_task_name": "仅勺头",
+      "part_task_name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
@@ -5522,7 +5522,7 @@
       "global_trial": 74,
       "scene_id": "case_077_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5545,7 +5545,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -5597,7 +5597,7 @@
       "global_trial": 75,
       "scene_id": "case_083_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5620,7 +5620,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -5672,7 +5672,7 @@
       "global_trial": 76,
       "scene_id": "case_061_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5695,7 +5695,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -5747,7 +5747,7 @@
       "global_trial": 77,
       "scene_id": "case_051_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5770,7 +5770,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -5822,7 +5822,7 @@
       "global_trial": 78,
       "scene_id": "case_080_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5845,7 +5845,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -5897,7 +5897,7 @@
       "global_trial": 79,
       "scene_id": "case_067_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5920,7 +5920,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅瓶身",
+      "part_task_name": "Bottle body only",
       "allowed_parts": [
         1
       ],
@@ -5972,7 +5972,7 @@
       "global_trial": 80,
       "scene_id": "case_097_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -5995,7 +5995,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -6047,7 +6047,7 @@
       "global_trial": 81,
       "scene_id": "case_090_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6070,7 +6070,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -6122,7 +6122,7 @@
       "global_trial": 82,
       "scene_id": "case_018_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6145,7 +6145,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -6198,7 +6198,7 @@
       "global_trial": 83,
       "scene_id": "case_088_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6221,7 +6221,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -6273,7 +6273,7 @@
       "global_trial": 84,
       "scene_id": "case_037_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6296,7 +6296,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -6348,7 +6348,7 @@
       "global_trial": 85,
       "scene_id": "case_092_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6371,7 +6371,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],
@@ -6423,7 +6423,7 @@
       "global_trial": 86,
       "scene_id": "case_025_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6446,7 +6446,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -6498,7 +6498,7 @@
       "global_trial": 87,
       "scene_id": "case_087_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6521,7 +6521,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "仅笔身",
+      "part_task_name": "Marker body only",
       "allowed_parts": [
         1
       ],
@@ -6573,7 +6573,7 @@
       "global_trial": 88,
       "scene_id": "case_016_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6596,7 +6596,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "杯柄",
+      "part_task_name": "Mug handle",
       "allowed_parts": [
         1
       ],
@@ -6649,7 +6649,7 @@
       "global_trial": 89,
       "scene_id": "case_072_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6672,7 +6672,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -6724,7 +6724,7 @@
       "global_trial": 90,
       "scene_id": "case_029_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6747,7 +6747,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -6799,7 +6799,7 @@
       "global_trial": 91,
       "scene_id": "case_003_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6822,7 +6822,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -6875,7 +6875,7 @@
       "global_trial": 92,
       "scene_id": "case_024_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6898,7 +6898,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -6951,7 +6951,7 @@
       "global_trial": 93,
       "scene_id": "case_068_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -6974,7 +6974,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -7026,7 +7026,7 @@
       "global_trial": 94,
       "scene_id": "case_038_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7049,7 +7049,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "metal",
-      "part_task_name": "握柄以外的金属部分",
+      "part_task_name": "Metal shaft and tip",
       "allowed_parts": [
         2,
         3
@@ -7102,7 +7102,7 @@
       "global_trial": 95,
       "scene_id": "case_021_043_phillips_screwdriver",
       "object_id": "043_phillips_screwdriver",
-      "object_name": "螺丝刀",
+      "object_name": "Screwdriver",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7125,7 +7125,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅握柄",
+      "part_task_name": "Handle only",
       "allowed_parts": [
         1
       ],
@@ -7177,7 +7177,7 @@
       "global_trial": 96,
       "scene_id": "case_074_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7200,7 +7200,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -7252,7 +7252,7 @@
       "global_trial": 97,
       "scene_id": "case_005_025_mug",
       "object_id": "025_mug",
-      "object_name": "杯子",
+      "object_name": "Mug",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7275,7 +7275,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "body",
-      "part_task_name": "杯身",
+      "part_task_name": "Mug body",
       "allowed_parts": [
         2
       ],
@@ -7328,7 +7328,7 @@
       "global_trial": 98,
       "scene_id": "case_070_006_mustard_bottle",
       "object_id": "006_mustard_bottle",
-      "object_name": "瓶子",
+      "object_name": "Bottle",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7351,7 +7351,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅瓶盖／出料嘴",
+      "part_task_name": "Cap and nozzle only",
       "allowed_parts": [
         2
       ],
@@ -7403,7 +7403,7 @@
       "global_trial": 99,
       "scene_id": "case_047_polyhaven_wooden_spoon",
       "object_id": "polyhaven_wooden_spoon",
-      "object_name": "木勺（替换模型）",
+      "object_name": "Wooden spoon",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7426,7 +7426,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "handle",
-      "part_task_name": "仅勺柄",
+      "part_task_name": "Spoon handle only",
       "allowed_parts": [
         1
       ],
@@ -7478,7 +7478,7 @@
       "global_trial": 100,
       "scene_id": "case_094_040_large_marker",
       "object_id": "040_large_marker",
-      "object_name": "粗记号笔",
+      "object_name": "Large marker",
       "task": "unconstrained",
       "method": "gg_focus_support_best_fast_nomap",
       "repeat": 1,
@@ -7501,7 +7501,7 @@
       "collision_profile": "observed_geometry_only",
       "grasp_execution_profile": "activegrasp",
       "part_task": "cap",
-      "part_task_name": "仅笔帽",
+      "part_task_name": "Marker cap only",
       "allowed_parts": [
         2
       ],

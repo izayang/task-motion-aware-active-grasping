@@ -25,7 +25,7 @@ from active_grasp.graspgen_geometry import contact_evidence
 
 BASE = REPO / 'outputs/focused_efficiency_20261118/paired_64'
 DEST = REPO / 'outputs/process_visualization_20261118'
-CASES = [(43, '杯子 · 杯柄'), (48, '杯子 · 外壁＋内壁'), (63, '螺丝刀 · 金属杆')]
+CASES = [(43, 'Mug · Handle'), (48, 'Mug · Inner and outer walls'), (63, 'Screwdriver · Shaft')]
 
 
 def compact(points, labels, size=.0035):

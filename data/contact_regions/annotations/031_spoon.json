@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "031_spoon",
-  "name": "勺子",
+  "name": "Spoon",
   "status": "draft_pending_user_review",
   "source_obj": "data/contact_regions/raw/031_spoon/textured.obj",
   "source_obj_sha256": "f3b80c26f481418cc78ca1684dcb5006395a94f8c7fcada5681c17a968f84b1f",
@@ -10,37 +10,37 @@
   "units": "metres",
   "labels_file": "031_spoon.npz",
   "parts": {
-    "1": "塑料握柄",
-    "2": "金属连接杆",
-    "3": "勺头"
+    "1": "Plastic handle",
+    "2": "Metal stem",
+    "3": "Spoon bowl"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "仅塑料握柄",
+      "name": "Plastic handle only",
       "allowed_parts": [
         1
       ],
-      "note": "只允许红色塑料握柄",
+      "note": "Only the red plastic handle is allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "bowl",
-      "name": "仅勺头",
+      "name": "Spoon bowl only",
       "allowed_parts": [
         3
       ],
-      "note": "允许勺头正反两面",
+      "note": "Either side of the bowl is allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "handle_stem",
-      "name": "握柄＋连接杆",
+      "name": "Handle and stem",
       "allowed_parts": [
         1,
         2
       ],
-      "note": "允许柄部与细金属连接杆",
+      "note": "The handle and thin metal stem are allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

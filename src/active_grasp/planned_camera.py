@@ -3,7 +3,7 @@
 This extension retains the author's online TSDF/VGN integration and stability
 test. MoveIt paths replace the unchecked Cartesian camera velocity command.
 Every ablation evaluates the SAME paths; only information/cost ranking varies.
-References and deviations are documented in docs/task_motion_pilot.md.
+References and deviations are documented in docs/history/view-planning.md.
 """
 import copy
 import threading

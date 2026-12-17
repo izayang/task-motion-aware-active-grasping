@@ -1,82 +1,22 @@
-# 主动抓取配对实验 · 2026-11-27
+# Six-layout feasibility pilot
 
-**最值得扩大验证的是抓取前最后约 6 cm 的障碍检查。** 在六个新布局上，针对性评分和加检查的版本都在相同的三个布局抓对了部位。加检查的三次都通过了全程额外接触核验，原配置的三次分别碰到了两个布局中的遮挡板和一个布局中的桌面。所有六次的平均耗时从 30.11 s 增至 31.47 s。勺头的同种子复跑表明，接触结果本身也会波动。当前结果支持扩大配对复测，发布默认配置继续沿用原设置。
+[Trial data](trials.json) · [Summary](summary.json) · [Terminal contact windows](terminal_windows.zip) · [Spoon diagnostics](spoon_diagnostics/)
 
-![逐布局配对结果](paired_outcomes.png)
+Seven policies ran on six matched layouts. In this chart, both teal categories pass the part task. The lighter shade marks additional contact with the environment or a non-finger link touching the target.
 
-## 配对结果
+![Paired outcomes by policy and layout](paired_outcomes.png)
 
-- **末段检查。** 在 18 次候选轨迹检查中拒绝了 4 次。杯柄 219 拒绝第一个候选后，备选抓法通过并完成无额外接触抓取。勺头 352 拒绝了 3 次，最终没有抓起。其余两次通过额外接触核验的成功运行都没有触发这项拒绝，因此三次改善中，只有杯柄 219 留下了检查改变候选选择的直接证据。
-- **部位评分。** λ=0.25 时，针对性评分有 3/6 稳定抓对部位，几何评分为 1/6；λ=0 时分别为 3/6 和 2/6。原版 ActiveGrasp 稳定抬起两只杯子，但两次双指的杯柄受力占比都是 0%，目标部位通过 0/6。针对性评分在这两个相同布局中，两指的杯柄受力占比均为 100%。这说明仅报告抬升会掩盖任务失败。
-- **运动代价。** 针对性评分 λ 从 0 调至 0.25 后，成功的三个布局相同，平均观察路程由 1.325 m 降至 1.098 m，平均关节运动量由 7.285 rad 降至 6.846 rad，平均耗时由 31.69 s 降至 30.11 s。几何评分加权后少通过一个布局。六个布局只够描述本轮权衡。
-- **杯柄和勺头的瓶颈不同。** 在杯柄 191，针对性评分于 4.74 s 首次看见杯柄，之后最多只有一个部位兼容候选，最高质量 0.488，低于后端门槛 0.8，直到观测次数用尽。勺头 352 和 366 第一次曝光就看见了勺头，最高兼容质量分别为 0.963 和 0.964。两者均出现可送入运动验证的候选，但没有进入执行。352 的六次候选检查中五次受到已知几何约束，一次没找到运动计划。366 记录了几何阻挡、抬升路径不完整和预抓取规划预算用尽。
-- **按原因重试。** 六个布局中 2/6 抓对，现行针对性评分为 3/6。在 352，重试在同一观察帧换了三项未试过的候选，均未通过。在 366，重试转而寻找其他抓法，也未成功。杯柄 203 的损失发生在进入执行后，那里未触发这项重试。六例差值不足以判断重试策略本身的效果。
-- **换指令与重复。** 在杯子 191，针对性评分的杯身不限方向与上方指令都通过且没有额外接触，上方实际角度为 16.7°。侧面和杯柄均失败。原版在杯身上方一例通过，实际角度为 6.9°。四组同种子复跑与各自配对试验的抬升和部位结果均一致，但勺头 349 的针对性评分从记录到 38 帧碰桌变为 0 帧。每个指令在该摆位、该方法上只运行一次。
+## What the pilot showed
 
-## 三个历史失败布局的补充诊断
+Focused scoring and the final 6 cm approach check each completed the same three tasks. With the check enabled, all three succeeded without additional contact. The unchecked runs touched two screens and one table. Average time across all attempts rose from 30.11 to 31.47 s.
 
-主实验进行期间，另行登记了 6 次专门检查重试机制的仿真。在公开的针对性评分记录中，选取勺头任务、结果为 `observed_transit_unresolved` 的新种子布局，排除主实验的来源布局，然后在轻、中、重三层各取编号最小的一例。对 341、354、361 使用原摆位和后端种子，各运行默认策略和按原因重试。它们都是过去已经失败的案例，单独报告。
+The check rejected four of 18 candidate paths. On mug 219 a backup succeeded after the first rejection. Spoon 352 lost three paths and never lifted. Only the mug provides direct evidence that rejection changed a successful choice. Repeat runs on the spoon varied even with a fixed seed.
 
-- **341 实际触发补看。** 第 21 个观察帧识别出接近区域中的 34 个未知采样点，用 0.5 权重参与视角选择；下一帧尝试的三个候选均未找到运动计划。
-- **354 和 361 实际触发换抓法。** 两例都在同一观察帧立即验证了备选。仍记录到已知几何阻挡或找不到运动计划。三个布局中，默认策略和按原因重试均为 **0/3**，均未进入抓取执行。
+At motion weight 0.25, focused scoring completed three tasks and geometry completed one. Removing the motion penalty gave three and two respectively. For focused scoring, the weight reduced mean camera travel from 1.325 to 1.098 m and mean duration from 31.69 to 30.11 s. Upstream ActiveGrasp lifted two mugs with no handle force on either finger.
 
-勺头后续开发宜优先检查候选的手腕姿态、预抓取路径和抬升路径能否同时成立。观察次数用尽的杯柄 191 则适合检查已经看见部位后，为什么缺少高质量的兼容抓法。[补充逐次诊断](spoon_diagnostics/trials.json) · [补充实验物理核验包](spoon_diagnostics/terminal_windows.zip)
+## Two distinct failure modes
 
-## 公开 1600 条记录复算
+- Mug 191 first exposed the handle at 4.74 s. The highest compatible quality was 0.488, below the 0.8 threshold.
+- Spoon bowls 352 and 366 were visible immediately and reached quality 0.963 and 0.964. Neither reached execution. On 352, geometry blocked five checks and planning failed once. On 366 the logs also show an incomplete lift and an exhausted pregrasp budget.
 
-旧实验在 400 个相同布局上各跑四种方法。针对性评分抓起 321/400，几何评分抓起 303/400。按布局配对，39 个仅针对性成功，21 个仅几何成功，差 **+4.5 个百分点**，95% 配对 bootstrap 区间 [+0.75, +8.25]。再要求公开记录的所有阶段均未碰遮挡物后，两者为 141/400 和 137/400，37 个仅针对性成功、33 个仅几何成功，差 **+1.0 个百分点**，区间 [−3.0, +5.0]。公开记录缺少逐指接触位置和受力，四组旧实验的部位成功率均保留为空。旧实验的无碰障碍抓起口径也比本轮的全程接触核验宽。[公开逐例数据](../github_views_new_backend400_20261126/cases.json)
-
-## 实验设计
-
-以项目默认分支的 `3bc7cfc` 为起点，在仿真前登记实验顺序、方法开关、物体标注和代码快照。用种子 20261127 从冻结的 400 例中，分别在杯柄、勺头任务的轻、中、重遮挡来源层各抽一个模板，选择时只读取布局与任务信息。每个模板整体旋转 8°–20°，再沿桌面两轴各平移至多 1 cm。新布局使用已知物体。每个布局内打乱方法顺序。实际初始遮挡率用记录的复位姿态离线重渲染，对比遮挡板在场与移走时整物体的像素数。
-
-- **42 次配对。** 六个布局各跑七种方法。原版 ActiveGrasp 使用上游 VGN、观察策略和停止规则。其余方法共用 GraspGen、可见部位标签、仿真器与执行预算。几何评分和针对性评分分别测试观察运动时间权重 λ=0 和 0.25。另两组分别在针对性评分 λ=0.25 上单独启用末段检查、按失败原因重试。原版对照衡量完整系统差异，评分与 λ 的影响在共用后端的四组中比较。
-- **4 次同种子复跑。** 在预定的第一个杯柄和第一个勺头布局，各重复针对性评分 λ=0.25 和按原因重试一次。每次独立复位。复跑与初次配对记录分别保留，以免给这两个布局额外权重。
-- **6 次换指令。** 在预定的第一个杯子布局，原版和针对性评分 λ=0.25 各跑杯身不限方向、杯身上方和杯身侧面。杯柄不限方向的对照来自该布局的配对批次。原版运行时不读取部位或方向指令，事后按同一标准评分。
-
-52 次仿真保存了 96,928 个连续物理帧。已校验登记快照中的 194 个文件，且运行环境记录 CUDA 可用。同布局复位物体间的最大位置偏差为 0.008 mm，最大姿态偏差 0.016°，初始七关节角一致。重新测得的整物体起始遮挡率按布局编号分别为杯子 50.8%、42.0%、42.2%，勺子 18.2%、47.0%、79.1%。三个杯柄布局的实际遮挡都落在原标准的中度范围，不能据此估计遮挡等级效应。
-
-## 判定与诊断
-
-物理成功要求结束前连续 30 个 60 Hz 物理帧内，每帧都抬升超过 2 cm，且两指都与目标有法向力超过 0.01 N 的接触。部位成功还要求最后半秒内，每根手指落在指定区域及沿表面扩展半个指宽邻域内的法向力，占该指累计法向力的至少 50%。在线方法只使用当前与历史可见信息。离线核验将真实物理接触点映射到冻结标注的网格。
-
-主指标还要求接近方向符合指令。由首次双指接触时的实际关节姿态重建夹爪角度，上方为相对竖直向下不超过 30°，侧面为 60°–120°。次指标要求整个任务期间均未记录到机器人碰遮挡物、碰桌面或非手指部件碰目标的接触（法向力 >0.01 N）。初始化与结束阶段排除。低于记录阈值的接触及两个采样时刻之间的情况无法由此判定。
-
-各组均时含成功和失败，按搜索加执行计算，排除复位。观察路程为相机在观察阶段的实测位移累加。总关节运动量为七关节相邻配置差的 L2 范数之和。观察帧数可包含同一次移动途中的连续曝光。
-
-## 复核与复跑
-
-- [六个布局的配对结果及校验](summary.json) · [全部 52 次逐次结果、失败环节、耗时与运动量](trials.json) · [旧 400 个布局的公开记录复算](published_400.json)
-- [末端物理窗口](terminal_windows.zip) 保存每次最后 30 个原始物理帧、双指首次接触的关节姿态、目标初始高度、评价协议和标注哈希。用项目自带网格即可重新独立判定稳定抬升、抓取部位和方向。全程接触与运动量需要本机完整逐帧记录。
-- [本机原始运行目录](../../outputs/proposal_paired_20261127/) 保存全程物理记录、状态、观测、候选检查、登记文件和源码快照。[部位对照视频](../../outputs/proposal_paired_20261127/videos/cup_instructions.mp4) 和 [上方与侧面对照视频](../../outputs/proposal_paired_20261127/videos/cup_directions.mp4) 回放同一摆位的实测关节与物体姿态，按任务开始时刻对齐，提前结束的画面保持末帧。青线为实际相机轨迹，橙框为针对性评分选中的观察位置，黄点为实际指端接触。
-
-在仓库根目录运行以下命令，可直接核验紧凑证据包。仿真环境和模型按仓库说明安装。[项目环境说明](../../README.md)
-
-```bash
-source tools/env.sh
-"$AG_ANALYSIS_PYTHON" tools/reporting/audit_proposal_pilot.py \
-  results/proposal_pilot_20261127/terminal_windows.zip --verify-windows
-```
-
-完整复跑使用新的输出目录与空闲 ROS 端口。异步观察、规划与闭环执行会引入重复间波动。
-
-```bash
-source tools/env.sh
-batch="$PWD/outputs/proposal_pilot_replication"
-python benchmarks/occlusion/proposal_pilot.py "$batch"
-bash scripts/part_grasp/run.sh "$batch" 11958
-"$AG_ANALYSIS_PYTHON" tools/reporting/audit_proposal_pilot.py "$batch"
-python tools/reporting/render_proposal_demo.py "$batch" --measure-layouts
-"$AG_ANALYSIS_PYTHON" tools/reporting/summarize_proposal_pilot.py "$batch" "$batch/report"
-python tools/reporting/render_proposal_demo.py "$batch"
-```
-
-补充诊断同样可以独立登记与复跑。
-
-```bash
-diag="$PWD/outputs/proposal_spoon_diagnostic_replication"
-python benchmarks/occlusion/proposal_failure_diagnostics.py "$diag" "$batch"
-bash scripts/part_grasp/run.sh "$diag" 11959
-"$AG_ANALYSIS_PYTHON" tools/reporting/audit_proposal_pilot.py "$diag"
-"$AG_ANALYSIS_PYTHON" tools/reporting/summarize_proposal_pilot.py "$diag" "$diag/report" --diagnostic
-```
+The pilot motivated the [larger comparison](../strict_main_20261127/README.md). The [earlier 400-scene analysis](published_400.json) is a separate retrospective calculation.

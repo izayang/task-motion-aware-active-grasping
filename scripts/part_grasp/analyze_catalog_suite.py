@@ -106,10 +106,10 @@ def main():
     report_module.plot(out/'analysis',summary)
     # Amend denominators and make incomplete attempts explicit, without fake timings.
     path=out/'analysis/catalog_report.md';text=path.read_text()
-    text=text.replace(f'共 {len(rows)} 次，',f'共 120 次注册尝试，其中 {len(rows)} 次正常记录完成、{len(exceptions)} 次异常中断；')
-    text=text.replace('全部尝试均时 / s','完整记录尝试均时 / s')
-    text+='\n## 保留的中断尝试\n\n中断不计成功；完整总耗时及最终接触核验缺失，不伪造其耗时，也不从成功率分母删除。表中分部位分母见下方更正；配对时间只比较双方完成且部位成功的记录。\n\n'
-    for e in exceptions:text+=f"- 注册编号 {e['scheduled_trial']}：{e['planned']['object_name']} / {e['planned']['part_task_name']} / {NAMES[e['planned']['method']]}；{e['error']}；原始记录 `{e['block_directory']}`。\n"
+    text=text.replace(f'Total {len(rows)} trials,',f'Of 120 registered attempts, {len(rows)} completed and {len(exceptions)} were interrupted.')
+    text=text.replace('Mean over all attempts / s','Mean over completed records / s')
+    text+='\n## Interrupted attempts\n\n Interrupted trials count as failures and have no imputed times or contact audits. See corrected denominators below. Time pairing requires completion and part success in both arms.\n\n'
+    for e in exceptions:text+=f"- Registration ID {e['scheduled_trial']} · {e['planned']['object_name']} / {e['planned']['part_task_name']} / {NAMES[e['planned']['method']]}, {e['error']}, Original record `{e['block_directory']}`.\n"
     task_rows=json.loads((out/'analysis/catalog_task_summary.json').read_text())
     for task in task_rows:
         for m,entry in task['methods'].items():
@@ -117,12 +117,12 @@ def main():
             entry['completed']=entry['n'];entry['interrupted']=count;entry['n']+=count
     (out/'analysis/catalog_task_summary.json').write_text(json.dumps(task_rows,ensure_ascii=False,indent=2)+'\n')
     # Rewrite task table from scheduled denominators, including interrupted cases.
-    start=text.index('| 物体 | 要求部位 |');end=text.index('\n## 配对结果',start)
-    table=['| 物体 | 要求部位 | 旧评分：部位/尝试（抓起） | 针对性：部位/尝试（抓起） | 旧评分完整均时 / s | 针对性完整均时 / s |','|---|---|---:|---:|---:|---:|']
+    start=text.index('| Object | Requested part |');end=text.index('\n## Paired results',start)
+    table=['| Object | Requested part | Original part successes/attempts (pickups) | Focused part successes/attempts (pickups) | Original mean, complete runs / s | Focused mean, complete runs / s |','|---|---|---:|---:|---:|---:|']
     for t in task_rows:
         rs=[r for r in rows if r['object_id']==t['object'] and r['part_task']==t['task']];title=rs[0]['part_task_name']
         aa,bb=t['methods'][report_module.BASELINE],t['methods'][report_module.FOCUSED]
-        table.append(f"| {t['name']} | {title} | {aa['part_successes']}/{aa['n']}（{aa['pickups']}） | {bb['part_successes']}/{bb['n']}（{bb['pickups']}） | {aa['mean_s']:.2f} | {bb['mean_s']:.2f} |")
+        table.append(f"| {t['name']} | {title} | {aa['part_successes']}/{aa['n']} ({aa['pickups']}) | {bb['part_successes']}/{bb['n']} ({bb['pickups']}) | {aa['mean_s']:.2f} | {bb['mean_s']:.2f} |")
     path.write_text(text[:start]+'\n'.join(table)+'\n'+text[end:])
     print(json.dumps(dict(methods=methods,pair=pair,interruptions=len(exceptions)),ensure_ascii=False,indent=2))
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "048_hammer",
-  "name": "锤子",
+  "name": "Hammer",
   "status": "accepted_by_user",
   "source_obj": "data/contact_regions/raw/048_hammer/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,26 +12,26 @@
   "units": "metres",
   "labels_file": "048_hammer.npz",
   "parts": {
-    "1": "木柄",
-    "2": "金属锤头"
+    "1": "Wooden handle",
+    "2": "Metal head"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "仅木柄",
+      "name": "Wooden handle only",
       "allowed_parts": [
         1
       ],
-      "note": "夹持木质柄部",
+      "note": "Grasp the wooden handle.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "head",
-      "name": "仅锤头",
+      "name": "Hammer head only",
       "allowed_parts": [
         2
       ],
-      "note": "允许金属锤头，包含锤面与拔钉爪",
+      "note": "The metal head includes the striking face and claw.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

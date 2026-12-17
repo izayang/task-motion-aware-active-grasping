@@ -3,15 +3,14 @@ import argparse,hashlib,itertools,json
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from audit_contact_tolerance import evaluate
 from contact_success import ContactSuccessEvaluator, describe
 
 REPO=Path(__file__).resolve().parents[2]
 NAMES={
-    'gg_contact_support_best_nomap':'当前基准',
-    'gg_contact_support_best_fast_nomap':'仅计算提速',
-    'gg_focus_support_best_fast_nomap':'计算提速＋针对性评分',
-    'gg_path_support_best_fast_nomap':'针对性评分＋沿途信息'}
+    'gg_contact_support_best_nomap':'Baseline',
+    'gg_contact_support_best_fast_nomap':'Faster computation only',
+    'gg_focus_support_best_fast_nomap':'Faster computation + focused',
+    'gg_path_support_best_fast_nomap':'Focused + path information'}
 
 
 def mean(values):
@@ -19,6 +18,7 @@ def mean(values):
 
 
 def main():
+    from audit_contact_tolerance import evaluate
     ap=argparse.ArgumentParser();ap.add_argument('run',type=Path);a=ap.parse_args();base=a.run.resolve()
     out=base/'analysis';rows=json.loads((out/'records.json').read_text())
     plan=json.loads((base/'experiment_plan.json').read_text())
@@ -130,57 +130,57 @@ def main():
 
 def report(base,rows,s):
     fmt=lambda x:'—' if x is None else f'{x:.2f}'
-    lines=['# 针对性视角评分与提速：同期四组闭环结果','',
-        '每方法 16 次：两个开发物体，各两种部位任务、两个朝向、两次重复；存在外部遮挡，方向不限。方法顺序按条件随机。四次接口预跑不混入正式统计。','',
-        describe(s['metric'])+' 本批所有组使用同一冻结规则；旧 3 mm 全接触指标单列。','',
-        '| 方法 | 稳定拾取 | 主要部位成功 | 旧严格部位成功 | 全部尝试平均秒 | 平均融合帧 | 平均视角决策 |',
+    lines=['# Focused scoring and computation across four configurations','',
+        'Each method ran 16 trials covering two objects, two parts per object, two orientations and two repeats. External screens were present and direction was unrestricted. Order was randomized within conditions. Four interface checks are excluded.','',
+        describe(s['metric'])+' All arms use the frozen criterion, with the legacy 3 mm rule shown separately.','',
+        '| Method | Stable pickup | Primary part success | Legacy strict part success | Mean seconds over attempts | Mean fused frames | Mean view decisions |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for m,v in s['methods'].items():lines.append(f"| {NAMES[m]} | {v['pickups']}/{v['n']} | {v['primary_successes']}/{v['n']} | {v['legacy_strict_successes']}/{v['n']} | {fmt(v['mean_all_s'])} | {fmt(v['mean_frames'])} | {fmt(v['mean_view_decisions'])} |")
-    lines+=['','## 配对速度','',
-        '仅比较双方都完成主要部位任务的配对；右减左小于零表示右方更快。该子集会受成功条件影响，必须同时看总体成功率和截止时间成功数。','',
-        '| 左方法 | 右方法 | 仅左成功 | 仅右成功 | 共同成功 | 右减左均值秒 | 中位数秒 | 融合帧差 |',
+    lines+=['','## Paired timing','',
+        'Times compare cases that pass the primary rule in both arms. Negative right minus left favors the right. Interpret these conditional times with overall success and deadline counts.','',
+        '| Left policy | Right policy | Left only | Right only | Both succeeded | Mean right minus left (s) | Median (s) | Fused frame difference |',
         '|---|---|---:|---:|---:|---:|---:|---:|']
     for p in s['pairs']:lines.append(f"| {NAMES[p['left']]} | {NAMES[p['right']]} | {p['left_only']} | {p['right_only']} | {p['both_success']} | {fmt(p['mean_right_minus_left_s'])} | {fmt(p['median_right_minus_left_s'])} | {fmt(p['mean_right_minus_left_frames'])} |")
-    lines+=['','## 给定时间内完成任务','', '| 方法 | 20 秒内 | 30 秒内 | 45 秒内 | 60 秒内 |','|---|---:|---:|---:|---:|']
+    lines+=['','## Task completion by deadline','', '| Method | 20 s deadline | 30 s deadline | 45 s deadline | 60 s deadline |','|---|---:|---:|---:|---:|']
     for m,v in s['methods'].items():lines.append('| '+NAMES[m]+' | '+' | '.join(f"{v['deadlines'][str(t)]}/{v['n']}" for t in (20,30,45,60))+' |')
-    lines+=['','## 时间花在哪里','',
-        '后端处理包含接触检查、候选池和 GPU worker；不能把父计时和子计时重复相加。运动与感知也重叠。','',
-        '| 方法 | 后端累计秒/任务 | 指垫检查 | 完整手指检查 | 候选池维护 | 终点评分 | 额外沿途评分 |',
+    lines+=['','## Time breakdown','',
+        'Backend time includes contact checks, candidate maintenance and the GPU worker. Avoid counting nested timers twice. Motion overlaps perception.','',
+        '| Method | Total backend (s)/Task | Fingertip test | Full finger test | Candidate maintenance | Endpoint score | Extra path score |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for m,v in s['methods'].items():
         c=v['mean_contact_timing_s']
         lines.append(f"| {NAMES[m]} | {fmt(v['mean_backend_s'])} | {fmt(c['pad_evidence_s'])} | {fmt(c['finger_guard_s'])} | {fmt(c['candidate_pool_s'])} | {fmt(v['mean_endpoint_scoring_s'])} | {fmt(v['mean_extra_path_scoring_s'])} |")
-    lines+=['','| 方法 | 相机路径规划 | 相机运动阶段（含并行感知） | 抓取执行 |','|---|---:|---:|---:|']
+    lines+=['','| Method | Camera planning | Camera motion with perception | Grasp execution |','|---|---:|---:|---:|']
     for m,v in s['methods'].items():
         lines.append(f"| {NAMES[m]} | {fmt(v['mean_camera_planning_s'])} | {fmt(v['mean_camera_motion_phase_s'])} | {fmt(v['mean_grasp_execution_s'])} |")
-    lines+=['','## 评价口径敏感性','', '| 方法 | 旧 3 mm 全接触 | 旧 5 mm 全接触 | 旧 5 mm / 50% | 本批主指标 | 旧 5 mm / 90% |','|---|---:|---:|---:|---:|---:|']
+    lines+=['','## Sensitivity to the criterion','', '| Method | Legacy 3 mm, all contacts | Legacy 5 mm, all contacts | Legacy 5 mm / 50% | Primary criterion | Legacy 5 mm / 90% |','|---|---:|---:|---:|---:|---:|']
     for m,v in s['methods'].items():lines.append('| '+NAMES[m]+' | '+' | '.join(str(v[k]) for k in ('legacy_strict_successes','strict_5mm_successes','force_50_successes','primary_successes','force_90_successes'))+' |')
-    lines+=['','## 逐次结果','', '| 编号 | 方法 | 物体/部位/朝向 | 重复 | 抓起 | 主要部位 | 秒 | 融合帧 | 视角决策 | 停止原因 |','|---|---|---|---:|---|---|---:|---:|---:|---|']
+    lines+=['','## Individual trials','', '| ID | Method | Object/Part/Orientation | Repeat | Pickup | Primary part | s | Fused frames | View decisions | Stop reason |','|---|---|---|---:|---|---|---:|---:|---:|---|']
     for r in rows:lines.append(f"| {r['global_trial']} | {NAMES[r['method']]} | {r['scene_id']}/{r['part_task']} | {r['repeat']} | {r['physical_success']} | {r['primary_part_success']} | {r['total_task_s']:.2f} | {r['vgn_calls']} | {r['view_decisions']} | {r['stop_reason']} |")
     phases_path=base/'analysis/phase_contact_audit.json'
     if phases_path.exists():
         phases={r['trial']:r for r in json.loads(phases_path.read_text())}
-        lines+=['','## 按本轮主要部位指标解释失败','',
-            '以下只列主指标未通过的案例。旧 failure_phases.md 的失败列表按 3 mm 全接触定义，不应混读。机器人 link 8 为手掌，9/10 为手指，其余列出的 link 5 为臂段。接触与执行失败同时出现是直接记录，不单凭它证明唯一因果。','',
-            '| 试验 | 方法 | 直接证据 |','|---|---|---|']
+        lines+=['','## Failures under the primary rule','',
+            'Only primary failures appear below. The earlier failure_phases.md uses a 3 mm all-contact rule. Link 8 is the palm, 9/10 are fingers and link 5 is an arm segment. Contact and failure can coincide without a single proven cause.','',
+            '| Trial | Method | Direct evidence |','|---|---|---|']
         for r in rows:
             if r['primary_part_success']:continue
             if r['physical_success']:
                 f=r.get('target_force_fraction_for_criterion_by_finger',r['target_force_fraction_min_by_finger'])
-                reason=f"抓起成功；本批规则下两指目标部位接触力比例 {f['9']:.1%} / {f['10']:.1%}，未同时达到本批部位要求。"
-                if r['majority_50_success']:reason+=' 按 50% 主接触定义可通过，属于任务口径敏感案例。'
+                reason=f"Pickup with target force fractions of {f['9']:.1%} / {f['10']:.1%}, failed the bilateral requirement."
+                if r['majority_50_success']:reason+=' This case would pass at 50%, illustrating criterion sensitivity.'
             else:reason=phases[r['global_trial']]['explanation']
             lines.append(f"| {r['global_trial']} | {NAMES[r['method']]} | {reason} |")
-    lines+=['','## 解释范围与复核','',
-        '- 当前基准是同一次实验中运行的 GitHub 推荐算法设置，不是拿历史 15/16 和本轮结果直接拼接。',
-        '- 四组共享动作检查、抓取网络、相机候选、稳定规则和 0.25 运动时间代价；原版 ActiveGrasp 没有修改，本轮不是原版完整系统对比。',
-        '- 编译提速保持静态输入上的接触判定，但在线采样时刻会变化，因此闭环轨迹不保证逐位相同。',
-        '- 源码及配置哈希逐项核验通过；初始关节和物体状态的配对差值见 optimization_summary.json。',
-        '- 只用当前及历史可见部位标签和深度；完整物体几何仅参与仿真与离线接触核验。',
-        '- 暂不声称避障提升：抓取规划沿用宽松地图设置，物理碰撞保留，环境接触另按阶段报告。',
-        '- 两个固定物体和已有布局是开发集；16 次/方法不能替代未见物体和遮挡布局泛化测试，也未证明统计显著。',
-        '- 观察帧数是持续融合帧，不是独立拍摄角度。没有强迫看满预算；符合现有稳定与动作检查即执行。',
-        '- 图像/录像只用于解释个例，整体结果来自完整批次。','']
+    lines+=['','## Interpretation and checks','',
+        '- The reference uses recommended settings in a contemporaneous run. Historical results from 15/16 are kept separate.',
+        '- All four arms use shared checks, networks, views, stability and a motion weight of 0.25. Upstream ActiveGrasp is unchanged and excluded from this comparison.',
+        '- Compilation preserves contact decisions on static inputs. Online timing can still change the sampled frames and trajectories.',
+        '- Source and configuration hashes matched. See optimization_summary.json for paired initial joint and object states.',
+        '- Only past and present visible labels and depth enter the planner. Full geometry serves simulation and offline contact auditing.',
+        '- Grasp planning keeps the relaxed map and physical collisions. Contacts are reported by phase. Improved avoidance remains unverified.',
+        '- Two objects and fixed layouts form the development set. Sixteen attempts/method cannot establish generalization to novel objects or layouts, or statistical significance.',
+        '- Frames accumulate continuously. Execution can start as soon as stability and motion checks pass.',
+        '- Images/Videos illustrate individual examples. The report uses the complete batch.','']
     (base/'analysis/optimization_report.md').write_text('\n'.join(lines))
 
 
@@ -189,13 +189,13 @@ def plot(out,s):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.font_manager import FontProperties
-    font=FontProperties(fname='/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc')
+    font=FontProperties(family='DejaVu Sans')
     fig,ax=plt.subplots(figsize=(8,4.8))
     for m,v in s['methods'].items():
         ax.plot([20,30,45,60],[v['deadlines'][str(t)]/v['n'] for t in (20,30,45,60)],marker='o',label=NAMES[m])
-    ax.set_ylim(0,1.05);ax.set_xlabel('任务总时间上限（秒）',fontproperties=font)
-    ax.set_ylabel('上限内完成主要部位任务的比例',fontproperties=font)
-    ax.set_title('同期四组比较；失败不算提速',fontproperties=font)
+    ax.set_ylim(0,1.05);ax.set_xlabel('Task deadline (s)',fontproperties=font)
+    ax.set_ylabel('Part success by deadline',fontproperties=font)
+    ax.set_title('Matched four-arm comparison including failures',fontproperties=font)
     ax.legend(prop=font,loc='lower right');ax.grid(alpha=.25)
     fig.tight_layout();fig.savefig(out/'deadline_success.png',dpi=160);plt.close(fig)
 

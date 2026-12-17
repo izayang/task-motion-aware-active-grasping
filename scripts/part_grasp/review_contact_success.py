@@ -75,29 +75,29 @@ def main():
     for filename, data in [('evaluation_protocol.json', metric), ('records.json', results),
                            ('summary.json', summary), ('tasks.json', tasks), ('provenance.json', provenance)]:
         (args.output / filename).write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-    names = {m: '旧视角评分' if 'gg_contact_' in m else '当前针对性视角评分' for m in methods}
-    lines = ['# 部位核验放宽与五物体范围更新', '',
-        '这是对已有执行记录的重新核验，没有重跑抓取。旧统计与原始日志保留不变；新规则用于今后的正式统计。', '',
+    names = {m: 'Previous score' if 'gg_contact_' in m else 'Focused view score' for m in methods}
+    lines = ['# Revised contact evaluation for five objects', '',
+        'We evaluated existing trajectories again without rerunning grasping. Previous reports and logs remain available. Future reports use the revised rule.', '',
         describe(metric), '',
-        '锤子按用户要求退出后续实验范围，资产和历史结果保留。当前五类物体、13 种部位任务；下面只比较共同保留的 104 次完整记录，每组 52 次。', '',
-        '| 方法 | 稳定抓起 | 旧规则：5 mm / 80% | 当前规则：手指尺度部位＋主要接触 |',
+        'Hammer assets and records remain available outside the active set. The comparison includes 104 complete trials across five objects and 13 historical part tasks, 52 per arm.', '',
+        '| Method | Stable pickup | Previous rule 5 mm / 80% | Finger-scale region and dominant contact |',
         '|---|---:|---:|---:|']
     for m, s in summary.items():
         lines.append(f"| {names[m]} | {s['pickups']}/{s['n']} | {s['old_part_successes']}/{s['n']} | {s['new_part_successes']}/{s['n']} |")
-    lines += ['', '同一规则用于全部物体和两种评分方法。数值变化来自评价规则放宽，不表示算法或执行速度提升。执行器、网络、视角评分和在线碰撞设置未改动。', '',
-        '| 物体 | 部位任务 | 旧视角评分：旧→新 | 当前评分：旧→新 |', '|---|---|---:|---:|']
+    lines += ['', 'The same criterion applies to every object and policy. Differences arise from reevaluation alone. The executor, network, view policy and collision settings are unchanged.', '',
+        '| Object | Part task | Previous policy, old → new | Focused policy, old → new |', '|---|---|---:|---:|']
     for t in tasks:
         cells = [f"{t['methods'][m]['old_part_successes']}/{t['methods'][m]['n']} → {t['methods'][m]['new_part_successes']}/{t['methods'][m]['n']}" for m in methods]
         lines.append(f"| {t['name']} | {t['task_name']} | {' | '.join(cells)} |")
-    lines += ['', '## 判定改变的记录', '', '| 编号 | 方法 | 物体 / 部位 | 旧规则每指最差帧比例 | 新规则每指整段主要接触比例 |', '|---:|---|---|---|---|']
+    lines += ['', '## Changed outcomes', '', '| ID | Method | Object / Part | Previous worst frame per finger | New force fraction per finger over the window |', '|---:|---|---|---|---|']
     for r in results:
         if r['old_part_success'] == r['new_part_success']:
             continue
         fractions = [' / '.join(f'{v:.1%}' for v in r[k]['criterion_force_fraction_by_finger'].values()) for k in ('old_audit', 'new_audit')]
         lines.append(f"| {r['trial']} | {names[r['method']]} | {r['object_name']} / {r['task_name']} | {' | '.join(fractions)} |")
-    lines += ['', '## 复核方式', '',
-        '距离计算使用接触日志中的原模型坐标点，以及预标注模型的允许表面；完整模型只用于抓取结束后的评价。',
-        '先逐条重现原来的 5 mm / 80% 判定，再应用新规则；104 条记录的旧判定全部一致。没有按方法或物体分别调整阈值。', '',
+    lines += ['', '## Verification', '',
+        'Distances use logged contacts in model coordinates and the annotated surfaces after execution.',
+        'We first reproduced the earlier 5 mm / 80% outcomes, then applied the revised rule. All 104 earlier outcomes matched. No object-specific or policy-specific thresholds were used.', '',
         '```bash', 'source tools/env.sh', 'env -u PYTHONPATH -u PYTHONHOME OPENBLAS_NUM_THREADS=1 "$AG_ANALYSIS_PYTHON" scripts/part_grasp/review_contact_success.py \\',
         f'  --records {source.relative_to(REPO)} \\', f'  --output {args.output.resolve().relative_to(REPO)}', '```', '']
     (args.output / 'README.md').write_text('\n'.join(lines))

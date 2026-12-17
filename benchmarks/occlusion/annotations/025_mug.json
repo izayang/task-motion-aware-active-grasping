@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "object_id": "025_mug",
-  "name": "杯子",
+  "name": "Mug",
   "status": "accepted_by_user",
   "source_obj": "data/contact_regions/raw/025_mug/textured.obj",
   "source": "YCB · CC BY 4.0",
@@ -12,26 +12,26 @@
   "units": "metres",
   "labels_file": "025_mug.npz",
   "parts": {
-    "1": "杯柄",
-    "2": "杯身"
+    "1": "Mug handle",
+    "2": "Mug body"
   },
   "tasks": [
     {
       "id": "handle",
-      "name": "杯柄",
+      "name": "Mug handle",
       "allowed_parts": [
         1
       ],
-      "note": "两指主要接触杯柄；杯身不属于允许区域，接近方向不限",
+      "note": "Both fingers must primarily contact the handle. Exclude the body. Any approach direction is allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     },
     {
       "id": "body",
-      "name": "杯身",
+      "name": "Mug body",
       "allowed_parts": [
         2
       ],
-      "note": "允许杯身内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，接近方向不限",
+      "note": "The inner and outer walls, rim and base are allowed. Exclude the handle. The fingers need not straddle the wall. Any approach direction is allowed.",
       "contact_rule": "both_finger_contacts_in_allowed_union"
     }
   ],

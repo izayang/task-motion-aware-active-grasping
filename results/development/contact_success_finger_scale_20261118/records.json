@@ -1,0 +1,6034 @@
+[
+  {
+    "trial": 1,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.48612984176725,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.756677520009618,
+      "visual_surface_distance_max_mm": 1.756677520009618
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.756677520009618
+    }
+  },
+  {
+    "trial": 2,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 22.121661516372114,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.006830054428856,
+      "visual_surface_distance_max_mm": 2.006830054428856
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.006830054428856
+    }
+  },
+  {
+    "trial": 3,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 18.672679401468486,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 4.273454901395955,
+      "visual_surface_distance_max_mm": 4.273454901395955
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.825891328272392,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.8258930892527235,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.8258930892527235,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 60,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.273454901395955
+    }
+  },
+  {
+    "trial": 4,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.904089586343616,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.402978248493213,
+      "visual_surface_distance_max_mm": 2.402978248493213
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.402978248493213
+    }
+  },
+  {
+    "trial": 5,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.06276929192245,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.8126483530901725,
+      "visual_surface_distance_max_mm": 2.8126483530901725
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.8126483530901725
+    }
+  },
+  {
+    "trial": 6,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.94410270731896,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 4.598956026203426,
+      "visual_surface_distance_max_mm": 4.598956026203426
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.598956026203426
+    }
+  },
+  {
+    "trial": 7,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.56648517632857,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.2818348061691074,
+      "visual_surface_distance_max_mm": 2.2818348061691074
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2818348061691074
+    }
+  },
+  {
+    "trial": 8,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.072537211701274,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 9,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.219557126984,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.751734481406445,
+      "visual_surface_distance_max_mm": 2.751734481406445
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.751734481406445
+    }
+  },
+  {
+    "trial": 10,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 19.27005457598716,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.889731802743804,
+      "visual_surface_distance_max_mm": 2.889731802743804
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 60,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.889731802743804
+    }
+  },
+  {
+    "trial": 11,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.1510410849005,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.613961183640388,
+      "visual_surface_distance_max_mm": 2.613961183640388
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.613961183640388
+    }
+  },
+  {
+    "trial": 12,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.122133562806994,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 3.608393944658944,
+      "visual_surface_distance_max_mm": 3.608393944658944
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.608393944658944
+    }
+  },
+  {
+    "trial": 13,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.098053720314056,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.1835232582719561,
+      "visual_surface_distance_max_mm": 1.1835232582719561
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.1835232582719561
+    }
+  },
+  {
+    "trial": 14,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.84541190136224,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7778153366648237,
+      "visual_surface_distance_max_mm": 1.7778153366648237
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7778153366648237
+    }
+  },
+  {
+    "trial": 15,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.30652471492067,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 16,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.451936015859246,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 17,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.687921537086368,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.2481115593788745,
+      "visual_surface_distance_max_mm": 2.2481115593788745
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2481115593788745
+    }
+  },
+  {
+    "trial": 18,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.49421052262187,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7742686462454627,
+      "visual_surface_distance_max_mm": 1.7742686462454627
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7742686462454627
+    }
+  },
+  {
+    "trial": 19,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 25.021123780868948,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7145694834561385,
+      "visual_surface_distance_max_mm": 1.7145694834561385
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7145694834561385
+    }
+  },
+  {
+    "trial": 20,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 21.949404931627214,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9425002081327252,
+      "visual_surface_distance_max_mm": 1.9425002081327252
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9425002081327252
+    }
+  },
+  {
+    "trial": 29,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 11.712846369948238,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 30,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 14.415147844702005,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 3.902056412932706,
+      "visual_surface_distance_max_mm": 3.902056412932706
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.902056412932706
+    }
+  },
+  {
+    "trial": 31,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.464442187454551,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 32,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.384740584529936,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 33,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.47721584700048,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 34,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.052680130582303,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.8521175412696576,
+      "visual_surface_distance_max_mm": 1.8521175412696576
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.8521175412696576
+    }
+  },
+  {
+    "trial": 35,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.427727374248207,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 36,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.748093157075346,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.2633684414097095,
+      "visual_surface_distance_max_mm": 2.2633684414097095
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2633684414097095
+    }
+  },
+  {
+    "trial": 37,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.95705348160118,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 38,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.917586311232299,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 39,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.991681087762117,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.5766804218019175,
+      "visual_surface_distance_max_mm": 1.5766804218019175
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.5766804218019175
+    }
+  },
+  {
+    "trial": 40,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.30366707779467,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9902202026818543,
+      "visual_surface_distance_max_mm": 1.9902202026818543
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9902202026818543
+    }
+  },
+  {
+    "trial": 41,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.444605859462172,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 42,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.185073235072196,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.957210589114304,
+      "visual_surface_distance_max_mm": 2.957210589114304
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.957210589114304
+    }
+  },
+  {
+    "trial": 43,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.249343354720622,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9892755119992451,
+      "visual_surface_distance_max_mm": 1.9892755119992451
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9892755119992451
+    }
+  },
+  {
+    "trial": 44,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.941784852650017,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7826996073091534,
+      "visual_surface_distance_max_mm": 1.7826996073091534
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7826996073091534
+    }
+  },
+  {
+    "trial": 45,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 14.295558706391603,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.8447703503021167,
+      "visual_surface_distance_max_mm": 1.8447703503021167
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.8447703503021167
+    }
+  },
+  {
+    "trial": 46,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.335418379865587,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.937345588571631,
+      "visual_surface_distance_max_mm": 2.937345588571631
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.937345588571631
+    }
+  },
+  {
+    "trial": 47,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.199070686008781,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 48,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.342853876762092,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.0025818567261546,
+      "visual_surface_distance_max_mm": 2.0025818567261546
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.0025818567261546
+    }
+  },
+  {
+    "trial": 49,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.646476405207068,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 141,
+      "total_samples": 141,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 3.1733172130558818,
+      "visual_surface_distance_max_mm": 3.1733172130558818
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 141,
+      "total_samples": 141,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.1733172130558818
+    }
+  },
+  {
+    "trial": 50,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.315151119139045,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 180,
+      "total_samples": 180,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 3.0514355904088295,
+      "visual_surface_distance_max_mm": 3.0514355904088295
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 180,
+      "total_samples": 180,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.0514355904088295
+    }
+  },
+  {
+    "trial": 51,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.458039559889585,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.03967657314682,
+      "visual_surface_distance_max_mm": 2.03967657314682
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.03967657314682
+    }
+  },
+  {
+    "trial": 52,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.617537412326783,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 210,
+      "total_samples": 210,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.206758220993964,
+      "visual_surface_distance_max_mm": 2.206758220993964
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 210,
+      "total_samples": 210,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.206758220993964
+    }
+  },
+  {
+    "trial": 53,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.10187232401222,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.638072628337859,
+      "visual_surface_distance_max_mm": 2.638072628337859
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.638072628337859
+    }
+  },
+  {
+    "trial": 54,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 23.701826345175505,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 55,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.517353887669742,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.7310678564464,
+      "visual_surface_distance_max_mm": 2.7310678564464
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.7310678564464
+    }
+  },
+  {
+    "trial": 56,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.387818772811443,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.5092606737145235,
+      "visual_surface_distance_max_mm": 2.5092606737145235
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.5092606737145235
+    }
+  },
+  {
+    "trial": 57,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 1,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 18.707776676863432,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.219011563331812,
+      "visual_surface_distance_max_mm": 1.219011563331812
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.219011563331812
+    }
+  },
+  {
+    "trial": 58,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.637582389637828,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.446442515761029,
+      "visual_surface_distance_max_mm": 2.446442515761029
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.446442515761029
+    }
+  },
+  {
+    "trial": 59,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.833854423835874,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.3549254480366377,
+      "visual_surface_distance_max_mm": 2.3549254480366377
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3549254480366377
+    }
+  },
+  {
+    "trial": 60,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 1,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.596127849072218,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.68218911366255,
+      "visual_surface_distance_max_mm": 2.68218911366255
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.68218911366255
+    }
+  },
+  {
+    "trial": 61,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.415966087020934,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9500962699934492,
+      "visual_surface_distance_max_mm": 1.9500962699934492
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9500962699934492
+    }
+  },
+  {
+    "trial": 62,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.976036243140697,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7797932985666183,
+      "visual_surface_distance_max_mm": 1.7797932985666183
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7797932985666183
+    }
+  },
+  {
+    "trial": 63,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 19.0735257640481,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.7004092024682769
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.7004092024682769
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.7006868025070611
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.416764868201149,
+      "visual_surface_distance_max_mm": 2.416764868201149
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.416764868201149
+    }
+  },
+  {
+    "trial": 64,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 17.571641837712377,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 30,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 4.342805780988476,
+      "visual_surface_distance_max_mm": 4.342805780988476
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 60,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 4.342805780988476
+    }
+  },
+  {
+    "trial": 65,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 21.459459455683827,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.9649469395338097,
+      "visual_surface_distance_max_mm": 2.9649469395338097
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.9649469395338097
+    }
+  },
+  {
+    "trial": 66,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.143744016997516,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 3.571053924814357,
+      "visual_surface_distance_max_mm": 3.571053924814357
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 3.571053924814357
+    }
+  },
+  {
+    "trial": 67,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.361060064285994,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 68,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "handle",
+    "task_name": "Mug handle only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.8517330926843,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 69,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.50219626771286,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.1202213161356855,
+      "visual_surface_distance_max_mm": 2.1202213161356855
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.1202213161356855
+    }
+  },
+  {
+    "trial": 70,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body",
+    "task_name": "Outer wall only",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 19.562046323437244,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.5931502459588384,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.5931502459588384,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.6181921927134485,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.7164596740398976,
+      "visual_surface_distance_max_mm": 2.7164596740398976
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.7164596740398976
+    }
+  },
+  {
+    "trial": 71,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.403982925694436,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.086980918802996,
+      "visual_surface_distance_max_mm": 2.086980918802996
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.086980918802996
+    }
+  },
+  {
+    "trial": 72,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "025_mug",
+    "object_name": "Mug",
+    "task": "body_inner",
+    "task_name": "Outer and inner walls",
+    "scene_id": "025_mug_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 20.98416681960225,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 2,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.381816485297656,
+      "visual_surface_distance_max_mm": 2.381816485297656
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 2,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.381816485297656
+    }
+  },
+  {
+    "trial": 73,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.831948079634458,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.78619988015904,
+      "visual_surface_distance_max_mm": 2.78619988015904
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.78619988015904
+    }
+  },
+  {
+    "trial": 74,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.999334044288844,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.8951428173006595,
+      "visual_surface_distance_max_mm": 1.8951428173006595
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.8951428173006595
+    }
+  },
+  {
+    "trial": 75,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.50449974508956,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 76,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.21557400142774,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 77,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 19.603071074932814,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.8844892123670567,
+      "visual_surface_distance_max_mm": 1.8844892123670567
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.8844892123670567
+    }
+  },
+  {
+    "trial": 78,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.35833077924326,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.0403115325859917,
+      "visual_surface_distance_max_mm": 2.0403115325859917
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.0403115325859917
+    }
+  },
+  {
+    "trial": 79,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.357034584041685,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 180,
+      "total_samples": 180,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9519815549130868,
+      "visual_surface_distance_max_mm": 1.9519815549130868
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 180,
+      "total_samples": 180,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9519815549130868
+    }
+  },
+  {
+    "trial": 80,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "043_phillips_screwdriver",
+    "object_name": "Screwdriver",
+    "task": "metal",
+    "task_name": "Metal shaft and tip",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 22.80369001813233,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.993981008857784,
+      "visual_surface_distance_max_mm": 1.993981008857784
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.993981008857784
+    }
+  },
+  {
+    "trial": 89,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.952459319960326,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 90,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.39798771077767,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 91,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 12.092063562944531,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 92,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.60278586205095,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 93,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 14.010361317545176,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 94,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 14.744613495189697,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.2711079152935705,
+      "visual_surface_distance_max_mm": 2.2711079152935705
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.2711079152935705
+    }
+  },
+  {
+    "trial": 95,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.774773211218417,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.265415960957839,
+      "visual_surface_distance_max_mm": 2.265415960957839
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.265415960957839
+    }
+  },
+  {
+    "trial": 96,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.57866853987798,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.261017480665308,
+      "visual_surface_distance_max_mm": 2.261017480665308
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.261017480665308
+    }
+  },
+  {
+    "trial": 97,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 19.24857119563967,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 2,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.3060468511787713,
+      "visual_surface_distance_max_mm": 2.3060468511787713
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 2,
+      "total_samples": 2,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3060468511787713
+    }
+  },
+  {
+    "trial": 98,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "paddle",
+    "task_name": "Blade only",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 18.8648450053297,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.9721551708635223,
+      "visual_surface_distance_max_mm": 1.9721551708635223
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.9721551708635223
+    }
+  },
+  {
+    "trial": 99,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.58779121702537,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.660693480197928,
+      "visual_surface_distance_max_mm": 1.660693480197928
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.660693480197928
+    }
+  },
+  {
+    "trial": 100,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "033_spatula",
+    "object_name": "Spatula",
+    "task": "handle_stem",
+    "task_name": "Handle and stem",
+    "scene_id": "033_spatula_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.234189027454704,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.7294684874540067,
+      "visual_surface_distance_max_mm": 1.7294684874540067
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.7294684874540067
+    }
+  },
+  {
+    "trial": 101,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.827814261894673,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.9311367688639423,
+      "visual_surface_distance_max_mm": 2.9311367688639423
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.9311367688639423
+    }
+  },
+  {
+    "trial": 102,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.677780681289732,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.922516430103584,
+      "visual_surface_distance_max_mm": 2.922516430103584
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.922516430103584
+    }
+  },
+  {
+    "trial": 103,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": true,
+    "total_task_s": 20.935622001532465,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.27881481823684773,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.27881481823684773,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.28083105157787575,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.1377879660286787,
+      "visual_surface_distance_max_mm": 2.1377879660286787
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 30,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.1377879660286787
+    }
+  },
+  {
+    "trial": 104,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 20.958138581831008,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.763273846597803,
+      "visual_surface_distance_max_mm": 2.763273846597803
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.763273846597803
+    }
+  },
+  {
+    "trial": 105,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 15.493704945314676,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.6838170314425938,
+      "visual_surface_distance_max_mm": 1.6838170314425938
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 1,
+      "total_samples": 1,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.6838170314425938
+    }
+  },
+  {
+    "trial": 106,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 17.22725260304287,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.9616699999392817,
+      "visual_surface_distance_max_mm": 2.9616699999392817
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.9616699999392817
+    }
+  },
+  {
+    "trial": 107,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 13.383551582694054,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 108,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle",
+    "task_name": "Handle only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.746271848212928,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.5081479775939735,
+      "visual_surface_distance_max_mm": 2.5081479775939735
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 120,
+      "total_samples": 120,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.5081479775939735
+    }
+  },
+  {
+    "trial": 109,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 21.34518684539944,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 110,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "bowl",
+    "task_name": "Spoon bowl only",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 19.94270962709561,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 0,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": null
+    }
+  },
+  {
+    "trial": 111,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 21.074421087279916,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.0641814950585644,
+      "visual_surface_distance_max_mm": 2.0641814950585644
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 150,
+      "total_samples": 150,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.0641814950585644
+    }
+  },
+  {
+    "trial": 112,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "polyhaven_wooden_spoon",
+    "object_name": "Wooden spoon",
+    "task": "handle_stem",
+    "task_name": "Handle and neck",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.803027582820505,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.0638029670370392,
+      "visual_surface_distance_max_mm": 2.0638029670370392
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.0638029670370392
+    }
+  },
+  {
+    "trial": 113,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 18.106104251462966,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.481022663477565,
+      "visual_surface_distance_max_mm": 2.481022663477565
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.481022663477565
+    }
+  },
+  {
+    "trial": 114,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 17.64079151302576,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 0,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.3634395935459898,
+      "visual_surface_distance_max_mm": 2.3634395935459898
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.0,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 0,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3634395935459898
+    }
+  },
+  {
+    "trial": 115,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.048904400784522,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.3722833536638195,
+      "visual_surface_distance_max_mm": 2.3722833536638195
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3722833536638195
+    }
+  },
+  {
+    "trial": 116,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.40180936641991,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.36149152794553,
+      "visual_surface_distance_max_mm": 2.36149152794553
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.36149152794553
+    }
+  },
+  {
+    "trial": 117,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 2,
+    "physical_success": false,
+    "old_part_success": false,
+    "new_part_success": false,
+    "total_task_s": 16.21071409387514,
+    "old_audit": {
+      "success": false,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 2,
+      "total_samples": 3,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.811197675969888,
+      "visual_surface_distance_max_mm": 2.811197675969888
+    },
+    "new_audit": {
+      "success": false,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 0.97823127116538,
+        "10": 0.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 2,
+      "total_samples": 3,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.811197675969888
+    }
+  },
+  {
+    "trial": 118,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "body",
+    "task_name": "Bottle body only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 16.85979784699157,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 1.6410456093577248,
+      "visual_surface_distance_max_mm": 1.6410456093577248
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 1.6410456093577248
+    }
+  },
+  {
+    "trial": 119,
+    "method": "gg_focus_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.53417128417641,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.3566655220788424,
+      "visual_surface_distance_max_mm": 2.3566655220788424
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 60,
+      "total_samples": 60,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.3566655220788424
+    }
+  },
+  {
+    "trial": 120,
+    "method": "gg_contact_support_best_fast_nomap",
+    "object_id": "006_mustard_bottle",
+    "object_name": "Bottle",
+    "task": "cap",
+    "task_name": "Cap and nozzle only",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "repeat": 2,
+    "physical_success": true,
+    "old_part_success": true,
+    "new_part_success": true,
+    "total_task_s": 15.785505713429302,
+    "old_audit": {
+      "success": true,
+      "metric_id": "legacy_nearest_label",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": null,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": 2.6939383689995857,
+      "visual_surface_distance_max_mm": 2.6939383689995857
+    },
+    "new_audit": {
+      "success": true,
+      "metric_id": "part_contact_v3_finger_scale_dominant",
+      "target_force_fraction_min_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "criterion_force_fraction_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "target_force_fraction_over_window_by_finger": {
+        "9": 1.0,
+        "10": 1.0
+      },
+      "surface_neighborhood_radius_m": 0.01048715,
+      "accepted_samples": 90,
+      "total_samples": 90,
+      "boundary_tolerated_samples": 0,
+      "allowed_surface_distance_max_mm": null,
+      "visual_surface_distance_max_mm": 2.6939383689995857
+    }
+  }
+]

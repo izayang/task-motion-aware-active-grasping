@@ -98,6 +98,6 @@ Each difference is the first arm minus the second. Intervals are pointwise perce
 
 ## Audit and sources
 
-- [stage1 strict results](stage1/strict_results.json) cover 45 trials, 45 reset checks, and 0 replayed rejection snapshots.
-- [stage2 strict results](stage2/strict_results.json) cover 45 trials, 45 reset checks, and 0 replayed rejection snapshots.
-- [Historical trial export](/home/liizi/task-motion-aware-active-grasping/baseline/view_comparison/lazy_random_200/trials.json)
+- [Stage 1 audit totals](summary.json) cover 45 trials, 45 reset checks, and 0 replayed rejection snapshots.
+- [Stage 2 audit totals](summary.json) cover 45 trials, 45 reset checks, and 0 replayed rejection snapshots.
+- [Historical trial export](../../../baseline/view_comparison/lazy_random_200/trials.json)

@@ -4,9 +4,9 @@
   "scene_seed": 2026111903,
   "backend_seed_base": 419000,
   "bands": {
-    "light": {"label": "轻度", "min": 0.2, "max": 0.4, "count": 33},
-    "moderate": {"label": "中度", "min": 0.4, "max": 0.6, "count": 33},
-    "heavy": {"label": "重度", "min": 0.6, "max": 0.8, "count": 34}
+    "light": {"label": "Light", "min": 0.2, "max": 0.4, "count": 33},
+    "moderate": {"label": "Moderate", "min": 0.4, "max": 0.6, "count": 33},
+    "heavy": {"label": "Heavy", "min": 0.6, "max": 0.8, "count": 34}
   },
   "within_band_sampling": {
     "quarter_edges_fraction": [0, 0.25, 0.5, 0.75, 1],

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'runtime/occlusion_v2'))
 from replay import Replay
 
-FONT = '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc'
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 TITLE = ImageFont.truetype(FONT, 25)
 TEXT = ImageFont.truetype(FONT, 19)
 
@@ -84,15 +84,15 @@ def main():
                             contacts.append(c['point_a'])
                     canvas = Image.new('RGB', (960, 672), (18, 26, 39))
                     draw = ImageDraw.Draw(canvas)
-                    draw.text((14, 8), f"试验 {trial:02d} · {row['part_task_name']} · 最后六秒接触近景", font=TITLE, fill='white')
-                    draw.text((14, 46), '绿色：允许部位  橙色：其他部位  黄点：记录的双指物理接触', font=TEXT, fill='white')
+                    draw.text((14, 8), f"Trial {trial:02d} · {row['part_task_name']} · Last six seconds of contact", font=TITLE, fill='white')
+                    draw.text((14, 46), 'Green · Allowed   Orange · Other   Yellow · Measured fingertip contacts', font=TEXT, fill='white')
                     for x, yaw in [(0, 40), (480, 220)]:
                         picture, view, projection = camera(world, pose[0], yaw)
                         mark_contacts(picture, contacts, view, projection)
                         canvas.paste(picture, (x, 80))
                     draw.text((14, 568), row['failure_reason'], font=TITLE, fill=(255, 210, 150))
-                    draw.text((14, 606), '标签为离线复盘显示；黄点透视标注，可能在模型背面；未重新执行仿真。', font=TEXT, fill='white')
-                    draw.text((14, 635), '1×仿真时间，10 fps；这些完整模型颜色不是当时算法的输入。', font=TEXT, fill='white')
+                    draw.text((14, 606), 'Offline overlay. Yellow points may lie behind the mesh. No new simulation.', font=TEXT, fill='white')
+                    draw.text((14, 635), '1× Simulation time at 10 fps. Full-model colors are for review only.', font=TEXT, fill='white')
                     writer.append_data(np.asarray(canvas))
                 canvas.save(output.with_suffix('.png'))
             print(output, flush=True)

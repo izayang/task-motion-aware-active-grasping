@@ -1,135 +1,100 @@
-# Task- and Motion-Aware Active Grasping under Occlusion
+<h1 align="center">Task- and Motion-Aware Active Grasping<br>under Occlusion</h1>
 
-ME4670J 课程项目。机器人通过移动手腕相机补充被遮挡的信息，再抓取任务指定的物体部位；观察决策同时考虑任务信息与机械臂运动代价。
+<p align="center">
+  <b>Where should a robot look next if it has to pick up a mug by its handle?</b>
+</p>
 
-本仓库是课程开发代码，基于 [ActiveGrasp（IROS 2022）](https://github.com/ethz-asl/active_grasp) 的持续观测、TSDF、抓取与执行闭环扩展。它不是作者官方仓库，也不是原论文完整复现结果。保留上游 Git 历史、[MIT 许可证](LICENSE)及[来源说明](THIRD_PARTY.md)。Python／ROS 包名 `active_grasp` 保持兼容。
+<p align="center">
+  <a href="docs/media/active-grasping.mp4"><b>Watch all five tasks (1:17)</b></a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#how-it-works">Method</a> &nbsp;·&nbsp;
+  <a href="#results">Results</a> &nbsp;·&nbsp;
+  <a href="docs/README.md">Documentation</a>
+</p>
 
-## 新增归档：2000 次五组实验与历史 1600 次
+<p align="center">
+  <a href="docs/media/active-grasping.mp4"><img src="docs/media/mug-handle.gif" width="896" alt="A simulated Franka Panda moves its wrist camera around two screens, reconstructs the mug handle, grasps it and lifts the mug."></a>
+  <br>
+  <sub>Mug handle · Two occluders · Preview at 2× the video speed. Teal marks the requested part as it comes into view.</sub>
+</p>
 
-[2000 次完整结果与配置核对](results/nightly2000_20261129/README.md)：主成功要求物理抓起且抓对指定部位。VOI / focused / geometry / region 在队友后端上的严格成功分别为 315 / 323 / 325 / 316（各 400）；VOI 评分移植至用户冻结后端为 314/400。完整逐例指标、配对、碰撞、覆盖率、原始汇总决策和审计随结果上传。
+A grasp on the rim can lift the mug and still fail the task. Our simulated Franka Panda moves a wrist-mounted RGB-D camera to find evidence for **where both fingers can land**. It weighs that evidence against the time needed to move the arm, then plans and checks the approach.
 
-队友要求的三个独立开关已逐例核对：前四组为 `observation_protocol=voi_g4`、`voi_early_stop=true`、`approach_occluder_soft_rank=true`；第五组未接入这些队友控制开关。242 次 clearance 推迟都有恢复记录，规则为 `max(frame + 2, 12)`，第 11 帧触发会延至第 13 帧。配置证据与混合开关风险见该结果 README，不能把不同后端称为单一执行函数消融。
+The [full recording](docs/media/active-grasping.mp4) follows five grasps in order — **bottle cap, screwdriver handle, marker cap, spoon bowl and mug handle**. The [demo guide](docs/media/README.md) explains the camera, surface reconstruction and motion overlays.
 
-[历史 1600 次完整数据补充](results/github_views_new_backend400_20261126/archive/README.md) 包含“针对性评分＋用户后端”及其他三种评分，原物理抓起计数 303 / 297 / 321 / 301 保留；这些旧数不是独立认证的严格部位成功率。两批共 3600 条，分别登记。逐帧深度与物理回放大文件按现有仓库约定保留本地，上传清单明确区分。以下 2026-11-27 说明对应历史发布版本；实验使用的固定提交与当前远端 HEAD 分别标注。
+## Quick start
 
-## 当前实现
+### Explore the contact regions
 
-杯子当前只分 **杯柄 / 杯身** 两个任务：杯身包含内外壁、杯口和杯底，不包含杯柄；不要求一指内壁、一指外壁，方向默认不限。五种活动物体共 **10 个部位任务**。标注、在线可见标签、任务配置和[交互检查页面](data/contact_regions/review/index.html)已同步。当前400场景实验使用上述合并后的杯身定义；更早历史结果须按其当时任务定义解读。
-
-- 指定允许接触部位；方向可以不限，也可另加约束。
-- 只使用当前可见部位标注和过去观测；不向在线策略提供隐藏部位或完整目标几何。
-- VGN／GraspGen 后端、可见部位候选提议、任务区域与接触信息视角评分。
-- 相机路径规划与运动时间代价；完整抓取接近检查、到位核验、规划失败反馈。
-- 已知／观测桌面软代价、候选稳定性检查和统一选择规则。
-- 实际物理接触离线核验、逐次失败分析和状态回放视频。
-
-目前不做自然语言任务理解、任意部件自动识别或物体姿态估计。部位标注作为理想输入；目标裁剪框及机器人／相机标定是共享先验。预测隐藏接触再核验的试验分支未证明总体改善，默认关闭。
-
-## 当前默认：针对性评分＋新后端（2026-11-27发布）
-
-默认配置是本次1600次实验中成功率最高的 **focused 针对性信息评分＋新执行后端**，物理抓起321/400（80.25%）。不启用观察执行耦合或参考抓法优先规则。视角源码保持本次测试的 `da3dd2d`，新后端逐文件恢复自实测登记快照；没有混入后来的统一耦合试验。
-
-针对性评分优先补充候选双指接触所缺的信息。新后端使用累计可见障碍表面检查预抓取移动与抬升，开启多逆解和均衡候选搜索；停止规则、质量阈值及实际接触补救规则沿用实测配置。
-
-| 同一400个场景，每例2–3个遮挡物 | 物理抓起 | 成功任务平均时间 |
-| --- | ---: | ---: |
-| 几何 NBV | 303/400（75.75%） | 19.66 s |
-| 任务区域 NBV | 297/400（74.25%） | 19.66 s |
-| **针对性评分（默认，不耦合）** | **321/400（80.25%）** | **19.40 s** |
-| 原耦合评分 | 301/400（75.25%） | 19.54 s |
-
-针对性评分的成功率95% Wilson区间为76.07%–83.86%。352例进入执行、31例进入后失败；成功任务平均观察移动0.429米、总关节运动4.155 rad（不是能耗）。与几何NBV共同成功的282个场景中，平均时间19.294→18.909秒。成功率、时间与运动配对区间及全部失败明细见报告。
-
-四组共享相同新后端。前三组为信息评分对照；耦合组还包含已发布的合格参考抓法优先规则，不能统称单公式消融。第三组不是旧 `a6c841d` 整套冻结系统。主成功按物理抓起计算，在线部位约束保持启用，障碍接触本身不扣成功。时间和运动量仅统计各方法自己的成功任务，不包含重置与失败；共同成功场景另作配对比较。
-
-[当前实现与版本边界](docs/focused_new_backend_20261127.md) · [全部指标、分组及逐例结果](results/github_views_new_backend400_20261126/README.md) · [固定400场景及复跑](benchmarks/occlusion/README.md) · [默认配置](cfg/contact_regions/approach_repair.json)
+Clone the repository and open the interactive 3D viewer with Python 3 and a browser. This path needs no robot software or GPU inference.
 
 ```bash
-source tools/env.sh
-python benchmarks/occlusion/prepare.py --suite multi400 --output outputs/focused400_repeat
-bash scripts/part_grasp/run.sh "$PWD/outputs/focused400_repeat" 11840
+git clone https://github.com/izayang/task-motion-aware-active-grasping.git
+cd task-motion-aware-active-grasping
+python3 -m http.server 8766 --bind 127.0.0.1 --directory data/contact_regions/review
 ```
 
-不传 `--method` 即运行上述最高成功率配置。其他方法只是可选对照入口，不会默认运行四组。场景、资产、标注、顺序及种子保持原400例不变。
+Open [localhost:8766](http://127.0.0.1:8766/). Select the mug, switch between **handle** and **body**, and rotate the mesh to inspect the boundary. Stop the server with Ctrl+C.
 
-## 历史耦合版（旧后端，2026-11-26）
+### Run a simulated grasp
 
-先前旧后端1600次的成功数为305/288/300/299，成功均时21.67/21.59/21.78/18.71秒。前三组共享 `a6c841d` 系统，耦合组包含配对决策与运行时改动。此历史对照与当前新后端实验的差异属于系统比较，不能归因于单一视角公式。
-
-[旧后端精简结果](results/coupled400_20261126.json) · [历史耦合方法说明](docs/coupled_observation_action.md)
-
-原冻结版`a6c841d`和此前动作反馈版`4a54afb`保留在Git历史中。动作反馈版本的历史结果见[反馈对照](results/action_feedback_freeze_20261125.json)；当前实测配置关闭该独立反馈开关，不与耦合配对混用。
-
-## 原冻结版记录（2026-11-24）
-
-
-原冻结版是两轮 **42/50（84%）** 的实现，沿用现有入口。核心算法文件与两轮测试前保存的代码逐文件校验一致；启动脚本显式设置相同的四个开关。
-
-- **实际位置接触补救**：接近未完全到位时，用实际夹爪姿态、已有部位点云和一帧当前 RGB-D 检查双指是否仍能接触允许区域；通过才闭合，并从实际位置规划抬升。没有新增观察移动或网络推理。
-- **有限候选补选**：首选动作受阻后保留未完成快速筛选的稳定候选，暂缓被拒绝的姿态；最多六秒补充窗口、一次额外验证，合适候选出现即可停止观察。
-- **观察阶段全臂检查**：保留测得的稀疏和平面障碍表面，检查机械臂与张开夹爪；移动中发现新的阻挡则停止并重规划。
-
-GraspGen、接触信息视角评分、运动时间权重 0.25、质量阈值 0.8 和 12 帧历史稳定要求保持不变。当前接触证据提前放行开关 `contact_readiness` 关闭。
-
-| 同一批 50 个、每例 2–3 个遮挡物的场景 | 实际抓起 | 成功案例平均时间 | 成功案例时间中位数 |
-| --- | ---: | ---: | ---: |
-| 首轮 | 42/50（84%） | 21.41 s | 19.98 s |
-| 同代码复测 | 42/50（84%） | 21.84 s | 19.86 s |
-
-场景、任务、顺序和神经网络种子相同；37 例两轮均成功、3 例均失败、10 例成败互换。时间仅对各轮自身成功案例的 `search_time + grasp_time` 求平均，排除重置与失败；两轮不是 100 个独立场景，也不是逐模块消融。部位约束在线启用，但表格只报告物理抓起，没有将其冒充独立核验的部位成功率。
-
-观察移动阶段两轮均未记录到障碍接触；预抓取移动阶段分别有 29、28 例发生接触，抓取阶段的碰撞保护仍不完整。成功抓起时的擦碰不直接扣除成功。两轮还分别记录到 1、4 次动作回调跟踪异常，涉及案例均成功，保留全部结果。
-
-[逐例结果与算法校验值](results/multi50_repeat_20261124.json) · [默认配置](cfg/contact_regions/approach_repair.json) · [保存的 100/50 场景及运行方法](benchmarks/occlusion/README.md)。此前单遮挡物 81/100 的结果见[历史记录](docs/conditional_candidates_20261119.md)，不与本表直接比较。
-
-以下命令运行当前检出版本；复测这张历史表需先检出对应历史提交：
+On Linux x86-64 with Conda, an NVIDIA driver compatible with CUDA 12.8, a display and the [build prerequisites](docs/setup.md), run these commands from the repository root.
 
 ```bash
-source tools/env.sh
-python benchmarks/occlusion/prepare.py --suite multi50 --output outputs/multi50
-bash scripts/part_grasp/run.sh "$PWD/outputs/multi50" 11840
-```
-
-输出目录应为尚不存在的新目录；运行中显示仿真窗口。网络权重不重新训练。
-
-## 文件入口
-
-| 目录 | 内容 |
-|---|---|
-| `src/active_grasp/` | 感知、任务评分、抓取后端、运动与执行模块 |
-| `scripts/part_grasp/` | 当前部位抓取实验注册、运行、分析、视频入口 |
-| `scripts/contact_smoke/` | 不限部位抓取能力与执行器诊断 |
-| `cfg/` | ROS 配置、任务接口、推荐实验设置 |
-| `test/` | 几何适配、评分、历史证据、执行等单元检查 |
-| `data/contact_regions/` | 五种活动物体的标注、仿真网格、来源与交互检查页面；退役资产仅用于追溯 |
-| `docs/` | 方法、实验边界、历史诊断；见[阅读索引](docs/README.md) |
-| `results/` / `demos/` | 精简实验报告与早期已归档示例；新增实验视频只存本机 `outputs/` |
-| `third_party/` | 实际使用的第三方源码、版本清单和许可证 |
-
-## 在现有工作站运行
-
-当前运行脚本、仿真接口、第三方源码和机器人／物体资产已收进本仓库，演示不依赖旧开发工作区。先从作者固定版本下载并校验大权重，再建立隔离环境并编译 ROS；完整命令和验证边界见[安装说明](docs/setup.md)。
-
-在当前工作站，从本仓库目录执行：
-
-```bash
+python3 tools/install_release_assets.py
+bash tools/setup_envs.sh
 bash scripts/part_grasp/demo_approach_repair.sh
 ```
 
-现有命令直接运行当前默认配置，完成一次杯柄抓取、核验和本地录像。模型使用官方预训练权重，无本项目新训练。
+The launcher runs one mug-handle trial, audits the motion and renders a replay under `outputs/approach_repair_demo_<timestamp>/`. See the [installation guide](docs/setup.md) for existing environments and the [benchmark instructions](benchmarks/occlusion/README.md) for batch runs.
 
-现有 20 条件烟雾测试及本批 100 场景的运行命令见[安装与运行](docs/setup.md)。
+## How it works
 
-无需 ROS 即可查看部位标注：
+1. **Observe.** Fuse incoming depth frames into a truncated signed distance field (TSDF). Keep the visible target points, their part labels and the observed obstacles separate.
+2. **Choose a view.** Score reachable wrist poses for evidence about the requested contacts. Account for the planned trajectory time, then update the reconstruction as the arm moves.
+3. **Grasp.** Generate poses with GraspGen, check contact placement and approach feasibility, and try alternatives within a fixed budget if the first approach is blocked.
+4. **Verify.** After the lift, use simulator contact forces to check each finger against the requested region. Record unintended contact separately.
 
-```bash
-python -m http.server 8766 --directory data/contact_regions/review
-```
+[Method and assumptions](docs/method.md) · [View scoring](src/active_grasp/focused_contact.py) · [Execution settings](cfg/contact_regions/approach_repair.json) · [Contact audit](scripts/part_grasp/contact_success.py)
 
-打开 `http://127.0.0.1:8766/index.html`，可切换物体、接触部位并拖拽旋转。
+## Results
 
-## 版本管理
+### Does moving the camera help?
 
-这是用户的独立私有项目仓库：`izayang/task-motion-aware-active-grasping`。本地开发仓库的 Git 远程只指向此仓库，不再保留指向官方或本地基线的远程。官方来源保留为引用，不作为推送目标。所有后续开发继续在同一个目录，不另建开发副本。
+With the same grasp backend, the contact-aware policy completed **44 of 60** tasks. Repeated observations from a stationary wrist completed **22 of 60**. Across 30 layouts and two seeds per layout, moving the camera gained 24 successes and lost two, at an average cost of 73 cm of additional camera travel.
 
-GraspGen 大权重由安装脚本从作者固定版本下载并校验，具体 URL 与 SHA-256 保存在 `environment/release_assets.json`；VGN 小权重、标注模型、第三方源码随 Git 保存。早期已归档视频仍保留；按用户后续要求，新增 demo 视频只放本机 `outputs/`，不加入 Git。GPU 及其他软件依赖通过 `environment/` 中的版本清单安装，不上传安装包或 Conda 环境。完整实验轨迹不进入 Git；原始实验记录未删除，完整数据仍可在现有工作区追溯。
+[![Task success and average wrist travel for six policies on the same 60 trials](baseline/view_comparison/final.png)](baseline/view_comparison/README.md)
+
+The choice of active policy matters less in these trials. Geometry alone reached 43/60. In a [separate test on 200 new layouts](baseline/view_comparison/lazy_random_200/report.md), both Lazy-G4 and random reachable views completed 145/200 tasks.
+
+### Does the gripper hold the requested part?
+
+The [400-scene benchmark](benchmarks/occlusion/README.md) covers five objects, ten part requests and three occlusion levels. The following four policies share the same execution backend in the [audited experiment](results/nightly2000_20261129/README.md).
+
+| View policy | Physical pickup | Task success | Mean time on task successes |
+| --- | ---: | ---: | ---: |
+| Geometry | 327/400 | 325/400 (81.25%) | 18.50 s |
+| Focused contact | 325/400 | 323/400 (80.75%) | 17.88 s |
+| Part region | 323/400 | 316/400 (79.00%) | 17.84 s |
+| Value of information | 317/400 | 315/400 (78.75%) | 17.60 s |
+
+Task success requires a stable lift, the requested contacts and any specified approach direction. Incidental collisions are counted separately. The simulator supplies calibrated sensing, a target region and ideal labels for visible surfaces. These are simulation results on development scenes.
+
+The [default configuration](cfg/contact_regions/approach_repair.json) uses a different backend. Its [earlier evaluation](results/github_views_new_backend400_20261126/README.md) recorded **321/400 physical pickups**. The [results index](results/README.md) separates the protocols and links to the trial data.
+
+## Repository guide
+
+| Directory | Contents |
+| --- | --- |
+| [src/active_grasp](src/active_grasp/) | View selection, motion planning, grasp generation and control |
+| [scripts/part_grasp](scripts/part_grasp/) · [tools](tools/) | Experiment launchers, environment setup, asset preparation and reporting |
+| [cfg](cfg/) · [data](data/contact_regions/) · [assets](assets/) | Runtime settings, contact labels, meshes and robot models |
+| [benchmarks](benchmarks/occlusion/) · [baseline](baseline/README.md) | Saved scenes, matched comparisons and external methods |
+| [tests](tests/) · [results](results/README.md) | Regression tests, published measurements and verification |
+| [docs](docs/README.md) | Demo, setup, technical notes and project history |
+
+## Credits and licensing
+
+**ME4670J · Team 9 · Shanghai Jiao Tong University**
+
+This course project extends [ActiveGrasp](https://github.com/ethz-asl/active_grasp) (IROS 2022) with part-specific tasks, motion-aware observation and contact auditing. It retains the upstream ROS package name and [MIT notice](LICENSE). [GraspGen](https://github.com/NVlabs/GraspGen), [VGN](https://github.com/ethz-asl/vgn), model weights and meshes have their own terms. See [third-party sources and restrictions](THIRD_PARTY.md) before reuse.

@@ -1,9 +1,11 @@
-# 新增布局上的 Lazy-G4 与 Random-NBV
+# Lazy-G4 versus random views on new layouts
 
-主指标为所有尝试的严格指定任务成功（稳定提起、双指指定部位受力合规、首次双指接触方向合规）。200 个布局每个运行一次匹配对，组间先后各 100 次。完整对照只改变选点策略，沿用开发后冻结的两个方法，末段备选和末段硬拒绝均关闭。此前短测不并入本表。预先划分上方与侧方共 53 对。其余 147 对只要求部位。200 个新增布局覆盖同五种资产、91 个来源，不解释为未见物体泛化。
+The primary endpoint is strict task success on all attempts. A stable lift must meet the per-finger force rule and any direction constraint at first bilateral contact. The two policies share the backend, generator and execution checks. Both disable the additional terminal backup and hard rejection.
 
-报告 Lazy 减 Random 的配对差和 40,000 次百分点 bootstrap 区间。以布局为单位抽样，额外按来源整群抽样，并保留每布局等权的目标估计量。干净成功、观察路程、任务耗时、掉桌下代理、法向力与位移、MoveIt 调用、换位、曝光帧均计入审计。所有指标报告同一分母或显式标出条件子集。共同成功子集对两组使用相同布局。按各方法成功和失败分别报告总耗时，它们是描述性条件统计。成功与失败的构成可能不同。
+Each of 200 layouts contributes one matched pair. Each policy runs first 100 times. Report Lazy-G4 minus Random-NBV with 40,000 bootstrap replicates over layouts. A second interval resamples source clusters while retaining equal layout weights. Direction-constrained cases form a predefined subset. Shared successes are a descriptive subset.
 
-选点排序计时覆盖 Lazy 端点收益、恢复走廊与距离粗排，或随机种子与洗牌；两组候选生成相同，不计入排序。逐候选规划计时覆盖 plan_candidates（含 IK 和路径规划）。记录路径执行回调墙钟耗时及抓取执行阶段墙钟耗时；阶段内包含采帧、控制和等待。另从 60 Hz 物理轨迹计算 Panda 七关节实际发生位移的时间（每记录步的关节向量位移范数 > 0.0001 rad），交代阈值。以上计时有嵌套，不能相加当作完整任务时间的精确分解。
+Time endpoint ranking and candidate planning separately. Ranking covers utility, recovery and distance or seeded shuffling. Candidate planning covers IK and path planning. Execution wall time includes control, waiting and observation callbacks. The physics logs separately measure motion at 60 Hz.
 
-先验收 4 次冒烟，计入第一个 100 次。剩余分 96、100、100、100 次运行。每试次原子写入原始记录；每个完整段独立物理审计。中断时保留可核验完整配对，登记原始目录，按原设置重跑未完成的配对。遇到无法通过的物理或冻结哈希校验停止。全部结果完成后封板。
+Four smoke attempts count toward the first 100. The remaining segments contain 96, 100, 100 and 100 attempts. Write trial records atomically, validate full pairs and audit each completed segment. After interruption, preserve verified pairs, register segment locations and repeat incomplete pairs from their original settings.
+
+[Registration](registration.json) · [Smoke check](smoke_receipt.json) · [Measurements](trials.json) · [Results](report.md)

@@ -11,13 +11,13 @@ ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'scripts/part_grasp'))
 import render as replay
 
-NAMES={'restored':'恢复版＋已知桌面','hand_sweep':'再加夹爪接近评分','full_motion':'再加整臂路径评分',
-       'motion_repair':'整臂评分＋有限替代动作','table_proposals':'夹爪评分＋桌面感知候选',
-       'combined_proposals_motion':'候选修正＋整臂评分',
-       'combined_surface_preference':'组合＋表面接触优先评分',
-       'directions':'任务主动观察＋保留不同方向候选',
-       'contact_refinement':'任务主动观察＋接触姿态修正',
-       'conditional_candidates':'首选受阻后补充／重排稳定抓法'}
+NAMES={'restored':'Recovery + known table','hand_sweep':'Add gripper approach score','full_motion':'Add full-arm path score',
+       'motion_repair':'Full-arm score + limited alternatives','table_proposals':'Gripper score + table-aware proposals',
+       'combined_proposals_motion':'Proposal refinement + full-arm cost',
+       'combined_surface_preference':'Combined + surface contact preference',
+       'directions':'Task-driven views + direction diversity',
+       'contact_refinement':'Task-driven views + pose refinement',
+       'conditional_candidates':'Rerank stable alternatives after a blocked grasp'}
 replay.METHODS.update(NAMES)
 
 
@@ -36,7 +36,7 @@ def main():
             view=dict(r,method=r['ablation_arm'])
             if n in excluded:
                 view['method']=f'disturbed_{n}'
-                replay.METHODS[view['method']]=NAMES[r['ablation_arm']]+'｜有预扰动，不计合格任务'
+                replay.METHODS[view['method']]=NAMES[r['ablation_arm']]+' | Rejected for preclosure disturbance'
             thumbs=replay.render(view,dest,b)
             thumbs[-1].save(dest.with_suffix('.jpg'))
             subprocess.run(['ffmpeg','-v','error','-i',str(dest),'-f','null','-'],check=True)
@@ -50,8 +50,8 @@ def main():
             (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
             print(dest,flush=True)
     finally:p.disconnect()
-    cards=''.join(f'<article><h2>#{m["trial"]} {html.escape(m["object"])} · {html.escape(m["task"])} · {NAMES[m["arm"]]}</h2><p>抓起：{"成功" if m["physical_success"] else "失败"}；部位核验：{"通过" if m["primary_part_success"] else "未通过"}；总耗时 {m["task_wall_s"]:.2f} 秒。{"发生明确预扰动，不计合格任务。" if m["excluded_due_to_preclosure_disturbance"] else ""}</p><video controls preload="metadata" poster="trial_{m["trial"]:02d}.jpg" src="trial_{m["trial"]:02d}.mp4"></video></article>' for m in manifest)
-    page='''<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接近与闭合失败排查</title><style>body{max-width:1500px;margin:25px auto;padding:0 20px;font-family:system-ui;line-height:1.6;background:#edf1f6;color:#172439}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px}h1{font-size:26px}h2{font-size:18px}video{width:100%;background:#101925}p{margin:8px 0}@media(max-width:550px){main{grid-template-columns:1fr}}</style><h1>接近与闭合失败排查 · 真实状态回放</h1><p>所有组共享静止初始化、已知桌面、任务主动观察和抓取网络。以下为解释性案例，包含改善与失败；总体结论使用完整注册批次。</p><p>按记录的物理步长 1× 回放；计算等待可能与墙钟时间不同。每段标题单独标出实际搜索＋执行耗时。绿色表示当时已观察的允许部位，不显示隐藏标签。</p><main>CARDS</main></html>'''
+    cards=''.join(f'<article><h2>#{m["trial"]} {html.escape(m["object"])} · {html.escape(m["task"])} · {NAMES[m["arm"]]}</h2><p>Pickup {"Success" if m["physical_success"] else "Failure"}, Part audit {"Pass" if m["primary_part_success"] else "Fail"}, Elapsed {m["task_wall_s"]:.2f} s. {"Preclosure disturbance disqualifies this trial." if m["excluded_due_to_preclosure_disturbance"] else ""}</p><video controls preload="metadata" poster="trial_{m["trial"]:02d}.jpg" src="trial_{m["trial"]:02d}.mp4"></video></article>' for m in manifest)
+    page='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Approach and closure diagnostics</title><style>body{max-width:1500px;margin:25px auto;padding:0 20px;font-family:system-ui;line-height:1.6;background:#edf1f6;color:#172439}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));gap:20px}article{background:white;border-radius:12px;padding:16px}h1{font-size:26px}h2{font-size:18px}video{width:100%;background:#101925}p{margin:8px 0}@media(max-width:550px){main{grid-template-columns:1fr}}</style><h1>Approach and closure · Recorded states</h1><p>Every arm uses the same settling procedure, known table, active vision policy and grasp network. The examples include improvements and failures. The aggregate report covers all registered trials.</p><p>Playback follows the recorded physics steps at 1×. Titles give measured search and execution times, including compute delays. Green shows allowed regions observed by that time.</p><main>CARDS</main></html>'''
     (out/'index.html').write_text(page.replace('CARDS',cards))
 
 

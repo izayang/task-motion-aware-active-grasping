@@ -1135,7 +1135,7 @@
           }
         },
         "part_label": {
-          "木勺（替换模型）/仅勺头": {
+          "Wooden spoon/Spoon bowl only": {
             "n": 40,
             "pickups": 19,
             "successful_time_s": {
@@ -1155,7 +1155,7 @@
               "lifted_then_not_held": 1
             }
           },
-          "木勺（替换模型）/仅勺柄": {
+          "Wooden spoon/Spoon handle only": {
             "n": 40,
             "pickups": 38,
             "successful_time_s": {
@@ -1170,7 +1170,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "杯子/杯柄": {
+          "Mug/Mug handle": {
             "n": 40,
             "pickups": 19,
             "successful_time_s": {
@@ -1186,7 +1186,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "杯子/杯身": {
+          "Mug/Mug body": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -1198,7 +1198,7 @@
             },
             "failures": {}
           },
-          "瓶子/仅瓶盖／出料嘴": {
+          "Bottle/Cap and nozzle only": {
             "n": 40,
             "pickups": 36,
             "successful_time_s": {
@@ -1214,7 +1214,7 @@
               "pregrasp_execution_failed": 2
             }
           },
-          "瓶子/仅瓶身": {
+          "Bottle/Bottle body only": {
             "n": 40,
             "pickups": 25,
             "successful_time_s": {
@@ -1231,7 +1231,7 @@
               "approach_execution_failed": 1
             }
           },
-          "粗记号笔/仅笔帽": {
+          "Large marker/Marker cap only": {
             "n": 40,
             "pickups": 35,
             "successful_time_s": {
@@ -1247,7 +1247,7 @@
               "lifted_then_not_held": 1
             }
           },
-          "粗记号笔/仅笔身": {
+          "Large marker/Marker body only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -1263,7 +1263,7 @@
               "approach_execution_failed": 1
             }
           },
-          "螺丝刀/仅握柄": {
+          "Screwdriver/Handle only": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -1275,7 +1275,7 @@
             },
             "failures": {}
           },
-          "螺丝刀/握柄以外的金属部分": {
+          "Screwdriver/Metal shaft and tip": {
             "n": 40,
             "pickups": 28,
             "successful_time_s": {
@@ -3293,7 +3293,7 @@
           }
         },
         "part_label": {
-          "木勺（替换模型）/仅勺头": {
+          "Wooden spoon/Spoon bowl only": {
             "n": 40,
             "pickups": 22,
             "successful_time_s": {
@@ -3310,7 +3310,7 @@
               "reported_success_without_target_pickup": 1
             }
           },
-          "木勺（替换模型）/仅勺柄": {
+          "Wooden spoon/Spoon handle only": {
             "n": 40,
             "pickups": 35,
             "successful_time_s": {
@@ -3326,7 +3326,7 @@
               "no_recorded_bilateral_hold": 2
             }
           },
-          "杯子/杯柄": {
+          "Mug/Mug handle": {
             "n": 40,
             "pickups": 19,
             "successful_time_s": {
@@ -3343,7 +3343,7 @@
               "contact_without_sustained_lift": 2
             }
           },
-          "杯子/杯身": {
+          "Mug/Mug body": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -3355,7 +3355,7 @@
             },
             "failures": {}
           },
-          "瓶子/仅瓶盖／出料嘴": {
+          "Bottle/Cap and nozzle only": {
             "n": 40,
             "pickups": 36,
             "successful_time_s": {
@@ -3371,7 +3371,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "瓶子/仅瓶身": {
+          "Bottle/Bottle body only": {
             "n": 40,
             "pickups": 24,
             "successful_time_s": {
@@ -3388,7 +3388,7 @@
               "pregrasp_execution_failed": 1
             }
           },
-          "粗记号笔/仅笔帽": {
+          "Large marker/Marker cap only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -3404,7 +3404,7 @@
               "observed_transit_unresolved": 1
             }
           },
-          "粗记号笔/仅笔身": {
+          "Large marker/Marker body only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -3419,7 +3419,7 @@
               "no_recorded_bilateral_hold": 2
             }
           },
-          "螺丝刀/仅握柄": {
+          "Screwdriver/Handle only": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -3431,7 +3431,7 @@
             },
             "failures": {}
           },
-          "螺丝刀/握柄以外的金属部分": {
+          "Screwdriver/Metal shaft and tip": {
             "n": 40,
             "pickups": 35,
             "successful_time_s": {
@@ -5441,7 +5441,7 @@
           }
         },
         "part_label": {
-          "木勺（替换模型）/仅勺头": {
+          "Wooden spoon/Spoon bowl only": {
             "n": 40,
             "pickups": 23,
             "successful_time_s": {
@@ -5458,7 +5458,7 @@
               "approach_execution_failed": 2
             }
           },
-          "木勺（替换模型）/仅勺柄": {
+          "Wooden spoon/Spoon handle only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -5473,7 +5473,7 @@
               "observed_transit_unresolved": 1
             }
           },
-          "杯子/杯柄": {
+          "Mug/Mug handle": {
             "n": 40,
             "pickups": 26,
             "successful_time_s": {
@@ -5491,7 +5491,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "杯子/杯身": {
+          "Mug/Mug body": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -5503,7 +5503,7 @@
             },
             "failures": {}
           },
-          "瓶子/仅瓶盖／出料嘴": {
+          "Bottle/Cap and nozzle only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -5517,7 +5517,7 @@
               "pregrasp_execution_failed": 3
             }
           },
-          "瓶子/仅瓶身": {
+          "Bottle/Bottle body only": {
             "n": 40,
             "pickups": 23,
             "successful_time_s": {
@@ -5533,7 +5533,7 @@
               "contact_without_sustained_lift": 1
             }
           },
-          "粗记号笔/仅笔帽": {
+          "Large marker/Marker cap only": {
             "n": 40,
             "pickups": 31,
             "successful_time_s": {
@@ -5549,7 +5549,7 @@
               "no_recorded_bilateral_hold": 3
             }
           },
-          "粗记号笔/仅笔身": {
+          "Large marker/Marker body only": {
             "n": 40,
             "pickups": 36,
             "successful_time_s": {
@@ -5565,7 +5565,7 @@
               "contact_without_sustained_lift": 1
             }
           },
-          "螺丝刀/仅握柄": {
+          "Screwdriver/Handle only": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -5577,7 +5577,7 @@
             },
             "failures": {}
           },
-          "螺丝刀/握柄以外的金属部分": {
+          "Screwdriver/Metal shaft and tip": {
             "n": 40,
             "pickups": 34,
             "successful_time_s": {
@@ -7531,7 +7531,7 @@
           }
         },
         "part_label": {
-          "木勺（替换模型）/仅勺头": {
+          "Wooden spoon/Spoon bowl only": {
             "n": 40,
             "pickups": 19,
             "successful_time_s": {
@@ -7548,7 +7548,7 @@
               "no_recorded_bilateral_hold": 2
             }
           },
-          "木勺（替换模型）/仅勺柄": {
+          "Wooden spoon/Spoon handle only": {
             "n": 40,
             "pickups": 38,
             "successful_time_s": {
@@ -7563,7 +7563,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "杯子/杯柄": {
+          "Mug/Mug handle": {
             "n": 40,
             "pickups": 24,
             "successful_time_s": {
@@ -7579,7 +7579,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "杯子/杯身": {
+          "Mug/Mug body": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -7591,7 +7591,7 @@
             },
             "failures": {}
           },
-          "瓶子/仅瓶盖／出料嘴": {
+          "Bottle/Cap and nozzle only": {
             "n": 40,
             "pickups": 36,
             "successful_time_s": {
@@ -7605,7 +7605,7 @@
               "pregrasp_execution_failed": 4
             }
           },
-          "瓶子/仅瓶身": {
+          "Bottle/Bottle body only": {
             "n": 40,
             "pickups": 23,
             "successful_time_s": {
@@ -7621,7 +7621,7 @@
               "no_recorded_bilateral_hold": 4
             }
           },
-          "粗记号笔/仅笔帽": {
+          "Large marker/Marker cap only": {
             "n": 40,
             "pickups": 34,
             "successful_time_s": {
@@ -7638,7 +7638,7 @@
               "approach_execution_failed": 1
             }
           },
-          "粗记号笔/仅笔身": {
+          "Large marker/Marker body only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -7652,7 +7652,7 @@
               "approach_execution_failed": 3
             }
           },
-          "螺丝刀/仅握柄": {
+          "Screwdriver/Handle only": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -7664,7 +7664,7 @@
             },
             "failures": {}
           },
-          "螺丝刀/握柄以外的金属部分": {
+          "Screwdriver/Metal shaft and tip": {
             "n": 40,
             "pickups": 32,
             "successful_time_s": {
@@ -9735,7 +9735,7 @@
           }
         },
         "part_label": {
-          "木勺（替换模型）/仅勺头": {
+          "Wooden spoon/Spoon bowl only": {
             "n": 40,
             "pickups": 19,
             "successful_time_s": {
@@ -9751,7 +9751,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "木勺（替换模型）/仅勺柄": {
+          "Wooden spoon/Spoon handle only": {
             "n": 40,
             "pickups": 39,
             "successful_time_s": {
@@ -9765,7 +9765,7 @@
               "grasp_pose_not_reached": 1
             }
           },
-          "杯子/杯柄": {
+          "Mug/Mug handle": {
             "n": 40,
             "pickups": 21,
             "successful_time_s": {
@@ -9782,7 +9782,7 @@
               "observed_transit_unresolved": 1
             }
           },
-          "杯子/杯身": {
+          "Mug/Mug body": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -9794,7 +9794,7 @@
             },
             "failures": {}
           },
-          "瓶子/仅瓶盖／出料嘴": {
+          "Bottle/Cap and nozzle only": {
             "n": 40,
             "pickups": 39,
             "successful_time_s": {
@@ -9808,7 +9808,7 @@
               "pregrasp_execution_failed": 1
             }
           },
-          "瓶子/仅瓶身": {
+          "Bottle/Bottle body only": {
             "n": 40,
             "pickups": 20,
             "successful_time_s": {
@@ -9824,7 +9824,7 @@
               "contact_without_sustained_lift": 2
             }
           },
-          "粗记号笔/仅笔帽": {
+          "Large marker/Marker cap only": {
             "n": 40,
             "pickups": 28,
             "successful_time_s": {
@@ -9841,7 +9841,7 @@
               "retreat_replan_failed": 1
             }
           },
-          "粗记号笔/仅笔身": {
+          "Large marker/Marker body only": {
             "n": 40,
             "pickups": 37,
             "successful_time_s": {
@@ -9856,7 +9856,7 @@
               "no_recorded_bilateral_hold": 1
             }
           },
-          "螺丝刀/仅握柄": {
+          "Screwdriver/Handle only": {
             "n": 40,
             "pickups": 40,
             "successful_time_s": {
@@ -9868,7 +9868,7 @@
             },
             "failures": {}
           },
-          "螺丝刀/握柄以外的金属部分": {
+          "Screwdriver/Metal shaft and tip": {
             "n": 40,
             "pickups": 35,
             "successful_time_s": {
@@ -12991,7 +12991,7 @@
       }
     },
     "part_label": {
-      "木勺（替换模型）/仅勺头": {
+      "Wooden spoon/Spoon bowl only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 19,
@@ -13438,7 +13438,7 @@
           }
         }
       },
-      "木勺（替换模型）/仅勺柄": {
+      "Wooden spoon/Spoon handle only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 38,
@@ -13885,7 +13885,7 @@
           }
         }
       },
-      "杯子/杯柄": {
+      "Mug/Mug handle": {
         "voi_teammate": {
           "n": 40,
           "pickups": 19,
@@ -14332,7 +14332,7 @@
           }
         }
       },
-      "杯子/杯身": {
+      "Mug/Mug body": {
         "voi_teammate": {
           "n": 40,
           "pickups": 40,
@@ -14779,7 +14779,7 @@
           }
         }
       },
-      "瓶子/仅瓶盖／出料嘴": {
+      "Bottle/Cap and nozzle only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 36,
@@ -15226,7 +15226,7 @@
           }
         }
       },
-      "瓶子/仅瓶身": {
+      "Bottle/Bottle body only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 25,
@@ -15673,7 +15673,7 @@
           }
         }
       },
-      "粗记号笔/仅笔帽": {
+      "Large marker/Marker cap only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 35,
@@ -16120,7 +16120,7 @@
           }
         }
       },
-      "粗记号笔/仅笔身": {
+      "Large marker/Marker body only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 37,
@@ -16567,7 +16567,7 @@
           }
         }
       },
-      "螺丝刀/仅握柄": {
+      "Screwdriver/Handle only": {
         "voi_teammate": {
           "n": 40,
           "pickups": 40,
@@ -17014,7 +17014,7 @@
           }
         }
       },
-      "螺丝刀/握柄以外的金属部分": {
+      "Screwdriver/Metal shaft and tip": {
         "voi_teammate": {
           "n": 40,
           "pickups": 28,

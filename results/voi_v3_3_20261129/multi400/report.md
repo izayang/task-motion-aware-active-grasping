@@ -8,11 +8,11 @@ Each method contributes one attempt per case ID across all 400 scenes of `multi4
 
 | Method | Pickup (95% Wilson CI) | Mean time (s) | Median (s) | P90 (s) | Observation travel (m) | Total joint motion (rad) | Entered execution | Post-entry loss |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 几何 NBV | 303/400 (75.75%) [71.32%, 79.69%] | 19.656 | 18.679 | 25.120 | 0.447 | 4.196 | 335/400 | 32 |
-| 任务区域 NBV | 297/400 (74.25%) [69.75%, 78.29%] | 19.660 | 18.852 | 24.689 | 0.444 | 4.044 | 345/400 | 48 |
-| 原耦合评分 | 301/400 (75.25%) [70.79%, 79.23%] | 19.541 | 18.684 | 24.017 | 0.435 | 4.066 | 350/400 | 49 |
-| 原针对性评分 Focused（默认基线） | 321/400 (80.25%) [76.07%, 83.86%] | 19.403 | 18.678 | 24.514 | 0.429 | 4.155 | 352/400 | 31 |
-| Random-NBV（公平随机基线） | 305/400 (76.25%) [71.84%, 80.16%] | 18.639 | 17.864 | 23.276 | 0.486 | 4.393 | 343/400 | 38 |
+| Geometry NBV | 303/400 (75.75%) [71.32%, 79.69%] | 19.656 | 18.679 | 25.120 | 0.447 | 4.196 | 335/400 | 32 |
+| Task region NBV | 297/400 (74.25%) [69.75%, 78.29%] | 19.660 | 18.852 | 24.689 | 0.444 | 4.044 | 345/400 | 48 |
+| Original coupled policy | 301/400 (75.25%) [70.79%, 79.23%] | 19.541 | 18.684 | 24.017 | 0.435 | 4.066 | 350/400 | 49 |
+| Focused (default) | 321/400 (80.25%) [76.07%, 83.86%] | 19.403 | 18.678 | 24.514 | 0.429 | 4.155 | 352/400 | 31 |
+| Random-NBV (matched random baseline) | 305/400 (76.25%) [71.84%, 80.16%] | 18.639 | 17.864 | 23.276 | 0.486 | 4.393 | 343/400 | 38 |
 | ActiveGrasp v3.2 (VOI-TAMP) | 321/400 (80.25%) [76.07%, 83.86%] | 17.595 | 16.388 | 24.178 | 0.414 | 3.938 | 374/400 | 53 |
 | ActiveGrasp v3.3 (VOI-TAMP v3.3) | 326/400 (81.50%) [77.40%, 85.00%] | 19.059 | 18.167 | 23.864 | 0.491 | 4.224 | 371/400 | 45 |
 
@@ -22,15 +22,15 @@ Pointwise 95% percentile intervals use 40,000 scene-paired resamples with seed 2
 
 | Comparator | Pickup Δ (pp) [95% CI] | Pickup W / L / T | Joint pickups | Joint mean time (s) | Mean time Δ (s) [95% CI] | Time W / L / T |
 | --- | --- | --- | --- | --- | --- | --- |
-| 原针对性评分 Focused（默认基线） | +1.25 [-2.75, +5.25] | 36 / 31 / 333 | 290 | 18.54 vs 19.09 | -0.55 [-0.96, -0.15] | 172 / 118 / 0 |
-| Random-NBV（公平随机基线） | +5.25 [+1.00, +9.50] | 51 / 30 / 319 | 275 | 18.32 vs 18.39 | -0.08 [-0.53, +0.37] | 144 / 131 / 0 |
+| Focused (default) | +1.25 [-2.75, +5.25] | 36 / 31 / 333 | 290 | 18.54 vs 19.09 | -0.55 [-0.96, -0.15] | 172 / 118 / 0 |
+| Random-NBV (matched random baseline) | +5.25 [+1.00, +9.50] | 51 / 30 / 319 | 275 | 18.32 vs 18.39 | -0.08 [-0.53, +0.37] | 144 / 131 / 0 |
 | ActiveGrasp v3.2 (VOI-TAMP) | +1.25 [-3.00, +5.50] | 39 / 34 / 327 | 287 | 18.64 vs 17.12 | +1.51 [+1.14, +1.89] | 78 / 209 / 0 |
 
 Subgroup cells give pickup count / mean successful time in seconds.
 
 ### Object
 
-| Group | Scenes | 几何 NBV | 任务区域 NBV | 原耦合评分 | 原针对性评分 Focused（默认基线） | Random-NBV（公平随机基线） | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
+| Group | Scenes | Geometry NBV | Task region NBV | Original coupled policy | Focused (default) | Random-NBV (matched random baseline) | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 006_mustard_bottle | 80 | 58 / 18.14 | 50 / 18.50 | 57 / 18.99 | 63 / 19.42 | 55 / 17.76 | 61 / 17.39 | 59 / 18.26 |
 | 025_mug | 80 | 61 / 19.88 | 62 / 19.54 | 59 / 20.01 | 59 / 19.11 | 57 / 19.16 | 58 / 17.34 | 65 / 18.80 |
@@ -40,22 +40,22 @@ Subgroup cells give pickup count / mean successful time in seconds.
 
 ### Part task
 
-| Group | Scenes | 几何 NBV | 任务区域 NBV | 原耦合评分 | 原针对性评分 Focused（默认基线） | Random-NBV（公平随机基线） | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
+| Group | Scenes | Geometry NBV | Task region NBV | Original coupled policy | Focused (default) | Random-NBV (matched random baseline) | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 木勺（替换模型）/仅勺头 | 40 | 15 / 25.73 | 11 / 24.25 | 17 / 24.15 | 20 / 23.03 | 15 / 22.71 | 24 / 23.67 | 21 / 23.79 |
-| 木勺（替换模型）/仅勺柄 | 40 | 38 / 21.34 | 40 / 21.11 | 36 / 20.08 | 39 / 20.39 | 37 / 19.79 | 38 / 17.24 | 37 / 20.00 |
-| 杯子/杯柄 | 40 | 21 / 25.39 | 22 / 24.88 | 19 / 25.75 | 19 / 23.41 | 18 / 23.98 | 18 / 22.75 | 25 / 23.33 |
-| 杯子/杯身 | 40 | 40 / 16.99 | 40 / 16.60 | 40 / 17.29 | 40 / 17.08 | 39 / 16.94 | 40 / 14.91 | 40 / 15.97 |
-| 瓶子/仅瓶盖／出料嘴 | 40 | 39 / 17.42 | 37 / 17.49 | 38 / 18.05 | 38 / 18.11 | 36 / 16.73 | 38 / 16.07 | 37 / 16.61 |
-| 瓶子/仅瓶身 | 40 | 19 / 19.62 | 13 / 21.38 | 19 / 20.88 | 25 / 21.43 | 19 / 19.71 | 23 / 19.56 | 22 / 21.04 |
-| 粗记号笔/仅笔帽 | 40 | 27 / 19.29 | 33 / 19.92 | 31 / 20.43 | 33 / 20.31 | 33 / 18.66 | 35 / 17.73 | 37 / 18.35 |
-| 粗记号笔/仅笔身 | 40 | 37 / 17.77 | 35 / 18.11 | 34 / 17.37 | 39 / 17.82 | 38 / 17.01 | 33 / 15.62 | 38 / 18.36 |
-| 螺丝刀/仅握柄 | 40 | 40 / 18.89 | 39 / 18.62 | 38 / 18.10 | 40 / 17.53 | 39 / 17.67 | 39 / 15.32 | 40 / 18.53 |
-| 螺丝刀/握柄以外的金属部分 | 40 | 27 / 20.74 | 27 / 21.28 | 29 / 19.77 | 28 / 19.81 | 31 / 19.10 | 33 / 18.92 | 29 / 19.21 |
+| Wooden spoon/Spoon bowl only | 40 | 15 / 25.73 | 11 / 24.25 | 17 / 24.15 | 20 / 23.03 | 15 / 22.71 | 24 / 23.67 | 21 / 23.79 |
+| Wooden spoon/Spoon handle only | 40 | 38 / 21.34 | 40 / 21.11 | 36 / 20.08 | 39 / 20.39 | 37 / 19.79 | 38 / 17.24 | 37 / 20.00 |
+| Mug/Mug handle | 40 | 21 / 25.39 | 22 / 24.88 | 19 / 25.75 | 19 / 23.41 | 18 / 23.98 | 18 / 22.75 | 25 / 23.33 |
+| Mug/Mug body | 40 | 40 / 16.99 | 40 / 16.60 | 40 / 17.29 | 40 / 17.08 | 39 / 16.94 | 40 / 14.91 | 40 / 15.97 |
+| Bottle/Cap and nozzle only | 40 | 39 / 17.42 | 37 / 17.49 | 38 / 18.05 | 38 / 18.11 | 36 / 16.73 | 38 / 16.07 | 37 / 16.61 |
+| Bottle/Bottle body only | 40 | 19 / 19.62 | 13 / 21.38 | 19 / 20.88 | 25 / 21.43 | 19 / 19.71 | 23 / 19.56 | 22 / 21.04 |
+| Large marker/Marker cap only | 40 | 27 / 19.29 | 33 / 19.92 | 31 / 20.43 | 33 / 20.31 | 33 / 18.66 | 35 / 17.73 | 37 / 18.35 |
+| Large marker/Marker body only | 40 | 37 / 17.77 | 35 / 18.11 | 34 / 17.37 | 39 / 17.82 | 38 / 17.01 | 33 / 15.62 | 38 / 18.36 |
+| Screwdriver/Handle only | 40 | 40 / 18.89 | 39 / 18.62 | 38 / 18.10 | 40 / 17.53 | 39 / 17.67 | 39 / 15.32 | 40 / 18.53 |
+| Screwdriver/Metal shaft and tip | 40 | 27 / 20.74 | 27 / 21.28 | 29 / 19.77 | 28 / 19.81 | 31 / 19.10 | 33 / 18.92 | 29 / 19.21 |
 
 ### Occlusion band
 
-| Group | Scenes | 几何 NBV | 任务区域 NBV | 原耦合评分 | 原针对性评分 Focused（默认基线） | Random-NBV（公平随机基线） | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
+| Group | Scenes | Geometry NBV | Task region NBV | Original coupled policy | Focused (default) | Random-NBV (matched random baseline) | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | heavy | 134 | 98 / 20.51 | 94 / 20.20 | 95 / 20.01 | 109 / 20.20 | 103 / 18.93 | 111 / 17.87 | 107 / 19.73 |
 | light | 133 | 102 / 19.01 | 102 / 18.86 | 102 / 18.84 | 106 / 18.68 | 101 / 18.37 | 104 / 16.82 | 108 / 18.70 |
@@ -63,7 +63,7 @@ Subgroup cells give pickup count / mean successful time in seconds.
 
 ### Obstacle count
 
-| Group | Scenes | 几何 NBV | 任务区域 NBV | 原耦合评分 | 原针对性评分 Focused（默认基线） | Random-NBV（公平随机基线） | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
+| Group | Scenes | Geometry NBV | Task region NBV | Original coupled policy | Focused (default) | Random-NBV (matched random baseline) | ActiveGrasp v3.2 (VOI-TAMP) | ActiveGrasp v3.3 (VOI-TAMP v3.3) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2 | 200 | 158 / 19.55 | 151 / 19.37 | 157 / 19.30 | 159 / 19.15 | 155 / 18.32 | 149 / 17.03 | 165 / 18.74 |
 | 3 | 200 | 145 / 19.77 | 146 / 19.96 | 144 / 19.80 | 162 / 19.65 | 150 / 18.97 | 172 / 18.08 | 161 / 19.38 |

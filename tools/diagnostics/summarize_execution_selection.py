@@ -8,9 +8,9 @@ import statistics as stats
 
 ROOT = Path(__file__).resolve().parents[2]
 ARMS = ('baseline', 'recovery', 'duration')
-NAMES = dict(baseline='现有版本：首个可行抓法',
-             recovery='失败后开放稳定备选、减少重复尝试',
-             duration='同一候选池中选择预计动作更短的抓法')
+NAMES = dict(baseline='First feasible grasp',
+             recovery='Stable alternatives and fewer retries',
+             duration='Shortest predicted action in the same pool')
 
 
 def sha(path):
@@ -139,34 +139,34 @@ def main():
         'physical_success', 'primary_part_success', 'total_task_s', 'vgn_calls', 'official', 'failure_reason',
         'collision_summary', 'executed_grasp', 'planning_checks', 'selection_diagnostics']
     (out/'trial_details.json').write_text(json.dumps([{k:r[k] for k in fields} for r in rows], ensure_ascii=False, indent=2)+'\n')
-    lines = [f'# 2026-11-18：执行候选选择的 {len(rows)} 次配对对照', '',
-        '三组共享固定桌面先验、累计可见遮挡物地图、部位任务、抓取网络、视角评分、相机运动代价、执行速度和成功规则。这里只比较开发版内部的执行候选选择，不是原版 ActiveGrasp 论文基线对照。', '',
-        '| 方法 | 抓起 | 指定部位成功 | 平均总耗时 | 中位数 | 90%分位 | 平均候选检查时间 |',
+    lines = [f'# 2026-11-18 · Candidate selection across {len(rows)} paired trials', '',
+        'All variants share the table prior, observed obstacle map, part tasks, network, view ranking, motion cost, speed and success criterion. Only development executors are compared here.', '',
+        '| Method | Pickup | Requested part success | Mean total time | Median | 90% percentile | Mean candidate check time |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for arm, s in methods.items():
         lines.append(f"| {NAMES[arm]} | {s['pickup']}/{s['n']} | {s['task']}/{s['n']} | {s['mean_s']:.2f}s | {s['median_s']:.2f}s | {s['p90_s']:.2f}s | {s['mean_candidate_check_s']:.2f}s |")
-    lines += ['', '总耗时包含失败尝试和额外比较，失败试验也计入均值；不包括重置、模型加载和暖机。融合帧数不是独立观察位置数。', '',
-        '| 方法 | 20秒内完成 | 30秒内完成 | 45秒内完成 | 60秒内完成 | 融合帧均值 | 路径检查总数 |',
+    lines += ['', 'Wall time includes failures and extra comparisons. Reset, model loading and warm-up are excluded. Several frames can share one viewpoint.', '',
+        '| Method | 20 s deadline | 30 s deadline | 45 s deadline | 60 s deadline | Mean fused frames | Path checks |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for arm, s in methods.items():
         d = s['success_within_s']
         lines.append(f"| {NAMES[arm]} | {d['20']} | {d['30']} | {d['45']} | {d['60']} | {s['mean_frames']:.1f} | {s['candidate_checks']} |")
-    lines += ['', '## 配对结果', '', '| 相对现有版本 | 双方成功 | 新版独有成功 | 现有独有成功 | 双方成功时平均时间变化 |', '|---|---:|---:|---:|---:|']
+    lines += ['', '## Paired results', '', '| Relative to baseline | Both passed | New only | Baseline only | Mean time change on shared successes |', '|---|---:|---:|---:|---:|']
     for arm, s in paired.items():
         lines.append(f"| {NAMES[arm]} | {s['both_success']} | {s['new_only']} | {s['old_only']} | {s['mean_time_change_on_joint_success_s']:+.2f}s |")
-    lines += ['', '## 逐次结果', '', '| 编号 | 场景 | 任务 | 组别 | 抓起/部位成功 | 总秒数 | 路径检查次数/秒数 | 结果 |', '|---:|---|---|---|---|---:|---|---|']
+    lines += ['', '## Individual trials', '', '| ID | Scenes | Task | Group | Pickup/Part success | Total seconds | Path checks/Seconds | Outcome |', '|---:|---|---|---|---|---:|---|---|']
     for r in rows:
         c = r['planning_checks']
         lines.append(f"| {r['global_trial']} | {r['scene_id']} | {r['part_task_name']} | {r['selection_arm']} | {r['physical_success']}/{r['primary_part_success']} | {r['total_task_s']:.2f} | {c['attempts']} / {c['wall_s']:.2f} | {r['failure_reason']} |")
-    lines += ['', '## 可复核性和解释边界', '',
-        f"- 注册源码与当前源码不一致项：{source_mismatches}。计划、评价规则 SHA256 已核对。",
-        '- 每个场景/任务只有一个种子，三组按轮换顺序交错执行。结果是固定开发场景诊断，不是未见物体泛化证明。',
-        '- 配对共享初始场景、部位和网络采样种子，但连续相机采样、运动规划和执行仍有时序随机性；单个短时差不能归因到新方法。',
-        '- 失败恢复组同时包含稳定备选开放、候选多样化与短期重试记忆，属于一个恢复策略组合，不能据此分别宣称三个组件各自有效。',
-        '- 动作时间组只在首个可行轨迹预计超过6秒时继续比较；最多两个可行动作。额外比较预算在调用之间检查，非可中断的硬实时保证。所有开销均进入总时间。',
-        '- 碰撞地图只含看见过的非目标遮挡物；已知桌面用于软代价，未变成新的硬障碍。没有把未观测目标几何或隐藏空域作为在线先验。',
-        '- 部位成功按批次冻结的双指主要受力接触规则核验，允许指宽尺度的表面边界邻域。与旧3毫米全接触规则分别记录。',
-        '- 物理接触单独统计，不把每次碰触自动当作任务失败。完整网格、真值位姿仅用于仿真传感器和离线评价。', '']
+    lines += ['', '## Verification and scope', '',
+        f"- Registered source mismatches {source_mismatches}.Plan and protocol SHA-256 verified.",
+        '- Each scene/task pair uses one seed. The three arms alternate in a rotating order on development scenes. Generalization to novel objects remains untested.',
+        '- Pairs share initial geometry, task and generator seed. Camera sampling, planning and execution vary. Small time differences can arise from scheduling.',
+        '- The recovery policy combines stable alternatives, diversity and short retry memory. This study evaluates the package as a whole.',
+        '- The timing variant checks another action only if the first feasible path exceeds 6 s, comparing at most two feasible actions. The budget is checked between calls. Wall time includes all overhead.',
+        '- The collision map contains observed non-target obstacles. The known table imposes a soft cost. The policy has no prior on hidden target geometry or unobserved free space.',
+        '- The frozen rule uses dominant force on both fingers with a fingertip-scale surface margin. The earlier 3 mm all-contact measure is separate.',
+        '- Contacts are independent diagnostics. Complete meshes and true poses are used for simulation and offline evaluation.', '']
     (out/'detailed_results.md').write_text('\n'.join(lines))
     print(json.dumps(dict(methods=methods, paired=paired, source_mismatches=source_mismatches), ensure_ascii=False, indent=2))
 

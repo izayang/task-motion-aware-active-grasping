@@ -8,8 +8,8 @@ import statistics
 import numpy as np
 import yaml
 
-NAMES={'combined_proposals_motion':'候选修正＋整臂评分',
-       'combined_surface_preference':'组合＋表面接触优先评分'}
+NAMES={'combined_proposals_motion':'Proposal refinement + full-arm cost',
+       'combined_surface_preference':'Combined + surface contact preference'}
 
 
 def scene_contents(path):
@@ -76,13 +76,13 @@ def main():
             caution='Sequential same-seed development comparison; no randomized interleaving across batches.'),
         motion_review_caution='Unflagged success means no >10 mm or >15 deg pre-closure review trigger; it is not a certificate of zero motion. Review flagged successes before counting them acceptable.')
     (out/'combined_summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
-    lines=['# 候选、整臂评分与桌面免扣分区：组合验证','',
-        '两组都启用同一桌面感知候选和整臂路径软评分。组间唯一开关是桌面代价的免扣分区：原设置手掌 3 mm、指尖 5 mm；表面接触优先设置为 0，代价权重仍为 10。触桌不增加硬否决，部位和物理成功判据没有改变。',
-        '对已知平面以下 1 mm 的指尖，新设置仅产生约 0.005 的优先级扣分；它不是把 1 mm 误差判成任务失败。',
-        '', '| 设置 | 抓起 | 部位抓起 | 扣除已确认预扰动后 | 全部尝试均时 | 中位数 |', '|---|---:|---:|---:|---:|---:|']
+    lines=['# Combined proposals, full-arm ranking and table tolerances','',
+        'Both arms use table-aware proposals and soft full-arm path scores. Only the table tolerance changes, from 3 mm at the palm and 5 mm at the fingers to zero. Weight stays at 10. Table contact adds no hard rejection. Part and pickup rules remain fixed.',
+        'A tip 1 mm below the plane costs about 0.005 in priority. The task can still succeed.',
+        '', '| Setting | Pickup | Compliant pickup | After excluding verified disturbance | Mean over all attempts | Median |', '|---|---:|---:|---:|---:|---:|']
     for a,s in methods.items():lines.append(f"| {NAMES[a]} | {s['physical_pickup']}/{s['n']} | {s['part_success']}/{s['n']} | {s['part_success_after_recorded_motion_review']}/{s['n']} | {s['mean_s']:.2f}s | {s['median_s']:.2f}s |")
-    lines+=['','预扰动审查标记是 10 mm 位移或 15° 旋转，仅用于筛选需人工核查的案例，不代表自动碰撞失败阈值。完整物理/部位结果与连续位移都保留。',
-        '', '| ID | 条件/部位 | 设置 | 部位抓起 | 时间 | 执行结果 | 闭合前位移/转动 |', '|---:|---|---|---|---:|---|---:|']
+    lines+=['','Review cases with a shift of 10 mm or a rotation of 15° for possible disturbance. These flags do not imply failure. Full physics/part outcomes and continuous displacement remain available.',
+        '', '| ID | Condition/Part | Setting | Compliant pickup | Time | Execution result | Preclosure displacement/Rotation |', '|---:|---|---|---|---:|---|---:|']
     for r in rows:
         n=r['global_trial'];m=motion[n]['grasp_approach_maximum']
         lines.append(f"| {n} | {r['scene_id']} / {r['part_task']} | {NAMES[r['ablation_arm']]} | {r['primary_part_success']} | {r['total_task_s']:.2f}s | {r['official']['result']} | {m['translation_m']*1000:.1f} mm / {m['rotation_deg']:.1f}° |")

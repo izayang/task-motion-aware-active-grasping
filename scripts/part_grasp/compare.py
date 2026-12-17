@@ -15,24 +15,24 @@ def diagnose(row):
     reachable = max((x['retained_candidates'] for x in pools), default=0)
     stable = max((x.get('stable_candidates', 0) for x in pools), default=0)
     if row['task_success']:
-        return '抓起，真实双指接触部位合规'
+        return 'Pickup with allowed bilateral contact'
     if row['physical_success']:
         samples = row['contact_audit']['samples']
         forbidden = {s['part'] for s in samples if s['part'] and s['part'] not in row['allowed_parts']}
         if not forbidden and row['contact_audit']['unknown_contacts']:
-            return '抓起，部分接触距视觉网格 >3mm，部位无法确认'
-        return '抓起，但真实接触部位未通过核验'
+            return 'Pickup with some contacts at a visual mesh distance >3mm, Part unresolved'
+        return 'Pickup failed the part audit'
     if not high:
-        return '部位筛选后，无超过 0.9 的 VGN 局部极大值'
+        return 'No VGN local peak above 0.9 after part filtering'
     if not inside:
-        return '候选指尖不在目标包围区域内'
+        return 'Fingertips outside the target bounds'
     if not reachable:
-        return '存在部位候选，但没有通过抓取 IK'
+        return 'Part candidates failed grasp IK'
     if not stable:
-        return '有可达部位候选，但未通过连续稳定判据'
+        return 'Reachable part candidates lacked temporal stability'
     if row['official']['result'] == 'no_motion_plan_found':
-        return '候选已稳定，但原版流程未找到预抓取运动路径'
-    return '候选已稳定，抓取规划或实际执行未成功'
+        return 'Stable grasp without a pregrasp path from the original planner'
+    return 'Stable grasp followed by planning or execution failure'
 
 
 def main():
@@ -84,43 +84,43 @@ def main():
             geometry_frames=a['vgn_calls'], part_nbv_frames=b['vgn_calls'],
             geometry_time_s=a['total_task_s'], part_nbv_time_s=b['total_task_s']))
     (base / 'analysis/diagnosis.json').write_text(json.dumps(dict(details=details, pairs=pairs), ensure_ascii=False, indent=2) + '\n')
-    lines = ['# 同一抓取后端：部位 NBV 对照与失败定位', '',
-             '这是固定场景开发诊断。普通几何 NBV 也有完全相同的双指部位约束；两组均保留在线 VGN、移动中连续观察、12 帧稳定判据、80 帧上限、原版抓取流程和 0.25 运动时间代价。仅改变视角信息评分。', '',
-             '| 部位任务 | 普通几何 NBV | 部位加权 NBV |', '|---|---:|---:|']
+    lines = ['# Part-aware NBV and failures with a shared backend', '',
+             'Both methods use bilateral part constraints, online VGN, continuous observation, a 12-frame stability check, an 80-frame cap, original execution and a motion weight of 0.25. Only the view score changes on these fixed scenes.', '',
+             '| Part task | Geometry NBV | Part weighted NBV |', '|---|---:|---:|']
     for task in sorted(set((r['object_name'], r['part_task_name']) for r in rows)):
         values = []
         for method in ('part_geometry', 'part_nbv'):
             rs = [r for r in rows if (r['object_name'], r['part_task_name']) == task and r['method'] == method]
             values.append(f"{sum(r['task_success'] for r in rs)}/{len(rs)}")
-        lines.append(f"| {'：'.join(task)} | {' | '.join(values)} |")
-    lines += ['', '## 配对结果', '',
-              '| 场景 / 任务 | 几何 / 部位成功 | 几何 / 部位融合帧 | 几何 / 部位耗时 |',
+        lines.append(f"| {' · '.join(task)} | {' | '.join(values)} |")
+    lines += ['', '## Paired results', '',
+              '| Scenes / Task | Geometry / Part success | Geometry / Region frames | Geometry / Region time |',
               '|---|---|---:|---:|']
     for pair in pairs:
         lines.append(f"| {pair['scene']} / {pair['task']} | {pair['geometry_success']} / {pair['part_nbv_success']} | "
                      f"{pair['geometry_frames']} / {pair['part_nbv_frames']} | {pair['geometry_time_s']:.1f} / {pair['part_nbv_time_s']:.1f}s |")
-    lines += ['', '## 遮挡、观察和失败发生在哪一层', '',
-              '下表的像素增加也受距离、投影面积影响，不是三维覆盖率。外部遮挡率为同相机同物体状态移除挡块的离线参考；完整几何不输入在线策略。参考状态取首次融合附近的物理记录，曝光到融合的延迟没有保存，运动中的螺丝刀比例只是近似；首帧像素列来自真实保存的输入，应以该列判断是否完全不可见。最高质量仅统计质量 >0.2 且通过部位近似的假设。', '',
-              '| 编号 | 首帧 / 最多允许部位像素 | 初始外部遮挡率 | 最高部位合规质量 | 换视角决策数 | 直接结果 |',
+    lines += ['', '## Occlusion, observations and failure stage', '',
+              'Pixel counts depend on range and projection. External occlusion uses an offline screen-free reference at the same camera and object state. The online policy never sees full geometry. Exposure timing is unknown, so moving screwdriver estimates are approximate. Use recorded first-frame pixels to identify complete occlusion. Peak quality includes only hypotheses with quality >0.2 and compatible contact estimates.', '',
+              '| ID | First frame / Peak allowed pixels | Initial external occlusion | Best compatible quality | View decisions | Outcome |',
               '|---:|---:|---:|---:|---:|---|']
     for d in details:
-        occlusion = '无可见参考区域' if d['part_occlusion'] is None else f"{100*d['part_occlusion']:.1f}%"
-        quality = f"{d['max_compatible_quality']:.3f}" if d['max_compatible_quality'] else '无 >0.2 合规项'
+        occlusion = 'No visible reference region' if d['part_occlusion'] is None else f"{100*d['part_occlusion']:.1f}%"
+        quality = f"{d['max_compatible_quality']:.3f}" if d['max_compatible_quality'] else 'None >0.2 compatible'
         lines.append(f"| {d['trial']} | {d['visible_allowed_first']} / {d['visible_allowed_max']} | {occlusion} | "
                      f"{quality} | {d['view_decisions']} | {d['reason']} |")
     if pairs:
-        lines += ['', '## 初始条件审计', '',
-                  f"共有 {len(pairs)} 对同配置场景，重置后目标位置最大差 {max(p['initial_translation_difference_m'] for p in pairs)*1000:.4f} mm，"
-                  f"姿态最大差 {max(p['initial_rotation_difference_deg'] for p in pairs):.6f}°。这不意味着之后的异步相机采样和随机规划完全一致。",
-                  f"各试验观测期间目标最大平移漂移：{max(d['target_translation_during_sensing_m'] or 0 for d in details)*1000:.2f} mm。"
-                  '当前 TSDF/部位记忆假设物体静止；若物体在桌面滚动，这会污染融合，不能归因于 NBV。',
-                  '', '## 结果的含义', '',
-                  '- 把实际部位成功与物理抓起分开，完整逐次接触证据见 records.json 和原始物理日志。',
-                  '- 看到了部位但没有高质量稳定候选，说明不能只靠增加观察次数；仍需检查 VGN 候选覆盖、重建尺度、接触近似与稳定判据。该实验没有把这些根因进一步单独消融。',
-                  '- 两种视角分数可以改变观察动作，但只有最终部位成功或耗时改善才能支持有效性。不得把不同动作本身当作性能提升。',
-                  '- 每个任务/朝向/方法只有一次；墙钟时间受异步运行影响，不支持稳定加速或显著性结论。', '']
-    lines += ['## 本批汇总与接触记录', '',
-              '| 方法 | 抓起 | 严格确认部位合规 | 平均融合帧数 | 平均总耗时 |',
+        lines += ['', '## Initial state audit', '',
+                  f"Across {len(pairs)} matched scenes, maximum reset translation difference {max(p['initial_translation_difference_m'] for p in pairs)*1000:.4f} mm, "
+                  f"maximum rotation difference {max(p['initial_rotation_difference_deg'] for p in pairs):.6f}°.Asynchronous frames and randomized paths may still differ.",
+                  f"Peak target drift during observation {max(d['target_translation_during_sensing_m'] or 0 for d in details)*1000:.2f} mm."
+                  'Current TSDF/part memory assumes a stationary target. Rolling objects can corrupt fusion independently of NBV.',
+                  '', '## Interpretation', '',
+                  '- Pickups and compliant grasps are reported separately. See records.json and the original physics logs for contacts.',
+                  '- When no stable, high-quality grasp follows better visibility, inspect VGN coverage, reconstruction scale, the contact approximation and stability checks. This run does not isolate those causes.',
+                  '- Changed camera motion alone cannot establish an improvement. Compare task success and elapsed time.',
+                  '- Each task/Orientation/method combination ran once. Wall times vary with scheduling. No reliable speedup or significance can be inferred.', '']
+    lines += ['## Summary and contacts', '',
+              '| Method | Pickup | Strict part compliance | Mean fused frames | Mean total time |',
               '|---|---:|---:|---:|---:|']
     for method in ('part_geometry', 'part_nbv'):
         rs = [r for r in rows if r['method'] == method]
@@ -128,12 +128,12 @@ def main():
             lines.append(f"| {method} | {sum(r['physical_success'] for r in rs)}/{len(rs)} | "
                          f"{sum(r['task_success'] for r in rs)}/{len(rs)} | "
                          f"{np.mean([r['vgn_calls'] for r in rs]):.3f} | {np.mean([r['total_task_s'] for r in rs]):.2f}s |")
-    lines += ['', '碰其他物体的持续物理帧数（不是独立碰撞事件次数）：', '']
+    lines += ['', 'Physics frames with other object contact (duration, not event count)', '']
     for d in details:
         if d['other_object_contact_phases']:
-            lines.append(f"- 试验 {d['trial']}：{d['other_object_contact_phases']}")
-    lines += ['', f"碰桌试验编号：{[d['trial'] for d in details if d['support_contact_steps']]}。物理碰撞未关闭，未宣称无碰撞。",
-              '', '不同实验批次应单独分析；同场景的动作、采样、规划和执行波动仍需重复试验排除。', '']
+            lines.append(f"- Trial {d['trial']} · {d['other_object_contact_phases']}")
+    lines += ['', f"Trials with table contact {[d['trial'] for d in details if d['support_contact_steps']]}.Physical collisions remain active and can occur.",
+              '', 'Analyze each batch separately. Motion, sampling, planning and execution can vary even for the same scene.', '']
     (base / 'analysis/comparison.md').write_text('\n'.join(lines))
     print('Wrote comparison and diagnosis:', base / 'analysis')
 

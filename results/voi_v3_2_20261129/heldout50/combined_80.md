@@ -4,7 +4,7 @@ The first 30 layouts informed the v3.2 changes. Pairs 31–80 provide the held-o
 
 ## Dev-Iter1 · pairs 1–30
 
-Revision `85fa80b` ran 90 trials over 30 layouts. [Full cohort report](../voi_v3_formal_30/report.md)
+Revision `85fa80b` ran 90 trials over 30 layouts. [Full cohort report](../formal_30/report.md)
 
 | Arm | Strict task success | Clean task success | Mean task time (s) | Median task time (s) |
 |---|---:|---:|---:|---:|

@@ -1,4 +1,4 @@
-"""Apply protocol_zh.md once 240 unique trials have independent physical audits."""
+"""Apply protocol.md once 240 unique trials have independent physical audits."""
 import json
 from collections import Counter
 from pathlib import Path

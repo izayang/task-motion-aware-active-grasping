@@ -1,0 +1,2502 @@
+[
+  {
+    "global_trial": 1,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 21.295512078795582,
+    "vgn_calls": 32,
+    "official": {
+      "result": "succeeded",
+      "view_count": 32,
+      "distance": 0.6332714863975522,
+      "search_time": 13.351751395035535,
+      "tsdf_integration": 0.023080991115421057,
+      "grasp_prediction": 0.20508477091789246,
+      "grasp_selection": 1.7091221185401082,
+      "grasp_time": 7.943760683760047
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.2042800490744412,
+      "validation_s": 1.2044222950935364
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 2,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.69591777585447,
+    "vgn_calls": 26,
+    "official": {
+      "result": "succeeded",
+      "view_count": 26,
+      "distance": 0.4757488758130848,
+      "search_time": 11.849370002746582,
+      "tsdf_integration": 0.018701598048210144,
+      "grasp_prediction": 0.08499821601435542,
+      "grasp_selection": 1.195364675950259,
+      "grasp_time": 7.846547773107886
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.136998191010207,
+      "validation_s": 1.1439923108555377
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 3,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.983598976861686,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 0.4931956953764336,
+      "search_time": 12.165522285271436,
+      "tsdf_integration": 0.020772938150912523,
+      "grasp_prediction": 0.09609478618949652,
+      "grasp_selection": 1.3306349124759436,
+      "grasp_time": 7.8180766915902495
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.15314202895388,
+      "validation_s": 1.1579986726865172
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 4,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.959533657878637,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5070217553516599,
+      "search_time": 10.321910086087883,
+      "tsdf_integration": 0.0181507240049541,
+      "grasp_prediction": 0.08236948121339083,
+      "grasp_selection": 2.2446485375985503,
+      "grasp_time": 9.637623571790755
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.145130394026637,
+      "validation_s": 1.1500516734085977
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 5,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.901944793295115,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5069855185349085,
+      "search_time": 10.298083144240081,
+      "tsdf_integration": 0.018960480578243732,
+      "grasp_prediction": 0.08550315257161856,
+      "grasp_selection": 2.234350263606757,
+      "grasp_time": 9.603861649055034
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1542864753864706,
+      "validation_s": 1.1589937903918326
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 6,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.531240961980075,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5007361241835407,
+      "search_time": 10.294687625020742,
+      "tsdf_integration": 0.01777254417538643,
+      "grasp_prediction": 0.07632781052961946,
+      "grasp_selection": 2.2885887818410993,
+      "grasp_time": 9.236553336959332
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1849053809419274,
+      "validation_s": 1.185036504175514
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 7,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.30526544433087,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5368867745354867,
+      "search_time": 11.67266863398254,
+      "tsdf_integration": 0.018178313970565796,
+      "grasp_prediction": 0.08251835172995925,
+      "grasp_selection": 2.721623877994716,
+      "grasp_time": 8.632596810348332
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "ready": 2,
+        "no_motion_plan_found": 1
+      },
+      "wall_s": 2.2548337168991566,
+      "validation_s": 2.2604723647236824
+    },
+    "selection_diagnostics": {
+      "extra_calls": 2,
+      "extra_wall_s": 1.1068768040277064,
+      "changed_ready_choice": true,
+      "predicted_motion_saved_s": 1.1728970140000001
+    }
+  },
+  {
+    "global_trial": 8,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.16613304009661,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5369059530308968,
+      "search_time": 10.56563013792038,
+      "tsdf_integration": 0.016984162386506796,
+      "grasp_prediction": 0.08083447953686118,
+      "grasp_selection": 2.69482883438468,
+      "grasp_time": 8.600502902176231
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1526371473446488,
+      "validation_s": 1.1527657271362841
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 9,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw000_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.357019978109747,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.399037220242564,
+      "search_time": 9.102244057226926,
+      "tsdf_integration": 0.013496172614395618,
+      "grasp_prediction": 0.06734497379511595,
+      "grasp_selection": 2.0851364247500896,
+      "grasp_time": 8.254775920882821
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.0985680581070483,
+      "validation_s": 1.102485183160752
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 10,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 30.50238055875525,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 2.4624620017212875,
+      "search_time": 30.50238055875525,
+      "tsdf_integration": 0.04859843384474516,
+      "grasp_prediction": 0.2842605300247669,
+      "grasp_selection": 4.94916871143505
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": true,
+      "occluder_observation": true,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "no_motion_plan_found": 1
+      },
+      "wall_s": 4.157131084706634,
+      "validation_s": 4.157290980685502
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 11,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 53.82120142877102,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.399063086875043,
+      "search_time": 53.82120142877102,
+      "tsdf_integration": 0.054019706323742867,
+      "grasp_prediction": 0.2824942725710571,
+      "grasp_selection": 5.26434732042253
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 6,
+      "results": {
+        "no_motion_plan_found": 6
+      },
+      "wall_s": 24.614060825668275,
+      "validation_s": 24.636434412561357
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 12,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "handle",
+    "part_task_name": "Mug handle only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 43.865167785901576,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.3769123785578559,
+      "search_time": 43.865167785901576,
+      "tsdf_integration": 0.062466153874993324,
+      "grasp_prediction": 0.2779733412899077,
+      "grasp_selection": 5.200932026375085
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "no_motion_plan_found": 4
+      },
+      "wall_s": 16.514642550144345,
+      "validation_s": 16.528309106826782
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 13,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 25.53251468203962,
+    "vgn_calls": 28,
+    "official": {
+      "result": "succeeded",
+      "view_count": 28,
+      "distance": 0.6277116670886834,
+      "search_time": 17.340727337170392,
+      "tsdf_integration": 0.02022842736914754,
+      "grasp_prediction": 0.0971390251070261,
+      "grasp_selection": 2.91173380240798,
+      "grasp_time": 8.191787344869226
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "wall_s": 5.247149499133229,
+      "validation_s": 5.255424949806184
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 14,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.83184680202976,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.38799080120871804,
+      "search_time": 9.053663996048272,
+      "tsdf_integration": 0.015007492620497942,
+      "grasp_prediction": 0.06687500327825546,
+      "grasp_selection": 1.7104353262111545,
+      "grasp_time": 7.778182805981487
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1361517710611224,
+      "validation_s": 1.1401641899719834
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 15,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body",
+    "part_task_name": "Outer wall only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 29.886974506545812,
+    "vgn_calls": 30,
+    "official": {
+      "result": "succeeded",
+      "view_count": 30,
+      "distance": 0.6212458120847867,
+      "search_time": 21.674269010778517,
+      "tsdf_integration": 0.022273368202149868,
+      "grasp_prediction": 0.10234689386561513,
+      "grasp_selection": 3.4483036217279732,
+      "grasp_time": 8.212705495767295
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "no_motion_plan_found": 2,
+        "ready": 1
+      },
+      "wall_s": 9.400605187751353,
+      "validation_s": 9.40124700916931
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 16,
+    "selection_arm": "duration",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.45520803751424,
+    "vgn_calls": 15,
+    "official": {
+      "result": "succeeded",
+      "view_count": 15,
+      "distance": 0.26573918354346776,
+      "search_time": 7.656711295247078,
+      "tsdf_integration": 0.011827469803392887,
+      "grasp_prediction": 0.05007704021409154,
+      "grasp_selection": 1.6177328182384372,
+      "grasp_time": 10.798496742267162
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1491403337568045,
+      "validation_s": 1.1555839516222477
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 17,
+    "selection_arm": "baseline",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 35.521049451548606,
+    "vgn_calls": 44,
+    "official": {
+      "result": "succeeded",
+      "view_count": 44,
+      "distance": 1.8109906059993968,
+      "search_time": 27.547583789099008,
+      "tsdf_integration": 0.031417859718203545,
+      "grasp_prediction": 0.15022212965413928,
+      "grasp_selection": 8.613141163252294,
+      "grasp_time": 7.973465662449598
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "wall_s": 5.309927017893642,
+      "validation_s": 5.3103060107678175
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 18,
+    "selection_arm": "recovery",
+    "scene_id": "025_mug_yaw090_external",
+    "object_id": "025_mug",
+    "part_task": "body_inner",
+    "part_task_name": "Outer and inner walls",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.80239923717454,
+    "vgn_calls": 20,
+    "official": {
+      "result": "succeeded",
+      "view_count": 20,
+      "distance": 0.4318724920773167,
+      "search_time": 9.445452586282045,
+      "tsdf_integration": 0.01585489511489868,
+      "grasp_prediction": 0.072020398452878,
+      "grasp_selection": 2.2522362056188285,
+      "grasp_time": 10.356946650892496
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1431564697995782,
+      "validation_s": 1.1473442539572716
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 19,
+    "selection_arm": "baseline",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 21.233313275966793,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.33609505402912626,
+      "search_time": 12.631217156071216,
+      "tsdf_integration": 0.01145086344331503,
+      "grasp_prediction": 0.05499854823574424,
+      "grasp_selection": 2.085113774985075,
+      "grasp_time": 8.602096119895577
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "wall_s": 5.21283579710871,
+      "validation_s": 5.213188832625747
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 20,
+    "selection_arm": "recovery",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.8566858288832,
+    "vgn_calls": 15,
+    "official": {
+      "result": "succeeded",
+      "view_count": 15,
+      "distance": 0.28584978995852384,
+      "search_time": 8.310834168922156,
+      "tsdf_integration": 0.01139895711094141,
+      "grasp_prediction": 0.05105692008510232,
+      "grasp_selection": 1.9074067040346563,
+      "grasp_time": 8.545851659961045
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1065902318805456,
+      "validation_s": 1.1104684458114207
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 21,
+    "selection_arm": "duration",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.23527419194579,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.20286394092104026,
+      "search_time": 7.550020571332425,
+      "tsdf_integration": 0.010265336837619543,
+      "grasp_prediction": 0.04562728153541684,
+      "grasp_selection": 1.3693485953845084,
+      "grasp_time": 8.685253620613366
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.104854391887784,
+      "validation_s": 1.1088058329187334
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 22,
+    "selection_arm": "recovery",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 39.11745921894908,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5233391175465506,
+      "search_time": 13.230628089047968,
+      "tsdf_integration": 0.01564944488927722,
+      "grasp_prediction": 0.07778299087658525,
+      "grasp_selection": 1.2171977953985333,
+      "grasp_time": 25.88683112990111
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "approach_plan_incomplete": 3,
+        "ready": 1
+      },
+      "wall_s": 4.651840494014323,
+      "validation_s": 4.657926352228969
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 23,
+    "selection_arm": "duration",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 47.72069106437266,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.8792130026303042,
+      "search_time": 47.72069106437266,
+      "tsdf_integration": 0.05027066124603152,
+      "grasp_prediction": 0.3779222648590803,
+      "grasp_selection": 8.873584939166903
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 10,
+      "results": {
+        "approach_plan_incomplete": 8,
+        "no_motion_plan_found": 2
+      },
+      "wall_s": 17.509311680682003,
+      "validation_s": 17.524993302300572
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 24,
+    "selection_arm": "baseline",
+    "scene_id": "043_phillips_screwdriver_yaw000_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 53.307164350990206,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 2.8022631947458625,
+      "search_time": 53.307164350990206,
+      "tsdf_integration": 0.05598699813708663,
+      "grasp_prediction": 0.2698951605707407,
+      "grasp_selection": 9.584534877445549
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 11,
+      "results": {
+        "approach_plan_incomplete": 9,
+        "no_motion_plan_found": 2
+      },
+      "wall_s": 19.088298939634115,
+      "validation_s": 19.090314251370728
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 25,
+    "selection_arm": "duration",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 26.808411878068,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.541038980871254,
+      "search_time": 18.882133394945413,
+      "tsdf_integration": 0.0190158705227077,
+      "grasp_prediction": 0.08510637376457453,
+      "grasp_selection": 1.997076636645943,
+      "grasp_time": 7.926278483122587
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "no_motion_plan_found": 2,
+        "ready": 1
+      },
+      "wall_s": 9.37702864734456,
+      "validation_s": 9.381173451896757
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 26,
+    "selection_arm": "baseline",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 27.582868941128254,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.5505994310277316,
+      "search_time": 10.3203926240094,
+      "tsdf_integration": 0.018640609923750162,
+      "grasp_prediction": 0.08293008990585804,
+      "grasp_selection": 1.853432054631412,
+      "grasp_time": 17.262476317118853
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1095066480338573,
+      "validation_s": 1.1096344501711428
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 27,
+    "selection_arm": "recovery",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "handle",
+    "part_task_name": "Handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 22.53376528248191,
+    "vgn_calls": 24,
+    "official": {
+      "result": "succeeded",
+      "view_count": 24,
+      "distance": 0.4462876816076055,
+      "search_time": 14.02036190731451,
+      "tsdf_integration": 0.016967622097581625,
+      "grasp_prediction": 0.08110746555030346,
+      "grasp_selection": 2.044828424695879,
+      "grasp_time": 8.5134033751674
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "approach_plan_incomplete": 2,
+        "ready": 1
+      },
+      "wall_s": 3.4385379338636994,
+      "validation_s": 3.4444279368035495
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 28,
+    "selection_arm": "baseline",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 78.41234379634261,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 2.3187357632807664,
+      "search_time": 78.41234379634261,
+      "tsdf_integration": 0.05521860346198082,
+      "grasp_prediction": 0.28144151670858264,
+      "grasp_selection": 10.525623340159655
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 10,
+      "results": {
+        "no_motion_plan_found": 10
+      },
+      "wall_s": 41.024743447545916,
+      "validation_s": 41.02696443954483
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 29,
+    "selection_arm": "recovery",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 118.04518953803927,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.6202353542188783,
+      "search_time": 118.04518953803927,
+      "tsdf_integration": 0.0570307900197804,
+      "grasp_prediction": 0.30399260483682156,
+      "grasp_selection": 9.82106601446867
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 20,
+      "results": {
+        "no_motion_plan_found": 20
+      },
+      "wall_s": 82.02560942294076,
+      "validation_s": 82.08651643106714
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 30,
+    "selection_arm": "duration",
+    "scene_id": "043_phillips_screwdriver_yaw090_external",
+    "object_id": "043_phillips_screwdriver",
+    "part_task": "metal",
+    "part_task_name": "Metal shaft and tip",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 72.93567306594923,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 1.9992614509257238,
+      "search_time": 72.93567306594923,
+      "tsdf_integration": 0.0569107704795897,
+      "grasp_prediction": 0.2770678740926087,
+      "grasp_selection": 10.535766702145338
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 9,
+      "results": {
+        "no_motion_plan_found": 9
+      },
+      "wall_s": 37.11192341754213,
+      "validation_s": 37.12856436567381
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 31,
+    "selection_arm": "recovery",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 53.27172938035801,
+    "vgn_calls": 26,
+    "official": {
+      "result": "succeeded",
+      "view_count": 26,
+      "distance": 0.6706241791931858,
+      "search_time": 25.590829020366073,
+      "tsdf_integration": 0.018602029886096716,
+      "grasp_prediction": 0.1854111822322011,
+      "grasp_selection": 6.056902692653239,
+      "grasp_time": 27.680900359991938
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 3,
+      "results": {
+        "no_motion_plan_found": 2,
+        "ready": 1
+      },
+      "wall_s": 9.38927074894309,
+      "validation_s": 9.398368656169623
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 32,
+    "selection_arm": "duration",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 127.16123317740858,
+    "vgn_calls": 69,
+    "official": {
+      "result": "succeeded",
+      "view_count": 69,
+      "distance": 2.697054208970083,
+      "search_time": 115.48956951405853,
+      "tsdf_integration": 0.04994836961850524,
+      "grasp_prediction": 0.24993844144046307,
+      "grasp_selection": 26.954380026087165,
+      "grasp_time": 11.671663663350046
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 19,
+      "results": {
+        "no_motion_plan_found": 16,
+        "approach_plan_incomplete": 2,
+        "ready": 1
+      },
+      "wall_s": 63.15912041440606,
+      "validation_s": 63.186329156626016
+    },
+    "selection_diagnostics": {
+      "extra_calls": 2,
+      "extra_wall_s": 2.078259060624987,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 33,
+    "selection_arm": "baseline",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 53.24408235633746,
+    "vgn_calls": 34,
+    "official": {
+      "result": "succeeded",
+      "view_count": 34,
+      "distance": 0.8822849953386175,
+      "search_time": 42.565606038086116,
+      "tsdf_integration": 0.026001996360719204,
+      "grasp_prediction": 0.11735732248052955,
+      "grasp_selection": 9.72250087512657,
+      "grasp_time": 10.678476318251342
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 7,
+      "results": {
+        "approach_plan_incomplete": 2,
+        "no_motion_plan_found": 4,
+        "ready": 1
+      },
+      "wall_s": 19.96905422862619,
+      "validation_s": 19.970639237202704
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 34,
+    "selection_arm": "duration",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 16.2452604402788,
+    "vgn_calls": 13,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 13,
+      "distance": 0.3002633701828971,
+      "search_time": 8.723286125343293,
+      "tsdf_integration": 0.008612295147031546,
+      "grasp_prediction": 0.041192025411874056,
+      "grasp_selection": 2.2608132772147655,
+      "grasp_time": 7.521974314935505
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1905031972564757,
+      "validation_s": 1.193874094169587
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 35,
+    "selection_arm": "baseline",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 15.001314502209425,
+    "vgn_calls": 12,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 12,
+      "distance": 0.2683705830427283,
+      "search_time": 7.664065022021532,
+      "tsdf_integration": 0.008555115666240454,
+      "grasp_prediction": 0.04107377538457513,
+      "grasp_selection": 1.4693248383700848,
+      "grasp_time": 7.337249480187893
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1548327710479498,
+      "validation_s": 1.1550402804277837
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 36,
+    "selection_arm": "recovery",
+    "scene_id": "polyhaven_wooden_spoon_yaw000_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 15.688478474039584,
+    "vgn_calls": 12,
+    "official": {
+      "result": "grasp_pose_not_reached",
+      "view_count": 12,
+      "distance": 0.2723387982041146,
+      "search_time": 7.527620401233435,
+      "tsdf_integration": 0.008824525866657495,
+      "grasp_prediction": 0.041749723721295595,
+      "grasp_selection": 1.4774053641594946,
+      "grasp_time": 8.16085807280615
+    },
+    "failure_reason": "Execution phase grasp_pose_not_reached",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1474270690232515,
+      "validation_s": 1.1507401117123663
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 37,
+    "selection_arm": "baseline",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 33.81118508102372,
+    "vgn_calls": 16,
+    "official": {
+      "result": "succeeded",
+      "view_count": 16,
+      "distance": 0.4879887429414382,
+      "search_time": 9.47008092328906,
+      "tsdf_integration": 0.009607552085071802,
+      "grasp_prediction": 0.05183248780667782,
+      "grasp_selection": 2.4250337104313076,
+      "grasp_time": 24.341104157734662
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.2022011443041265,
+      "validation_s": 1.202417191118002
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 38,
+    "selection_arm": "recovery",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 113.07346083503217,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 7.065240645860752,
+      "search_time": 113.07346083503217,
+      "tsdf_integration": 0.050866123754531145,
+      "grasp_prediction": 0.26342867175117135,
+      "grasp_selection": 32.94182616705075
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 22,
+      "results": {
+        "approach_plan_incomplete": 13,
+        "no_motion_plan_found": 9
+      },
+      "wall_s": 52.16089312219992,
+      "validation_s": 52.21836741780862
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 39,
+    "selection_arm": "duration",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "handle",
+    "part_task_name": "Spoon handle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 31.108289101161063,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.3334042300120781,
+      "search_time": 7.8663076581433415,
+      "tsdf_integration": 0.007849062327295542,
+      "grasp_prediction": 0.03859243122860789,
+      "grasp_selection": 1.3558062836527824,
+      "grasp_time": 23.24198144301772
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1497949087060988,
+      "validation_s": 1.1556801092810929
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 40,
+    "selection_arm": "recovery",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 19.17097341781482,
+    "vgn_calls": 19,
+    "official": {
+      "result": "succeeded",
+      "view_count": 19,
+      "distance": 0.5785375224013105,
+      "search_time": 11.430367804132402,
+      "tsdf_integration": 0.012087838258594275,
+      "grasp_prediction": 0.06321589648723602,
+      "grasp_selection": 4.045700761955231,
+      "grasp_time": 7.740605613682419
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1767285829409957,
+      "validation_s": 1.1802898282185197
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 41,
+    "selection_arm": "duration",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 17.75561655405909,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.2553370598687337,
+      "search_time": 7.865669452119619,
+      "tsdf_integration": 0.007824094034731388,
+      "grasp_prediction": 0.03734024241566658,
+      "grasp_selection": 2.0545957749709487,
+      "grasp_time": 9.88994710193947
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.150778578594327,
+      "validation_s": 1.154092226177454
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 42,
+    "selection_arm": "baseline",
+    "scene_id": "polyhaven_wooden_spoon_yaw090_external",
+    "object_id": "polyhaven_wooden_spoon",
+    "part_task": "bowl",
+    "part_task_name": "Spoon bowl only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 18.68842706689611,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.25136026333588274,
+      "search_time": 7.56864439509809,
+      "tsdf_integration": 0.00740392692387104,
+      "grasp_prediction": 0.03747435146942735,
+      "grasp_selection": 2.013608967885375,
+      "grasp_time": 11.11978267179802
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1549086477607489,
+      "validation_s": 1.155126716941595
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 43,
+    "selection_arm": "duration",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 56.541220928076655,
+    "vgn_calls": 54,
+    "official": {
+      "result": "failed",
+      "view_count": 54,
+      "distance": 1.4813656222255875,
+      "search_time": 39.541887041181326,
+      "tsdf_integration": 0.03574828151613474,
+      "grasp_prediction": 0.18087986297905445,
+      "grasp_selection": 11.180704580619931,
+      "grasp_time": 16.99933388689533
+    },
+    "failure_reason": "Execution phase failed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": true,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 5,
+      "results": {
+        "no_motion_plan_found": 3,
+        "ready": 1,
+        "approach_plan_incomplete": 1
+      },
+      "wall_s": 13.663664005231112,
+      "validation_s": 13.67714609252289
+    },
+    "selection_diagnostics": {
+      "extra_calls": 1,
+      "extra_wall_s": 0.15433581499382854,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 44,
+    "selection_arm": "baseline",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 20.625004236586392,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.19319227517991433,
+      "search_time": 6.722658914979547,
+      "tsdf_integration": 0.00802646391093731,
+      "grasp_prediction": 0.039395042695105076,
+      "grasp_selection": 0.8840158991515636,
+      "grasp_time": 13.902345321606845
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1620966186746955,
+      "validation_s": 1.1622256278060377
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 45,
+    "selection_arm": "recovery",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 113.26016608905047,
+    "vgn_calls": 80,
+    "official": {
+      "result": "maximum_observations",
+      "view_count": 80,
+      "distance": 2.526231423434792,
+      "search_time": 113.26016608905047,
+      "tsdf_integration": 0.05956351291388273,
+      "grasp_prediction": 0.27944638254120946,
+      "grasp_selection": 21.113408765755594
+    },
+    "failure_reason": "No executable part grasp after planning feedback. Reason maximum_observations",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": false,
+    "planning_checks": {
+      "attempts": 19,
+      "results": {
+        "no_motion_plan_found": 16,
+        "approach_plan_incomplete": 3
+      },
+      "wall_s": 69.24968855408952,
+      "validation_s": 69.30349910398945
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 46,
+    "selection_arm": "baseline",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": false,
+    "primary_part_success": false,
+    "total_task_s": 15.278100901283324,
+    "vgn_calls": 12,
+    "official": {
+      "result": "failed",
+      "view_count": 12,
+      "distance": 0.1815829878337231,
+      "search_time": 6.771343142259866,
+      "tsdf_integration": 0.008789784740656614,
+      "grasp_prediction": 0.04000761080533266,
+      "grasp_selection": 0.8541625957004726,
+      "grasp_time": 8.506757759023458
+    },
+    "failure_reason": "Execution phase failed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1449449989013374,
+      "validation_s": 1.1450680787675083
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 47,
+    "selection_arm": "recovery",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.088916693348438,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.20094427627610775,
+      "search_time": 6.734474576078355,
+      "tsdf_integration": 0.007715018466114998,
+      "grasp_prediction": 0.04035056382417679,
+      "grasp_selection": 0.8716228143312037,
+      "grasp_time": 8.354442117270082
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1425145519897342,
+      "validation_s": 1.1459203027188778
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 48,
+    "selection_arm": "duration",
+    "scene_id": "006_mustard_bottle_yaw000_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.105150083079934,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.18546824690977182,
+      "search_time": 6.727569398935884,
+      "tsdf_integration": 0.008147351443767548,
+      "grasp_prediction": 0.039039941504597664,
+      "grasp_selection": 0.8539243880659342,
+      "grasp_time": 8.37758068414405
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1743435207754374,
+      "validation_s": 1.177705496083945
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 49,
+    "selection_arm": "recovery",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 21.208420772571117,
+    "vgn_calls": 15,
+    "official": {
+      "result": "succeeded",
+      "view_count": 15,
+      "distance": 0.2215179664136417,
+      "search_time": 11.54527580877766,
+      "tsdf_integration": 0.009223364293575287,
+      "grasp_prediction": 0.0471765361726284,
+      "grasp_selection": 1.384915724862367,
+      "grasp_time": 9.663144963793457
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "no_motion_plan_found": 1,
+        "ready": 1
+      },
+      "wall_s": 5.246038595680147,
+      "validation_s": 5.2506377347745
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 50,
+    "selection_arm": "duration",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 50.67005734471604,
+    "vgn_calls": 60,
+    "official": {
+      "result": "succeeded",
+      "view_count": 60,
+      "distance": 1.5523340462157749,
+      "search_time": 38.61605234304443,
+      "tsdf_integration": 0.04286588495597243,
+      "grasp_prediction": 0.20404304470866919,
+      "grasp_selection": 11.431843725964427,
+      "grasp_time": 12.054005001671612
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 5,
+      "results": {
+        "no_motion_plan_found": 2,
+        "approach_plan_incomplete": 1,
+        "ready": 2
+      },
+      "wall_s": 10.614884171634912,
+      "validation_s": 10.62652274267748
+    },
+    "selection_diagnostics": {
+      "extra_calls": 1,
+      "extra_wall_s": 0.10770431207492948,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 51,
+    "selection_arm": "baseline",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "body",
+    "part_task_name": "Bottle body only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 50.1232797075063,
+    "vgn_calls": 62,
+    "official": {
+      "result": "succeeded",
+      "view_count": 62,
+      "distance": 2.0344934159648,
+      "search_time": 39.02906609326601,
+      "tsdf_integration": 0.04147584969177842,
+      "grasp_prediction": 0.22249803459271789,
+      "grasp_selection": 11.541356558445841,
+      "grasp_time": 11.094213614240289
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": true,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "no_motion_plan_found": 2,
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 10.699734583031386,
+      "validation_s": 10.700515762902796
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 52,
+    "selection_arm": "duration",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 30.562204148154706,
+    "vgn_calls": 42,
+    "official": {
+      "result": "succeeded",
+      "view_count": 42,
+      "distance": 0.6935439507125133,
+      "search_time": 18.638486043550074,
+      "tsdf_integration": 0.028006961103528738,
+      "grasp_prediction": 0.14181629614904523,
+      "grasp_selection": 3.5302740219049156,
+      "grasp_time": 11.923718104604632
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 4,
+      "results": {
+        "approach_plan_incomplete": 3,
+        "ready": 1
+      },
+      "wall_s": 3.6285181092098355,
+      "validation_s": 3.6362329348921776
+    },
+    "selection_diagnostics": {
+      "extra_calls": 1,
+      "extra_wall_s": 0.1110511738806963,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 53,
+    "selection_arm": "baseline",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 16.82374978903681,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.14466230521056891,
+      "search_time": 8.026117804925889,
+      "tsdf_integration": 0.009521037340164185,
+      "grasp_prediction": 0.04125352669507265,
+      "grasp_selection": 0.8129117526113987,
+      "grasp_time": 8.797631984110922
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 2,
+      "results": {
+        "approach_plan_incomplete": 1,
+        "ready": 1
+      },
+      "wall_s": 2.386570403818041,
+      "validation_s": 2.3871571612544358
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  },
+  {
+    "global_trial": 54,
+    "selection_arm": "recovery",
+    "scene_id": "006_mustard_bottle_yaw090_external",
+    "object_id": "006_mustard_bottle",
+    "part_task": "cap",
+    "part_task_name": "Cap and nozzle only",
+    "physical_success": true,
+    "primary_part_success": true,
+    "total_task_s": 15.611129371915013,
+    "vgn_calls": 12,
+    "official": {
+      "result": "succeeded",
+      "view_count": 12,
+      "distance": 0.14466310263288437,
+      "search_time": 6.741720596794039,
+      "tsdf_integration": 0.008921476546674967,
+      "grasp_prediction": 0.038224412593990564,
+      "grasp_selection": 0.8261559130623937,
+      "grasp_time": 8.869408775120974
+    },
+    "failure_reason": "Stable pickup with part audit passed",
+    "collision_summary": {
+      "occluder_any": false,
+      "occluder_observation": false,
+      "occluder_grasp": false,
+      "palm_arm_table": false,
+      "finger_table": false,
+      "target_nonfinger": false
+    },
+    "executed_grasp": true,
+    "planning_checks": {
+      "attempts": 1,
+      "results": {
+        "ready": 1
+      },
+      "wall_s": 1.1788641642779112,
+      "validation_s": 1.1833160789683461
+    },
+    "selection_diagnostics": {
+      "extra_calls": 0,
+      "extra_wall_s": 0,
+      "changed_ready_choice": false,
+      "predicted_motion_saved_s": 0.0
+    }
+  }
+]

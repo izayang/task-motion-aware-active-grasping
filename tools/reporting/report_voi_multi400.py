@@ -18,8 +18,8 @@ sys.path.insert(0, str(ROOT/'benchmarks/occlusion'))
 from register_voi_multi400 import RAW, REFERENCE, VOI, RANDOM, read, save, sha
 
 HISTORY = ('geometry', 'region', 'coupled', 'focused')
-NAMES = dict(geometry='几何 NBV', region='任务区域 NBV', coupled='原耦合评分',
-             focused='原针对性评分 Focused（默认基线）', random_nbv='Same-batch Random-NBV',
+NAMES = dict(geometry='Geometry NBV', region='Task region NBV', coupled='Original coupled policy',
+             focused='Focused (default)', random_nbv='Same-batch Random-NBV',
              voi_g4_full='ActiveGrasp v3.2 (VOI-TAMP)')
 GROUPS = dict(object_id='Object', part_label='Part task', band='Occlusion band', obstacle_count='Obstacle count')
 

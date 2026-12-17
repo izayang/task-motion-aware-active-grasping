@@ -69,18 +69,22 @@ def main():
     data['by_result']={k:{name:means([r for r in rows if r['arm']==k and r['task']==v]) for name,v in [('success',1),('failure',0)]} for k in ARMS}
     data['safety']={k:{m:{'median':float(np.median(v)),'p90':float(np.quantile(v,.9))} for m in ['peak_N','max_displacement_mm'] for v in [[r[m] for r in rows if r['arm']==k]]} for k in ARMS}
     save(HERE/'trials.json',rows);save(HERE/'result.json',data)
-    lines=['# 200 个新增布局的同批对照','两组均以 200 次尝试为分母。差值按 Lazy-G4 减 Random-NBV 计算。','| 指标 | Lazy-G4 | Random-NBV | 差值 | 布局配对 95% 区间 | 来源整组 95% 区间 |','|---|---:|---:|---:|---:|---:|']
-    for title,k,scale in [('指定任务成功（%）','task',100),('干净成功（%）','clean',100),('总耗时（秒）','task_s',1),('观察路程（厘米）','observation_cm',1),('选点排序（秒）','order_s',1),('候选规划（秒）','candidate_planning_s',1),('观察轨迹执行（秒）','observation_execution_s',1),('抓取执行阶段（秒）','grasp_execution_s',1),('观察移动（运动帧折合仿真秒）','moving_observation_sim_s',1),('抓取移动（运动帧折合仿真秒）','moving_grasp_sim_s',1),('每例选点 MoveIt 调用','moveit_calls',1),('平均换位请求','moves',1),('平均观测帧数','frames',1),('掉桌下代理（%）','drop',100)]:
+    write_report(data)
+
+
+def write_report(data):
+    lines=['# Lazy-G4 and random views on 200 new layouts', '', '[Protocol](protocol.md) · [Trial data](trials.json) · [Full summary](result.json)', '', 'Both methods use all 200 attempts. Each difference is Lazy-G4 minus Random-NBV.', '', '![Task success, clean success and time](comparison.png)', '','| Metric | Lazy-G4 | Random-NBV | Difference | Paired 95% CI by layout | 95% CI by source cluster |','|---|---:|---:|---:|---:|---:|']
+    for title,k,scale in [('Task success (%)','task',100),('Clean success (%)','clean',100),('Total time (s)','task_s',1),('Camera travel (cm)','observation_cm',1),('View ranking (s)','order_s',1),('Candidate planning (s)','candidate_planning_s',1),('Camera trajectory (s)','observation_execution_s',1),('Grasp execution (s)','grasp_execution_s',1),('Camera motion (simulated s)','moving_observation_sim_s',1),('Gripper motion (simulated s)','moving_grasp_sim_s',1),('MoveIt calls per trial for view selection','moveit_calls',1),('Mean reposition requests','moves',1),('Mean frames','frames',1),('Off-table proxy (%)','drop',100)]:
         d=data['all']['paired'][k];u,v=(data['all']['arms'][arm][k]*scale for arm in ARMS)
-        def ci(key):return ' 至 '.join(f'{val*scale:+.2f}' for val in d[key])
+        def ci(key):return ' to '.join(f'{val*scale:+.2f}' for val in d[key])
         lines.append(f"| {title} | {u:.2f} | {v:.2f} | {d['delta']*scale:+.2f} | {ci('layout_ci95')} | {ci('source_ci95')} |")
-    for name,title in [('direction_constrained','方向受限'),('both_success','两组均成功')]:
-        g=data[name];lines.extend(['',f"## {title}子集（{g['n']} 对）",''])
-        for arm,r in g.get('arms',{}).items():lines.append(f"- {arm} 指定任务成功 {round(r['task']*r['n'])}/{r['n']}，平均耗时 {r['task_s']:.2f} 秒，观察路程 {r['observation_cm']:.1f} 厘米。")
-    lines+=['','## 各方法成功例与失败例','']
+    for name,title in [('direction_constrained','Direction-constrained trials'),('both_success','Success with both methods')]:
+        g=data[name];lines.extend(['',f"## {title} ({g['n']} pairs)",''])
+        for arm,r in g.get('arms',{}).items():lines.append(f"- {arm} completed {round(r['task']*r['n'])}/{r['n']}, mean time {r['task_s']:.2f} s, camera travel {r['observation_cm']:.1f} cm.")
+    lines+=['','## Successful and failed trials by method','']
     for arm,d in data['by_result'].items():
-        for k,r in d.items():lines.append(f"- {arm} {k} 共 {r['n']} 次，平均总耗时 {r.get('task_s',float('nan')):.2f} 秒。")
-    lines+=['','排序与候选规划为互斥的代码段。抓取执行墙钟阶段包含控制和等待。运动帧用 60 Hz 物理日志折算为仿真秒。共同成功子集和分结局均值属于描述性指标。','']
+        for k,r in d.items():lines.append(f"- {arm} {k} · {r['n']} attempts, mean total time {r.get('task_s',float('nan')):.2f} s.")
+    lines+=['','Ranking and candidate planning are timed separately. Grasp wall time includes control and waiting. Motion duration uses the 60 Hz physics log. Means by outcome and on shared successes are descriptive.','']
     (HERE/'report.md').write_text('\n'.join(lines))
 if __name__=='__main__':
     main()

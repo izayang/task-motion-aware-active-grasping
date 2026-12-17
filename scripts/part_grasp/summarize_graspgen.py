@@ -45,28 +45,28 @@ def main():
     (out/'paired_statistics.json').write_text(json.dumps(dict(methods=statistics,pairs=pairs),ensure_ascii=False,indent=2)+'\n')
     fmt=lambda x:'—' if x is None else f'{x:.2f}'
     metric_path=base/'evaluation_protocol.json'
-    metric_text=describe(json.loads(metric_path.read_text())) if metric_path.exists() else '历史批次沿用 3 mm 全接触指标。'
-    lines=['# 配对统计与失败审计','',metric_text,'',
-        '下表的总耗时有两个口径。全部尝试均值会受到“失败后提前结束”的影响，不能直接解释为完成任务更快；成功耗时只用于描述成功子集。配对同时成功的时间差另列。','',
-        '| 方法 | 部位任务成功 | 抓起 | 全部尝试平均秒 | 成功尝试平均秒 | 平均融合帧 |',
+    metric_text=describe(json.loads(metric_path.read_text())) if metric_path.exists() else 'Legacy batch under the 3 mm all-contact rule.'
+    lines=['# Paired statistics and failure audit','',metric_text,'',
+        'Early failures can lower the overall mean. Conditional times describe successful trials only. Shared-success times appear separately.','',
+        '| Method | Successful part tasks | Pickup | Mean seconds over attempts | Mean seconds on success | Mean fused frames |',
         '|---|---:|---:|---:|---:|---:|']
     for m,s in statistics.items():lines.append(f"| {NAMES[m]} | {s['successes']}/{s['n']} | {s['pickups']}/{s['n']} | {fmt(s['mean_all_s'])} | {fmt(s['mean_success_s'])} | {fmt(s['mean_frames'])} |")
-    lines+=['','## 分任务','','| 方法 | 任务 | 本批部位成功 | 抓起 |','|---|---|---:|---:|']
+    lines+=['','## By task','','| Method | Task | Part success in this batch | Pickup |','|---|---|---:|---:|']
     for m,s in statistics.items():
         for t,n in s['by_task'].items():lines.append(f"| {NAMES[m]} | {t} | {n['successes']}/{n['n']} | {n['pickups']}/{n['n']} |")
-    lines+=['','## 配对成功与耗时','','右减左为负才表示右方更快；同时成功的配对数很少时不能据此作稳定加速结论。',
-        '', '| 左 | 右 | 配对数 | 仅左成功 | 仅右成功 | 均成功 | 均成功时右减左秒 |',
+    lines+=['','## Paired success and time','','A negative right-minus-left value favors the right policy. Few matching successes limit the speed comparison.',
+        '', '| Left | Right | Pairs | Left only | Right only | Both succeeded | Right minus left on shared successes (s) |',
         '|---|---|---:|---:|---:|---:|---:|']
     for s in pairs:lines.append(f"| {NAMES[s['left']]} | {NAMES[s['right']]} | {s['matched']} | {s['left_only']} | {s['right_only']} | {s['both_success']} | {fmt(s['mean_right_minus_left_on_joint_success_s'])} |")
-    lines+=['','## 接触记录','','采用用户要求的宽松抓取设置，未声称避障改进。下面是发生过接触的试验数，不是碰撞次数；接触阶段和持续帧见逐帧物理日志。',
-        '', '| 方法 | 非目标物体接触试验 | 桌面接触试验 |','|---|---:|---:|']
+    lines+=['','## Contact logs','','Grasp planning used relaxed settings. Counts represent trials with contact, with phase and duration recorded separately. No improvement in collision avoidance is claimed.',
+        '', '| Method | Trials with non-target contact | Trials with table contact |','|---|---:|---:|']
     for m,s in statistics.items():lines.append(f"| {NAMES[m]} | {s['non_target_contact_trials']}/{s['n']} | {s['support_contact_trials']}/{s['n']} |")
-    lines+=['','## 可解释范围','',
-        '- 同一物体朝向和重复编号配对。实际初始关节与物体姿态差值记录于 paired_statistics.json，不只比较配置文件名。',
-        '- 观测帧数不是不同观察角度数；沿相机轨迹持续融合。视角决策数在 report.md。',
-        '- 已有预标注模型只用于渲染当前可见标签；隐藏目标几何只参与执行后的接触审计。',
-        '- 原版 ActiveGrasp 未修改。这些 VGN/GraspGen 行都是当前指定部位开发系统内的对照，不是声称重新测试了原版完整系统。',
-        '- 两个固定物体、两个朝向仍是开发集，重复不能替代新物体和新遮挡布局测试。','']
+    lines+=['','## Scope','',
+        '- Trials match on object orientation and repetition. See paired_statistics.json for measured initial joint and object pose differences.',
+        '- Frames are fused throughout camera motion. See report.md for the number of view decisions.',
+        '- Preannotated meshes render visible labels. Hidden geometry is available for post-execution audits only.',
+        '- Upstream ActiveGrasp remains unchanged. These VGN/GraspGen rows compare development variants for part-conditioned grasping.',
+        '- The two objects and two orientations form a development set. Generalization requires new objects and layouts.','']
     (out/'paired_report.md').write_text('\n'.join(lines))
     print(json.dumps(statistics,ensure_ascii=False,indent=2))
 
